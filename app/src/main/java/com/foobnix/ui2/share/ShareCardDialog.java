@@ -66,7 +66,7 @@ public class ShareCardDialog {
             texts.intro = activity.getString(R.string.share_card_intro);
             texts.scan = activity.getString(R.string.share_card_scan);
             texts.url = activity.getString(R.string.share_card_url);
-            texts.urlLabel = texts.url.replace("https://", "").replace("http://", "").replace("/", "");
+            texts.urlLabel = texts.url.replace("https://", "").replace("http://", "").replaceAll("/.*$", "");
             ShareQuoteCard.fillDates(texts);
 
             dialog = new Dialog(activity, R.style.DialogRoundLight);
@@ -103,12 +103,14 @@ public class ShareCardDialog {
                 rememberTemplate(current[0]);
                 shareBitmap(activity, texts, current[0], cover[0]);
                 dismiss();
+                onCardExported(activity);
             });
             saveToGallery.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
                 Bitmap card = ShareQuoteCard.create(activity, texts, current[0], cover[0]).render();
                 if (saveToAlbum(activity, card)) {
                     Toast.makeText(activity, R.string.success, Toast.LENGTH_SHORT).show();
+                    onCardExported(activity);
                 } else {
                     Toast.makeText(activity, R.string.fail, Toast.LENGTH_SHORT).show();
                 }
@@ -335,9 +337,42 @@ public class ShareCardDialog {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("image/png");
             intent.putExtra(Intent.EXTRA_STREAM, uri);
-            intent.putExtra(Intent.EXTRA_TEXT, texts.quote);
+            StringBuilder shareCopy = new StringBuilder();
+            shareCopy.append("“").append(texts.quote).append("”");
+            if (texts.title != null && texts.title.length() > 0) {
+                shareCopy.append("\n— ").append(texts.title);
+                if (texts.author != null && texts.author.length() > 0) {
+                    shareCopy.append(" (").append(texts.author).append(")");
+                }
+            }
+            shareCopy.append("\n\n").append(texts.url);
+            intent.putExtra(Intent.EXTRA_TEXT, shareCopy.toString());
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(Intent.createChooser(intent, null));
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    /**
+     * Triggers Google Play's native 1-tap In-App Review sheet once, right after the reader
+     * saves or shares their 2nd quote card (peak reading satisfaction, zero nag).
+     * No-op on F-Droid / FOSS builds.
+     */
+    private static void onCardExported(final Activity activity) {
+        try {
+            AppState state = AppState.get();
+            state.shareCardExportCount += 1;
+            boolean shouldPrompt = state.shareCardExportCount >= 2 && !state.reviewPromptShown;
+            if (shouldPrompt) {
+                state.reviewPromptShown = true;
+            }
+            if (AppProfile.syncState != null) {
+                com.foobnix.android.utils.IO.writeObjSync(AppProfile.syncState, state);
+            }
+            if (shouldPrompt && activity != null && !activity.isFinishing()) {
+                mobi.librera.libgooglepro.RefiewForm.show(activity, () -> {});
+            }
         } catch (Throwable e) {
             LOG.e(e);
         }

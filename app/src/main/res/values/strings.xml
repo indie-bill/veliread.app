@@ -18,12 +18,12 @@
    <string name="contact_source_thanks">Thanks. Send this answer to the developer? Nothing is sent unless you press Send.</string>
    <string name="contact_source_send">Send</string>
    <string name="share_card_intro">OmniShelf: a reader with no ads. 34 formats, offline text-to-speech, 55 languages.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_url" translatable="false">https://omnishelf.cc/share/</string>
    <string name="share_card_scan">Scan to read</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>
-   <string name="contact_source_social">Xiaohongshu / Zhihu</string>
+   <string name="contact_source_social">X / Mastodon / Social</string>
    <string name="contact_source_github">GitHub / F-Droid</string>
    <string name="archives">Archives</string>
    <string name="other">Other</string>

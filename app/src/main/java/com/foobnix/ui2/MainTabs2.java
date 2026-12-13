@@ -720,8 +720,8 @@ public class MainTabs2 extends AdsFragmentActivity {
         // A new start of the app rather than the screen turning: the notice comes back.
         if (savedInstanceState == null) {
             LibreraX.migrateNoticeClosed = false;
-            // One read per install; a sideload simply has no referrer to read.
-            com.foobnix.model.InstallAttribution.captureOnce(this);
+            // One read per install; offers 1-tap public-domain book download if utm_content=book-<slug>.
+            com.foobnix.model.InstallAttribution.captureAndOfferBook(this);
         }
 
         if (!isTaskRoot() && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER) && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
@@ -768,9 +768,8 @@ public class MainTabs2 extends AdsFragmentActivity {
         DocumentController.applyEdgeToEdge(this, true,
                                            SlidingTabLayout.floatingTint(TintUtil.color));
 
-        // One question, once, so we know which channel actually works. The answer is kept
-        // on the device; the reader can choose to send it, and nothing is sent otherwise.
-        askContactSourceOnce();
+        // First launch stays 100% silent and uninterrupted; Play Install Referrer handles attribution on-device.
+        // askContactSourceOnce() disabled on cold boot to protect Day-1 retention and zero-nag UX.
 
         imageMenu = findViewById(R.id.imageMenu1);
         imageMenuParent = findViewById(R.id.imageParent1);

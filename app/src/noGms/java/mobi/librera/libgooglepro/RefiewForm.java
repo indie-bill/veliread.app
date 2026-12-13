@@ -1,9 +1,11 @@
 package mobi.librera.libgooglepro;
 
-import com.foobnix.ui2.MainTabs2;
+import android.app.Activity;
 
 public class RefiewForm {
-    public static void show(MainTabs2 mainTabs2, Runnable closeActivityRunnable) {
-        closeActivityRunnable.run();
+    public static void show(Activity activity, Runnable closeActivityRunnable) {
+        if (closeActivityRunnable != null) {
+            closeActivityRunnable.run();
+        }
     }
 }

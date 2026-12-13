@@ -481,6 +481,11 @@ public class AppState {
     /** One attempt per install: the referrer does not change afterwards. */
     public boolean installReferrerChecked = false;
     public boolean isAskedContactSource = false;
+    /** Number of quote cards saved or shared; triggers native Play review once at >= 2. */
+    public int shareCardExportCount = 0;
+    public boolean reviewPromptShown = false;
+    /** Public-domain book slug passed via Play Install Referrer (`utm_content=book-<slug>`). */
+    public String pendingDeepLinkBookSlug = "";
     @IgnoreHashCode public boolean isRewindEnable = true;
     // The reader's own clock and battery are already up there; a second pair along the foot of
     // the page is the reader's to ask for rather than something to start with.
