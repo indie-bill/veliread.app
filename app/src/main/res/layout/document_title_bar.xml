@@ -65,9 +65,10 @@
 
         <ImageView
             android:id="@+id/topBookmark"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="4dp"
+            android:background="@drawable/bg_vr_bookmark_circle"
             android:contentDescription="@string/bookmarks"
             android:padding="8dp"
             android:src="@drawable/ic_vr_bookmark" />

@@ -235,18 +235,47 @@
         <item name="android:ellipsize">end</item>
     </style>
 
+    <style name="DialogRoundTitleDark" parent="DialogRoundTitle">
+        <item name="android:textColor">#EAE3D6</item>
+    </style>
+
+    <style name="DialogRoundButtonPositive" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/vr_cinnabar</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="DialogRoundButtonNegative" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="DialogRoundButtonNegativeDark" parent="DialogRoundButtonNegative">
+        <item name="android:textColor">#ACA497</item>
+    </style>
+
     <!-- The platform dialog theme carries its own default accent, which is why these
          dialogs stayed teal after the rest of the app turned green. -->
     <style name="DialogRoundLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:colorAccent">@color/omni_accent</item>
         <item name="android:windowBackground">@drawable/bg_dialog_round_light</item>
         <item name="android:windowTitleStyle">@style/DialogRoundTitle</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DialogRoundButtonPositive</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DialogRoundButtonNegative</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/DialogRoundButtonNegative</item>
     </style>
 
     <style name="DialogRoundDark" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">@color/omni_accent</item>
         <item name="android:windowBackground">@drawable/bg_dialog_round_dark</item>
-        <item name="android:windowTitleStyle">@style/DialogRoundTitle</item>
+        <item name="android:windowTitleStyle">@style/DialogRoundTitleDark</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DialogRoundButtonPositive</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DialogRoundButtonNegativeDark</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/DialogRoundButtonNegativeDark</item>
     </style>
 
     <!-- OmniShelfActivity: no screen of its own, only the popup when OmniShelf is missing. -->

@@ -790,13 +790,26 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         }
 
         View coverBadge = holder.itemView.findViewById(R.id.coverProgress);
-        if (coverBadge instanceof TextView) {
-            if (recentProgress > 0f) {
-                ((TextView) coverBadge).setText("" + Math.round(100f * recentProgress) + "%");
-                coverBadge.setVisibility(View.VISIBLE);
-            } else {
-                coverBadge.setVisibility(View.GONE);
-            }
+        if (coverBadge != null) {
+            coverBadge.setVisibility(View.GONE);
+        }
+
+        View gridRail = holder.itemView.findViewById(R.id.gridProgressBar);
+        if (gridRail instanceof android.widget.ProgressBar) {
+            android.widget.ProgressBar pb = (android.widget.ProgressBar) gridRail;
+            int pct = recentProgress > 0f ? Math.max(4, Math.min(100, Math.round(100f * (float) recentProgress))) : 0;
+            pb.setProgress(pct);
+            boolean night = AppState.get().appTheme == AppState.THEME_DARK
+                    || AppState.get().appTheme == AppState.THEME_DARK_OLED;
+            int fill = ContextCompat.getColor(pb.getContext(), night ? R.color.vr_cinnabar_light : R.color.vr_cinnabar);
+            pb.setProgressTintList(android.content.res.ColorStateList.valueOf(fill));
+            pb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(TintUtil.chromeHairline()));
+        }
+
+        View starRibbon = holder.itemView.findViewById(R.id.starRibbon);
+        if (starRibbon != null) {
+            boolean starredNow = fileMeta.getIsStar() != null && fileMeta.getIsStar();
+            starRibbon.setVisibility(starredNow ? View.VISIBLE : View.GONE);
         }
 
         if (adapterType == ADAPTER_GRID) {
@@ -953,10 +966,12 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
 
         if (holder.layoutBootom != null) {
             boolean coversOnly = adapterType == ADAPTER_COVERS;
+            boolean editorialGrid = adapterType == ADAPTER_GRID;
             holder.layoutBootom.setVisibility(coversOnly ? View.GONE : View.VISIBLE);
-            holder.infoLayout.setVisibility(coversOnly ? View.GONE : View.VISIBLE);
-            // The card's own surface, its round and its hairline are painted in styleBookCard at
-            // the end of this method, after the border/shadow switch has had its say.
+            holder.infoLayout.setVisibility((coversOnly || editorialGrid) ? View.GONE : View.VISIBLE);
+            if (editorialGrid && holder.author != null) {
+                holder.author.setVisibility(View.GONE);
+            }
         }
 
         holder.authorParent.setVisibility(View.VISIBLE);

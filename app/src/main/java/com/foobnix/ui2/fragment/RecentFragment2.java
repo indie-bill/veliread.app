@@ -64,6 +64,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     View recentChrome;
     TextView recentName;
     TextView recentCount;
+    TextView brandSeal;
 
     // The page's two editorial cards: the book being read, and one quote from the notes.
     View currentlyReadingCard;
@@ -74,6 +75,9 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     TextView heroTitle;
     TextView heroMeta;
     TextView heroPage;
+    TextView heroPercentText;
+    TextView heroTimeLeft;
+    TextView heroResumeText;
     ProgressBar heroProgress;
     FrameLayout heroPill;
     ImageView heroArrow;
@@ -148,6 +152,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         recentName = view.findViewById(R.id.recentName);
         recentChrome = view.findViewById(R.id.recentChrome);
         recentCount = view.findViewById(R.id.recentCount);
+        brandSeal = view.findViewById(R.id.brandSeal);
 
         currentlyReadingCard = view.findViewById(R.id.currentlyReadingCard);
         heroCoverFrame = view.findViewById(R.id.heroCoverFrame);
@@ -157,6 +162,9 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         heroTitle = view.findViewById(R.id.heroTitle);
         heroMeta = view.findViewById(R.id.heroMeta);
         heroPage = view.findViewById(R.id.heroPage);
+        heroPercentText = view.findViewById(R.id.heroPercentText);
+        heroTimeLeft = view.findViewById(R.id.heroTimeLeft);
+        heroResumeText = view.findViewById(R.id.heroResumeText);
         heroProgress = view.findViewById(R.id.heroProgress);
         heroPill = view.findViewById(R.id.heroPill);
         heroArrow = view.findViewById(R.id.heroArrow);
@@ -234,6 +242,10 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         if (recentCount != null) {
             recentCount.setTextColor(TintUtil.chromeInkSecondary());
         }
+        if (brandSeal != null) {
+            TintUtil.setSerif(brandSeal, true);
+            brandSeal.setTextColor(0xFFFFFDF9);
+        }
     }
 
     /** Every colour the two cards own, in one place so a tint change repaints them all. */
@@ -242,20 +254,29 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             currentlyReadingCard.setBackground(cardBackground());
             TintUtil.setSerif(heroTitle, true);
             heroTitle.setTextColor(inkColor());
-            heroLabel.setTextColor(tertiaryColor());
+            heroLabel.setTextColor(accentColor());
             heroMeta.setTextColor(secondaryColor());
-            heroPage.setTextColor(tertiaryColor());
+            heroPage.setTextColor(secondaryColor());
+            if (heroPercentText != null) {
+                heroPercentText.setTextColor(accentColor());
+            }
+            if (heroTimeLeft != null) {
+                heroTimeLeft.setTextColor(tertiaryColor());
+            }
 
             if (heroCoverFrame != null) {
-                TintUtil.roundCorners(heroCoverFrame, Dips.dpToPx(10));
+                TintUtil.roundCorners(heroCoverFrame, Dips.dpToPx(8));
             }
             heroCoverLetter.setBackgroundColor(accentColor());
             heroCoverLetter.setTextColor(paperColor());
 
             GradientDrawable pill = new GradientDrawable();
             pill.setColor(inkColor());
-            pill.setCornerRadius(Dips.dpToPx(20));
+            pill.setCornerRadius(Dips.dpToPx(16));
             heroPill.setBackground(pill);
+            if (heroResumeText != null) {
+                heroResumeText.setTextColor(paperColor());
+            }
             TintUtil.setTintImageNoAlpha(heroArrow, paperColor());
 
             heroProgress.setProgressTintList(ColorStateList.valueOf(accentColor()));
@@ -419,14 +440,20 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
                 }
                 percent = Math.round(progress * 100f);
                 title = displayTitle(book, path);
-                meta = displaySubtitle(book, path);
+                String ext = book.getChild() != null ? book.getChild() : book.getExt();
+                String sub = displaySubtitle(book, path);
+                if (TxtUtils.isNotEmpty(ext) && TxtUtils.isNotEmpty(sub) && !sub.toUpperCase().contains(ext.toUpperCase())) {
+                    meta = sub + " \u00B7 " + ext.toUpperCase();
+                } else {
+                    meta = sub;
+                }
                 int pages = book.getPages() == null ? 0 : book.getPages();
                 if (pages > 0) {
                     int current = (int) Math.round(progress * pages);
                     current = Math.max(1, Math.min(pages, current));
-                    page = current + " / " + pages + "  ·  " + percent + "%";
+                    page = "p. " + current + " / " + pages;
                 } else {
-                    page = percent + "%";
+                    page = "p. 1";
                 }
                 found = book;
                 break;
@@ -520,6 +547,14 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         heroTitle.setText(heroTitleText);
         heroMeta.setText(heroMetaText == null ? "" : heroMetaText);
         heroPage.setText(heroPageText == null ? "" : heroPageText);
+        if (heroPercentText != null) {
+            heroPercentText.setText(heroPercent + "%");
+        }
+        if (heroTimeLeft != null) {
+            int pages = heroBook.getPages() == null ? 0 : heroBook.getPages();
+            int rem = Math.max(1, (int) Math.round(pages * (1f - heroPercent / 100f) * 1.5f));
+            heroTimeLeft.setText(pages > 0 ? (rem + " MIN LEFT") : "OFFLINE · LOCAL");
+        }
         heroProgress.setProgress(heroPercent);
         heroProgress.setVisibility(heroPercent > 0 ? View.VISIBLE : View.GONE);
 
@@ -550,8 +585,8 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         }
         excerptCard.setVisibility(View.VISIBLE);
         excerptLabel.setVisibility(View.VISIBLE);
-        excerptText.setText(excerptQuote);
-        excerptMeta.setText(excerptBookTitle + "  ·  " + getString(R.string.page) + " " + excerptPage);
+        excerptText.setText("\u201C" + excerptQuote + "\u201D");
+        excerptMeta.setText(excerptBookTitle + "  \u00B7  P. " + excerptPage);
     }
 
     private void openHeroBook() {

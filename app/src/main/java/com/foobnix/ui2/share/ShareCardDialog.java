@@ -91,6 +91,13 @@ public class ShareCardDialog {
                     dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
                     dialog.findViewById(R.id.cardT2), dialog.findViewById(R.id.cardT3),
                     dialog.findViewById(R.id.cardT4)};
+            final TextView[] ratios = {
+                    dialog.findViewById(R.id.ratio45),
+                    dialog.findViewById(R.id.ratio916),
+                    dialog.findViewById(R.id.ratio11)};
+            final TextView toggleGrain = dialog.findViewById(R.id.toggleGrain);
+            final TextView toggleSeal = dialog.findViewById(R.id.toggleSeal);
+            final TextView toggleQr = dialog.findViewById(R.id.toggleQr);
 
             int start = AppState.get().shareCardTemplate;
             if (start < 0 || start >= ShareQuoteCard.TEMPLATE_COUNT) {
@@ -98,9 +105,8 @@ public class ShareCardDialog {
             }
             final int[] current = {start};
             final Bitmap[] cover = {null};
+            final ShareQuoteCard.Options opts = new ShareQuoteCard.Options();
 
-            // The five print layouts are named chips: one tap is the whole navigation the
-            // studio needs, instead of stepping through them with arrows.
             for (int i = 0; i < chips.length; i++) {
                 if (chips[i] == null) {
                     continue;
@@ -111,21 +117,58 @@ public class ShareCardDialog {
                         return;
                     }
                     current[0] = template;
-                    render(preview, texts, template, cover[0]);
+                    render(preview, texts, template, cover[0], opts);
                     styleChips(chips, template);
                 });
             }
-            render(preview, texts, current[0], cover[0]);
+            for (int i = 0; i < ratios.length; i++) {
+                if (ratios[i] == null) continue;
+                final int ratio = i;
+                ratios[i].setOnClickListener(v -> {
+                    if (opts.ratio == ratio) return;
+                    opts.ratio = ratio;
+                    styleRatios(ratios, ratio);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleGrain != null) {
+                toggleGrain.setOnClickListener(v -> {
+                    opts.cottonGrain = !opts.cottonGrain;
+                    styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleSeal != null) {
+                toggleSeal.setOnClickListener(v -> {
+                    opts.showSeal = !opts.showSeal;
+                    styleToggle(toggleSeal, "VR Seal", opts.showSeal);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleQr != null) {
+                toggleQr.setOnClickListener(v -> {
+                    opts.showQr = !opts.showQr;
+                    styleToggle(toggleQr, "QR Code", opts.showQr);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+
             styleChips(chips, current[0]);
+            styleRatios(ratios, opts.ratio);
+            styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
+            styleToggle(toggleSeal, "VR Seal", opts.showSeal);
+            styleToggle(toggleQr, "QR Code", opts.showQr);
+            render(preview, texts, current[0], cover[0], opts);
+
             share.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
-                shareBitmap(activity, texts, current[0], cover[0]);
+                shareBitmap(activity, texts, current[0], cover[0], opts);
                 dismiss();
                 onCardExported(activity);
             });
             saveToGallery.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
-                Bitmap card = ShareQuoteCard.create(activity, texts, current[0], cover[0]).render();
+                Bitmap card = ShareQuoteCard.create(activity, texts, current[0], cover[0], opts).render();
                 if (saveToAlbum(activity, card)) {
                     Toast.makeText(activity, R.string.success, Toast.LENGTH_SHORT).show();
                     onCardExported(activity);
@@ -143,7 +186,7 @@ public class ShareCardDialog {
                     }
                     cover[0] = bitmap;
                     if (dialog != null && dialog.isShowing()) {
-                        render(preview, texts, current[0], bitmap);
+                        render(preview, texts, current[0], bitmap, opts);
                     }
                 });
             }
@@ -237,23 +280,71 @@ public class ShareCardDialog {
     }
 
     private static void render(ImageView preview, ShareQuoteCard.Texts texts, int template,
-                               Bitmap cover) {
-        Bitmap card = ShareQuoteCard.create(preview.getContext(), texts, template, cover).render();
+                               Bitmap cover, ShareQuoteCard.Options opts) {
+        Bitmap card = ShareQuoteCard.create(preview.getContext(), texts, template, cover, opts).render();
         preview.setImageBitmap(card);
         exportForVerification(preview.getContext(), card, template);
     }
 
-    /** The chosen layout's chip takes the cinnabar ring; the rest stay paper. */
+    private static void styleRatios(TextView[] ratios, int selected) {
+        for (int i = 0; i < ratios.length; i++) {
+            if (ratios[i] == null) continue;
+            boolean on = i == selected;
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(999));
+            if (on) {
+                bg.setColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_ink));
+                ratios[i].setTextColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_paper));
+            } else {
+                bg.setColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_alabaster));
+                bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                        ContextCompat.getColor(ratios[i].getContext(), R.color.vr_hairline));
+                ratios[i].setTextColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_ink_secondary));
+            }
+            ratios[i].setBackground(bg);
+        }
+    }
+
+    private static void styleToggle(TextView view, String label, boolean on) {
+        if (view == null) return;
+        view.setText((on ? "\u25CF " : "\u25CB ") + label);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(10));
+        if (on) {
+            bg.setColor(0x14B83B28);
+            bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                    ContextCompat.getColor(view.getContext(), R.color.vr_cinnabar));
+            view.setTextColor(ContextCompat.getColor(view.getContext(), R.color.vr_cinnabar));
+            view.setTypeface(null, android.graphics.Typeface.BOLD);
+        } else {
+            bg.setColor(ContextCompat.getColor(view.getContext(), R.color.vr_alabaster));
+            bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                    ContextCompat.getColor(view.getContext(), R.color.vr_hairline));
+            view.setTextColor(ContextCompat.getColor(view.getContext(), R.color.vr_ink_secondary));
+            view.setTypeface(null, android.graphics.Typeface.NORMAL);
+        }
+        view.setBackground(bg);
+    }
+
+    /** Tactile color-swatch chips reflecting each print palette directly. */
     private static void styleChips(TextView[] chips, int selected) {
+        int[] fills = {0xFFFAF7F0, 0xFFEFE3C2, 0xFFFFFDF9, 0xFF1A1716, 0xFFA63424};
+        int[] inks = {0xFF1C1917, 0xFF231B14, 0xFF1C1917, 0xFFF4EFE6, 0xFFFCF7F2};
         for (int i = 0; i < chips.length; i++) {
             if (chips[i] == null) {
                 continue;
             }
             boolean on = i == selected;
-            chips[i].setBackgroundResource(on ? R.drawable.bg_vr_chip_on : R.drawable.bg_vr_chip_off);
-            chips[i].setTextColor(on
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(10));
+            bg.setColor(fills[i]);
+            int strokeW = com.foobnix.android.utils.Dips.dpToPx(on ? 2 : 1);
+            int strokeColor = on
                     ? ContextCompat.getColor(chips[i].getContext(), R.color.vr_cinnabar)
-                    : com.foobnix.pdf.info.TintUtil.chromeInkSecondary());
+                    : ContextCompat.getColor(chips[i].getContext(), R.color.vr_hairline);
+            bg.setStroke(strokeW, strokeColor);
+            chips[i].setBackground(bg);
+            chips[i].setTextColor(inks[i]);
             chips[i].setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
         }
     }
@@ -352,9 +443,9 @@ public class ShareCardDialog {
     }
 
     private static void shareBitmap(Activity activity, ShareQuoteCard.Texts texts, int template,
-                                    Bitmap cover) {
+                                    Bitmap cover, ShareQuoteCard.Options opts) {
         try {
-            Bitmap card = ShareQuoteCard.create(activity, texts, template, cover).render();
+            Bitmap card = ShareQuoteCard.create(activity, texts, template, cover, opts).render();
             File dir = new File(activity.getFilesDir(), "share");
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();

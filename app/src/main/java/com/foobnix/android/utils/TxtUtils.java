@@ -1699,7 +1699,13 @@ public class TxtUtils {
                         seekBar.setSaveEnabled(false);
                         seekBar.setSaveFromParentEnabled(false);
 
-                        if (AppState.get().isUiTextColor || accentImages) {
+                        // Preserve editorial custom-drawn SeekBars (such as the Reader cinnabar
+                        // scrub rail & ringed thumb) instead of washing them out with flat white.
+                        if (seekBar.getId() == R.id.seekBar1 || "no_tint".equals(seekBar.getTag())) {
+                            seekBar.setProgressTintList(null);
+                            seekBar.setThumbTintList(null);
+                            seekBar.setIndeterminateTintList(null);
+                        } else if (AppState.get().isUiTextColor || accentImages) {
                             seekBar.setProgressTintList(tint);
                             seekBar.setThumbTintList(tint);
                             seekBar.setIndeterminateTintList(tint);

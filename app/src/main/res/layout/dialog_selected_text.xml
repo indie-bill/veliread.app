@@ -4,8 +4,9 @@
      reachable, it just scrolls. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="300dip"
-    android:orientation="vertical">
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="6dp">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -271,32 +272,51 @@
 
         </LinearLayout>
 
-        <!-- Quote Card Studio, one visible tap from the selection: the card is the thing a
-             reader shares, so it is a row of its own rather than an icon in the top strip. -->
+        <!-- Quote Card Studio, one visible tap from the selection: featured editorial pill CTA -->
         <LinearLayout
             android:id="@+id/onShareCardRow"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:drawable/list_selector_background"
+            android:layout_height="40dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_vr_chip_on"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp">
 
             <ImageView
-                android:layout_width="@dimen/wh_button_small"
-                android:layout_height="@dimen/wh_button_small"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:src="@drawable/ic_vr_share"
-                android:tint="@color/tint_gray" />
+                android:tag="no_tint"
+                android:tint="@color/vr_cinnabar" />
 
             <TextView
-
                 style="@style/textLink"
-                android:layout_width="match_parent"
-                android:layout_height="35dip"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
                 android:gravity="center_vertical"
                 android:paddingLeft="10dip"
                 android:singleLine="true"
+                android:tag="no_tint"
                 android:text="@string/share_quote_card"
-                android:textSize="15sp" />
+                android:textColor="@color/vr_cinnabar"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:tag="no_tint"
+                android:text="STUDIO →"
+                android:textColor="@color/vr_cinnabar"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 

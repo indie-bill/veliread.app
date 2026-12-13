@@ -77,8 +77,8 @@ public class SlidingTabLayout extends HorizontalScrollView {
      */
     // The floating pill plus the air under it: the last row has to come to rest clear of
     // the pill, not under it.
-    private static final int FLOATING_SPACE_DIPS = 96;
-    private static final int FLOATING_SPACE_ALONE_DIPS = 62;
+    private static final int FLOATING_SPACE_DIPS = 116;
+    private static final int FLOATING_SPACE_ALONE_DIPS = 72;
     /**
      * A full stadium rounds to half the bar's height, the way LibreraX draws it; the pill
      * stops this far short of that, so the ends are round without closing into circles.
@@ -93,8 +93,8 @@ public class SlidingTabLayout extends HorizontalScrollView {
     private static final int FLOATING_INSET_ALONE_DIPS = 3;
     private static final int FLOATING_ELEVATION_DIPS = 6;
     /** The icon in a tab, and the smaller one it draws where it stands without a name. */
-    private static final int TAB_ICON_DIPS = 22;
-    private static final int TAB_ICON_ALONE_DIPS = 24;
+    private static final int TAB_ICON_DIPS = 20;
+    private static final int TAB_ICON_ALONE_DIPS = 22;
 
     private final SlidingTabStrip mTabStrip;
     /** The pill itself, kept so its corners can follow the height it ends up with. */
@@ -215,8 +215,8 @@ public class SlidingTabLayout extends HorizontalScrollView {
         setClipToOutline(true);
         setElevation(Dips.dpToPx(8));
 
-        int inset = Dips.dpToPx(isIconsAlone() ? FLOATING_INSET_ALONE_DIPS : 4);
-        setPadding(inset, inset, inset, 0);
+        int inset = Dips.dpToPx(isIconsAlone() ? FLOATING_INSET_ALONE_DIPS : 6);
+        setPadding(inset, Dips.dpToPx(6), inset, Dips.dpToPx(6));
 
         applyFloatingRadius(getHeight());
     }
@@ -417,7 +417,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
      * tabs are indicated with the same color.
      */
     public void setSelectedIndicatorColors(int... colors) {
-        getmTabStrip().setSelectedIndicatorColors(colors);
+        getmTabStrip().setSelectedIndicatorColors(isFloating() ? new int[]{Color.TRANSPARENT} : colors);
     }
 
     /**

@@ -146,12 +146,14 @@
 
                 <ImageView
                     android:id="@+id/onProfileEdit"
-                    android:layout_width="@dimen/wh_button"
-                    android:layout_height="@dimen/wh_button"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_vr_icon_btn"
                     android:contentDescription="@string/settings"
-                    android:padding="4dip"
-                    android:src="@drawable/glyphicons_137_cogwheel"
-                    app:tint="@color/tint_gray" />
+                    android:padding="8dp"
+                    android:src="@drawable/ic_vr_settings"
+                    android:tag="no_tint"
+                    android:tint="@color/vr_ink_secondary" />
 
 
             </LinearLayout>
@@ -230,123 +232,133 @@
 
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <CheckBox
                     android:id="@+id/supportPDF"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_margin="0dip"
-                    android:minWidth="110dp"
-                    android:padding="-5dip"
+                    android:layout_weight="1"
+                    android:singleLine="true"
                     android:text="PDF"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportDJVU"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="90dp"
+                    android:layout_weight="1"
+                    android:singleLine="true"
                     android:text="DJVU"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportFB2"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="1"
+                    android:singleLine="true"
                     android:text="FB2"
                     android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <CheckBox
                     android:id="@+id/supportMOBI"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="1.25"
+                    android:singleLine="true"
                     android:text="MOBI/AZW"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportEPUB"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="90dp"
+                    android:layout_weight="0.95"
+                    android:singleLine="true"
                     android:text="EPUB"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportXPS"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="0.80"
+                    android:singleLine="true"
                     android:text="XPS"
                     android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <CheckBox
                     android:id="@+id/supportDOCX"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="1.25"
+                    android:singleLine="true"
                     android:text="DOC/DOCX"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportRTF"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="90dp"
+                    android:layout_weight="0.95"
+                    android:singleLine="true"
                     android:text="RTF"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportODT"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="0.80"
+                    android:singleLine="true"
                     android:text="ODT"
                     android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <CheckBox
                     android:id="@+id/supportCBZ"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="1.15"
+                    android:singleLine="true"
                     android:text="CBZ/CBR"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportZIP"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="90dip"
+                    android:layout_weight="0.72"
+                    android:singleLine="true"
                     android:text="ZIP"
                     android:textSize="11sp" />
 
                 <CheckBox
                     android:id="@+id/supportTXT"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minWidth="110dp"
+                    android:layout_weight="1.13"
+                    android:singleLine="true"
                     android:text="HTML/TXT"
                     android:textSize="11sp" />
 

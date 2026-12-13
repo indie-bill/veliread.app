@@ -2,17 +2,14 @@ package com.foobnix.ui2.share;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.text.TextPaint;
 
+import com.foobnix.pdf.info.TintUtil;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.qrcode.QRCodeWriter;
 
@@ -24,31 +21,31 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Renders a quote card. Five layouts, all drawn from the app's palette.
- *
- * <p>The geometry follows the approved art, but every block of text is fitted to its own
- * safe area before it is drawn: a long title shrinks, a long quote shrinks, and the
- * decorations (seal, code, frame) reserve their space first. Nothing is ever clipped or
- * covered - the card is allowed to look quieter, never to lose a word.
- *
- * <p>Dates come from the device clock and locale, so the card is always the card of today.
+ * Editorial gallery-grade quote card renderer for VeliRead.
+ * Five museum-print palettes (Broadsheet, Chapbook, Margin, Night, Cinnabar) across
+ * three social aspect ratios (4:5 Feed, 9:16 Story, 1:1 Square), with optional archival
+ * cotton grain, cinnabar VR colophon seal, and scannable attribution QR.
  */
 public class ShareQuoteCard {
 
-    public static final int T_DATE_PAPER = 0;
-    public static final int T_VERTICAL_SPINE_NIGHT = 1;
-    public static final int T_COVER_FULL_PAPER = 2;
-    public static final int T_CINNABAR_FRAME_PAPER = 3;
-    public static final int T_GALLERY_NIGHT = 4;
+    public static final int T_DATE_PAPER = 0;           // Broadsheet (Archival Cotton + Dot Margin)
+    public static final int T_VERTICAL_SPINE_NIGHT = 1; // Chapbook (Warm Parchment + Press Rules)
+    public static final int T_COVER_FULL_PAPER = 2;     // Margin (Alabaster + Cinnabar Left Rule)
+    public static final int T_CINNABAR_FRAME_PAPER = 3; // Night (Deep Obsidian + Bronze Hairline)
+    public static final int T_GALLERY_NIGHT = 4;        // Cinnabar (Collector Vermilion Poster)
     public static final int TEMPLATE_COUNT = 5;
 
-    private static final int W = 1080, H = 1440, M = 84;
-    private static final int PAPER = 0xFFFBF8F2, INK = 0xFF241815, MUTED = 0xFF7C6B63;
-    private static final int NIGHT = 0xFF151412, NIGHT_TEXT = 0xFFEFE4DC, NIGHT_MUTED = 0xFFA3938B;
-    private static final int CINNABAR = 0xFF8E2B21, ACCENT = 0xFFD2503C;
-    private static final int HAIR_DARK = 0xFF392D28, HAIR_LIGHT = 0xFFD8CBBE;
+    public static final int RATIO_4_5 = 0;   // 1080 x 1350 (Instagram Feed / Reddit)
+    public static final int RATIO_9_16 = 1;  // 1080 x 1920 (Stories / TikTok / Shorts)
+    public static final int RATIO_1_1 = 2;   // 1080 x 1080 (X / Square)
 
-    /** The text a card needs; built by the caller from resources so it is localized. */
+    public static class Options {
+        public int ratio = RATIO_4_5;
+        public boolean cottonGrain = true;
+        public boolean showSeal = true;
+        public boolean showQr = false;
+    }
+
     public static class Texts {
         public String quote = "";
         public String title = "";
@@ -56,7 +53,7 @@ public class ShareQuoteCard {
         public String chapter = "";
         public String intro = "";
         public String scan = "";
-        public String url = "https://veliread.com";
+        public String url = "https://veliread.com/share/";
         public String urlLabel = "veliread.com";
         public String day = "";
         public String monthLabel = "";
@@ -67,7 +64,42 @@ public class ShareQuoteCard {
         public String verticalDate = "";
     }
 
-    /** A block of text that has been fitted: its lines, size and line step. */
+    private static final class Palette {
+        final int outerBg;
+        final int innerBg;
+        final int dotColor;
+        final int frameColor;
+        final int kickerColor;
+        final int inkColor;
+        final int mutedColor;
+        final int ruleColor;
+        final int sealBg;
+        final int sealStroke;
+        final int sealText;
+        final boolean darkQr;
+        final boolean showDotMargin;
+        final boolean leftCinnabarRule;
+
+        Palette(int outerBg, int innerBg, int dotColor, int frameColor, int kickerColor,
+                int inkColor, int mutedColor, int ruleColor, int sealBg, int sealStroke,
+                int sealText, boolean darkQr, boolean showDotMargin, boolean leftCinnabarRule) {
+            this.outerBg = outerBg;
+            this.innerBg = innerBg;
+            this.dotColor = dotColor;
+            this.frameColor = frameColor;
+            this.kickerColor = kickerColor;
+            this.inkColor = inkColor;
+            this.mutedColor = mutedColor;
+            this.ruleColor = ruleColor;
+            this.sealBg = sealBg;
+            this.sealStroke = sealStroke;
+            this.sealText = sealText;
+            this.darkQr = darkQr;
+            this.showDotMargin = showDotMargin;
+            this.leftCinnabarRule = leftCinnabarRule;
+        }
+    }
+
     private static final class Block {
         final String[] lines;
         final float size;
@@ -88,617 +120,403 @@ public class ShareQuoteCard {
     private final Texts texts;
     private final int template;
     private final Bitmap cover;
+    private final Options options;
 
-    private Typeface serif;
-    private Typeface sans;
-    private Bitmap noise;
-    private Bitmap qr;
-    private boolean qrDark;
+    private int W = 1080;
+    private int H = 1350;
 
-    /** Rects recorded while drawing, used by the self-check at the end of render(). */
-    private final List<RectF> textRects = new java.util.ArrayList<>();
-    private final List<RectF> decorationRects = new java.util.ArrayList<>();
+    private Typeface serifRegular;
+    private Typeface serifBold;
+    private Typeface sansRegular;
+    private Typeface monoRegular;
 
-    private ShareQuoteCard(Context context, Texts texts, int template, Bitmap cover) {
+    private ShareQuoteCard(Context context, Texts texts, int template, Bitmap cover, Options options) {
         this.context = context;
         this.texts = texts;
         this.template = template;
         this.cover = cover;
+        this.options = options == null ? new Options() : options;
+        if (this.options.ratio == RATIO_9_16) {
+            this.W = 1080;
+            this.H = 1920;
+        } else if (this.options.ratio == RATIO_1_1) {
+            this.W = 1080;
+            this.H = 1080;
+        } else {
+            this.W = 1080;
+            this.H = 1350;
+        }
     }
 
     public static ShareQuoteCard create(Context context, Texts texts, int template, Bitmap cover) {
-        return new ShareQuoteCard(context, texts, template, cover);
+        return new ShareQuoteCard(context, texts, template, cover, new Options());
     }
 
-    /** Renders the card. Never null; a failure leaves the ground colour and logs why. */
+    public static ShareQuoteCard create(Context context, Texts texts, int template, Bitmap cover, Options options) {
+        return new ShareQuoteCard(context, texts, template, cover, options);
+    }
+
     public Bitmap render() {
         Bitmap bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
+        Canvas c = new Canvas(bitmap);
         try {
-            serif = load("fonts/NotoSerifSC-VeliRead.ttf");
-            sans = Typeface.SANS_SERIF;
-            switch (template) {
-                case T_VERTICAL_SPINE_NIGHT: verticalSpine(canvas, bitmap); break;
-                case T_COVER_FULL_PAPER: coverFullPaper(canvas, bitmap); break;
-                case T_CINNABAR_FRAME_PAPER: cinnabarFrame(canvas, bitmap); break;
-                case T_GALLERY_NIGHT: gallery(canvas, bitmap); break;
-                case T_DATE_PAPER:
-                default: datePaper(canvas, bitmap); break;
+            boolean cjkContent = hasCjk(texts.quote) || hasCjk(texts.title);
+            if (cjkContent) {
+                Typeface noto = loadAssetFont("fonts/NotoSerifSC-VeliRead.ttf");
+                serifRegular = noto;
+                serifBold = Typeface.create(noto, Typeface.BOLD);
+            } else {
+                serifRegular = TintUtil.literata(context, Typeface.NORMAL);
+                serifBold = TintUtil.literata(context, Typeface.BOLD);
             }
+            sansRegular = Typeface.SANS_SERIF;
+            monoRegular = Typeface.MONOSPACE;
+
+            Palette pal = paletteFor(template);
+            drawEditorialCard(c, bitmap, pal);
         } catch (Throwable e) {
             android.util.Log.e("ShareQuoteCard", "render failed for template " + template, e);
         }
-        audit();
         return bitmap;
     }
 
-    // ---------------------------------------------------------------- 1 日期 · 纸 · 印章
-
-    private void datePaper(Canvas c, Bitmap b) {
-        c.drawColor(PAPER);
-        rect(c, 84, 92, 84 + 46, 96, CINNABAR);
-        textTop(c, texts.monthLabel, 84, 116, 22, sans, MUTED);
-        TextPaint big = paint(Typeface.create(sans, Typeface.BOLD), 200, INK);
-        Rect bounds = new Rect();
-        big.getTextBounds(texts.day, 0, texts.day.length(), bounds);
-        c.drawText(texts.day, 84 - bounds.left, 150 - bounds.top, big);
-        textTop(c, texts.year, 86, 372, 58, sans, INK);
-        textTop(c, texts.weekday, 86, 446, 26, serif, MUTED);
-        line(c, 86, 512, W - 86, 512, HAIR_LIGHT, 1);
-
-        final float left = 86, maxW = 800;          // the seal starts at x=910
-        final float quoteTop = 540, quoteBottom = H - 330;
-
-        Block title = fit(quotedTitle(texts.title), maxW, 2, 30, 18, 1.15f, serif);
-        Block meta = fit(join(texts.author, " · ", texts.chapter), maxW, 2, 22, 14, 1.3f, serif);
-        float reserved = 34 + title.height() + 16 + meta.height() + 26;
-        Block quote = fit(texts.quote, maxW, quoteBottom - quoteTop - reserved, 48, 20, 80f / 48f, serif);
-
-        float y = quoteTop + Math.max(0, (quoteBottom - quoteTop - reserved - quote.height()) / 2f);
-        drawBlock(c, quote, left, y, serif, INK);
-        y += quote.height() + 34;
-        drawBlock(c, title, left, y, serif, INK);
-        y += title.height() + 16;
-        drawBlock(c, meta, left, y, serif, MUTED);
-
-        seal(c, W - 86 - 84, quoteTop + Math.max(0, (quoteBottom - quoteTop - 104) / 2f), 84, "書");
-        stub(c, b, false, M, "paper", "paper", 112);
-        grain(b, 0.05f);
-    }
-
-    // ---------------------------------------------------------------- 2 竖排书脊 · 夜
-
-    private void verticalSpine(Canvas c, Bitmap b) {
-        c.drawColor(NIGHT);
-        int spineW = 176;
-        Paint spine = new Paint(Paint.ANTI_ALIAS_FLAG);
-        spine.setShader(new LinearGradient(0, 0, spineW, 0, 0xFF7A241B, 0xFF9E3025, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, spineW, H, spine);
-
-        // A title set down the spine only works while the characters stay readable. Past
-        // that it is set across the top of the dark column instead - smaller, never clipped.
-        float titleTop = 150, titleBottom = H - 380;
-        float contentTop = 220;
-        int titleChars = texts.title.trim().length();
-        float titleStep = (titleBottom - titleTop) / Math.max(1, titleChars);
-        boolean spineVertical = titleStep >= 34;
-        if (spineVertical) {
-            float titleSize = Math.min(74, titleStep * 0.84f);
-            float ty = titleTop;
-            for (char ch : texts.title.toCharArray()) {
-                textTop(c, String.valueOf(ch), 54, ty, titleSize, Typeface.create(serif, Typeface.BOLD), 0xFFF7E3D9);
-                ty += titleStep;
-            }
-            int authorChars = Math.max(1, texts.author.trim().length());
-            float authorStep = 380f / authorChars;
-            if (authorStep >= 16) {
-                float authorSize = Math.min(22, authorStep * 0.7f);
-                float ay = H - 360;
-                for (char ch : texts.author.toCharArray()) {
-                    textTop(c, String.valueOf(ch), 54, ay, authorSize, serif, 0xFFE4C2B4);
-                    ay += authorStep;
-                }
-            } else {
-                drawBlock(c, fit(texts.author, spineW - 90, 3, 18, 12, 1.3f, serif),
-                        54, H - 220, serif, 0xFFE4C2B4);
-            }
-        } else {
-            float top = 200, maxW = spineW + 470;
-            Block title = fit(texts.title, maxW, 3, 46, 22, 1.18f, Typeface.create(serif, Typeface.BOLD));
-            drawBlock(c, title, spineW + 70, top, Typeface.create(serif, Typeface.BOLD), 0xFFF7E3D9);
-            Block author = fit(texts.author, maxW, 3, 20, 13, 1.3f, serif);
-            drawBlock(c, author, spineW + 70, top + title.height() + 18, serif, 0xFFE4C2B4);
-            // the quote starts under the title that fell back to horizontal
-            contentTop = Math.max(contentTop, top + title.height() + 18 + author.height() + 40);
-        }
-        int rx = W - 120;
-        float dy = 120;
-        for (char ch : texts.verticalDate.toCharArray()) {
-            textTop(c, String.valueOf(ch), rx, dy, 24, serif, NIGHT_MUTED);
-            dy += 34;
-        }
-        line(c, rx - 40, 120, rx - 40, 700, HAIR_DARK, 1);
-
-        int textX = spineW + 70;
-        float maxW = (rx - 60) - textX;
-        float top = contentTop, bottom = H - 320;
-        Block meta = fit(pathLine(texts.chapter), maxW, 2, 24, 14, 1.35f, serif);
-        float reserved = 26 + meta.height() + 20 + 74 + 20;
-        Block quote = fit(texts.quote, maxW, bottom - top - reserved, 44, 18, 78f / 44f, serif);
-
-        float qy = top + Math.max(0, (bottom - top - reserved - quote.height()) / 2f);
-        drawBlock(c, quote, textX, qy, serif, NIGHT_TEXT);
-        qy += quote.height() + 26;
-        drawBlock(c, meta, textX, qy, serif, NIGHT_MUTED);
-        qy += meta.height() + 20;
-        seal(c, textX, qy, 74, "書");
-        stub(c, b, true, spineW + 40, "spine", "night", 108);
-        vignette(b, 0.45f);
-        grain(b, 0.05f);
-    }
-
-    // ---------------------------------------------------------------- 3 影像封面 · 纸
-
-    private void coverFullPaper(Canvas c, Bitmap b) {
-        c.drawColor(PAPER);
-        int bandH = 620;
-        if (cover != null) {
-            c.drawBitmap(cover, centerCrop(0, 0, W, bandH), new RectF(0, 0, W, bandH),
-                    new Paint(Paint.FILTER_BITMAP_FLAG));
-            Paint scrim = new Paint();
-            scrim.setShader(new LinearGradient(0, 0, 0, bandH, 0x33000000, 0x00000000, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, W, bandH, scrim);
-        } else {
-            Paint plate = new Paint();
-            plate.setShader(new LinearGradient(0, 0, W, bandH,
-                    new int[]{0xFF86281F, 0xFF9E3A2B, 0xFFC0503A}, new float[]{0f, 0.55f, 1f},
-                    Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, W, bandH, plate);
-            Paint lamp = new Paint();
-            lamp.setShader(new RadialGradient(W / 2f, bandH * 0.42f, W * 0.62f,
-                    new int[]{0x33FFD9B0, 0x00000000}, new float[]{0f, 1f}, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, W, bandH, lamp);
-        }
-
-        // The title is set down the band. If it cannot fit vertically at a readable size it
-        // is set across the top instead - the one layout exception, and it never truncates.
-        float titleTop = 96, titleBottom = bandH - 180;
-        float step = stepFor(texts.title, titleTop, titleBottom);
-        Block author = fit(texts.author, 768, 2, 24, 16, 1.3f, serif);
-        if (step >= 30) {
-            float size = Math.min(64, Math.max(26, step * 0.84f));
-            float y = titleTop;
-            for (char ch : texts.title.toCharArray()) {
-                textTop(c, String.valueOf(ch), 74, y, size, Typeface.create(serif, Typeface.BOLD), 0xFFFBF3EC);
-                y += step;
-            }
-            drawBlock(c, author, 74, y + 12, serif, 0xFFECD2C4);
-        } else {
-            Block title = fit(texts.title, 768, 3, 54, 24, 1.2f, Typeface.create(serif, Typeface.BOLD));
-            drawBlock(c, title, 74, titleTop, Typeface.create(serif, Typeface.BOLD), 0xFFFBF3EC);
-            drawBlock(c, author, 74, titleTop + title.height() + 16, serif, 0xFFECD2C4);
-        }
-        seal(c, W - 74 - 74, bandH - 74 - 74, 74, "讀");
-
-        float quoteTop = bandH + 76, quoteBottom = (H - 296) - 24;
-        float maxW = W - 164;
-        Block chapter = fit(texts.chapter, maxW, 2, 24, 14, 1.35f, serif);
-        Block meta = fit(join(texts.author, " · ", texts.dateLine), maxW, 2, 20, 13, 1.35f, serif);
-        float reserved = 22 + chapter.height() + 14 + meta.height();
-        Block quote = fit(texts.quote, maxW, quoteBottom - quoteTop - reserved, 46, 18, 80f / 46f, serif);
-
-        float qy = quoteTop;
-        drawBlock(c, quote, 82, qy, serif, INK);
-        qy += quote.height() + 22;
-        drawBlock(c, chapter, 82, qy, serif, MUTED);
-        qy += chapter.height() + 14;
-        drawBlock(c, meta, 82, qy, serif, MUTED);
-        stub(c, b, false, M, "paper", "paper", 108);
-        grain(b, 0.08f);
-    }
-
-    // ---------------------------------------------------------------- 4 朱砂框 · 纸
-
-    private void cinnabarFrame(Canvas c, Bitmap b) {
-        c.drawColor(PAPER);
-        int m = 56;
-        frame(c, m, m, W - m, H - m, CINNABAR, 3);
-        frame(c, m + 10, m + 10, W - m - 10, H - m - 10, 0xFFE2D1C2, 1);
-
-        // the date sits left of the seal and must never run under it
-        float sealX = W - m - 40 - 70;
-        Block dateLine = fit(cjkLine(texts), sealX - (m + 40) - 16, 2, 21, 14, 1.3f, serif);
-        drawBlock(c, dateLine, m + 40, m + 44, serif, MUTED);
-        seal(c, sealX, m + 36, 70, "書");
-
-        float innerW = W - 2 * m - 120;
-        float top = m + 120;
-        Block title = fit(quotedTitle(texts.title), W - 2 * m - 40, 2, 32, 20, 1.25f, serif);
-        Block author = fit(texts.author, W - 2 * m - 40, 2, 24, 16, 1.3f, serif);
-        float reserved = 10 + 2 + title.height() + 16 + author.height();
-        Block quote = fit(texts.quote, innerW, (H - m - 60) - top - reserved, 52, 20, 88f / 52f, serif);
-
-        float y = top + Math.max(0, ((H - m - 60) - top - reserved - quote.height()) / 2f);
-        float quoteH = quote.height();
-        drawBlockCentered(c, quote, y, serif, INK);
-        y += quoteH + 16;
-        line(c, W / 2f - 40, y, W / 2f + 40, y, CINNABAR, 2);
-        drawBlockCentered(c, title, y + 14, serif, INK);
-        drawBlockCentered(c, author, y + 14 + title.height() + 12, serif, MUTED);
-        stub(c, b, false, M, "paper", "paper", 100);
-        grain(b, 0.09f);
-    }
-
-    // ---------------------------------------------------------------- 5 画廊极简 · 夜
-
-    private void gallery(Canvas c, Bitmap b) {
-        c.drawColor(NIGHT);
-        // The oversized opening quote mark owns the top-left corner; text starts below it.
-        textTop(c, "“", 104, 210, 330, Typeface.create(serif, Typeface.BOLD), 0xFF3B2C27);
-        float quoteTop = 540, quoteBottom = H - 320;
-        float maxW = 800;
-        Block title = fit(quotedTitle(texts.title), 754, 2, 30, 18, 1.2f, serif);
-        Block meta = fit(join(texts.author, " · ", texts.chapter), 754, 2, 22, 14, 1.3f, serif);
-        float reserved = 34 + 3 + title.height() + 16 + meta.height();
-        Block quote = fit(texts.quote, maxW, quoteBottom - quoteTop - reserved, 54, 20, 92f / 54f, serif);
-
-        float y = quoteTop + Math.max(0, (quoteBottom - quoteTop - reserved - quote.height()) / 2f);
-        drawBlock(c, quote, 150, y, serif, NIGHT_TEXT);
-        y += quote.height() + 34;
-        line(c, 150, y, 150 + 64, y, ACCENT, 3);
-        y += 3;
-        drawBlock(c, title, 150, y + 12, serif, NIGHT_TEXT);
-        drawBlock(c, meta, 150, y + 12 + title.height() + 16, serif, NIGHT_MUTED);
-        seal(c, W - 82 - 78, y + 20, 78, "讀");
-        stub(c, b, true, M, "night", "night", 104);
-        vignette(b, 0.60f);
-        grain(b, 0.05f);
-    }
-
-    // ---------------------------------------------------------------- 票根页脚
-
-    private void stub(Canvas c, Bitmap ground, boolean dark, int left,
-                      String leftNotch, String rightNotch, int qrSize) {
-        int qrX = W - 84 - qrSize;
-        int qrY = H - 84 - qrSize;
-        int perfY = H - 296;
-        int hair = dark ? HAIR_DARK : HAIR_LIGHT;
-        int muted = dark ? NIGHT_MUTED : MUTED;
-
-        for (int x = left; x < W - 84; x += 18) {
-            line(c, x, perfY, Math.min(x + 9, W - 84), perfY, hair, 2);
-        }
-        Paint notch = new Paint(Paint.ANTI_ALIAS_FLAG);
-        notch.setColor(notchColor(leftNotch));
-        c.drawCircle(0, perfY, 13, notch);
-        notch.setColor(notchColor(rightNotch));
-        c.drawCircle(W, perfY, 13, notch);
-
-        float qrCx = qrX + qrSize / 2f;
-        float label = 16f;
-        while (label > 11f && trackedWidth(texts.scan, label, 0.10f, sans) > qrSize + 26) {
-            label -= 1f;
-        }
-        drawTrackedCentered(c, texts.scan, qrCx, qrY - 18 - label, label, muted, 0.10f, sans);
-        Bitmap code = qr(qrSize, dark);
-        if (code != null) {
-            c.drawBitmap(code, qrX, qrY, null);
-            decorationRects.add(new RectF(qrX, qrY, qrX + qrSize, qrY + qrSize));
-        }
-        drawTrackedCentered(c, texts.urlLabel, qrCx, qrY + qrSize + 10, label, muted, 0.06f, sans);
-
-        colophon(c, dark, left, qrY - 34, qrY + qrSize, qrX - left - 46);
-    }
-
-    private int notchColor(String side) {
-        if ("spine".equals(side)) return CINNABAR;
-        if ("night".equals(side)) return NIGHT;
-        return PAPER;
-    }
-
-    /** Three tiers, fitted so they can never grow down into the code. */
-    private void colophon(Canvas c, boolean dark, int left, float topY, float bottomY, int maxw) {
-        int fg = dark ? NIGHT_MUTED : MUTED;
-        int strong = dark ? NIGHT_TEXT : INK;
-        int accent = dark ? ACCENT : CINNABAR;
-
-        String brand = "VeliRead", claim = texts.intro, specs = "";
-        int sep = texts.intro.indexOf('：');
-        if (sep < 0) sep = texts.intro.indexOf(':');
-        if (sep > 0) {
-            brand = texts.intro.substring(0, sep).trim();
-            claim = texts.intro.substring(sep + 1).trim();
-        }
-        int cut = claim.lastIndexOf('，');
-        if (cut < 0) cut = claim.lastIndexOf(',');
-        if (cut > 0) {
-            specs = claim.substring(cut + 1).trim();
-            claim = claim.substring(0, cut).trim() + (claim.indexOf('，') >= 0 ? "。" : ".");
-        }
-
-        Block specBlock = specs.length() == 0
-                ? new Block(new String[0], 14, 22)
-                : fit(specs, maxw, 3, 14, 10, 22f / 14f, sans);
-        float specArea = specBlock.lines.length == 0 ? 0 : 8 + specBlock.height();
-        // brand 26 + kicker 18 + the claim line step; shrink the claim until the column fits
-        float claimArea = (bottomY - topY) - 18 - 26 - specArea;
-        Block claimBlock = fit(claim, maxw, 99, 23, 15, 34f / 23f, serif);
-        if (claimBlock.height() > claimArea && claimArea > 0) {
-            claimBlock = fitToHeight(claim, maxw, claimArea, 23, 12, 34f / 23f, serif);
-        }
-
-        float y = topY;
-        rect(c, left, y, left + 34, y + 4, accent);
-        y += 18;
-        drawTrackedLeft(c, brand, left, y, 19, accent, 0.14f, serif);
-        y += 26;
-        drawBlock(c, claimBlock, left, y, serif, strong);
-        y += claimBlock.height();
-        if (specBlock.lines.length > 0) {
-            y += 8;
-            for (int i = 0; i < specBlock.lines.length; i++) {
-                drawTrackedLeft(c, specBlock.lines[i], left, y + i * specBlock.leading,
-                        specBlock.size, fg, 0.05f, sans);
-            }
+    private Palette paletteFor(int t) {
+        switch (t) {
+            case T_VERTICAL_SPINE_NIGHT: // Chapbook (Warm Antique Parchment)
+                return new Palette(
+                        0xFFEADBC0, 0xFFF2E6CE, 0xFFD0BE9D, 0xFFD5C4A2,
+                        0xFF9A3423, 0xFF231B14, 0xFF6E5D4B, 0xFFD1BFA0,
+                        0xFFA63423, 0xFF8A291A, 0xFFFAF4E8, false, true, false);
+            case T_COVER_FULL_PAPER: // Margin (Pure Alabaster + Cinnabar Left Rule)
+                return new Palette(
+                        0xFFF5F2EC, 0xFFFFFDF9, 0xFFE6E0D5, 0xFFE6E0D5,
+                        0xFFB83B28, 0xFF1C1917, 0xFF6B655E, 0xFFE8E2D8,
+                        0xFFB83B28, 0xFF9A2E1E, 0xFFFAF9F6, false, false, true);
+            case T_CINNABAR_FRAME_PAPER: // Night (Deep Obsidian Velvet)
+                return new Palette(
+                        0xFF12100F, 0xFF1A1716, 0xFF2E2824, 0xFF332C28,
+                        0xFFE05A45, 0xFFF4EFE6, 0xFFA59C92, 0xFF312B27,
+                        0xFFC4422E, 0xFFE06451, 0xFFFAF9F6, true, true, false);
+            case T_GALLERY_NIGHT: // Cinnabar (Collector Vermilion Poster)
+                return new Palette(
+                        0xFF9A2F20, 0xFFA63424, 0xFFBF4D3C, 0xFFC85D4C,
+                        0xFFF5D8CE, 0xFFFCF7F2, 0xFFE8C2B8, 0xFFC55746,
+                        0xFFFCF7F2, 0xFFE8C2B8, 0xFF9A2F20, true, false, false);
+            case T_DATE_PAPER: // Broadsheet (Default Archival Cotton Paper - exact design-v2 Screen 17)
+            default:
+                return new Palette(
+                        0xFFF3EEE3, 0xFFFAF7F0, 0xFFD9D0C1, 0xFFE3DACB,
+                        0xFFB83B28, 0xFF1C1917, 0xFF706960, 0xFFE5DDD0,
+                        0xFFB83B28, 0xFF9A2E1E, 0xFFFAF9F6, false, true, false);
         }
     }
 
-    /**
-     * Reports any text that left the card or landed on a seal or a QR code. It writes a
-     * warning rather than changing the picture: the picture is already the fix, this is the
-     * evidence that the fix holds for whatever text was passed in.
-     */
-    private void audit() {
-        String tag = "ShareQuoteCardAudit";
-        for (RectF text : textRects) {
-            if (text.left < 40 || text.right > W - 40 || text.top < 40 || text.bottom > H - 40) {
-                android.util.Log.w(tag, "OUTSIDE template=" + template + " rect=" + text);
-            }
-            for (RectF deco : decorationRects) {
-                if (RectF.intersects(text, deco)) {
-                    android.util.Log.w(tag, "OVERLAP template=" + template
-                            + " text=" + text.left + "," + text.top + "," + text.right + "," + text.bottom
-                            + " with=" + deco.left + "," + deco.top + "," + deco.right + "," + deco.bottom);
+    private void drawEditorialCard(Canvas c, Bitmap b, Palette p) {
+        c.drawColor(p.outerBg);
+
+        final float outerPad = (options.ratio == RATIO_1_1) ? 56f : 66f;
+        final float cardL = outerPad;
+        final float cardT = (options.ratio == RATIO_9_16) ? 120f : outerPad;
+        final float cardR = W - outerPad;
+        final float cardB = H - ((options.ratio == RATIO_9_16) ? 120f : outerPad);
+
+        // Subtle dot-grid in archival outer margin (signature Broadsheet / Chapbook print texture)
+        if (p.showDotMargin) {
+            Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            dotPaint.setColor(p.dotColor);
+            dotPaint.setAlpha(155);
+            int step = 28;
+            for (int y = 22; y < H; y += step) {
+                for (int x = 22; x < W; x += step) {
+                    if (x < cardL - 6 || x > cardR + 6 || y < cardT - 6 || y > cardB + 6) {
+                        c.drawCircle(x, y, 2.3f, dotPaint);
+                    }
                 }
             }
         }
-        android.util.Log.d(tag, "template=" + template + " textBlocks=" + textRects.size()
-                + " decorations=" + decorationRects.size());
-    }
 
-    // ---------------------------------------------------------------- fitting
+        // Inner archival paper sheet with crisp hairline border
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setColor(p.innerBg);
+        RectF innerRect = new RectF(cardL, cardT, cardR, cardB);
+        c.drawRoundRect(innerRect, 18f, 18f, fill);
 
-    /** Fits text into a width and height: the largest size whose wrapped lines fit both. */
-    private Block fit(String text, float maxWidth, float maxHeight, float maxSize, float minSize,
-                      float leadingRatio, Typeface face) {
-        if (text == null || text.trim().length() == 0) return new Block(new String[0], maxSize, maxSize * leadingRatio);
-        for (float size = maxSize; size >= minSize; size -= 1f) {
-            Block block = wrapAt(text, size, leadingRatio, maxWidth, face);
-            if (block.height() <= maxHeight + 0.5f) return block;
+        Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        stroke.setStyle(Paint.Style.STROKE);
+        stroke.setColor(p.frameColor);
+        stroke.setStrokeWidth(2.2f);
+        c.drawRoundRect(innerRect, 18f, 18f, stroke);
+
+        // Delicate second inner letterpress rule
+        Paint innerStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        innerStroke.setStyle(Paint.Style.STROKE);
+        innerStroke.setColor(p.frameColor);
+        innerStroke.setAlpha(115);
+        innerStroke.setStrokeWidth(1.2f);
+        c.drawRoundRect(new RectF(cardL + 14f, cardT + 14f, cardR - 14f, cardB - 14f), 12f, 12f, innerStroke);
+
+        // Margin layout: bold left cinnabar rule inside sheet
+        final float padX = cardL + (p.leftCinnabarRule ? 94f : 76f);
+        final float rightEdge = cardR - 76f;
+        final float contentW = rightEdge - padX;
+
+        // Top editorial kicker bar: EXCERPT (left, cinnabar mono) + Date (right, muted mono)
+        float headerY = cardT + 78f;
+        String leftKicker = "EXCERPT";
+        if (texts.chapter != null && texts.chapter.trim().length() > 0) {
+            leftKicker = "EXCERPT \u00B7 " + texts.chapter.trim().toUpperCase(Locale.ROOT);
+        } else if (texts.title != null && texts.title.trim().length() > 0 && texts.title.trim().length() <= 24) {
+            leftKicker = "EXCERPT \u00B7 " + texts.title.trim().toUpperCase(Locale.ROOT);
         }
-        // Still too long at the smallest size: keep going rather than clip a word.
-        for (float size = minSize - 1f; size >= 9f; size -= 1f) {
-            Block block = wrapAt(text, size, leadingRatio, maxWidth, face);
-            if (block.height() <= maxHeight + 0.5f) return block;
+        TextPaint kickerPaint = makeTextPaint(monoRegular, 22f, p.kickerColor);
+        kickerPaint.setLetterSpacing(0.14f);
+        kickerPaint.setFakeBoldText(true);
+        c.drawText(ellipsizeSingleLine(kickerPaint, leftKicker, contentW * 0.68f), padX, headerY, kickerPaint);
+
+        String rightStamp = (texts.dateLine != null && texts.dateLine.length() > 0)
+                ? texts.dateLine.toUpperCase(Locale.ROOT)
+                : "";
+        TextPaint datePaint = makeTextPaint(monoRegular, 21f, p.mutedColor);
+        datePaint.setLetterSpacing(0.10f);
+        float dateW = datePaint.measureText(rightStamp);
+        c.drawText(rightStamp, rightEdge - dateW, headerY, datePaint);
+
+        // Bottom colophon area reservation
+        final float footerBottom = cardB - 72f;
+        final float sealSize = 86f;
+        final float qrSize = 102f;
+        float rightReservedW = 0f;
+        if (options.showSeal) rightReservedW += sealSize + 24f;
+        if (options.showQr) rightReservedW += qrSize + 24f;
+        float metaMaxW = Math.max(260f, contentW - rightReservedW);
+
+        String cleanTitle = texts.title == null ? "" : texts.title.trim();
+        String cleanAuthor = texts.author == null ? "" : texts.author.trim();
+        String urlBrand = (texts.urlLabel != null && texts.urlLabel.length() > 0) ? texts.urlLabel : "veliread.com";
+
+        Block titleBlock = fit(cleanTitle.isEmpty() ? "VeliRead" : cleanTitle, metaMaxW, 2, 34f, 22f, 1.24f, serifBold);
+        Block authorBlock = cleanAuthor.isEmpty()
+                ? new Block(new String[0], 24f, 30f)
+                : fit(cleanAuthor, metaMaxW, 1, 24f, 18f, 1.25f, sansRegular);
+
+        float colophonH = titleBlock.height()
+                + (authorBlock.lines.length > 0 ? 10f + authorBlock.height() : 0f)
+                + 18f + 22f; // url line
+        colophonH = Math.max(colophonH, options.showQr ? qrSize : (options.showSeal ? sealSize : 60f));
+
+        float dividerY = footerBottom - colophonH - 42f;
+
+        // Quote optical stage (between headerY + 56 and dividerY - 48)
+        float quoteTop = headerY + 58f;
+        float quoteBottom = dividerY - 52f;
+        float availableH = Math.max(180f, quoteBottom - quoteTop);
+
+        String rawQuote = texts.quote == null ? "" : texts.quote.trim();
+        String formattedQuote = formatTypographicQuote(rawQuote);
+
+        // Optical scaling: short impactful quotes look monumental; longer passages remain airy
+        float maxQuoteSize = rawQuote.length() <= 60 ? 68f
+                : (rawQuote.length() <= 140 ? 58f : (rawQuote.length() <= 260 ? 48f : 40f));
+        if (options.ratio == RATIO_1_1) {
+            maxQuoteSize = Math.min(maxQuoteSize, 54f);
         }
-        return wrapAt(text, 9f, leadingRatio, maxWidth, face);
-    }
 
-    /** Fits text into a width and a number of lines (titles and bylines). */
-    private Block fit(String text, float maxWidth, int maxLines, float maxSize, float minSize,
-                      float leadingRatio, Typeface face) {
-        if (text == null || text.trim().length() == 0) {
-            return new Block(new String[0], maxSize, maxSize * leadingRatio);
+        Block quoteBlock = fit(formattedQuote, contentW, availableH, maxQuoteSize, 24f, 1.48f, serifRegular);
+        float qStartY = quoteTop + Math.max(0f, (availableH - quoteBlock.height()) * 0.44f);
+
+        // Margin template vertical cinnabar accent rule alongside quote
+        if (p.leftCinnabarRule) {
+            Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bar.setColor(p.kickerColor);
+            float ruleX = cardL + 60f;
+            c.drawRoundRect(new RectF(ruleX, qStartY + 8f, ruleX + 7f, qStartY + quoteBlock.height() - 6f), 4f, 4f, bar);
         }
-        for (float size = maxSize; size >= minSize; size -= 1f) {
-            Block block = wrapAt(text, size, leadingRatio, maxWidth, face);
-            if (block.lines.length <= maxLines) return block;
+
+        drawBlock(c, quoteBlock, padX, qStartY, serifRegular, p.inkColor);
+
+        // Hairline colophon divider
+        Paint rulePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rulePaint.setColor(p.ruleColor);
+        rulePaint.setStrokeWidth(2f);
+        c.drawLine(padX, dividerY, rightEdge, dividerY, rulePaint);
+
+        // Draw Book Title + Author + quiet veliread.com colophon
+        float metaY = dividerY + 42f;
+        drawBlock(c, titleBlock, padX, metaY, serifBold, p.inkColor);
+        float curY = metaY + titleBlock.height();
+        if (authorBlock.lines.length > 0) {
+            curY += 10f;
+            drawBlock(c, authorBlock, padX, curY, sansRegular, p.mutedColor);
+            curY += authorBlock.height();
         }
-        // At the floor, allow the extra lines: a wrapped title is readable, a clipped one is not.
-        return wrapAt(text, minSize, leadingRatio, maxWidth, face);
-    }
+        curY += 18f;
+        TextPaint brandPaint = makeTextPaint(monoRegular, 19f, p.mutedColor);
+        brandPaint.setLetterSpacing(0.10f);
+        brandPaint.setAlpha(185);
+        c.drawText(urlBrand.toUpperCase(Locale.ROOT) + "  \u00B7  0 ADS", padX, curY + 18f, brandPaint);
 
-    /** Fits by height alone, used when the column has fixed room for the claim. */
-    private Block fitToHeight(String text, float maxWidth, float maxHeight, float maxSize,
-                              float minSize, float leadingRatio, Typeface face) {
-        for (float size = maxSize; size >= 9f; size -= 1f) {
-            Block block = wrapAt(text, size, leadingRatio, maxWidth, face);
-            if (block.height() <= maxHeight + 0.5f) return block;
+        // Draw sculpted VR Wax Seal and/or crisp QR code on the right of colophon
+        float rightCursor = rightEdge;
+        float colophonCenterY = dividerY + 42f + colophonH / 2f;
+
+        if (options.showSeal) {
+            float sx = rightCursor - sealSize;
+            float sy = colophonCenterY - sealSize / 2f;
+            drawVrSeal(c, sx, sy, sealSize, p);
+            rightCursor = sx - 22f;
         }
-        return wrapAt(text, 9f, leadingRatio, maxWidth, face);
-    }
-
-    private Block wrapAt(String text, float size, float leadingRatio, float maxWidth, Typeface face) {
-        TextPaint p = paint(face, size, INK);
-        String[] lines = wrap(p, text, maxWidth);
-        return new Block(lines, size, size * leadingRatio);
-    }
-
-    private float stepFor(String text, float top, float bottom) {
-        int count = text == null ? 0 : Math.max(1, text.trim().length());
-        return Math.min(88f, Math.max(20f, (bottom - top) / count));
-    }
-
-    // ---------------------------------------------------------------- 绘制工具
-
-    private void drawBlock(Canvas c, Block block, float x, float topY, Typeface face, int color) {
-        float right = x;
-        for (int i = 0; i < block.lines.length; i++) {
-            String line = block.lines[i];
-            right = Math.max(right, x + measure(line, face, block.size));
-            textTop(c, line, x, topY + i * block.leading, block.size, face, color);
-        }
-        if (block.lines.length > 0) {
-            textRects.add(new RectF(x, topY, right, topY + block.height()));
-        }
-    }
-
-    private void drawBlockCentered(Canvas c, Block block, float topY, Typeface face, int color) {
-        float widest = 0;
-        for (int i = 0; i < block.lines.length; i++) {
-            float w = measure(block.lines[i], face, block.size);
-            widest = Math.max(widest, w);
-            textTop(c, block.lines[i], (W - w) / 2f, topY + i * block.leading, block.size, face, color);
-        }
-        if (block.lines.length > 0) {
-            textRects.add(new RectF((W - widest) / 2f, topY, (W + widest) / 2f, topY + block.height()));
-        }
-    }
-
-    private void textTop(Canvas c, String s, float x, float topY, float size, Typeface face, int color) {
-        if (s == null || s.length() == 0) return;
-        TextPaint p = paint(face, size, color);
-        c.drawText(s, x, topY - p.getFontMetrics().ascent, p);
-    }
-
-    private void drawTrackedLeft(Canvas c, String s, float x, float topY, float size, int color,
-                                 float track, Typeface face) {
-        if (s == null || s.length() == 0) return;
-        TextPaint p = paint(face, size, color);
-        float cx = x;
-        float baseline = topY - p.getFontMetrics().ascent;
-        for (char ch : s.toCharArray()) {
-            c.drawText(String.valueOf(ch), cx, baseline, p);
-            cx += p.measureText(String.valueOf(ch)) + size * track;
-        }
-    }
-
-    private void drawTrackedCentered(Canvas c, String s, float centerX, float topY, float size,
-                                     int color, float track, Typeface face) {
-        if (s == null || s.length() == 0) return;
-        float w = trackedWidth(s, size, track, face);
-        drawTrackedLeft(c, s, centerX - w / 2f, topY, size, color, track, face);
-    }
-
-    private float trackedWidth(String s, float size, float track, Typeface face) {
-        if (s == null || s.length() == 0) return 0;
-        TextPaint p = paint(face, size, INK);
-        float sum = 0;
-        for (char ch : s.toCharArray()) sum += p.measureText(String.valueOf(ch));
-        return sum + track * size * Math.max(0, s.length() - 1);
-    }
-
-    private void grain(Bitmap b, float alpha) {
-        if (noise == null) {
-            noise = Bitmap.createBitmap(160, 160, Bitmap.Config.ARGB_8888);
-            Random rnd = new Random(7);
-            for (int y = 0; y < 160; y++) {
-                for (int x = 0; x < 160; x++) {
-                    int v = 128 + rnd.nextInt(48) - 24;
-                    noise.setPixel(x, y, android.graphics.Color.argb(26, v, v, v));
-                }
+        if (options.showQr) {
+            Bitmap qrBmp = makeQr(texts.url, (int) qrSize, p.darkQr ? 0xFFF4EFE6 : 0xFF1C1917);
+            if (qrBmp != null) {
+                float qx = rightCursor - qrSize;
+                float qy = colophonCenterY - qrSize / 2f;
+                c.drawBitmap(qrBmp, qx, qy, null);
+                qrBmp.recycle();
             }
         }
-        Paint p = new Paint();
-        p.setShader(new BitmapShader(noise, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
-        p.setAlpha((int) (255 * alpha * 6));
-        new Canvas(b).drawRect(0, 0, W, H, p);
+
+        // Tactile archival cotton paper grain overlay
+        if (options.cottonGrain) {
+            applySubtleGrain(b, p.darkQr ? 0.035f : 0.045f);
+        }
     }
 
-    private void vignette(Bitmap b, float strength) {
-        Paint p = new Paint();
-        p.setShader(new RadialGradient(W / 2f, H / 2f, W * 0.72f,
-                new int[]{0x00000000, 0x00000000, (int) (0x66 * strength / 0.55f) << 24},
-                new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
-        new Canvas(b).drawRect(0, 0, W, H, p);
+    private void drawVrSeal(Canvas c, float x, float y, float size, Palette p) {
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setColor(p.sealBg);
+        RectF r = new RectF(x, y, x + size, y + size);
+        c.drawRoundRect(r, size * 0.20f, size * 0.20f, bg);
+
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setColor(p.sealStroke);
+        rim.setStrokeWidth(2.4f);
+        c.drawRoundRect(new RectF(x + 5f, y + 5f, x + size - 5f, y + size - 5f), size * 0.14f, size * 0.14f, rim);
+
+        TextPaint tp = makeTextPaint(serifBold, size * 0.43f, p.sealText);
+        tp.setTextAlign(Paint.Align.CENTER);
+        Paint.FontMetrics fm = tp.getFontMetrics();
+        float baseline = y + size / 2f - (fm.ascent + fm.descent) / 2f;
+        c.drawText("VR", x + size / 2f, baseline, tp);
     }
 
-    private Bitmap qr(int size, boolean dark) {
-        if (qr != null && qrDark == dark && qr.getWidth() == size) return qr;
+    private String formatTypographicQuote(String raw) {
+        if (raw == null || raw.isEmpty()) return "";
+        if (raw.startsWith("\u201C") || raw.startsWith("\"") || raw.startsWith("\u300C")) {
+            return raw;
+        }
+        return "\u201C" + raw + "\u201D";
+    }
+
+    private String ellipsizeSingleLine(TextPaint p, String s, float maxW) {
+        if (p.measureText(s) <= maxW) return s;
+        String cut = s;
+        while (cut.length() > 3 && p.measureText(cut + "\u2026") > maxW) {
+            cut = cut.substring(0, cut.length() - 1);
+        }
+        return cut + "\u2026";
+    }
+
+    private Block fit(String text, float maxW, int maxLines, float maxSize, float minSize, float leadingMult, Typeface tf) {
+        for (float sz = maxSize; sz >= minSize; sz -= 2f) {
+            TextPaint tp = makeTextPaint(tf, sz, 0xFF000000);
+            String[] lines = wrap(tp, text, maxW);
+            if (lines.length <= maxLines) {
+                return new Block(lines, sz, sz * leadingMult);
+            }
+        }
+        TextPaint tp = makeTextPaint(tf, minSize, 0xFF000000);
+        String[] all = wrap(tp, text, maxW);
+        if (all.length > maxLines) {
+            String[] trimmed = new String[maxLines];
+            System.arraycopy(all, 0, trimmed, 0, maxLines);
+            trimmed[maxLines - 1] = ellipsizeSingleLine(tp, trimmed[maxLines - 1], maxW);
+            return new Block(trimmed, minSize, minSize * leadingMult);
+        }
+        return new Block(all, minSize, minSize * leadingMult);
+    }
+
+    private Block fit(String text, float maxW, float maxH, float maxSize, float minSize, float leadingMult, Typeface tf) {
+        for (float sz = maxSize; sz >= minSize; sz -= 2f) {
+            TextPaint tp = makeTextPaint(tf, sz, 0xFF000000);
+            String[] lines = wrap(tp, text, maxW);
+            if (lines.length * (sz * leadingMult) <= maxH) {
+                return new Block(lines, sz, sz * leadingMult);
+            }
+        }
+        TextPaint tp = makeTextPaint(tf, minSize, 0xFF000000);
+        String[] lines = wrap(tp, text, maxW);
+        int maxAllowed = Math.max(1, (int) (maxH / (minSize * leadingMult)));
+        if (lines.length > maxAllowed) {
+            String[] trimmed = new String[maxAllowed];
+            System.arraycopy(lines, 0, trimmed, 0, maxAllowed);
+            trimmed[maxAllowed - 1] = ellipsizeSingleLine(tp, trimmed[maxAllowed - 1], maxW);
+            lines = trimmed;
+        }
+        return new Block(lines, minSize, minSize * leadingMult);
+    }
+
+    private void drawBlock(Canvas c, Block block, float x, float topY, Typeface tf, int color) {
+        TextPaint tp = makeTextPaint(tf, block.size, color);
+        Paint.FontMetrics fm = tp.getFontMetrics();
+        float y = topY - fm.ascent;
+        for (String line : block.lines) {
+            c.drawText(line, x, y, tp);
+            y += block.leading;
+        }
+    }
+
+    private TextPaint makeTextPaint(Typeface tf, float size, int color) {
+        TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
+        tp.setTypeface(tf);
+        tp.setTextSize(size);
+        tp.setColor(color);
+        return tp;
+    }
+
+    private Bitmap makeQr(String content, int sizePx, int fgColor) {
         try {
-            com.google.zxing.common.BitMatrix m = new QRCodeWriter()
-                    .encode(texts.url, BarcodeFormat.QR_CODE, size, size);
-            int minX = m.getWidth(), minY = m.getHeight(), maxX = -1, maxY = -1;
-            for (int y = 0; y < m.getHeight(); y++) {
-                for (int x = 0; x < m.getWidth(); x++) {
-                    if (m.get(x, y)) {
-                        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-                        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-                    }
+            QRCodeWriter writer = new QRCodeWriter();
+            com.google.zxing.common.BitMatrix matrix = writer.encode(
+                    content == null || content.isEmpty() ? "https://veliread.com" : content,
+                    BarcodeFormat.QR_CODE, sizePx, sizePx);
+            Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
+            int[] pixels = new int[sizePx * sizePx];
+            for (int y = 0; y < sizePx; y++) {
+                for (int x = 0; x < sizePx; x++) {
+                    pixels[y * sizePx + x] = matrix.get(x, y) ? fgColor : 0x00000000;
                 }
             }
-            if (maxX < 0) return null;
-            int modules = Math.max(maxX - minX + 1, maxY - minY + 1);
-            float scale = size / (float) modules;
-            qr = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-            Canvas c = new Canvas(qr);
-            Paint modulePaint = new Paint();
-            modulePaint.setColor(dark ? 0xFFF2E7E2 : 0xFF201814);
-            modulePaint.setAntiAlias(false);
-            for (int y = minY; y <= maxY; y++) {
-                int top = Math.round((y - minY) * scale);
-                int bottom = Math.round((y - minY + 1) * scale);
-                for (int x = minX; x <= maxX; x++) {
-                    if (m.get(x, y)) {
-                        int left = Math.round((x - minX) * scale);
-                        int right = Math.round((x - minX + 1) * scale);
-                        c.drawRect(left, top, right, bottom, modulePaint);
-                    }
-                }
-            }
-            qrDark = dark;
+            bmp.setPixels(pixels, 0, sizePx, 0, 0, sizePx, sizePx);
+            return bmp;
         } catch (Throwable e) {
-            android.util.Log.e("ShareQuoteCard", "qr failed", e);
-            qr = null;
+            return null;
         }
-        return qr;
     }
 
-    private void seal(Canvas c, float x, float y, int size, String glyph) {
-        decorationRects.add(new RectF(x, y, x + size, y + size));
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(CINNABAR);
-        c.drawRoundRect(new RectF(x, y, x + size, y + size), 8, 8, p);
-        Random rnd = new Random(7);
-        Paint speck = new Paint(Paint.ANTI_ALIAS_FLAG);
-        speck.setColor(PAPER);
-        speck.setAlpha(30);
-        for (int i = 0; i < 90; i++) {
-            c.drawCircle(x + rnd.nextInt(size), y + rnd.nextInt(size), 1.1f, speck);
+    private void applySubtleGrain(Bitmap b, float strength) {
+        int w = b.getWidth(), h = b.getHeight();
+        int[] px = new int[w * h];
+        b.getPixels(px, 0, w, 0, 0, w, h);
+        Random rng = new Random(4217L);
+        int amp = Math.max(4, Math.round(strength * 255f));
+        for (int i = 0; i < px.length; i += 2) {
+            int c = px[i];
+            int d = rng.nextInt(amp * 2 + 1) - amp;
+            int r = clamp((c >> 16) & 0xFF, d);
+            int g = clamp((c >> 8) & 0xFF, d);
+            int bl = clamp(c & 0xFF, d);
+            px[i] = (c & 0xFF000000) | (r << 16) | (g << 8) | bl;
         }
-        Typeface face = Typeface.create(serif, Typeface.BOLD);
-        TextPaint t = paint(face, size * 0.56f, PAPER);
-        Rect bounds = new Rect();
-        t.getTextBounds(glyph, 0, glyph.length(), bounds);
-        c.drawText(glyph, x + (size - bounds.width()) / 2f - bounds.left,
-                y + (size - bounds.height()) / 2f - bounds.top, t);
+        b.setPixels(px, 0, w, 0, 0, w, h);
     }
 
-    private TextPaint paint(Typeface face, float size, int color) {
-        TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        p.setTypeface(face);
-        p.setTextSize(size);
-        p.setColor(color);
-        return p;
+    private int clamp(int v, int d) {
+        int out = v + d;
+        return out < 0 ? 0 : (out > 255 ? 255 : out);
     }
 
-    private float measure(String s, Typeface face, float size) {
-        if (s == null || s.length() == 0) return 0;
-        return paint(face, size, INK).measureText(s);
-    }
-
-    private void rect(Canvas c, float l, float t, float r, float b, int color) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);
-        c.drawRect(l, t, r, b, p);
-    }
-
-    private void frame(Canvas c, float l, float t, float r, float b, int color, float w) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(w);
-        c.drawRect(l, t, r, b, p);
-    }
-
-    private void line(Canvas c, float x1, float y1, float x2, float y2, int color, float w) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);
-        p.setStrokeWidth(w);
-        c.drawLine(x1, y1, x2, y2, p);
-    }
-
-    private Typeface load(String asset) {
+    private Typeface loadAssetFont(String asset) {
         try {
             return Typeface.createFromAsset(context.getAssets(), asset);
         } catch (Throwable ignored) {
@@ -706,27 +524,6 @@ public class ShareQuoteCard {
         }
     }
 
-    private Rect centerCrop(int l, int t, int r, int b) {
-        if (cover == null || cover.getWidth() <= 0 || cover.getHeight() <= 0) {
-            return new Rect(0, 0, 1, 1);
-        }
-        float boxW = r - l, boxH = b - t;
-        float srcRatio = cover.getWidth() / (float) cover.getHeight();
-        float boxRatio = boxW / boxH;
-        float srcW, srcH;
-        if (srcRatio > boxRatio) {
-            srcH = cover.getHeight();
-            srcW = srcH * boxRatio;
-        } else {
-            srcW = cover.getWidth();
-            srcH = srcW / boxRatio;
-        }
-        int x0 = Math.round((cover.getWidth() - srcW) / 2f);
-        int y0 = Math.round((cover.getHeight() - srcH) / 2f);
-        return new Rect(x0, y0, x0 + Math.round(srcW), y0 + Math.round(srcH));
-    }
-
-    /** CJK-aware wrapping with the reference's no-leading-punctuation and orphan rules. */
     private String[] wrap(TextPaint p, String text, float maxWidth) {
         String body = text == null ? "" : text.trim();
         if (body.length() == 0) return new String[]{""};
@@ -765,17 +562,9 @@ public class ShareQuoteCard {
             }
         }
         if (cur.length() > 0) lines.add(cur.toString());
-        if (lines.size() > 1 && lines.get(lines.size() - 1).length() <= 2) {
-            String prev = lines.get(lines.size() - 2);
-            if (prev.length() > 4) {
-                lines.set(lines.size() - 2, prev.substring(0, prev.length() - 2));
-                lines.set(lines.size() - 1, prev.substring(prev.length() - 2) + lines.get(lines.size() - 1));
-            }
-        }
         return lines.toArray(new String[0]);
     }
 
-    /** Latin text breaks between words, because a word split in half is not a word. */
     private String[] wrapWords(TextPaint p, String body, float maxWidth) {
         String[] words = body.split("\\s+");
         List<String> lines = new ArrayList<>();
@@ -796,40 +585,12 @@ public class ShareQuoteCard {
     }
 
     private boolean hasCjk(String s) {
+        if (s == null) return false;
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
             if (ch >= 0x2E80 && ch <= 0x9FFF) return true;
         }
         return false;
-    }
-
-    private String quotedTitle(String title) {
-        String t = title == null ? "" : title.trim();
-        return hasCjk(t) ? "《" + t + "》" : "\u201C" + t + "\u201D";
-    }
-
-    private String join(String a, String sep, String b) {
-        String x = a == null ? "" : a.trim();
-        String y = b == null ? "" : b.trim();
-        if (x.length() == 0) return y;
-        if (y.length() == 0) return x;
-        return x + sep + y;
-    }
-
-    private String pathLine(String chapter) {
-        String c = chapter == null ? "" : chapter.trim();
-        return c.length() == 0 ? "" : "/ " + c;
-    }
-
-    private boolean cjk() {
-        String lang = Locale.getDefault().getLanguage();
-        return "zh".equals(lang) || "ja".equals(lang) || "ko".equals(lang);
-    }
-
-    private String cjkLine(Texts t) {
-        return cjk() && t.monthYearLine != null && t.monthYearLine.length() > 0
-                ? "摘录 · " + t.monthYearLine
-                : (t.monthYearLine != null && t.monthYearLine.length() > 0 ? t.monthYearLine : t.dateLine);
     }
 
     public static void pruneOldCards(java.io.File dir) {
@@ -845,58 +606,15 @@ public class ShareQuoteCard {
         }
     }
 
-    /** Builds every date the five layouts use, from the device clock and locale. */
     public static void fillDates(Texts texts) {
         Date now = new Date();
-        Locale locale = Locale.getDefault();
-        boolean cjk = "zh".equals(locale.getLanguage()) || "ja".equals(locale.getLanguage())
-                || "ko".equals(locale.getLanguage());
+        Locale locale = Locale.ENGLISH;
         texts.day = new SimpleDateFormat("dd", locale).format(now);
         texts.year = new SimpleDateFormat("yyyy", locale).format(now);
         texts.weekday = new SimpleDateFormat("EEEE", locale).format(now);
-        texts.dateLine = new SimpleDateFormat(cjk ? "yyyy 年 M 月 d 日" : "MMM d, yyyy", locale).format(now);
-        if (cjk) {
-            texts.monthLabel = chineseMonth(now);
-            texts.monthYearLine = chineseYearMonth(now);
-            texts.verticalDate = chineseYearMonthDay(now);
-        } else {
-            texts.monthLabel = new SimpleDateFormat("MMMM", locale).format(now).toUpperCase(locale);
-            texts.monthYearLine = new SimpleDateFormat("MMMM yyyy", locale).format(now);
-            texts.verticalDate = new SimpleDateFormat("yyyy.MM.dd", locale).format(now);
-        }
-    }
-
-    private static String chineseMonth(Date d) {
-        String[] names = {"一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"};
-        int month = Integer.parseInt(new SimpleDateFormat("M", Locale.CHINA).format(d));
-        return names[Math.min(11, Math.max(0, month - 1))];
-    }
-
-    private static String chineseYearMonth(Date d) {
-        return chineseYear(d) + "年" + chineseMonth(d);
-    }
-
-    private static String chineseYearMonthDay(Date d) {
-        int month = Integer.parseInt(new SimpleDateFormat("M", Locale.CHINA).format(d));
-        int day = Integer.parseInt(new SimpleDateFormat("d", Locale.CHINA).format(d));
-        return chineseYear(d) + "年" + chineseNumber(month) + "月" + chineseNumber(day) + "日";
-    }
-
-    private static String chineseYear(Date d) {
-        String digits = "〇一二三四五六七八九";
-        StringBuilder out = new StringBuilder();
-        for (char ch : new SimpleDateFormat("yyyy", Locale.CHINA).format(d).toCharArray()) {
-            out.append(digits.charAt(ch - '0'));
-        }
-        return out.toString();
-    }
-
-    private static String chineseNumber(int n) {
-        String digits = "〇一二三四五六七八九";
-        if (n < 10) return String.valueOf(digits.charAt(n));
-        if (n == 10) return "十";
-        if (n < 20) return "十" + digits.charAt(n - 10);
-        int tens = n / 10, ones = n % 10;
-        return digits.charAt(tens) + "十" + (ones == 0 ? "" : String.valueOf(digits.charAt(ones)));
+        texts.dateLine = new SimpleDateFormat("MMM d, yyyy", locale).format(now);
+        texts.monthLabel = new SimpleDateFormat("MMMM", locale).format(now).toUpperCase(locale);
+        texts.monthYearLine = new SimpleDateFormat("MMMM yyyy", locale).format(now);
+        texts.verticalDate = new SimpleDateFormat("yyyy.MM.dd", locale).format(now);
     }
 }

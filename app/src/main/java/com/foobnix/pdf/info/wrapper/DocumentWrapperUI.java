@@ -1790,11 +1790,10 @@ public class DocumentWrapperUI {
 
             speedSeekBar.getThumb().setColorFilter(new PorterDuffColorFilter(tintColor, PorterDuff.Mode.SRC_IN));
 
-            int color = MagicHelper.getTextOrIconColor();
-
-            seekBar.getProgressDrawable().mutate().setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-
-            seekBar.getThumb().setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+            // Keep the editorial cinnabar scrub track and ringed thumb intact instead of
+            // overwriting them with a flat white SRC_IN filter.
+            seekBar.getProgressDrawable().clearColorFilter();
+            seekBar.getThumb().clearColorFilter();
 
             //line1.getBackground().
             TintUtil.setStrokeColorWithDash(line1, tintColor);

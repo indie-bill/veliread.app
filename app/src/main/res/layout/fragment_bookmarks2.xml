@@ -97,38 +97,48 @@
 
         <ImageView
             android:id="@+id/onSettings"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
-            android:layout_weight="0"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/settings"
-            android:src="@drawable/ic_vr_sliders" />
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/search"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/search"
-            android:src="@drawable/glyphicons_28_search" />
+            android:src="@drawable/ic_vr_search"
+            android:tint="@color/vr_ink" />
 
 
         <ImageView
             android:id="@+id/onListGrid"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/menu"
             android:src="@drawable/ic_vr_grid"
             android:tint="@color/vr_ink" />
-            <ImageView
-                android:id="@+id/settingsGear"
-                style="@style/buttonTop"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:contentDescription="@string/preferences"
-                android:src="@drawable/ic_vr_settings"
-                android:tint="@color/vr_ink" />
+
+        <ImageView
+            android:id="@+id/settingsGear"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/preferences"
+            android:src="@drawable/ic_vr_settings"
+            android:tint="@color/vr_ink" />
     </LinearLayout>
 
     <RelativeLayout

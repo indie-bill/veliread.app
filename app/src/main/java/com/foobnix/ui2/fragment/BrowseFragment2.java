@@ -235,11 +235,7 @@ import java.util.Map;
     }
 
     private int openAsBookInk() {
-        if (isOpenAsBookInHeader()) {
-            return Color.WHITE;
-        }
-        return getActivity() instanceof MainTabs2 ? TintUtil.getColorInDayNighth() :
-                TintUtil.getColorInDayNighthBook();
+        return TintUtil.chromeInk();
     }
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP) @Override

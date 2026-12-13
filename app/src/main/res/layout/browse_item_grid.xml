@@ -72,34 +72,44 @@
                 android:tint="@color/vr_cinnabar"
                 android:visibility="gone" />
 
-            <!-- The reading position, on the cover itself: a corner label reads at a glance
-                 where a line of text under the title does not. It is the only place the
-                 percentage is said - the bottom line says what the book is instead. -->
+            <!-- Starred / active book cinnabar ribbon tucked cleanly at top-right -->
+            <ImageView
+                android:id="@+id/starRibbon"
+                android:layout_width="11dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top|end"
+                android:layout_marginRight="9dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_vr_ribbon_solid"
+                android:visibility="gone" />
+
+            <!-- Kept for compatibility; hidden on editorial grid shelf -->
             <TextView
                 android:id="@+id/coverProgress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|end"
                 android:layout_margin="6dip"
-                android:background="@drawable/bg_progress_badge"
-                android:paddingLeft="7dip"
-                android:paddingRight="7dip"
-                android:paddingTop="2dip"
-                android:paddingBottom="2dip"
-                android:textColor="@color/vr_cinnabar"
-                android:textSize="10sp"
-                android:textStyle="bold"
                 android:visibility="gone" />
         </androidx.cardview.widget.CardView>
 
-        <!-- The ledge the cover stands on: one hairline, no shadow. -->
+        <!-- Razor-thin cinnabar-on-hairline shelf progress rail (matches design-v2 Screen 02) -->
+        <ProgressBar
+            android:id="@+id/gridProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2.5dp"
+            android:layout_marginLeft="2dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginRight="2dp"
+            android:max="100"
+            android:progress="0" />
+
         <View
             android:id="@+id/shelfLine"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:background="@color/vr_hairline" />
+            android:visibility="gone" />
 
         <FrameLayout
             android:id="@+id/title2Parent"
@@ -111,10 +121,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="8dip"
-            android:paddingRight="8dip"
-            android:paddingTop="6dip"
-            android:paddingBottom="4dip" >
+            android:paddingLeft="2dip"
+            android:paddingRight="2dip"
+            android:paddingTop="5dip"
+            android:paddingBottom="8dip" >
 
             <TextView
                 android:id="@+id/title1"

@@ -119,10 +119,9 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
     private static final String CMD_KEYCODE = "@@keycode_config";
     private static final String CMD_EDIT_AUTO_COMPLETE = "@@edit_autocomple";
     private static final String CMD_MARGIN = "@@keycode_margin";
-    /** "≡": the mark for every format at once - the app has no translated "all" string to use. */
-    private static final String FORMAT_ALL = "\u2261";
+    private static final String FORMAT_ALL = "ALL";
     /** The formats the shelf can be narrowed to. Proprietary names, so they are not translated. */
-    private static final String[] FORMAT_FILTERS = {"PDF", "EPUB", "MOBI", "CBZ"};
+    private static final String[] FORMAT_FILTERS = {"EPUB", "PDF", "MOBI", "FB2", "CBZ"};
 
     public static int NONE = -1;
     public static List<FileMeta> cacheItems;
@@ -135,9 +134,9 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
     Handler handler;
     ImageView sortBy, sortOrder, myAutoCompleteImage, cleanFilter, menu2;
     View secondTopPanel, layoutError;
-    View libraryChrome, filterLayout, filterScroll;
+    View libraryChrome, filterLayout, filterScroll, librarySkeleton;
     LinearLayout filterChips;
-    TextView libraryStatus;
+    TextView libraryStatus, libraryDisplayTitle;
     /** The format chosen in the chip row; null while the row is on "all". */
     String selectedFormat;
     /** Every book the last query returned, before the chip row narrows what is shown. */
@@ -375,26 +374,39 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
      * of its own - the well is the shape.
      */
     private void styleSearchFieldOnPaper() {
+        if (libraryDisplayTitle != null) {
+            TintUtil.setSerif(libraryDisplayTitle, true);
+            libraryDisplayTitle.setTextColor(TintUtil.chromeInk());
+        }
         if (searchEditText == null) {
             return;
         }
         boolean night = AppState.get().appTheme == AppState.THEME_DARK
                 || AppState.get().appTheme == AppState.THEME_DARK_OLED;
         int well = ContextCompat.getColor(searchEditText.getContext(),
-                night ? R.color.vr_night_card : R.color.vr_card);
+                night ? R.color.vr_night_card : R.color.vr_alabaster);
         GradientDrawable field = new GradientDrawable();
         field.setCornerRadius(Dips.dpToPx(999));
         field.setColor(well);
         field.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
         searchEditText.setBackground(field);
+        android.graphics.drawable.Drawable mag = ContextCompat.getDrawable(searchEditText.getContext(), R.drawable.ic_vr_search);
+        if (mag != null) {
+            mag = mag.mutate();
+            int iconPx = Dips.dpToPx(16);
+            mag.setBounds(0, 0, iconPx, iconPx);
+            TintUtil.setDrawableTint(mag, TintUtil.chromeInkTertiary());
+            searchEditText.setCompoundDrawables(mag, null, null, null);
+            searchEditText.setCompoundDrawablePadding(Dips.dpToPx(8));
+        }
         searchEditText.setPadding(Dips.dpToPx(14),
-                                  Dips.dpToPx(7),
+                                  Dips.dpToPx(6),
                                   searchEditText.getPaddingRight(),
-                                  Dips.dpToPx(7));
+                                  Dips.dpToPx(6));
         searchEditText.setTextColor(TintUtil.chromeInk());
-        searchEditText.setHintTextColor(TintUtil.chromeInkSecondary());
-        TintUtil.setSerif(searchEditText, true);
-        searchEditText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        searchEditText.setHintTextColor(TintUtil.chromeInkTertiary());
+        searchEditText.setTypeface(android.graphics.Typeface.SANS_SERIF, android.graphics.Typeface.NORMAL);
+        searchEditText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
     }
 
     /** The chip row for the formats, built once in code so no new layout or string is added. */
@@ -564,9 +576,12 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         if (libraryStatus == null) {
             return;
         }
+        boolean night = AppState.get().appTheme == AppState.THEME_DARK
+                || AppState.get().appTheme == AppState.THEME_DARK_OLED;
         GradientDrawable pill = new GradientDrawable();
-        pill.setCornerRadius(Dips.dpToPx(999));
-        pill.setColor(TintUtil.chromeSurface());
+        pill.setCornerRadius(Dips.dpToPx(10));
+        pill.setColor(ContextCompat.getColor(libraryStatus.getContext(),
+                night ? R.color.vr_night_card : R.color.vr_card));
         pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
         libraryStatus.setBackground(pill);
         libraryStatus.setTextColor(TintUtil.chromeInkSecondary());
@@ -696,10 +711,20 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         recyclerView = (RecyclerView) view.findViewById(R.id.recyclerView);
 
         libraryChrome = view.findViewById(R.id.libraryChrome);
+        libraryDisplayTitle = (TextView) view.findViewById(R.id.libraryDisplayTitle);
+        librarySkeleton = view.findViewById(R.id.librarySkeleton);
         filterLayout = view.findViewById(R.id.filterLayout);
         filterScroll = view.findViewById(R.id.filterScroll);
         filterChips = (LinearLayout) view.findViewById(R.id.filterChips);
         libraryStatus = (TextView) view.findViewById(R.id.libraryStatus);
+        if (librarySkeleton != null) {
+            librarySkeleton.setVisibility(View.VISIBLE);
+            handler.postDelayed(() -> {
+                if (librarySkeleton != null) {
+                    librarySkeleton.setVisibility(View.GONE);
+                }
+            }, 2500);
+        }
         buildFilterChips();
 
         bindOnGrantPanel(view.findViewById(R.id.layoutOnGrant));
@@ -1301,6 +1326,9 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
         }
 
+        if (librarySkeleton != null) {
+            librarySkeleton.setVisibility(View.GONE);
+        }
         refreshFilterChromeVisibility();
         showBookCount();
 
