@@ -74,6 +74,12 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
     public static final int DISPALY_TYPE_LAYOUT_TITLE_BOOKS = 6;
     public static final int DISPALY_TYPE_SERIES = 7;
     public static final int DISPALY_TYPE_LAYOUT_TITLE_NONE = 8;
+
+    /** 这些扩展名按书籍封面处理；其余文件走 Fallback Plate。 */
+    private static final java.util.Set<String> BOOK_EXTENSIONS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "epub", "pdf", "mobi", "azw", "azw3", "azw4", "prc", "pdb", "fb2", "fbz", "djvu", "djv",
+            "cbz", "cbr", "cb7", "doc", "docx", "odt", "rtf", "txt", "html", "xhtml", "mht", "xps",
+            "json", "md", "zip", "chm"));
     public static final int DISPALY_TYPE_LAYOUT_TAG = 9;
     public static final int DISPALY_TYPE_LAYOUT_TITLE_DIVIDER = 10;
     public static final int ADAPTER_LIST = 0;
@@ -239,22 +245,40 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             //AppDB.get().getDao().detach(fileMeta);
             //}
 
-            IMG.getCoverPageWithEffect(holder.image.getContext(), fileMeta.getPath(), bitmap -> {
+            // 设计稿 Screen 07：非书籍文件用统一的「Fallback Plate」——纸面 + 页面图标，
+            // 不再显示按文件名随机生成的彩色字母块。
+            String plateExt = fileMeta.getExt() == null ? "" : fileMeta.getExt().toLowerCase(java.util.Locale.ROOT);
+            boolean bookLike = BOOK_EXTENSIONS.contains(plateExt);
+            if (!bookLike) {
+                android.graphics.drawable.GradientDrawable plate = new android.graphics.drawable.GradientDrawable();
+                plate.setColor(TintUtil.chromeSurface());
+                plate.setCornerRadius(Dips.dpToPx(6));
+                plate.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+                holder.image.setBackground(plate);
+                holder.image.setPadding(Dips.dpToPx(14), Dips.dpToPx(14), Dips.dpToPx(14), Dips.dpToPx(14));
+                holder.image.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+                holder.image.setImageResource(R.drawable.ic_vr_page);
+                TintUtil.setTintImageNoAlpha(holder.image, TintUtil.chromeInkTertiary());
+            } else {
+                holder.image.setPadding(0, 0, 0, 0);
+                holder.image.setBackground(null);
+                IMG.getCoverPageWithEffect(holder.image.getContext(), fileMeta.getPath(), bitmap -> {
 
-                try {
-                    if (position < items.size() && needRefresh) {
-                        FileMeta it = AppDB.get().load(fileMeta.getPath());
+                    try {
+                        if (position < items.size() && needRefresh) {
+                            FileMeta it = AppDB.get().load(fileMeta.getPath());
 
-                        if (it != null) {
-                            items.set(position, it);
-                            bindFileMetaView(holder, position);
+                            if (it != null) {
+                                items.set(position, it);
+                                bindFileMetaView(holder, position);
+                            }
                         }
+                    } catch (Exception e) {
+                        LOG.e(e);
                     }
-                } catch (Exception e) {
-                    LOG.e(e);
-                }
 
-            }).into(holder.image);
+                }).into(holder.image);
+            }
 
             holder.imageParent.setVisibility(AppState.get().isShowImages ? View.VISIBLE : View.GONE);
 
