@@ -336,6 +336,7 @@ public class MainTabs2 extends AdsFragmentActivity {
             AppProfile.init(this);
             RebrandMigration.apply(this);
             RebrandMigration.applyLook(this);
+            com.foobnix.model.StarterBook.seedIfEmpty(this);
             onStoragePermissionGranted();
             SearchAllBooksWorker.run(this);
         }
@@ -739,6 +740,7 @@ public class MainTabs2 extends AdsFragmentActivity {
         RebrandMigration.applyLook(this);
         RebrandMigration.applyColour(this);
         RebrandMigration.enforcePalette(this);
+        com.foobnix.model.StarterBook.seedIfEmpty(this);
 
         //import settings
 
