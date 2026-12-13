@@ -134,16 +134,17 @@ public class MyPopupMenu {
                 final String stringRes = item.stringRes;
                 textView.setVisibility(TxtUtils.visibleIf(TxtUtils.isNotEmpty(stringRes)));
                 textView.setText(stringRes);
-                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, item.isTitle ? 10.5f : 14f);
+                textView.setLetterSpacing(item.isTitle ? 0.14f : 0.01f);
 
                 // A head names what the rows under it choose between: set in caps, underlined,
                 // and out of reach of a tap. Rows come back recycled, so the plain ones undo it.
                 textView.setAllCaps(item.isTitle);
-                textView.setTypeface(null, item.isTitle ? Typeface.BOLD : Typeface.NORMAL);
+                textView.setTypeface(item.isTitle ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                 if (item.isTitle) {
-                    textView.setPaintFlags(textView.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+                    textView.setTextColor(TintUtil.chromeInkSecondary());
                 } else {
-                    textView.setPaintFlags(textView.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG);
+                    textView.setTextColor(TintUtil.chromeInk());
                 }
 
                 if (TxtUtils.isNotEmpty(item.fontPath)) {

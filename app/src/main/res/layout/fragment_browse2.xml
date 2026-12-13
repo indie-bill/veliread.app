@@ -10,7 +10,7 @@
     <LinearLayout
         android:id="@+id/pathContainer"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/wh_button"
+        android:layout_height="56dp"
         android:background="@drawable/bg_search_second"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -23,7 +23,7 @@
             android:layout_height="@dimen/wh_button"
             android:layout_weight="0"
             android:contentDescription="@string/back"
-            android:src="@drawable/glyphicons_223_chevron_left" />
+            android:src="@drawable/ic_vr_chevron_down" android:rotation="90" />
 
         <HorizontalScrollView
             android:id="@+id/scroller"
@@ -66,8 +66,8 @@
             android:layout_weight="0"
             android:contentDescription="@string/create_folder"
             android:padding="6dip"
-            android:src="@drawable/glyphicons_basic_613_paste"
-            android:tint="@color/tint_white" />
+            android:src="@drawable/ic_vr_page"
+            android:tint="@color/vr_ink" />
 
 
         <ImageView
@@ -78,8 +78,8 @@
             android:layout_weight="0"
             android:contentDescription="@string/create_folder"
             android:padding="6dip"
-            android:src="@drawable/glyphicons_371_plus"
-            android:tint="@color/tint_white" />
+            android:src="@drawable/ic_vr_plus"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/starIcon"
@@ -90,8 +90,8 @@
             android:layout_weight="0"
             android:background="@drawable/bg_round_press"
             android:padding="7dip"
-            android:src="@drawable/glyphicons_9_heart_empty"
-            android:tint="@color/tint_gray"
+            android:src="@drawable/ic_vr_heart"
+            android:tint="@color/vr_ink"
             android:visibility="gone" />
 
         <ImageView
@@ -101,7 +101,7 @@
             android:layout_height="@dimen/wh_button"
             android:layout_weight="0"
             android:contentDescription="@string/cd_sort_order"
-            android:src="@drawable/glyphicons_476_sort_attributes" />
+            android:src="@drawable/ic_vr_sliders" />
 
         <ImageView
             android:id="@+id/sortOrder"
@@ -112,8 +112,8 @@
             android:clickable="true"
             android:contentDescription="@string/cd_sort_order"
             android:padding="4dip"
-            android:src="@drawable/glyphicons_222_chevron_up"
-            android:tint="@color/white" />
+            android:src="@drawable/ic_vr_chevron_down"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/onHome"
@@ -122,7 +122,7 @@
             android:layout_height="@dimen/wh_button"
             android:layout_weight="0"
             android:contentDescription="@string/favorites"
-            android:src="@drawable/glyphicons_336_folder" />
+            android:src="@drawable/ic_vr_folder" />
 
         <ImageView
             android:id="@+id/onListGrid"
@@ -131,16 +131,16 @@
             android:layout_height="@dimen/wh_button"
             android:layout_weight="0"
             android:contentDescription="@string/menu"
-            android:src="@drawable/my_glyphicons_114_paragraph_justify"
-            android:tint="@color/white" />
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
             <ImageView
                 android:id="@+id/settingsGear"
                 style="@style/buttonTop"
                 android:layout_width="@dimen/wh_button"
                 android:layout_height="@dimen/wh_button"
                 android:contentDescription="@string/preferences"
-                android:src="@drawable/glyphicons_137_cogwheel"
-                android:tint="@color/white" />
+                android:src="@drawable/ic_vr_settings"
+                android:tint="@color/vr_ink" />
     </LinearLayout>
 
     <include layout="@layout/panel_on_grant" />
@@ -174,7 +174,7 @@
                 android:layout_margin="4dip"
                 android:layout_weight="0"
                 android:padding="4dip"
-                android:src="@drawable/glyphicons_589_book_open"
+                android:src="@drawable/ic_vr_book"
                 android:tintMode="@color/tint_blue" />
 
             <LinearLayout
@@ -208,8 +208,8 @@
                 android:layout_weight="0"
                 android:background="@drawable/bg_round_press"
                 android:padding="7dip"
-                android:src="@drawable/glyphicons_9_heart_empty"
-                android:tint="@color/tint_gray" />
+                android:src="@drawable/ic_vr_heart"
+                android:tint="@color/vr_ink" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

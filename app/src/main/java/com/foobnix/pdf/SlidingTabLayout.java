@@ -77,7 +77,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
      */
     // The floating pill plus the air under it: the last row has to come to rest clear of
     // the pill, not under it.
-    private static final int FLOATING_SPACE_DIPS = 92;
+    private static final int FLOATING_SPACE_DIPS = 96;
     private static final int FLOATING_SPACE_ALONE_DIPS = 62;
     /**
      * A full stadium rounds to half the bar's height, the way LibreraX draws it; the pill

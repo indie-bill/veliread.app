@@ -19,7 +19,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/imageParent"
             android:layout_width="match_parent"
-            android:layout_height="150dip"
+            android:layout_height="142dip"
             android:layout_gravity="center"
             android:padding="0dip"
             card_view:cardBackgroundColor="@color/transparent"

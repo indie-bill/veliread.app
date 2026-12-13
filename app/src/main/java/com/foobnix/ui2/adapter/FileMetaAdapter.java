@@ -871,8 +871,10 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             holder.path.setVisibility(View.VISIBLE);
             holder.size.setVisibility(View.VISIBLE);
 
-            int coverWidth = Dips.dpToPx(AppState.get().coverSmallSize);
-            int coverHeight = (int) (coverWidth * IMG.WIDTH_DK);
+            // The design's list spine is 44x64: history and browser rows stay compact whatever
+            // the user's grid cover size is, so a screen of rows reads as a list, not a wall.
+            int coverWidth = Dips.dpToPx(Math.min(AppState.get().coverSmallSize, 44));
+            int coverHeight = (int) (coverWidth * 1.4545f);
 
             // The cover runs the full height of the row instead of floating in the middle of
             // it: the slot keeps the cover width and stretches to whatever height the text
@@ -958,7 +960,7 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         if (adapterType == ADAPTER_GRID || adapterType == ADAPTER_COVERS) {
             // A narrow shelf column cannot hold a long title: it is cut with an ellipsis, as
             // the design cuts it, rather than broken mid-word.
-            holder.title.setTextSize(14);
+            holder.title.setTextSize(13);
             holder.title.setSingleLine(true);
             holder.title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         }
