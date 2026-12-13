@@ -213,7 +213,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
         floatingPill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
         setBackground(floatingPill);
         setClipToOutline(true);
-        setElevation(Dips.dpToPx(6));
+        setElevation(Dips.dpToPx(8));
 
         int inset = Dips.dpToPx(isIconsAlone() ? FLOATING_INSET_ALONE_DIPS : 4);
         setPadding(inset, inset, inset, 0);

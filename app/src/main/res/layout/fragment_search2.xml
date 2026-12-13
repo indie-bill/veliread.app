@@ -40,7 +40,7 @@
                 android:layout_marginRight="@dimen/top_button_margin"
                 android:layout_width="@dimen/wh_button"
                 android:layout_height="@dimen/wh_button"
-                android:src="@drawable/glyphicons_600_menu" />
+                android:src="@drawable/ic_vr_list" />
 
 
             <!-- As far from the icons either side as they are from each other. -->
@@ -102,7 +102,7 @@
                     android:layout_centerVertical="true"
                     android:layout_toLeftOf="@+id/cleanFilter"
                     android:layout_weight="0"
-                    android:src="@drawable/glyphicons_739_check" />
+                    android:src="@drawable/ic_vr_check" />
 
                 <ImageView
                     android:id="@+id/cleanFilter"
@@ -113,7 +113,7 @@
                     android:layout_toLeftOf="@+id/countBooks"
                     android:layout_weight="0"
                     android:contentDescription="@string/cd_clear_search_reasult"
-                    android:src="@drawable/glyphicons_599_menu_close" />
+                    android:src="@drawable/ic_vr_close" />
             </RelativeLayout>
 
             <LinearLayout
@@ -134,7 +134,7 @@
                     android:background="@drawable/bg_round_press"
                     android:clickable="true"
                     android:contentDescription="@string/update_library"
-                    android:src="@drawable/glyphicons_82_refresh"
+                    android:src="@drawable/ic_vr_refresh"
                     android:tint="@color/white" />
 
                 <ImageView
@@ -145,7 +145,7 @@
                     android:layout_height="@dimen/wh_button"
                     android:background="@drawable/bg_round_press"
                     android:clickable="true"
-                    android:src="@drawable/glyphicons_476_sort_attributes"
+                    android:src="@drawable/ic_vr_sliders"
                     android:tint="@color/white" />
 
                 <ImageView
@@ -157,7 +157,7 @@
                     android:background="@drawable/bg_round_press"
                     android:clickable="true"
                     android:padding="4dip"
-                    android:src="@drawable/glyphicons_221_chevron_down"
+                    android:src="@drawable/ic_vr_chevron_down"
                     android:tint="@color/white" />
 
                 <ImageView
@@ -166,7 +166,7 @@
                     style="@style/buttonTop"
                     android:layout_width="@dimen/wh_button"
                     android:layout_height="@dimen/wh_button"
-                    android:src="@drawable/my_glyphicons_114_paragraph_justify"
+                    android:src="@drawable/ic_vr_sliders"
             android:tint="@color/white" />
             <ImageView
                 android:id="@+id/settingsGear"
@@ -174,7 +174,7 @@
                 android:layout_width="@dimen/wh_button"
                 android:layout_height="@dimen/wh_button"
                 android:contentDescription="@string/preferences"
-                android:src="@drawable/glyphicons_137_cogwheel"
+                android:src="@drawable/ic_vr_settings"
                 android:tint="@color/white" />
             </LinearLayout>
         </LinearLayout>
@@ -362,7 +362,7 @@
                 android:layout_width="56dip"
                 android:layout_height="56dip"
                 android:importantForAccessibility="no"
-                android:src="@drawable/glyphicons_589_book_open"
+                android:src="@drawable/ic_vr_library"
                 android:tint="@color/omni_primary" />
 
             <TextView

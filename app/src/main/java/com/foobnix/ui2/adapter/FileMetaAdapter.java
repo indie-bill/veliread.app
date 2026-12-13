@@ -940,16 +940,39 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
                 holder.title.setSingleLine(false);
                 holder.title.setLines(2);
                 holder.path.setVisibility(View.VISIBLE);
-                holder.title.setTextSize(16);
+                holder.title.setTextSize(15);
             } else {
                 holder.title.setSingleLine(false);
                 holder.title.setLines(1);
-                holder.title.setTextSize(14);
+                holder.title.setTextSize(15);
                 //holder.authorParent.setVisibility(View.GONE);
                 holder.path.setVisibility(View.GONE);
                 holder.infoLayout.setVisibility(View.VISIBLE);
                 //holder.title.setText(fileMeta.getPathTxt());
             }
+        }
+
+        // The shelf's type: the book's name in the reading face, everything around it quiet.
+        TintUtil.setSerif(holder.title, true);
+        holder.title.setTextColor(TintUtil.chromeInk());
+        if (adapterType == ADAPTER_GRID || adapterType == ADAPTER_COVERS) {
+            holder.title.setTextSize(14);
+        }
+        if (holder.author != null) {
+            holder.author.setTextSize(11);
+            holder.author.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        if (holder.browserExt != null) {
+            holder.browserExt.setTextSize(10);
+            holder.browserExt.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        if (holder.size != null) {
+            holder.size.setTextSize(10);
+            holder.size.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        if (holder.date != null) {
+            holder.date.setTextSize(10);
+            holder.date.setTextColor(TintUtil.chromeInkSecondary());
         }
 
         TintUtil.setTintImageNoAlpha(holder.menu, TintUtil.chromeInk());

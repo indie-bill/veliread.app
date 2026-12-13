@@ -155,10 +155,13 @@ public class TintUtil {
         }
     }
 
-    /** The floating tab pill: the chrome surface, nearly opaque, as the design draws it. */
+    /**
+     * The floating tab pill. The design draws it as glass over a blurred page; Android cannot
+     * blur what stands behind a plain view, and a half-clear bar over book covers turns to
+     * mud, so the pill is opaque paper with a hairline: crisp where the glass reads dirty.
+     */
     public static int chromeFloating() {
-        int surface = chromeSurface();
-        return Color.argb(230, Color.red(surface), Color.green(surface), Color.blue(surface));
+        return chromeSurface();
     }
 
     /** The hairline between the chrome and the page. */
@@ -229,10 +232,47 @@ public class TintUtil {
         }
     }
 
+    private static Typeface literataRegular;
+    private static Typeface literataBold;
+    private static Typeface literataItalic;
+
+    /** The book face of the design: Literata, shipped in the app's own fonts. */
+    public static Typeface literata(Context context, int style) {
+        try {
+            if (style == Typeface.BOLD) {
+                if (literataBold == null && context != null) {
+                    literataBold = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Bold.ttf");
+                }
+                return literataBold != null ? literataBold : Typeface.SERIF;
+            }
+            if (style == Typeface.ITALIC) {
+                if (literataItalic == null && context != null) {
+                    literataItalic = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Italic.ttf");
+                }
+                return literataItalic != null ? literataItalic : Typeface.SERIF;
+            }
+            if (literataRegular == null && context != null) {
+                literataRegular = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Regular.ttf");
+            }
+            return literataRegular != null ? literataRegular : Typeface.SERIF;
+        } catch (Throwable e) {
+            return Typeface.SERIF;
+        }
+    }
+
     /** Serif display face for a title that the design sets in type, not in sans. */
     public static void setSerif(View title, boolean bold) {
         if (title instanceof TextView) {
-            ((TextView) title).setTypeface(Typeface.SERIF, bold ? Typeface.BOLD : Typeface.NORMAL);
+            TextView text = (TextView) title;
+            text.setTypeface(literata(text.getContext(), bold ? Typeface.BOLD : Typeface.NORMAL),
+                             bold ? Typeface.BOLD : Typeface.NORMAL);
+        }
+    }
+
+    /** The same face, set in italic, for a quoted line. */
+    public static void setSerifItalic(TextView text) {
+        if (text != null) {
+            text.setTypeface(literata(text.getContext(), Typeface.ITALIC), Typeface.ITALIC);
         }
     }
 

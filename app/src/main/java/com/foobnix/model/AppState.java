@@ -585,7 +585,7 @@ public class AppState {
     public int previousLibraryMode = MODE_GRID;
     public int libraryMode = MODE_GRID;
     public int broseMode = MODE_LIST;
-    public int recentMode = MODE_LIST;
+    public int recentMode = MODE_GRID;
     public int cloudMode = MODE_LIST_COMPACT;
     public int bookmarksMode = BOOKMARK_MODE_BY_DATE;
     public int starsMode = MODE_LIST_COMPACT;

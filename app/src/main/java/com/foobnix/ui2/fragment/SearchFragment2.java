@@ -115,7 +115,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
     public static final String EMPTY_ID = "\u00A0";
     public static final Pair<Integer, Integer> PAIR =
-            new Pair<Integer, Integer>(R.string.library, R.drawable.glyphicons_589_book_open);
+            new Pair<Integer, Integer>(R.string.library, R.drawable.ic_vr_library);
     private static final String CMD_KEYCODE = "@@keycode_config";
     private static final String CMD_EDIT_AUTO_COMPLETE = "@@edit_autocomple";
     private static final String CMD_MARGIN = "@@keycode_margin";
@@ -1359,7 +1359,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
                 R.drawable.glyphicons_67_tags, //
                 R.drawable.glyphicons_417_globe, //
                 R.drawable.glyphicons_67_tags, R.drawable.glyphicons_451_hand_like,
-                R.drawable.glyphicons_589_book_open);
+                R.drawable.ic_vr_library);
         final List<Integer> actions = Arrays.asList(AppState.MODE_LIST, AppState.MODE_LIST_COMPACT, //
                 AppState.MODE_GRID, //
                 AppState.MODE_COVERS, //

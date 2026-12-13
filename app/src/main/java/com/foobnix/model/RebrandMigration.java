@@ -112,6 +112,8 @@ public class RebrandMigration {
             // The editorial shelf cuts covers at 10dp; an install carrying the old square
             // default would otherwise keep its covers square for ever.
             state.coverRadius = 4;
+            // The design's Recent page is a shelf of covers, not a file list.
+            state.recentMode = AppState.MODE_GRID;
             TintUtil.color = NEW_TINT;
 
             if (AppProfile.syncState == null) {
@@ -177,6 +179,9 @@ public class RebrandMigration {
             state.tintThemeColor = CINNABAR;
             state.uiTextColor = CINNABAR;
             state.uiTextColorUser = CINNABAR;
+            // A profile carrying its own link colour is what kept the settings drawer teal
+            // after every other surface had moved to cinnabar.
+            state.isUiTextColor = false;
             TintUtil.color = CINNABAR;
             // Written through the state's own save: this runs before the profile's sync
             // object is on disk, which is what made the first attempt of this migration

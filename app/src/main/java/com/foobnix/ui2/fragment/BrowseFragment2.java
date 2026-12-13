@@ -106,7 +106,7 @@ import java.util.Map;
 @TargetApi(Build.VERSION_CODES.LOLLIPOP) public class BrowseFragment2 extends UIFragment<FileMeta> {
 
     public static final Pair<Integer, Integer> PAIR =
-            new Pair<Integer, Integer>(R.string.folders, R.drawable.glyphicons_145_folder_open);
+            new Pair<Integer, Integer>(R.string.folders, R.drawable.ic_vr_folder);
     public static final String EXTRA_INIT_PATH = "EXTRA_PATH";
     public static final String EXTRA_TYPE = "EXTRA_TYPE";
     public static final String EXTRA_TEXT = "EXTRA_TEXT";

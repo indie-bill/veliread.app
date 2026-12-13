@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light a book cover catches along its spine: a soft fold, a fine highlight and a
+     shadow where the boards meet. Drawn over any cover art, it turns a flat rectangle into
+     a book, which is most of what makes the shelf in the design look printed. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="18dp" android:gravity="start">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="#40000000"
+                android:centerColor="#12000000"
+                android:endColor="#00000000"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item android:width="2dp" android:gravity="start">
+        <shape android:shape="rectangle">
+            <solid android:color="#33FFFFFF" />
+        </shape>
+    </item>
+    <item android:width="1dp" android:gravity="start" android:left="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#26000000" />
+        </shape>
+    </item>
+</layer-list>

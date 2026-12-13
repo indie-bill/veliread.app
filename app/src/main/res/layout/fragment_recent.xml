@@ -96,7 +96,7 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:contentDescription="@string/menu"
-                android:src="@drawable/my_glyphicons_114_paragraph_justify"
+                android:src="@drawable/ic_vr_sliders"
                 android:tint="@color/vr_ink" />
 
             <ImageView
@@ -106,7 +106,7 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:contentDescription="@string/preferences"
-                android:src="@drawable/glyphicons_137_cogwheel"
+                android:src="@drawable/ic_vr_settings"
                 android:tint="@color/vr_ink" />
         </LinearLayout>
 
@@ -159,6 +159,14 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="centerCrop" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_vr_book_spine"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
             </FrameLayout>
 
             <LinearLayout
@@ -226,7 +234,7 @@
                     android:layout_height="16dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/continue_reading"
-                    android:src="@drawable/glyphicons_214_arrow_right" />
+                    android:src="@drawable/ic_vr_arrow_right" />
             </FrameLayout>
         </LinearLayout>
 
@@ -241,7 +249,8 @@
             android:text="TODAY’S EXCERPT"
             android:textAllCaps="true"
             android:textColor="@color/vr_ink_tertiary"
-            android:textSize="9.5sp" />
+            android:textSize="9.5sp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/excerptCard"

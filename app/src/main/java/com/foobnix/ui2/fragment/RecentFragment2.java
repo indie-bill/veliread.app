@@ -57,7 +57,7 @@ import java.util.Calendar;
 import java.util.ArrayList;
 
 public class RecentFragment2 extends UIFragment<FileMeta> {
-    public static final Pair<Integer, Integer> PAIR = new Pair<Integer, Integer>(R.string.recent, R.drawable.glyphicons_422_book_library);
+    public static final Pair<Integer, Integer> PAIR = new Pair<Integer, Integer>(R.string.recent, R.drawable.ic_vr_book);
     FileMetaAdapter recentAdapter;
     ImageView onListGrid;
     View panelRecent;

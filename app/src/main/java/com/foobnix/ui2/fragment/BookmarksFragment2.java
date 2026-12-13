@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class BookmarksFragment2 extends UIFragment<AppBookmark> {
-    public static final Pair<Integer, Integer> PAIR = new Pair<Integer, Integer>(R.string.bookmarks, R.drawable.glyphicons_73_bookmark);
+    public static final Pair<Integer, Integer> PAIR = new Pair<Integer, Integer>(R.string.bookmarks, R.drawable.ic_vr_bookmark);
     private static final String BOOK_PREFIX = "@book";
 
     BookmarksAdapter2 bookmarksAdapter;
