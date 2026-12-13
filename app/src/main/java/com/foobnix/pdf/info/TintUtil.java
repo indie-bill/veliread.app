@@ -155,6 +155,12 @@ public class TintUtil {
         }
     }
 
+    /** The floating tab pill: the chrome surface, nearly opaque, as the design draws it. */
+    public static int chromeFloating() {
+        int surface = chromeSurface();
+        return Color.argb(230, Color.red(surface), Color.green(surface), Color.blue(surface));
+    }
+
     /** The hairline between the chrome and the page. */
     public static int chromeHairline() {
         switch (AppState.get().appTheme) {
@@ -527,6 +533,22 @@ public class TintUtil {
         shape.setCornerRadius(BADGE_RADIUS);
         shape.setColor(color);
         badge.setBackground(shape);
+    }
+
+    /**
+     * A settings section head on the editorial page: the warm paper surface, one hairline and
+     * ink words, instead of the tint band the old chrome drew.
+     */
+    public static void applySectionChrome(View section) {
+        if (section == null) {
+            return;
+        }
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(chromeSurface());
+        shape.setCornerRadius(Dips.dpToPx(14));
+        shape.setStroke(Math.max(1, Dips.DP_1), chromeHairline());
+        section.setBackground(shape);
+        paintChromeChildren(section);
     }
 
     /**

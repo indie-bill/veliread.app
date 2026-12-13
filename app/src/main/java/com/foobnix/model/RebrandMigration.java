@@ -32,6 +32,7 @@ public class RebrandMigration {
      */
     private static final String KEY_UI = "ui_defaults_v2";
     private static final String KEY_COLOUR = "ui_colour_v3";
+    private static final String KEY_PALETTE = "ui_palette_v4";
     private static final int NEW_TINT = Color.parseColor("#B83B28");
     private static final int CINNABAR = Color.parseColor("#B83B28");
 
@@ -149,6 +150,40 @@ public class RebrandMigration {
             IO.writeObjSync(AppProfile.syncState, state);
             flags.edit().putBoolean(KEY_COLOUR, true).apply();
             LOG.d("RebrandMigration", "colour applied");
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+
+    /**
+     * The editorial palette for the controls, once per install: the tint, the link colour and
+     * the checkbox tick all move to the one cinnabar, so no teal from an older build survives.
+     */
+    public static void applyPalette(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            SharedPreferences flags = context.getApplicationContext()
+                                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            if (flags.getBoolean(KEY_PALETTE, false)) {
+                return;
+            }
+            AppState state = AppState.get();
+            if (state == null) {
+                return;
+            }
+            state.tintThemeColor = CINNABAR;
+            state.uiTextColor = CINNABAR;
+            state.uiTextColorUser = CINNABAR;
+            TintUtil.color = CINNABAR;
+            // Written through the state's own save: this runs before the profile's sync
+            // object is on disk, which is what made the first attempt of this migration
+            // look applied for one process and then come back teal on the next.
+            state.save(context);
+            flags.edit().putBoolean(KEY_PALETTE, true).apply();
+            LOG.d("RebrandMigration", "palette applied");
         } catch (Throwable e) {
             LOG.e(e);
         }

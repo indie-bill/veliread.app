@@ -96,9 +96,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:layout_marginLeft="10dip"
-                            android:layout_marginRight="10dip"
-                            android:layout_marginBottom="8dip"
+                            android:layout_marginLeft="@dimen/vr_tab_margin"
+                            android:layout_marginRight="@dimen/vr_tab_margin"
+                            android:layout_marginBottom="20dip"
                             android:visibility="gone" />
 
                         <!-- A running sync, placed over the tabs by MainTabs2. Drawn here, as the

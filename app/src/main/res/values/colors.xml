@@ -63,13 +63,16 @@
     <!-- VeliRead editorial tokens (2026-12 UI system, from the Gemini design):
          warm paper, ink type, one cinnabar accent, hairline rules. -->
     <color name="vr_paper">#FAF9F6</color>
-    <color name="vr_card">#F3F0EB</color>
+    <color name="vr_card">#F3EFE8</color>
+    <color name="vr_alabaster">#FFFDF9</color>
+    <color name="vr_warm_sand">#EFE3C2</color>
     <color name="vr_ink">#1C1917</color>
     <color name="vr_ink_secondary">#57534E</color>
-    <color name="vr_ink_tertiary">#78716C</color>
-    <color name="vr_hairline">#E7E5E4</color>
+    <color name="vr_ink_tertiary">#8C857B</color>
+    <color name="vr_hairline">#E6E0D5</color>
+    <color name="vr_shelf_line">#DFD8CA</color>
     <color name="vr_cinnabar">#B83B28</color>
-    <color name="vr_cinnabar_dark">#8E2B21</color>
+    <color name="vr_cinnabar_dark">#9A2E1E</color>
     <color name="vr_cinnabar_light">#D9533F</color>
     <color name="vr_night_paper">#141413</color>
     <color name="vr_night_card">#1E1D1B</color>

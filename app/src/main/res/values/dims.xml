@@ -80,6 +80,11 @@
     <dimen name="vr_gap_s">8dp</dimen>
     <dimen name="vr_gap_m">12dp</dimen>
     <dimen name="vr_gap_l">16dp</dimen>
+    <dimen name="vr_tab_height">58dp</dimen>
+    <dimen name="vr_tab_radius">22dp</dimen>
+    <dimen name="vr_tab_margin">18dp</dimen>
+    <dimen name="vr_bar_height">44dp</dimen>
+    <dimen name="vr_pill_height">32dp</dimen>
     <dimen name="vr_display_sp">32sp</dimen>
     <dimen name="vr_h1_sp">26sp</dimen>
     <dimen name="vr_h2_sp">19sp</dimen>

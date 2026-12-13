@@ -370,7 +370,11 @@ public abstract class UIFragment<T> extends Fragment {
         // The page runs on under the chrome wherever the tabs sit: it is drawn over the
         // books at the head the same way it is at the foot.
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) holder.getLayoutParams();
-        int above = hasFloatingHeader() ? holder.getTop() - lp.topMargin : 0;
+        // The editorial headers are opaque paper: the page does not run under them, so there
+        // is nothing to pull the list up behind. The old tinted bands were held back to let
+        // the books show through; paper is not.
+        boolean paperChrome = floatingHeader.getBackground() instanceof android.graphics.drawable.LayerDrawable;
+        int above = hasFloatingHeader() && !paperChrome ? floatingHeader.getHeight() : 0;
         if (lp.topMargin != -above) {
             lp.topMargin = -above;
             holder.setLayoutParams(lp);

@@ -1273,9 +1273,13 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         }
         CardView card = (CardView) parent;
         boolean coversOnly = adapterType == ADAPTER_COVERS;
+        boolean shelfPrint = adapterType == ADAPTER_GRID || coversOnly;
         int radius = Dips.dpToPx(CARD_RADIUS_DP);
         card.setRadius(coversOnly ? TintUtil.coverRadius() : radius);
-        card.setCardBackgroundColor(coversOnly ? Color.TRANSPARENT : bookCardSurface(card.getContext()));
+        // On the grid shelf the books are printed on the page itself, as the design has them;
+        // a history row still stands on its own paper, or the words would float.
+        card.setCardBackgroundColor(shelfPrint ? Color.TRANSPARENT
+                                               : bookCardSurface(card.getContext()));
         // Flat on the page: the hairline takes the place of the shadow, not the other way round.
         card.setCardElevation(0);
         card.setMaxCardElevation(0);
@@ -1288,15 +1292,8 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             shelf.setBackgroundColor(TintUtil.chromeHairline());
         }
 
-        if (coversOnly || !AppState.get().isBorderAndShadow) {
-            card.setForeground(null);
-            return;
-        }
-        GradientDrawable ring = new GradientDrawable();
-        ring.setColor(Color.TRANSPARENT);
-        ring.setCornerRadius(radius);
-        ring.setStroke(Dips.DP_1, TintUtil.chromeHairline());
-        card.setForeground(ring);
+        // The shelf is printed on the page; a ring round every book would read as a card.
+        card.setForeground(null);
     }
 
     /**

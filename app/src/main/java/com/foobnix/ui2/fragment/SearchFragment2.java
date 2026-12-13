@@ -383,14 +383,14 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         int well = ContextCompat.getColor(searchEditText.getContext(),
                 night ? R.color.vr_night_card : R.color.vr_card);
         GradientDrawable field = new GradientDrawable();
-        field.setCornerRadius(Dips.dpToPx(18));
+        field.setCornerRadius(Dips.dpToPx(999));
         field.setColor(well);
+        field.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
         searchEditText.setBackground(field);
-        searchEditText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17);
         searchEditText.setPadding(Dips.dpToPx(14),
-                                  searchEditText.getPaddingTop(),
+                                  Dips.dpToPx(7),
                                   searchEditText.getPaddingRight(),
-                                  searchEditText.getPaddingBottom());
+                                  Dips.dpToPx(7));
         searchEditText.setTextColor(TintUtil.chromeInk());
         searchEditText.setHintTextColor(TintUtil.chromeInkSecondary());
         TintUtil.setSerif(searchEditText, true);
@@ -408,6 +408,10 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
             addFilterChip(format, format);
         }
         refreshFilterChips();
+        // The chrome grew by a row: the page re-measures so the list pulls up under all of it.
+        if (getView() != null) {
+            getView().requestLayout();
+        }
     }
 
     private void addFilterChip(String label, final String format) {
@@ -415,10 +419,9 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         chip.setText(label);
         chip.setSingleLine(true);
         chip.setGravity(Gravity.CENTER);
-        chip.setAllCaps(true);
-        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        chip.setLetterSpacing(0.10f);
-        int side = Dips.dpToPx(14);
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        chip.setLetterSpacing(0.02f);
+        int side = Dips.dpToPx(12);
         chip.setPadding(side, Dips.dpToPx(5), side, Dips.dpToPx(5));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -455,13 +458,18 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
             String tag = (String) chip.getTag();
             boolean chosen = selectedFormat == null ? FORMAT_ALL.equals(tag)
                     : tag != null && tag.equals(selectedFormat);
+            boolean night = AppState.get().appTheme == AppState.THEME_DARK
+                    || AppState.get().appTheme == AppState.THEME_DARK_OLED;
             GradientDrawable pill = new GradientDrawable();
             pill.setCornerRadius(Dips.dpToPx(999));
             if (chosen) {
-                pill.setColor(ContextCompat.getColor(chip.getContext(), R.color.vr_cinnabar));
-                chip.setTextColor(Color.WHITE);
+                // The design marks the chosen chip with sumi ink, not the accent: the accent
+                // stays for the seal, the highlights and the progress.
+                pill.setColor(TintUtil.chromeInk());
+                chip.setTextColor(night ? Color.parseColor("#141413") : Color.WHITE);
             } else {
-                pill.setColor(Color.TRANSPARENT);
+                pill.setColor(ContextCompat.getColor(chip.getContext(),
+                        night ? R.color.vr_night_card : R.color.vr_card));
                 pill.setStroke(Math.max(1, Dips.DP_1), hairline);
                 chip.setTextColor(TintUtil.chromeInkSecondary());
             }
@@ -542,8 +550,13 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
             libraryStatus.setVisibility(View.GONE);
             return;
         }
-        libraryStatus.setText(count + " " + getString(R.string.number_of_books));
+        // The claim is the design's own English colophon line; the count is localised.
+        libraryStatus.setText(count + " " + getString(R.string.number_of_books)
+                                       + "  \u00B7  100% LOCAL  \u00B7  0 ADS");
         libraryStatus.setVisibility(View.VISIBLE);
+        if (getView() != null) {
+            getView().requestLayout();
+        }
     }
 
     /** The count's paper pill: the paper under a hairline ring, nothing filled. */

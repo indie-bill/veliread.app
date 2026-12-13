@@ -223,7 +223,9 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     /** The paper bar and its type: serif title, ink, and the count as a small secondary kicker. */
     private void styleChrome() {
         if (recentChrome != null) {
-            recentChrome.setBackgroundColor(TintUtil.chromeSurface());
+            // The layer drawable, not a flat colour: it is opaque, and UIFragment recognises
+            // it as paper chrome and does not hold the page back through it.
+            recentChrome.setBackground(TintUtil.chromeBarBackground());
         }
         if (recentName != null) {
             TintUtil.setSerif(recentName, true);
@@ -240,7 +242,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             currentlyReadingCard.setBackground(cardBackground());
             TintUtil.setSerif(heroTitle, true);
             heroTitle.setTextColor(inkColor());
-            heroLabel.setTextColor(accentColor());
+            heroLabel.setTextColor(tertiaryColor());
             heroMeta.setTextColor(secondaryColor());
             heroPage.setTextColor(tertiaryColor());
 
@@ -264,7 +266,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             TintUtil.setSerif(excerptText, false);
             excerptText.setTypeface(Typeface.create(Typeface.SERIF, Typeface.ITALIC));
             excerptText.setTextColor(inkColor());
-            excerptLabel.setTextColor(accentColor());
+            excerptLabel.setTextColor(tertiaryColor());
             excerptMeta.setTextColor(tertiaryColor());
         }
         View emptyText = getView() == null ? null : getView().findViewById(R.id.recentEmptyText);
@@ -276,7 +278,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     private Drawable cardBackground() {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(cardColor());
-        shape.setCornerRadius(Dips.dpToPx(16));
+        shape.setCornerRadius(Dips.dpToPx(18));
         shape.setStroke(Math.max(1, Dips.DP_1), hairlineColor());
         return shape;
     }
@@ -289,14 +291,14 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     private Drawable excerptBackground() {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(cardColor());
-        shape.setCornerRadius(Dips.dpToPx(16));
+        shape.setCornerRadius(Dips.dpToPx(14));
         shape.setStroke(Math.max(1, Dips.DP_1), hairlineColor());
 
         GradientDrawable rule = new GradientDrawable();
         rule.setColor(accentColor());
 
         LayerDrawable layers = new LayerDrawable(new Drawable[]{shape, rule});
-        int inset = Dips.dpToPx(18);
+        int inset = Dips.dpToPx(13);
         layers.setLayerWidth(1, Math.max(1, Dips.dpToPx(2)));
         layers.setLayerGravity(1, Gravity.LEFT);
         layers.setLayerInsetLeft(1, 0);
@@ -324,7 +326,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     }
 
     private int cardColor() {
-        return isNightTheme() ? resColor(R.color.vr_night_card) : resColor(R.color.vr_card);
+        return isNightTheme() ? resColor(R.color.vr_night_card) : resColor(R.color.vr_alabaster);
     }
 
     private int hairlineColor() {
@@ -510,9 +512,11 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         }
         if (empty || heroBook == null || TxtUtils.isEmpty(heroTitleText)) {
             currentlyReadingCard.setVisibility(View.GONE);
+            heroLabel.setVisibility(View.GONE);
             return;
         }
         currentlyReadingCard.setVisibility(View.VISIBLE);
+        heroLabel.setVisibility(View.VISIBLE);
         heroTitle.setText(heroTitleText);
         heroMeta.setText(heroMetaText == null ? "" : heroMetaText);
         heroPage.setText(heroPageText == null ? "" : heroPageText);
@@ -541,9 +545,11 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         }
         if (empty || !excerptReady || TxtUtils.isEmpty(excerptQuote)) {
             excerptCard.setVisibility(View.GONE);
+            excerptLabel.setVisibility(View.GONE);
             return;
         }
         excerptCard.setVisibility(View.VISIBLE);
+        excerptLabel.setVisibility(View.VISIBLE);
         excerptText.setText(excerptQuote);
         excerptMeta.setText(excerptBookTitle + "  ·  " + getString(R.string.page) + " " + excerptPage);
     }

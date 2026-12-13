@@ -8,7 +8,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ScaleDrawable;
 import android.text.TextUtils;
@@ -62,7 +64,7 @@ import androidx.core.content.ContextCompat;
 public class SlidingTabLayout extends HorizontalScrollView {
 
     private static final int TITLE_OFFSET_DIPS = 24;
-    private static final int TAB_VIEW_TEXT_SIZE_SP = 11;
+    private static final int TAB_VIEW_TEXT_SIZE_SP = 10;
     private static int POS_HORIZONTAL = 0;
     private static int POS_VERTICAL = 1;
     private static int myPOS = POS_VERTICAL;
@@ -73,8 +75,10 @@ public class SlidingTabLayout extends HorizontalScrollView {
      * the last book: the pill's own height, the gap it is lifted by, and a little air. A
      * bar of icons alone is the shorter of the two and asks for less.
      */
-    private static final int FLOATING_SPACE_DIPS = 76;
-    private static final int FLOATING_SPACE_ALONE_DIPS = 50;
+    // The floating pill plus the air under it: the last row has to come to rest clear of
+    // the pill, not under it.
+    private static final int FLOATING_SPACE_DIPS = 92;
+    private static final int FLOATING_SPACE_ALONE_DIPS = 62;
     /**
      * A full stadium rounds to half the bar's height, the way LibreraX draws it; the pill
      * stops this far short of that, so the ends are round without closing into circles.
@@ -89,7 +93,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     private static final int FLOATING_INSET_ALONE_DIPS = 3;
     private static final int FLOATING_ELEVATION_DIPS = 6;
     /** The icon in a tab, and the smaller one it draws where it stands without a name. */
-    private static final int TAB_ICON_DIPS = 28;
+    private static final int TAB_ICON_DIPS = 22;
     private static final int TAB_ICON_ALONE_DIPS = 24;
 
     private final SlidingTabStrip mTabStrip;
@@ -162,11 +166,19 @@ public class SlidingTabLayout extends HorizontalScrollView {
         return TintUtil.chromeSurface();
     }
 
-    /** The colour of the chosen tab: one cinnabar accent, quieter in the dark themes. */
+    /**
+     * The colour of the chosen tab: sumi ink, as the design has it - the cinnabar is the
+     * dot under the name, not the name itself.
+     */
     public static int selectedTabColor() {
+        return TintUtil.chromeInk();
+    }
+
+    /** The dot under the chosen tab. */
+    public static int tabDotColor() {
         switch (AppState.get().appTheme) {
             case AppState.THEME_INK:
-                return Color.BLACK;
+                return Color.parseColor("#B83B28");
             case AppState.THEME_DARK:
             case AppState.THEME_DARK_OLED:
                 return Color.parseColor("#D9533F");
@@ -197,14 +209,14 @@ public class SlidingTabLayout extends HorizontalScrollView {
             return;
         }
         floatingPill = new GradientDrawable();
-        floatingPill.setColor(TintUtil.chromeSurface());
+        floatingPill.setColor(TintUtil.chromeFloating());
         floatingPill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
         setBackground(floatingPill);
         setClipToOutline(true);
-        setElevation(Dips.dpToPx(2));
+        setElevation(Dips.dpToPx(6));
 
-        int inset = Dips.dpToPx(isIconsAlone() ? FLOATING_INSET_ALONE_DIPS : FLOATING_INSET_DIPS);
-        setPadding(inset, inset, inset, inset);
+        int inset = Dips.dpToPx(isIconsAlone() ? FLOATING_INSET_ALONE_DIPS : 4);
+        setPadding(inset, inset, inset, 0);
 
         applyFloatingRadius(getHeight());
     }
@@ -222,15 +234,10 @@ public class SlidingTabLayout extends HorizontalScrollView {
      */
     private void applyFloatingRadius(int height) {
         if (floatingPill != null && height > 0) {
-            float stadium = height / 2f;
-            float pill = Math.max(0, stadium - Dips.dpToPx(FLOATING_RADIUS_INSET_DIPS));
-            int level = Math.max(0, Math.min(TintUtil.COVER_RADIUS_MAX, AppState.get().coverRadius));
-            float radius = level <= 2 ? pill * level / 2f : pill + (stadium - pill) * (level - 2) / 2f;
+            // The editorial pill keeps one round whatever the bar's height is.
+            float radius = Dips.dpToPx(22);
             floatingPill.setCornerRadius(radius);
-
-            // The chosen tab's patch sits inside the bar and is cut to the same round: fully
-            // rounded from the default pill up, and following the bar's corners below it.
-            patchRadius = level >= 2 ? Dips.DP_50 : Math.max(0, radius - getPaddingLeft());
+            patchRadius = radius;
             if (getmTabStrip() != null) {
                 for (int i = 0; i < getmTabStrip().getChildCount(); i++) {
                     applyPatchRadius(getmTabStrip().getChildAt(i).getBackground());
@@ -471,7 +478,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
         if (isFloating() && AppState.get().tabWithNames) {
             // Five names of very different lengths, in fifty-five languages: shrink the text
             // by a step or two rather than end it in an ellipsis. This is ITEM-02.
-            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 8, 11, 1,
+            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 8, 10, 1,
                     TypedValue.COMPLEX_UNIT_SP);
         }
 
@@ -520,7 +527,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
             // and only as much air above and below as keeps the patch off the pill's edge.
             // The patch wraps the whole tab, so that air has to be even at both ends.
             textView.setTypeface(Typeface.DEFAULT_BOLD);
-            int air = isIconsAlone() ? Dips.DP_3 : Dips.DP_4;
+            int air = isIconsAlone() ? Dips.DP_3 : Dips.DP_5;
             // Five names on a phone-width pill: the side padding is what the names can
             // least afford, so inside the pill it is halved. ITEM-02.
             textView.setPadding(Math.max(Dips.DP_2, padding / 2), air,
@@ -705,12 +712,33 @@ public class SlidingTabLayout extends HorizontalScrollView {
                 TintUtil.setDrawableTint(drawable, myColor);
             }
 
+            if (isFloating() && !isIconsAlone()) {
+                // The chosen tab is marked by a cinnabar dot under its name, drawn in the
+                // tab's background: a compound drawable would have changed the tab's own
+                // measured height and pushed the names off the pill.
+                childAt.setBackground(i == position ? dotBackground() : null);
+            }
+
             if (childAt.getTypeface() == null || childAt.getTypeface().getStyle() != (i == position ? Typeface.BOLD : Typeface.NORMAL)) {
                 childAt.setTypeface(childAt.getTypeface(), i == position ? Typeface.BOLD : Typeface.NORMAL);
             }
 
             setTabPatch(childAt, i == position);
         }
+    }
+
+    /** The chosen tab's background: nothing but the 4dp cinnabar dot under its name. */
+    private Drawable dotBackground() {
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(tabDotColor());
+        int size = Dips.dpToPx(4);
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{new ColorDrawable(Color.TRANSPARENT), dot});
+        layers.setLayerWidth(1, size);
+        layers.setLayerHeight(1, size);
+        layers.setLayerGravity(1, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        layers.setLayerInsetBottom(1, Dips.dpToPx(2));
+        return layers;
     }
 
     /**

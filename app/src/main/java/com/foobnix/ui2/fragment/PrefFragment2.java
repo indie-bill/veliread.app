@@ -206,16 +206,19 @@ public class PrefFragment2 extends UIFragment {
 
     @Override public void onTintChanged() {
 
-        TintUtil.setSectionFillColor(section1, TintUtil.color);
-        TintUtil.setSectionFillColor(section2, TintUtil.color);
-        TintUtil.setSectionFillColor(section3, TintUtil.color);
-        TintUtil.setSectionFillColor(section4, TintUtil.color);
-        TintUtil.setSectionFillColor(section5, TintUtil.color);
-        TintUtil.setSectionFillColor(section6, TintUtil.color);
-        TintUtil.setSectionFillColor(section7, TintUtil.color);
-        TintUtil.setSectionFillColor(section8, TintUtil.color);
-        TintUtil.setSectionFillColor(section9, TintUtil.color);
+        TintUtil.applySectionChrome(section1);
+        TintUtil.applySectionChrome(section2);
+        TintUtil.applySectionChrome(section3);
+        TintUtil.applySectionChrome(section4);
+        TintUtil.applySectionChrome(section5);
+        TintUtil.applySectionChrome(section6);
+        TintUtil.applySectionChrome(section7);
+        TintUtil.applySectionChrome(section8);
+        TintUtil.applySectionChrome(section9);
         TintUtil.applyChromeBar(panelRecent);
+        if (inflate != null) {
+            paintOneAccent(inflate, TintUtil.color);
+        }
         if (statusBarHack != null) {
             statusBarHack.setBackgroundColor(TintUtil.chromeSurface());
         }
@@ -231,6 +234,7 @@ public class PrefFragment2 extends UIFragment {
             TxtUtils.setInkTextView(inflate.getRootView());
         }
         TxtUtils.updateAllLinks(inflate,true);
+        paintOneAccent(inflate, TintUtil.color);
         paintLinkButtons(inflate);
         paintLibreraXBlock(inflate);   // hides the block
         paintLibraryFolders();
@@ -2971,9 +2975,38 @@ public class PrefFragment2 extends UIFragment {
         TxtUtils.updateAllLinks(inflate, true);
         paintLinkButtons(inflate);
         paintLibreraXBlock(inflate);   // hides the block
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
         return inflate;
 
+    }
+
+    /**
+     * The drawer carries one accent: every link word, dropdown word, ring and tick is put on
+     * it here, over whatever hue a profile written by an older build still holds.
+     */
+    private void paintOneAccent(View view, int color) {
+        if (view == null) {
+            return;
+        }
+        if (view instanceof CheckBox) {
+            ((CheckBox) view).setButtonTintList(android.content.res.ColorStateList.valueOf(color));
+        }
+        if (view instanceof TextView) {
+            TextView text = (TextView) view;
+            boolean link = "textLink".equals(text.getTag()) || "textLinkDropdown".equals(text.getTag());
+            // Any word still carrying the profile's old link colour is a link too: the tag
+            // is lost by the wrappers some rows are built from.
+            boolean oldAccent = text.getCurrentTextColor() == AppState.get().uiTextColor;
+            if (link || oldAccent) {
+                text.setTextColor(color);
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                paintOneAccent(group.getChildAt(i), color);
+            }
+        }
     }
 
     private void onEink() {
@@ -3525,7 +3558,7 @@ public class PrefFragment2 extends UIFragment {
             header.setTextSize(13);
             header.setTypeface(null, Typeface.BOLD);
             header.setAllCaps(true);
-            header.setTextColor(TintUtil.color);
+            header.setTextColor(TintUtil.chromeInk());
             header.setPadding(Dips.dpToPx(16), Dips.dpToPx(14), Dips.dpToPx(16), Dips.dpToPx(6));
             column.addView(header, column.indexOfChild(direct));
         }
