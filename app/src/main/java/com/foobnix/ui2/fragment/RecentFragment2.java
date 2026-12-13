@@ -1,6 +1,15 @@
 package com.foobnix.ui2.fragment;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.MenuItem.OnMenuItemClickListener;
@@ -8,20 +17,28 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.util.Pair;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.foobnix.android.utils.Dips;
 import com.foobnix.android.utils.LOG;
 import com.foobnix.android.utils.ResultResponse;
 import com.foobnix.android.utils.TxtUtils;
 import com.foobnix.dao2.FileMeta;
 import com.foobnix.ext.CacheZipUtils;
+import com.foobnix.model.AppAnnotation;
 import com.foobnix.model.AppData;
 import com.foobnix.model.AppState;
+import com.foobnix.pdf.info.AnnotationsData;
+import com.foobnix.pdf.info.Clouds;
 import com.foobnix.pdf.info.ExtUtils;
+import com.foobnix.pdf.info.IMG;
 import com.foobnix.pdf.info.R;
 import com.foobnix.pdf.info.TintUtil;
 import com.foobnix.pdf.info.view.AlertDialogs;
@@ -29,7 +46,9 @@ import com.foobnix.pdf.info.view.MyPopupMenu;
 import com.foobnix.pdf.info.wrapper.PopupHelper;
 import com.foobnix.sys.TempHolder;
 import com.foobnix.ui2.AppDB;
+import com.foobnix.ui2.adapter.DefaultListeners;
 import com.foobnix.ui2.adapter.FileMetaAdapter;
+import com.foobnix.ui2.share.ShareCardDialog;
 
 import java.io.File;
 import java.util.Arrays;
@@ -42,7 +61,42 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     FileMetaAdapter recentAdapter;
     ImageView onListGrid;
     View panelRecent;
+    View recentChrome;
     TextView recentName;
+    TextView recentCount;
+
+    // The page's two editorial cards: the book being read, and one quote from the notes.
+    View currentlyReadingCard;
+    View heroCoverFrame;
+    ImageView heroCover;
+    TextView heroCoverLetter;
+    TextView heroLabel;
+    TextView heroTitle;
+    TextView heroMeta;
+    TextView heroPage;
+    ProgressBar heroProgress;
+    FrameLayout heroPill;
+    ImageView heroArrow;
+
+    View excerptCard;
+    TextView excerptLabel;
+    TextView excerptText;
+    TextView excerptMeta;
+
+    // Read off the history and the marks in the background, written into the cards on the
+    // UI thread. Null/empty means the card is not shown: nothing here is invented.
+    volatile FileMeta heroBook;
+    volatile String heroTitleText;
+    volatile String heroMetaText;
+    volatile String heroPageText;
+    volatile int heroPercent;
+    volatile boolean excerptReady;
+    volatile String excerptQuote;
+    volatile String excerptBookTitle;
+    volatile String excerptBookAuthor;
+    volatile String excerptBookPath;
+    volatile int excerptPage;
+
     ResultResponse<FileMeta> onDeleteRecentClick = new ResultResponse<FileMeta>() {
 
         @Override
@@ -92,6 +146,25 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         recyclerView = (RecyclerView) view.findViewById(R.id.recyclerView);
         panelRecent = view.findViewById(R.id.panelRecent);
         recentName = view.findViewById(R.id.recentName);
+        recentChrome = view.findViewById(R.id.recentChrome);
+        recentCount = view.findViewById(R.id.recentCount);
+
+        currentlyReadingCard = view.findViewById(R.id.currentlyReadingCard);
+        heroCoverFrame = view.findViewById(R.id.heroCoverFrame);
+        heroCover = view.findViewById(R.id.heroCover);
+        heroCoverLetter = view.findViewById(R.id.heroCoverLetter);
+        heroLabel = view.findViewById(R.id.heroLabel);
+        heroTitle = view.findViewById(R.id.heroTitle);
+        heroMeta = view.findViewById(R.id.heroMeta);
+        heroPage = view.findViewById(R.id.heroPage);
+        heroProgress = view.findViewById(R.id.heroProgress);
+        heroPill = view.findViewById(R.id.heroPill);
+        heroArrow = view.findViewById(R.id.heroArrow);
+
+        excerptCard = view.findViewById(R.id.excerptCard);
+        excerptLabel = view.findViewById(R.id.excerptLabel);
+        excerptText = view.findViewById(R.id.excerptText);
+        excerptMeta = view.findViewById(R.id.excerptMeta);
 
         onListGrid = (ImageView) view.findViewById(R.id.onListGrid);
         {
@@ -113,24 +186,165 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             }
         });
 
-        recentAdapter = new FileMetaAdapter();
+        recentAdapter = new RecentFileMetaAdapter();
         recentAdapter.tempValue = FileMetaAdapter.TEMP_VALUE_FOLDER_PATH;
         bindAdapter(recentAdapter);
         bindAuthorsSeriesAdapter(recentAdapter);
 
         recentAdapter.setOnDeleteClickListener(onDeleteRecentClick);
 
+        // The book the card offers and the quote it shows are the page's two targets; both
+        // open what the app already opened for the same content.
+        currentlyReadingCard.setOnClickListener(v -> openHeroBook());
+        heroPill.setOnClickListener(v -> openHeroBook());
+        excerptCard.setOnClickListener(v -> openExcerptCard());
+
         onGridList();
         populate();
 
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
+        styleChrome();
+        styleCards();
 
         return view;
     }
 
     @Override
     public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
+        styleChrome();
+        styleCards();
+        if (recentAdapter != null) {
+            // The date heads are drawn in a type colour too; rebind so they follow the tint.
+            recentAdapter.notifyDataSetChanged();
+        }
+    }
+
+    /** The paper bar and its type: serif title, ink, and the count as a small secondary kicker. */
+    private void styleChrome() {
+        if (recentChrome != null) {
+            recentChrome.setBackgroundColor(TintUtil.chromeSurface());
+        }
+        if (recentName != null) {
+            TintUtil.setSerif(recentName, true);
+            recentName.setTextColor(TintUtil.chromeInk());
+        }
+        if (recentCount != null) {
+            recentCount.setTextColor(TintUtil.chromeInkSecondary());
+        }
+    }
+
+    /** Every colour the two cards own, in one place so a tint change repaints them all. */
+    private void styleCards() {
+        if (currentlyReadingCard != null) {
+            currentlyReadingCard.setBackground(cardBackground());
+            TintUtil.setSerif(heroTitle, true);
+            heroTitle.setTextColor(inkColor());
+            heroLabel.setTextColor(accentColor());
+            heroMeta.setTextColor(secondaryColor());
+            heroPage.setTextColor(tertiaryColor());
+
+            if (heroCoverFrame != null) {
+                TintUtil.roundCorners(heroCoverFrame, Dips.dpToPx(10));
+            }
+            heroCoverLetter.setBackgroundColor(accentColor());
+            heroCoverLetter.setTextColor(paperColor());
+
+            GradientDrawable pill = new GradientDrawable();
+            pill.setColor(inkColor());
+            pill.setCornerRadius(Dips.dpToPx(20));
+            heroPill.setBackground(pill);
+            TintUtil.setTintImageNoAlpha(heroArrow, paperColor());
+
+            heroProgress.setProgressTintList(ColorStateList.valueOf(accentColor()));
+            heroProgress.setProgressBackgroundTintList(ColorStateList.valueOf(hairlineColor()));
+        }
+        if (excerptCard != null) {
+            excerptCard.setBackground(excerptBackground());
+            TintUtil.setSerif(excerptText, false);
+            excerptText.setTypeface(Typeface.create(Typeface.SERIF, Typeface.ITALIC));
+            excerptText.setTextColor(inkColor());
+            excerptLabel.setTextColor(accentColor());
+            excerptMeta.setTextColor(tertiaryColor());
+        }
+        View emptyText = getView() == null ? null : getView().findViewById(R.id.recentEmptyText);
+        if (emptyText instanceof TextView) {
+            ((TextView) emptyText).setTextColor(secondaryColor());
+        }
+    }
+
+    private Drawable cardBackground() {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(cardColor());
+        shape.setCornerRadius(Dips.dpToPx(16));
+        shape.setStroke(Math.max(1, Dips.DP_1), hairlineColor());
+        return shape;
+    }
+
+    /**
+     * The quote card carries the cinnabar rule down its left edge. The rule is part of the
+     * background rather than a child view: inset clear of the rounded corners it cannot be
+     * clipped by them, and it costs the layout nothing.
+     */
+    private Drawable excerptBackground() {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(cardColor());
+        shape.setCornerRadius(Dips.dpToPx(16));
+        shape.setStroke(Math.max(1, Dips.DP_1), hairlineColor());
+
+        GradientDrawable rule = new GradientDrawable();
+        rule.setColor(accentColor());
+
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{shape, rule});
+        int inset = Dips.dpToPx(18);
+        layers.setLayerWidth(1, Math.max(1, Dips.dpToPx(2)));
+        layers.setLayerGravity(1, Gravity.LEFT);
+        layers.setLayerInsetLeft(1, 0);
+        layers.setLayerInsetRight(1, 0);
+        layers.setLayerInsetTop(1, inset);
+        layers.setLayerInsetBottom(1, inset);
+        return layers;
+    }
+
+    private boolean isNightTheme() {
+        int theme = AppState.get().appTheme;
+        return theme == AppState.THEME_DARK || theme == AppState.THEME_DARK_OLED;
+    }
+
+    private int resColor(int resId) {
+        Context context = getContext();
+        return context == null ? Color.GRAY : ContextCompat.getColor(context, resId);
+    }
+
+    private int paperColor() {
+        if (isNightTheme()) {
+            return resColor(R.color.vr_night_paper);
+        }
+        return AppState.get().appTheme == AppState.THEME_INK ? Color.WHITE : resColor(R.color.vr_paper);
+    }
+
+    private int cardColor() {
+        return isNightTheme() ? resColor(R.color.vr_night_card) : resColor(R.color.vr_card);
+    }
+
+    private int hairlineColor() {
+        return isNightTheme() ? resColor(R.color.vr_night_hairline) : resColor(R.color.vr_hairline);
+    }
+
+    private int inkColor() {
+        return isNightTheme() ? resColor(R.color.vr_night_ink) : resColor(R.color.vr_ink);
+    }
+
+    private int secondaryColor() {
+        return isNightTheme() ? resColor(R.color.vr_night_secondary) : resColor(R.color.vr_ink_secondary);
+    }
+
+    private int tertiaryColor() {
+        return isNightTheme() ? resColor(R.color.vr_night_secondary) : resColor(R.color.vr_ink_tertiary);
+    }
+
+    private int accentColor() {
+        return isNightTheme() ? resColor(R.color.vr_cinnabar_light) : resColor(R.color.vr_cinnabar);
     }
 
     public boolean onBackAction() {
@@ -144,6 +358,8 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         int oldSize = allRecent.size();
         ExtUtils.removeReadBooks(allRecent);
         count = oldSize - allRecent.size();
+        prepareHero(allRecent);
+        prepareExcerpt();
         return allRecent;
     }
 
@@ -154,14 +370,206 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             recentAdapter.getItemsList().addAll(groupedByDay(items));
             recentAdapter.notifyDataSetChanged();
         }
-        View empty = getView() == null ? null : getView().findViewById(R.id.recentEmpty);
-        if (empty != null) {
-            empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+        boolean empty = items == null || items.isEmpty();
+        View emptyView = getView() == null ? null : getView().findViewById(R.id.recentEmpty);
+        if (emptyView != null) {
+            emptyView.setVisibility(empty ? View.VISIBLE : View.GONE);
         }
+        updateHeaderCount(items);
+        bindHeroCard(empty);
+        bindExcerptCard(empty);
+    }
+
+    private void updateHeaderCount(List<FileMeta> items) {
+        if (recentCount == null) {
+            return;
+        }
+        int size = items == null ? 0 : items.size();
         if (AppState.get().isHideReadBook) {
-            recentName.setText(getString(R.string.recent) + "  " + (items.size() + count) + "/" + count);
+            recentCount.setText((size + count) + " / " + count);
         } else {
-            recentName.setText(getString(R.string.recent) + "  " + items.size());
+            recentCount.setText("" + size);
+        }
+    }
+
+    /**
+     * The one book most worth returning to: the first in the history that has been started
+     * and not finished, and whose file is actually there.
+     */
+    private void prepareHero(List<FileMeta> recent) {
+        FileMeta found = null;
+        String title = null;
+        String meta = null;
+        String page = null;
+        int percent = 0;
+        if (recent != null) {
+            for (FileMeta book : recent) {
+                if (book == null || TxtUtils.isEmpty(book.getPath())) {
+                    continue;
+                }
+                Float progress = book.getIsRecentProgress();
+                if (progress == null || progress <= 0f || progress >= 1f) {
+                    continue;
+                }
+                String path = book.getPath();
+                if (!ExtUtils.isExteralSD(path) && !Clouds.isCloud(path) && !new File(path).exists()) {
+                    continue;
+                }
+                percent = Math.round(progress * 100f);
+                title = displayTitle(book, path);
+                meta = displaySubtitle(book, path);
+                int pages = book.getPages() == null ? 0 : book.getPages();
+                if (pages > 0) {
+                    int current = (int) Math.round(progress * pages);
+                    current = Math.max(1, Math.min(pages, current));
+                    page = current + " / " + pages + "  ·  " + percent + "%";
+                } else {
+                    page = percent + "%";
+                }
+                found = book;
+                break;
+            }
+        }
+        heroBook = found;
+        heroTitleText = title;
+        heroMetaText = meta;
+        heroPageText = page;
+        heroPercent = percent;
+    }
+
+    private String displayTitle(FileMeta book, String path) {
+        if (book != null && TxtUtils.isNotEmpty(book.getTitle())) {
+            return book.getTitle();
+        }
+        return ExtUtils.getFileNameWithoutExt(ExtUtils.getFileName(path));
+    }
+
+    /** What the row says under the title: the author, or where the book lives if there is none. */
+    private String displaySubtitle(FileMeta book, String path) {
+        if (book != null && TxtUtils.isNotEmpty(book.getAuthor())) {
+            return book.getAuthor();
+        }
+        File parent = TxtUtils.isEmpty(path) ? null : new File(path).getParentFile();
+        if (parent != null && TxtUtils.isNotEmpty(parent.getName())) {
+            return parent.getName();
+        }
+        return ExtUtils.getFileName(path);
+    }
+
+    /**
+     * One quote from the newest mark the reader left on any book. The mark carries its own
+     * words and page, and the book's name comes from the library when it is known.
+     */
+    private void prepareExcerpt() {
+        excerptReady = false;
+        excerptQuote = null;
+        excerptBookTitle = null;
+        excerptBookAuthor = null;
+        excerptBookPath = null;
+        excerptPage = 0;
+        try {
+            List<AppAnnotation> marks = AnnotationsData.get().all();
+            for (AppAnnotation mark : marks) {
+                if (mark == null || TxtUtils.isEmpty(mark.text)) {
+                    continue;
+                }
+                String quote = mark.text.replace('\n', ' ').replace('\r', ' ').trim();
+                if (quote.length() < 4) {
+                    continue;
+                }
+                String path = mark.getPath();
+                if (TxtUtils.isEmpty(path)) {
+                    continue;
+                }
+                FileMeta book = null;
+                try {
+                    book = AppDB.get().load(path);
+                } catch (Throwable e) {
+                    LOG.e(e);
+                }
+                String title = displayTitle(book, path);
+                if (TxtUtils.isEmpty(title)) {
+                    continue;
+                }
+                excerptQuote = quote;
+                excerptBookTitle = title;
+                excerptBookAuthor = book == null || book.getAuthor() == null ? "" : book.getAuthor();
+                excerptBookPath = path;
+                excerptPage = Math.max(0, mark.page) + 1;
+                excerptReady = true;
+                return;
+            }
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private void bindHeroCard(boolean empty) {
+        if (currentlyReadingCard == null) {
+            return;
+        }
+        if (empty || heroBook == null || TxtUtils.isEmpty(heroTitleText)) {
+            currentlyReadingCard.setVisibility(View.GONE);
+            return;
+        }
+        currentlyReadingCard.setVisibility(View.VISIBLE);
+        heroTitle.setText(heroTitleText);
+        heroMeta.setText(heroMetaText == null ? "" : heroMetaText);
+        heroPage.setText(heroPageText == null ? "" : heroPageText);
+        heroProgress.setProgress(heroPercent);
+        heroProgress.setVisibility(heroPercent > 0 ? View.VISIBLE : View.GONE);
+
+        String letter = "";
+        for (int i = 0; i < heroTitleText.length(); i++) {
+            char c = heroTitleText.charAt(i);
+            if (Character.isLetterOrDigit(c)) {
+                letter = ("" + c).toUpperCase();
+                break;
+            }
+        }
+        heroCoverLetter.setText(letter);
+        try {
+            IMG.getCoverPageWithEffect(heroCover.getContext(), heroBook.getPath(), null).into(heroCover);
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private void bindExcerptCard(boolean empty) {
+        if (excerptCard == null) {
+            return;
+        }
+        if (empty || !excerptReady || TxtUtils.isEmpty(excerptQuote)) {
+            excerptCard.setVisibility(View.GONE);
+            return;
+        }
+        excerptCard.setVisibility(View.VISIBLE);
+        excerptText.setText(excerptQuote);
+        excerptMeta.setText(excerptBookTitle + "  ·  " + getString(R.string.page) + " " + excerptPage);
+    }
+
+    private void openHeroBook() {
+        FileMeta book = heroBook;
+        if (book == null || getActivity() == null) {
+            return;
+        }
+        try {
+            // The same entry the history rows use, so folders, clouds and SAF are handled.
+            DefaultListeners.getOnItemClickListener(getActivity()).onResultRecive(book);
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private void openExcerptCard() {
+        if (!excerptReady || getActivity() == null || TxtUtils.isEmpty(excerptQuote)) {
+            return;
+        }
+        try {
+            ShareCardDialog.show(getActivity(), excerptQuote, excerptBookTitle, excerptBookAuthor,
+                    excerptBookPath == null ? "" : excerptBookPath);
+        } catch (Throwable e) {
+            LOG.e(e);
         }
     }
 
@@ -272,6 +680,28 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             grouped.add(meta);
         }
         return grouped;
+    }
+
+    /**
+     * The date heads are set as editorial labels - small, spaced, tertiary - rather than as
+     * the library's bold dividers. The base adapter draws them for every screen that uses
+     * the divider row, so the change is made here for this list alone.
+     */
+    private class RecentFileMetaAdapter extends FileMetaAdapter {
+        @Override
+        public void onBindViewHolder(final RecyclerView.ViewHolder holder, final int position) {
+            super.onBindViewHolder(holder, position);
+            if (holder instanceof NameDividerViewHolder) {
+                TextView label = ((NameDividerViewHolder) holder).title;
+                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+                label.setAllCaps(true);
+                label.setLetterSpacing(0.1f);
+                label.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+                label.setTextColor(tertiaryColor());
+                label.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+                label.setPadding(Dips.dpToPx(4), Dips.dpToPx(16), Dips.dpToPx(4), Dips.dpToPx(6));
+            }
+        }
     }
 
 }

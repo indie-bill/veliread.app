@@ -1,48 +1,237 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <!-- The editorial head of the page: the paper bar with its hairline, then the book the
+         reader is in the middle of and one quote from their notes, before the history
+         itself. All three live in one column because the list is pulled up under all of it:
+         a sibling view would simply be covered by the page. -->
     <LinearLayout
-        android:id="@+id/panelRecent"
+        android:id="@+id/recentChrome"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/wh_button"
-        android:layout_margin="@dimen/panel_padding"
-        android:background="@drawable/bg_search_second"
-        android:gravity="center_vertical"
-        android:orientation="horizontal" >
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-
-        <TextView
-            android:id="@+id/recentName"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/wh_button"
-            android:layout_marginLeft="@dimen/panel_title_padding"
-            android:layout_weight="1"
+        <LinearLayout
+            android:id="@+id/panelRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_search_second"
             android:gravity="center_vertical"
-            android:text="@string/recent"
-            android:textColor="@color/white"
-            android:textStyle="bold" android:textAllCaps="true" />
+            android:minHeight="@dimen/wh_button_big"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/vr_page_margin"
+            android:paddingTop="4dp"
+            android:paddingRight="4dp"
+            android:paddingBottom="4dp">
 
-        <ImageView
-            android:contentDescription="@string/menu"
-            android:id="@+id/onListGrid"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
-            android:layout_weight="0"
-            android:src="@drawable/my_glyphicons_114_paragraph_justify"
-            android:tint="@color/white" />
+            <TextView
+                android:id="@+id/recentName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="@string/recent"
+                android:textColor="@color/white"
+                android:textSize="@dimen/vr_h1_sp"
+                android:textStyle="bold" />
+
+            <!-- How many books are on the shelf: a kicker beside the title, not part of it. -->
+            <TextView
+                android:id="@+id/recentCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginLeft="@dimen/vr_gap_s"
+                android:layout_marginBottom="6dp"
+                android:layout_weight="1"
+                android:letterSpacing="0.08"
+                android:textColor="@color/vr_ink_tertiary"
+                android:textSize="@dimen/vr_label_sp" />
+
+            <ImageView
+                android:id="@+id/onListGrid"
+                style="@style/buttonTop"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_gravity="center_vertical"
+                android:contentDescription="@string/menu"
+                android:src="@drawable/my_glyphicons_114_paragraph_justify"
+                android:tint="@color/white" />
+
             <ImageView
                 android:id="@+id/settingsGear"
                 style="@style/buttonTop"
                 android:layout_width="@dimen/wh_button"
                 android:layout_height="@dimen/wh_button"
+                android:layout_gravity="center_vertical"
                 android:contentDescription="@string/preferences"
                 android:src="@drawable/glyphicons_137_cogwheel"
                 android:tint="@color/white" />
+        </LinearLayout>
+
+        <!-- The book being read right now: cover, then what it is and how far in, then the
+             way back into it. Shown only when there is a book with progress. -->
+        <LinearLayout
+            android:id="@+id/currentlyReadingCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginTop="@dimen/vr_gap_m"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="@dimen/vr_gap_m"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/vr_gap_m"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:id="@+id/heroCoverFrame"
+                android:layout_width="96dp"
+                android:layout_height="132dp">
+
+                <TextView
+                    android:id="@+id/heroCoverLetter"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/heroCover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/vr_gap_m"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/heroLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.1"
+                    android:text="@string/continue_reading"
+                    android:textAllCaps="true"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/heroTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textSize="@dimen/vr_h2_sp" />
+
+                <TextView
+                    android:id="@+id/heroMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="12sp" />
+
+                <ProgressBar
+                    android:id="@+id/heroProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="10dp"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/heroPage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/vr_label_sp" />
+            </LinearLayout>
+
+            <!-- The way back in: an ink pill, no word needed; the card itself is the target. -->
+            <FrameLayout
+                android:id="@+id/heroPill"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="@dimen/vr_gap_s"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/heroArrow"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/continue_reading"
+                    android:src="@drawable/glyphicons_214_arrow_right" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- One line from the reader's own marks, the page's shareable moment. The card is
+             hidden when there are no marks to quote: nothing is made up for it. -->
+        <LinearLayout
+            android:id="@+id/excerptCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="@dimen/vr_gap_m"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="14dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/excerptLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="@string/today"
+                android:textAllCaps="true"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/excerptText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="5"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/excerptMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="@dimen/vr_label_sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <FrameLayout
@@ -52,21 +241,37 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" >
-        </androidx.recyclerview.widget.RecyclerView>
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/vr_page_margin"
+            android:paddingRight="@dimen/vr_page_margin" />
 
-        <!-- Nothing has been read yet; say what will land here. -->
-        <TextView
+        <!-- Nothing has been read yet; a folio in hairline cinnabar and one line. -->
+        <LinearLayout
             android:id="@+id/recentEmpty"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:gravity="center"
+            android:orientation="vertical"
             android:padding="32dip"
-            android:text="@string/recent_empty_hint"
-            android:textSize="14sp"
-            android:visibility="gone"
-            tools:ignore="HardcodedText" />
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="72dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/vr_empty_folio" />
+
+            <TextView
+                android:id="@+id/recentEmptyText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:maxWidth="260dp"
+                android:text="@string/recent_empty_hint"
+                android:textSize="14sp" />
+        </LinearLayout>
     </FrameLayout>
 
 </LinearLayout>
