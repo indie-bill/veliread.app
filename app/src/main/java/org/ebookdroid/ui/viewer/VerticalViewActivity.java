@@ -199,6 +199,7 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     @Override
     protected void onResume() {
         super.onResume();
+        com.foobnix.model.ReviewPrompt.onReaderStart();
         DocumentController.doRotation(this);
 
         if (AppState.get().fullScreenMode == AppState.FULL_SCREEN_FULLSCREEN) {
@@ -248,6 +249,7 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     @Override
     protected void onPause() {
         super.onPause();
+        com.foobnix.model.ReviewPrompt.onReaderStop(this);
         LOG.d("onPause", this.getClass());
         getController().onPause();
         try {

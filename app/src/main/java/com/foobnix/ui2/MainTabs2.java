@@ -741,6 +741,7 @@ public class MainTabs2 extends AdsFragmentActivity {
         RebrandMigration.applyColour(this);
         RebrandMigration.enforcePalette(this);
         com.foobnix.model.StarterBook.seedIfEmpty(this);
+        com.foobnix.model.ReviewPrompt.maybeShow(this);
 
         //import settings
 

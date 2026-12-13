@@ -1673,6 +1673,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        com.foobnix.model.ReviewPrompt.onReaderStart();
 
         DocumentController.chooseFullScreen(this, AppState.get().fullScreenMode);
         DocumentController.doRotation(this);
@@ -1708,6 +1709,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        com.foobnix.model.ReviewPrompt.onReaderStop(this);
         AppProfile.save(this);
         TempHolder.isSeaching = false;
         TempHolder.isActiveSpeedRead.set(false);

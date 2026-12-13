@@ -372,6 +372,11 @@ public class TTSEngine {
     }
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP) public void speek(final String text) {
+        if (text != null) {
+            // Reading aloud counts towards the review prompt as well; the sheet itself is
+            // shown by the libraries screen, never over a page being read.
+            com.foobnix.model.ReviewPrompt.onTtsSpoken(text.length());
+        }
         synchronized (helpObject) {
             speekLocked(text);
         }

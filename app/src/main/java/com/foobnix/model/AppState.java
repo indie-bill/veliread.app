@@ -484,6 +484,10 @@ public class AppState {
     /** Number of quote cards saved or shared; triggers native Play review once at >= 2. */
     public int shareCardExportCount = 0;
     public boolean reviewPromptShown = false;
+    /** Reading sessions that lasted three minutes, one of the hooks the review prompt counts. */
+    public int reviewReadingSessions = 0;
+    /** Characters read aloud so far: a quarter of an hour is about thirteen thousand of them. */
+    public int reviewTtsChars = 0;
     /** Public-domain book slug passed via Play Install Referrer (`utm_content=book-<slug>`). */
     public String pendingDeepLinkBookSlug = "";
     @IgnoreHashCode public boolean isRewindEnable = true;
