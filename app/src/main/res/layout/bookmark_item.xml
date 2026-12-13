@@ -4,10 +4,14 @@
     android:id="@+id/card_view"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/dv"
+    android:layout_marginLeft="16dp"
+    android:layout_marginRight="16dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
     android:background="?android:attr/selectableItemBackground"
-    android:elevation="@dimen/dv"
-    card_view:cardCornerRadius="@dimen/radius">
+    card_view:cardBackgroundColor="@color/vr_alabaster"
+    card_view:cardCornerRadius="14dp"
+    card_view:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,129 +19,101 @@
         android:background="?android:attr/selectableItemBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="2dip">
+        android:paddingLeft="12dp"
+        android:paddingTop="10dp"
+        android:paddingRight="4dp"
+        android:paddingBottom="10dp">
 
-        <RelativeLayout
-            android:layout_width="50dip"
-            android:layout_height="75dip"
-            android:layout_margin="@dimen/dv"
-            android:layout_weight="0"
-            android:elevation="@dimen/dv"
-            android:outlineProvider="bounds">
+        <FrameLayout
+            android:layout_width="46dp"
+            android:layout_height="66dp"
+            android:layout_weight="0">
 
             <ImageView
                 android:id="@+id/image"
                 android:importantForAccessibility="no"
-                android:layout_width="50dip"
-                android:layout_height="75dip"
-                android:layout_weight="0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:scaleType="centerCrop" />
 
             <TextView
                 android:id="@+id/page"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:layout_weight="0"
-                android:background="@color/tint_blue"
+                android:layout_gravity="bottom"
+                android:background="#D9FFFDF9"
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="125"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-
+                android:textColor="@color/vr_cinnabar"
+                android:textSize="9sp"
                 android:textStyle="bold" />
-
-
-        </RelativeLayout>
+        </FrameLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="8dip"
+            android:layout_marginLeft="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
-
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/title"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
                     android:layout_weight="1"
                     android:ellipsize="end"
+                    android:fontFamily="serif"
                     android:singleLine="true"
                     android:text="Title"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
-
 
                 <ImageView
                     android:id="@+id/cloudImage"
-                android:contentDescription="@string/sync"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginRight="4dip"
-                    android:layout_weight="0"
-                    android:padding="3dip"
-                    android:src="@drawable/dropbox" />
-
+                    android:contentDescription="@string/sync"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginRight="4dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_vr_refresh"
+                    android:tint="@color/vr_ink_tertiary" />
 
                 <ImageView
                     android:id="@+id/remove"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginRight="6dip"
-                    android:layout_weight="0"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginRight="4dp"
                     android:background="@drawable/bg_round_press_grey"
-                    android:padding="2dip"
                     android:contentDescription="@string/remove"
-                    android:src="@drawable/glyphicons_599_menu_close"
-                    android:tint="@color/lt_grey_dima" />
+                    android:padding="6dp"
+                    android:src="@drawable/ic_vr_close"
+                    android:tint="@color/vr_ink_tertiary" />
             </LinearLayout>
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/text"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text="Bookmark text"
+                android:textColor="@color/vr_ink_secondary"
+                android:textSize="12sp" />
 
-                <TextView
-                    android:id="@+id/text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:ellipsize="end"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:maxLines="10"
-                    android:text="Bookmark text   Bookmark text BookmarkBookmark text BookmarkBookmark text BookmarkBookmark text BookmarkBookmark text Bookmark" />
-
-                <ImageView
-                    android:id="@+id/remove2"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginRight="6dip"
-                    android:layout_weight="0"
-                    android:visibility="gone"
-                    android:background="@drawable/bg_round_press_grey"
-                    android:padding="2dip"
-                    android:contentDescription="@string/remove"
-                    android:src="@drawable/glyphicons_599_menu_close"
-                    android:tint="@color/lt_grey_dima" />
-
-            </LinearLayout>
-
-
+            <ImageView
+                android:id="@+id/remove2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
         </LinearLayout>
-
-
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>
