@@ -200,6 +200,8 @@ public class DragingDialogs {
     public final static int PREF_HEIGHT = 560;
     public static final String EDIT_COLORS_PANEL = "editColorsPanel";
     static String lastSearchText = "";
+    /** The selection text the panel was opened with: the quote card's fallback source. */
+    static String lastSelectedText = "";
 
     public static void sample(final FrameLayout anchor, final DocumentController controller) {
         if (controller == null) {
@@ -1939,6 +1941,7 @@ public class DragingDialogs {
 
                 final EditText editText = view.findViewById(R.id.editText);
                 final String selectedText = AppState.get().selectedText;
+                lastSelectedText = selectedText;
                 // AppState.get().selectedText = null;
 
                 editText.setText(selectedText);
@@ -2100,9 +2103,14 @@ public class DragingDialogs {
                 final OnClickListener openQuoteCard = new OnClickListener() {
                     @Override public void onClick(View v) {
                         try {
-                            String quote = editText.getText().toString().trim();
-                            if (quote.length() == 0) {
-                                quote = AppState.get().selectedText;
+                            String quote = editText == null ? "" : editText.getText().toString().trim();
+                            if (quote.length() == 0 && AppState.get().selectedText != null) {
+                                quote = AppState.get().selectedText.trim();
+                            }
+                            // The selection can be cleared before the card is asked for; the
+                            // text remembered when the panel opened is still the reader's quote.
+                            if (quote.length() == 0 && lastSelectedText != null) {
+                                quote = lastSelectedText.trim();
                             }
                             FileMeta cardMeta = controller.getBookFileMeta();
                             String cardTitle = cardMeta != null ? cardMeta.getTitle() : "";
