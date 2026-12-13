@@ -33,9 +33,9 @@
 
 
     <style name="PagerTabStripText">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#a4c639</item>
+        <item name="android:textColor">@color/vr_cinnabar</item>
     </style>
 
 
@@ -227,9 +227,10 @@
          rather than inherited: the large text appearance the platform uses for it, set in
          caps and bold like the section heads. -->
     <style name="DialogRoundTitle">
-        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/vr_ink</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:singleLine">true</item>
         <item name="android:ellipsize">end</item>
     </style>
@@ -265,4 +266,38 @@
         <item name="android:windowDisablePreview">true</item>
     </style>
 
+    <!-- VeliRead editorial type: serif display and reading face, sans caps for labels. -->
+    <style name="VrDisplay" parent="android:Widget.TextView">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/vr_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="VrH1" parent="VrDisplay">
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="VrH2" parent="VrDisplay">
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="VrLabel" parent="android:Widget.TextView">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.10</item>
+        <item name="android:textColor">@color/vr_ink_tertiary</item>
+    </style>
+
+    <style name="VrMeta" parent="android:Widget.TextView">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+    </style>
+
+    <style name="VrBody" parent="android:Widget.TextView">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+        <item name="android:textColor">@color/vr_ink</item>
+    </style>
 </resources>

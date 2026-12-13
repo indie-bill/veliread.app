@@ -215,9 +215,9 @@ public class PrefFragment2 extends UIFragment {
         TintUtil.setSectionFillColor(section7, TintUtil.color);
         TintUtil.setSectionFillColor(section8, TintUtil.color);
         TintUtil.setSectionFillColor(section9, TintUtil.color);
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
         if (statusBarHack != null) {
-            statusBarHack.setBackgroundColor(TintUtil.color);
+            statusBarHack.setBackgroundColor(TintUtil.chromeSurface());
         }
 
         if (profileLetter != null && getActivity() != null) {

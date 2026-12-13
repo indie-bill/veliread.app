@@ -206,10 +206,8 @@ import java.util.Map;
     }
 
     @Override public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(pathContainer, TintUtil.color);
-        TintUtil.setBackgroundFillColor(onClose, TintUtil.color);
-        TintUtil.setBackgroundFillColor(onAction, TintUtil.color);
-        TintUtil.setTintImageWithAlpha(openAsbookImage, openAsBookInk());
+        TintUtil.applyChromeBar(pathContainer);
+        TintUtil.setTintImageWithAlpha(openAsbookImage, TintUtil.chromeInk());
         if (isOpenAsBookInHeader() && openAsBook != null) {
             openAsBook.findViewById(R.id.openAsBookBg).setBackground(openAsBookButton());
         }

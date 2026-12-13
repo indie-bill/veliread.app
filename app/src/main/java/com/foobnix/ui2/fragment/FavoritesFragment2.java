@@ -296,7 +296,7 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
 
         populate();
 
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
 
         return view;
     }
@@ -356,7 +356,7 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
     }
 
     @Override public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
 
     }
 

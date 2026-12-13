@@ -32,11 +32,11 @@ public class RebrandMigration {
      */
     private static final String KEY_UI = "ui_defaults_v2";
     private static final String KEY_COLOUR = "ui_colour_v3";
-    private static final int NEW_TINT = Color.parseColor("#4A5D4E");
-    private static final int CINNABAR = Color.parseColor("#8E2B21");
+    private static final int NEW_TINT = Color.parseColor("#B83B28");
+    private static final int CINNABAR = Color.parseColor("#B83B28");
 
     /** The colours this fork accepts as its own; anything else is a leftover. */
-    private static final String[] OMNI_PALETTE = {"#8E2B21", "#C83A2A", "#6E1F17"};
+    private static final String[] OMNI_PALETTE = {"#B83B28", "#D9533F", "#8E2B21"};
 
     /** What the app shipped with before the redesign. */
     private static final String OLD_TINT = "#3949AB";
@@ -108,6 +108,9 @@ public class RebrandMigration {
             state.tabsOrder9 = AppState.DEFAULTS_TABS_ORDER;
             state.isShowTime = true;
             state.isShowBattery = true;
+            // The editorial shelf cuts covers at 10dp; an install carrying the old square
+            // default would otherwise keep its covers square for ever.
+            state.coverRadius = 4;
             TintUtil.color = NEW_TINT;
 
             if (AppProfile.syncState == null) {

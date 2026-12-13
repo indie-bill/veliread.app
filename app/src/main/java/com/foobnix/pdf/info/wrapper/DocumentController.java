@@ -498,15 +498,27 @@ public abstract class DocumentController {
      * @param barColor what the strip kept for the status bar is painted with, where one is
      * kept at all - the chrome below it is painted in the same colour.
      */
+    private static boolean isLightColor(final int color) {
+        final int r = (color >> 16) & 0xFF;
+        final int g = (color >> 8) & 0xFF;
+        final int b = color & 0xFF;
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 128;
+    }
+
     public static void applyEdgeToEdge(final Activity a, final boolean underStatusBar, final int barColor) {
         if (a instanceof ComponentActivity) {
             // Both bars take the app's own colour, with the light icons they always had: the
             // strip kept for the status bar is painted by the app, and the strip the buttons
             // at the foot stand on is painted here. The system's scrim would leave that strip
             // black under chrome that is not, which reads as a band cut off the screen.
+            // On paper-coloured chrome the system's icons have to go dark, or they vanish
+            // against the paper; the night chrome keeps the light icons it always had.
+            final boolean lightChrome = isLightColor(barColor);
             EdgeToEdge.enable((ComponentActivity) a,
-                              SystemBarStyle.dark(Color.TRANSPARENT),
-                              SystemBarStyle.dark(barColor));
+                              lightChrome ? SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                                          : SystemBarStyle.dark(Color.TRANSPARENT),
+                              lightChrome ? SystemBarStyle.light(barColor, barColor)
+                                          : SystemBarStyle.dark(barColor));
         }
         // From Android 10 on, the style above leaves the bar clear and lets the system put its
         // own scrim over whatever shows through. The colour is set here instead, and the scrim

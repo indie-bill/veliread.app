@@ -115,7 +115,7 @@ public class AppState {
 
     public static final List<String> STYLE_COLORS = Arrays.asList(//
             "#1B2A4A", // Oxford navy - the leather-bound blue
-            "#8E2B21", // cinnabar - the OmniShelf accent, one hue for the whole app
+            "#B83B28", // cinnabar - the VeliRead accent, one hue for the whole app
             "#6B2131", // oxblood
             "#7A5230", // bronze
             "#000000" //
@@ -665,7 +665,7 @@ public class AppState {
             (int) (((Dips.screenWidthDP() / (Dips.screenWidthDP() / 110)) - 8) * (Dips.isXLargeScreen() ? 1.5f : 1));
     public int coverSmallSize = 80;
     /** How round book covers are cut, 0 (square) to 4; each step is TintUtil.COVER_RADIUS_STEP_DP. */
-    public int coverRadius = 0;
+    public int coverRadius = 4;
     @IgnoreHashCode public int tapZoneTop = TAP_PREV_PAGE;
     @IgnoreHashCode public int tapZoneBottom = TAP_NEXT_PAGE;
     @IgnoreHashCode public int tapZoneLeft = TAP_PREV_PAGE;

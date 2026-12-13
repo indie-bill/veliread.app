@@ -930,14 +930,13 @@ public class MainTabs2 extends AdsFragmentActivity {
 
         indicator.setViewPager(pager);
 
-        indicator.setDividerColors(ContextCompat.getColor(this, R.color.tint_divider));
-        indicator.setSelectedIndicatorColors(Color.WHITE);
-        indicator.setTabsBackground(TintUtil.color);
-
-        // The chosen tab is marked by the patch behind it, wherever the tabs sit, and the
-        // rules that used to stand between them are gone with the rest of them.
         indicator.setDividerColors(Color.TRANSPARENT);
-        indicator.setSelectedIndicatorColors(Color.TRANSPARENT);
+        indicator.setTabsBackground(SlidingTabLayout.floatingTint(TintUtil.color));
+
+        // The chosen tab is marked by its ink turning cinnabar and a short rule beneath it;
+        // no patch, no divider, nothing else coloured.
+        indicator.setSelectedIndicatorColors(SlidingTabLayout.selectedTabColor());
+        indicator.setDividerColors(Color.TRANSPARENT);
 
         if (!AppState.get().tapPositionTop || !AppState.get().tabWithNames) {
             for (int i = 0; i < indicator.getmTabStrip().getChildCount(); i++) {

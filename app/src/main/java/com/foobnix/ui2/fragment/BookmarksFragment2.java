@@ -172,7 +172,7 @@ public class BookmarksFragment2 extends UIFragment<AppBookmark> {
 
     @Override
     public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(topPanel, TintUtil.color);
+        TintUtil.applyChromeBar(topPanel);
         TintUtil.setStrokeColor(bookmarksEditSearch, TintUtil.color);
     }
 
