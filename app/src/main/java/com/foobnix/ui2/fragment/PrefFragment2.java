@@ -2778,10 +2778,9 @@ public class PrefFragment2 extends UIFragment {
                    }
                });
 
-        // licences link
-        asButton(inflate.findViewById(R.id.libraryLicenses)).
-
-                                                                     setOnClickListener(new OnClickListener() {
+        // Third-party licences kept accessible for compliance, styled as a minimal quiet footnote.
+        View libLicenses = inflate.findViewById(R.id.libraryLicenses);
+        if (libLicenses != null) libLicenses.setOnClickListener(new OnClickListener() {
 
             @Override public void onClick(View v) {
                 AlertDialog.Builder alert = new AlertDialog.Builder(getActivity());
@@ -3460,7 +3459,7 @@ public class PrefFragment2 extends UIFragment {
      * the rest of the panel's pills.
      */
     private static final int[] APP_BOXES = {R.id.onRateIt, R.id.downloadPRO, R.id.libreraXGithub,
-            R.id.whatIsNew, R.id.libraryLicenses, R.id.onMailSupport, R.id.openWeb, R.id.openBeta,
+            R.id.whatIsNew, R.id.onMailSupport, R.id.openWeb, R.id.openBeta,
             R.id.openWiki, R.id.onTelegram};
 
     private static void markAppBoxes(View root) {

@@ -87,10 +87,14 @@ public class ShareCardDialog {
             final TextView share = dialog.findViewById(R.id.cardShare);
             final TextView saveToGallery = dialog.findViewById(R.id.cardSave);
             final TextView cancel = dialog.findViewById(R.id.cardCancel);
+            final TextView editQuote = dialog.findViewById(R.id.cardEditQuote);
+            final TextView studioTitle = dialog.findViewById(R.id.cardStudioTitle);
             final TextView[] chips = {
                     dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
                     dialog.findViewById(R.id.cardT2), dialog.findViewById(R.id.cardT3),
-                    dialog.findViewById(R.id.cardT4)};
+                    dialog.findViewById(R.id.cardT4), dialog.findViewById(R.id.cardT5),
+                    dialog.findViewById(R.id.cardT6), dialog.findViewById(R.id.cardT7),
+                    dialog.findViewById(R.id.cardT8), dialog.findViewById(R.id.cardT9)};
             final TextView[] ratios = {
                     dialog.findViewById(R.id.ratio45),
                     dialog.findViewById(R.id.ratio916),
@@ -101,11 +105,46 @@ public class ShareCardDialog {
 
             int start = AppState.get().shareCardTemplate;
             if (start < 0 || start >= ShareQuoteCard.TEMPLATE_COUNT) {
-                start = ShareQuoteCard.T_DATE_PAPER;
+                start = ShareQuoteCard.T_BROADSHEET;
             }
             final int[] current = {start};
             final Bitmap[] cover = {null};
             final ShareQuoteCard.Options opts = new ShareQuoteCard.Options();
+
+            final Runnable updateHeader = () -> {
+                if (studioTitle != null) {
+                    studioTitle.setText(String.format(Locale.US, "EDITION %02d / %02d",
+                            current[0] + 1, ShareQuoteCard.TEMPLATE_COUNT));
+                }
+            };
+
+            final View.OnClickListener openEditor = v -> {
+                android.app.AlertDialog.Builder eb = new android.app.AlertDialog.Builder(activity, R.style.DialogRoundLight);
+                eb.setTitle(R.string.edit);
+                final android.widget.EditText input = new android.widget.EditText(activity);
+                input.setText(texts.quote);
+                input.setSelection(texts.quote.length());
+                input.setMinLines(3);
+                input.setMaxLines(8);
+                int pad = com.foobnix.android.utils.Dips.dpToPx(18);
+                android.widget.FrameLayout box = new android.widget.FrameLayout(activity);
+                box.setPadding(pad, com.foobnix.android.utils.Dips.dpToPx(8), pad, com.foobnix.android.utils.Dips.dpToPx(4));
+                box.addView(input);
+                eb.setView(box);
+                eb.setNegativeButton(R.string.cancel, (d, which) -> d.dismiss());
+                eb.setPositiveButton(R.string.ok, (d, which) -> {
+                    String updated = input.getText() == null ? "" : input.getText().toString().trim();
+                    if (!updated.isEmpty()) {
+                        texts.quote = updated;
+                        render(preview, texts, current[0], cover[0], opts);
+                    }
+                });
+                eb.show();
+            };
+            if (editQuote != null) {
+                editQuote.setOnClickListener(openEditor);
+            }
+            preview.setOnClickListener(openEditor);
 
             for (int i = 0; i < chips.length; i++) {
                 if (chips[i] == null) {
@@ -117,6 +156,7 @@ public class ShareCardDialog {
                         return;
                     }
                     current[0] = template;
+                    updateHeader.run();
                     render(preview, texts, template, cover[0], opts);
                     styleChips(chips, template);
                 });
@@ -153,6 +193,7 @@ public class ShareCardDialog {
                 });
             }
 
+            updateHeader.run();
             styleChips(chips, current[0]);
             styleRatios(ratios, opts.ratio);
             styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
@@ -326,12 +367,34 @@ public class ShareCardDialog {
         view.setBackground(bg);
     }
 
-    /** Tactile color-swatch chips reflecting each print palette directly. */
+    /** Tactile material-swatch chips reflecting all 10 timeless museum editions. */
     private static void styleChips(TextView[] chips, int selected) {
-        int[] fills = {0xFFFAF7F0, 0xFFEFE3C2, 0xFFFFFDF9, 0xFF1A1716, 0xFFA63424};
-        int[] inks = {0xFF1C1917, 0xFF231B14, 0xFF1C1917, 0xFFF4EFE6, 0xFFFCF7F2};
+        int[] fills = {
+                0xFFFAF8F3, // 0 Broadsheet
+                0xFFC0492E, // 1 Penguin Cloth
+                0xFFFFFFFF, // 2 Margin
+                0xFF161412, // 3 Nocturne
+                0xFFA63424, // 4 Cinnabar
+                0xFFF4F2EC, // 5 Swiss Grid
+                0xFF172536, // 6 Oxford Navy
+                0xFF1A2E25, // 7 Botanical Forest
+                0xFFF2E8D2, // 8 Chapbook Vellum
+                0xFFEAE7DF  // 9 Gallery Mat
+        };
+        int[] inks = {
+                0xFF1B1917, // 0 Broadsheet
+                0xFFFAF6EE, // 1 Penguin Cloth
+                0xFF1A1816, // 2 Margin
+                0xFFF0EAE0, // 3 Nocturne
+                0xFFFCF7F0, // 4 Cinnabar
+                0xFF141311, // 5 Swiss Grid
+                0xFFC6A76C, // 6 Oxford Navy (antique brass ink)
+                0xFFF3EFE4, // 7 Botanical Forest
+                0xFF221A13, // 8 Chapbook Vellum
+                0xFF191715  // 9 Gallery Mat
+        };
         for (int i = 0; i < chips.length; i++) {
-            if (chips[i] == null) {
+            if (chips[i] == null || i >= fills.length) {
                 continue;
             }
             boolean on = i == selected;

@@ -571,19 +571,12 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         }
     }
 
-    /** The count's paper pill: the paper under a hairline ring, nothing filled. */
+    /** Quiet tracked mono kicker above the Library title — zero redundant bar height. */
     private void styleLibraryStatus() {
         if (libraryStatus == null) {
             return;
         }
-        boolean night = AppState.get().appTheme == AppState.THEME_DARK
-                || AppState.get().appTheme == AppState.THEME_DARK_OLED;
-        GradientDrawable pill = new GradientDrawable();
-        pill.setCornerRadius(Dips.dpToPx(10));
-        pill.setColor(ContextCompat.getColor(libraryStatus.getContext(),
-                night ? R.color.vr_night_card : R.color.vr_card));
-        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
-        libraryStatus.setBackground(pill);
+        libraryStatus.setBackground(null);
         libraryStatus.setTextColor(TintUtil.chromeInkSecondary());
     }
 

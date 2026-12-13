@@ -9,7 +9,7 @@
     android:paddingRight="16dp"
     android:paddingBottom="16dp">
 
-    <!-- Studio Head: delicate close tile, tracked mono title, dark-ink Export pill -->
+    <!-- Studio Head: close tile, inline edit-quote tile, tracked mono title, dark-ink Share pill -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,13 +28,27 @@
             android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/cardEditQuote"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="@string/edit"
+            android:gravity="center"
+            android:text="\u270E"
+            android:textColor="@color/vr_ink"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/cardStudioTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="monospace"
             android:gravity="center"
-            android:letterSpacing="0.16"
-            android:text="QUOTE CARD STUDIO"
+            android:letterSpacing="0.14"
+            android:singleLine="true"
+            android:text="EDITION 01 / 10"
             android:textAllCaps="true"
             android:textColor="@color/vr_ink_tertiary"
             android:textSize="9.5sp" />
@@ -45,7 +59,7 @@
             android:layout_height="34dp"
             android:background="@drawable/bg_vr_pill_ink"
             android:gravity="center"
-            android:minWidth="82dp"
+            android:minWidth="80dp"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:text="@string/share"
@@ -54,7 +68,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Live framed card preview -->
+    <!-- Live framed card preview (tap to quick-edit passage) -->
     <FrameLayout
         android:id="@+id/cardPreviewFrame"
         android:layout_width="match_parent"
@@ -66,7 +80,7 @@
         <ImageView
             android:id="@+id/cardPreview"
             android:layout_width="match_parent"
-            android:layout_height="292dp"
+            android:layout_height="288dp"
             android:adjustViewBounds="true"
             android:contentDescription="@string/share_quote_card"
             android:scaleType="fitCenter" />
@@ -134,14 +148,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="9dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/toggleGrain"
             android:layout_width="0dp"
-            android:layout_height="32dp"
+            android:layout_height="31dp"
             android:layout_marginRight="6dp"
             android:layout_weight="1"
             android:gravity="center"
@@ -152,7 +166,7 @@
         <TextView
             android:id="@+id/toggleSeal"
             android:layout_width="0dp"
-            android:layout_height="32dp"
+            android:layout_height="31dp"
             android:layout_marginRight="6dp"
             android:layout_weight="1"
             android:gravity="center"
@@ -163,7 +177,7 @@
         <TextView
             android:id="@+id/toggleQr"
             android:layout_width="0dp"
-            android:layout_height="32dp"
+            android:layout_height="31dp"
             android:layout_weight="1"
             android:gravity="center"
             android:singleLine="true"
@@ -171,11 +185,11 @@
             android:textSize="10.5sp" />
     </LinearLayout>
 
-    <!-- Five Museum Print Theme Swatches -->
+    <!-- Ten Timeless Museum Print Editions -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:clipToPadding="false"
         android:scrollbars="none">
 
@@ -185,10 +199,15 @@
             android:orientation="horizontal">
 
             <TextView android:id="@+id/cardT0" style="@style/vrShareChip" android:text="Broadsheet" />
-            <TextView android:id="@+id/cardT1" style="@style/vrShareChip" android:text="Chapbook" />
+            <TextView android:id="@+id/cardT1" style="@style/vrShareChip" android:text="Penguin" />
             <TextView android:id="@+id/cardT2" style="@style/vrShareChip" android:text="Margin" />
-            <TextView android:id="@+id/cardT3" style="@style/vrShareChip" android:text="Night" />
+            <TextView android:id="@+id/cardT3" style="@style/vrShareChip" android:text="Nocturne" />
             <TextView android:id="@+id/cardT4" style="@style/vrShareChip" android:text="Cinnabar" />
+            <TextView android:id="@+id/cardT5" style="@style/vrShareChip" android:text="Swiss Grid" />
+            <TextView android:id="@+id/cardT6" style="@style/vrShareChip" android:text="Oxford" />
+            <TextView android:id="@+id/cardT7" style="@style/vrShareChip" android:text="Botanical" />
+            <TextView android:id="@+id/cardT8" style="@style/vrShareChip" android:text="Chapbook" />
+            <TextView android:id="@+id/cardT9" style="@style/vrShareChip" android:text="Gallery" />
         </LinearLayout>
     </HorizontalScrollView>
 
@@ -196,8 +215,8 @@
     <TextView
         android:id="@+id/cardSave"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="12dp"
+        android:layout_height="43dp"
+        android:layout_marginTop="11dp"
         android:background="@drawable/bg_vr_pill_paper"
         android:gravity="center"
         android:text="@string/save"

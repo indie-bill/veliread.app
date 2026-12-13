@@ -390,7 +390,23 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     public void populateDataInUI(List<FileMeta> items) {
         if (recentAdapter != null) {
             recentAdapter.getItemsList().clear();
-            recentAdapter.getItemsList().addAll(groupedByDay(items));
+            // Avoid repeating the Hero "Continue Reading" book immediately in the shelf below
+            // when there are other recent books to show — eliminates visual duplication on Home.
+            List<FileMeta> shelfItems = items;
+            if (items != null && items.size() > 1 && heroBook != null && TxtUtils.isNotEmpty(heroBook.getPath())) {
+                String heroPath = heroBook.getPath();
+                List<FileMeta> deduped = new ArrayList<FileMeta>(items.size());
+                for (FileMeta fm : items) {
+                    if (fm != null && heroPath.equals(fm.getPath())) {
+                        continue;
+                    }
+                    deduped.add(fm);
+                }
+                if (!deduped.isEmpty()) {
+                    shelfItems = deduped;
+                }
+            }
+            recentAdapter.getItemsList().addAll(groupedByDay(shelfItems));
             recentAdapter.notifyDataSetChanged();
         }
         boolean empty = items == null || items.isEmpty();

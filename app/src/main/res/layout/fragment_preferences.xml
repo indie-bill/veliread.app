@@ -2008,27 +2008,6 @@
                 android:text="@string/what_is_new_in" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dip"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/licence_gnu_gpl_v3_0" />
-
-                <TextView
-                    android:id="@+id/libraryLicenses"
-                    style="@style/textLink"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dip"
-                    android:text="@string/licenses_for_libraries" />
-            </LinearLayout>
-
-            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dip"
@@ -2076,7 +2055,7 @@
                     style="@style/textLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="https://omnishelf.cc" />
+                    android:text="https://veliread.com" />
             </LinearLayout>
 
             <LinearLayout
@@ -2096,7 +2075,7 @@
                     style="@style/textLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="https://omnishelf.cc" />
+                    android:text="https://veliread.com" />
             </LinearLayout>
 
             <LinearLayout
@@ -2116,7 +2095,7 @@
                     style="@style/textLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="https://omnishelf.cc" />
+                    android:text="https://veliread.com" />
             </LinearLayout>
 
             <TextView
@@ -2126,6 +2105,51 @@
                 android:layout_height="wrap_content"
                 android:text="@string/telegram_channel"
                 android:visibility="gone" />
+
+            <!-- Third-party & open-source licenses: minimized discrete colophon at the very bottom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:alpha="0.48"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="no_tint"
+                    android:text="@string/licence_gnu_gpl_v3_0"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="9.5sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="6dp"
+                    android:paddingRight="6dp"
+                    android:tag="no_tint"
+                    android:text="·"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="9.5sp" />
+
+                <TextView
+                    android:id="@+id/libraryLicenses"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:tag="no_tint"
+                    android:text="@string/licenses_for_libraries"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="9.5sp" />
+            </LinearLayout>
 
 
         </LinearLayout>

@@ -15,13 +15,30 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Editorial Library Kicker (full-width, aligned identically to Home's OFFLINE · QUIET MODE) -->
+        <TextView
+            android:id="@+id/libraryStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.10"
+            android:singleLine="true"
+            android:textAllCaps="true"
+            android:textColor="@color/vr_ink_tertiary"
+            android:textSize="9.5sp"
+            android:visibility="gone" />
+
         <!-- Editorial Library Row 1: Serif Display Title + Delicate Bordered Action Tiles -->
         <LinearLayout
             android:id="@+id/libraryHeaderRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/vr_page_margin"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="3dp"
             android:layout_marginRight="@dimen/vr_page_margin"
             android:layout_marginBottom="8dp"
             android:gravity="center_vertical"
@@ -169,7 +186,8 @@
                     android:gravity="center"
                     android:text="0"
                     android:textColor="@color/vr_ink_tertiary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:id="@+id/myAutoCompleteImage"
@@ -211,28 +229,8 @@
                 android:paddingLeft="@dimen/vr_page_margin"
                 android:paddingTop="2dip"
                 android:paddingRight="@dimen/vr_page_margin"
-                android:paddingBottom="6dip" />
+                android:paddingBottom="8dip" />
         </HorizontalScrollView>
-
-        <!-- Full-width centered calm colophon pill -->
-        <TextView
-            android:id="@+id/libraryStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/vr_page_margin"
-            android:layout_marginRight="@dimen/vr_page_margin"
-            android:layout_marginBottom="8dip"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:letterSpacing="0.12"
-            android:paddingLeft="12dip"
-            android:paddingTop="6dip"
-            android:paddingRight="12dip"
-            android:paddingBottom="6dip"
-            android:singleLine="true"
-            android:textAllCaps="true"
-            android:textSize="9.5sp"
-            android:visibility="gone" />
 
         <!-- The hero card lives on the Recent page now; the library keeps the shelf only. -->
         <LinearLayout

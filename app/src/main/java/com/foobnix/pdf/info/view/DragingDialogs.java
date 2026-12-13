@@ -1792,7 +1792,7 @@ public class DragingDialogs {
                                          final Runnable reloadUI,
                                          final MessageEditMark edit) {
         final boolean withAnnotation = AppsConfig.isPDF_DRAW_ENABLE() && withAnnotation1;
-        new DragingPopup(R.string.text, anchor, 300, 400) {
+        new DragingPopup(R.string.text, anchor, 310, 260) {
             @Override public View getContentView(LayoutInflater inflater) {
                 final View view = inflater.inflate(R.layout.dialog_selected_text, null, false);
                 final LinearLayout linearLayoutColor = view.findViewById(R.id.colorsLine);
