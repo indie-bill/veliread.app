@@ -18,6 +18,11 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Play filters devices by the features an app declares. The reader works on a
+         Chromebook and on any device with a pointer, so the touchscreen is declared
+         optional: without this line those devices never see the listing. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
 
 
     <queries>
@@ -188,7 +193,7 @@
                 <data android:pathPattern=".*\\.log" />
                 <data android:pathPattern=".*\\.epub" />
                 <data android:pathPattern=".*\\.fb2" />
-                <data android:pathPattern=".*\\fb2.zip" />
+                <data android:pathPattern=".*\\.fb2\\.zip" />
                 <data android:pathPattern=".*\\.pdf" />
                 <data android:pathPattern=".*\\.djvu" />
                 <data android:pathPattern=".*\\.rtf" />
