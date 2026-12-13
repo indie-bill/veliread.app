@@ -164,6 +164,19 @@ public class TintUtil {
         return chromeSurface();
     }
 
+    /** Tertiary type on the chrome: kickers, page numbers, file meta. */
+    public static int chromeInkTertiary() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.parseColor("#555555");
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#9A948B");
+            default:
+                return Color.parseColor("#8C857B");
+        }
+    }
+
     /** The hairline between the chrome and the page. */
     public static int chromeHairline() {
         switch (AppState.get().appTheme) {

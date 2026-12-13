@@ -181,6 +181,8 @@ public class RebrandMigration {
                 return;
             }
             state.isShowSyncBooks = false;
+            // The favourites are a shelf in the design, shown as covers.
+            state.starsMode = AppState.MODE_GRID;
             state.save(context);
             flags.edit().putBoolean(KEY_V21, true).apply();
             LOG.d("RebrandMigration", "secondary surfaces applied");

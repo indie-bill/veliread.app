@@ -103,6 +103,42 @@
             android:src="@drawable/ic_vr_grid" />
     </LinearLayout>
 
+    <!-- 摘录：读者自己留下的话，横向纸卡；没有摘录时整段隐藏 -->
+    <LinearLayout
+        android:id="@+id/passagesSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="10dp"
+            android:letterSpacing="0.14"
+            android:text="SAVED PASSAGES"
+            android:textAllCaps="true"
+            android:textColor="@color/vr_ink_tertiary"
+            android:textSize="9.5sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:clipToPadding="false"
+            android:paddingLeft="16dp"
+            android:paddingRight="6dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/passagesRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
