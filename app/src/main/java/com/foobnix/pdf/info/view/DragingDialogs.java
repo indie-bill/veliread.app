@@ -2120,6 +2120,10 @@ public class DragingDialogs {
                 if (quickShareCard != null) {
                     quickShareCard.setOnClickListener(openQuoteCard);
                 }
+                View quoteCardRow = view.findViewById(R.id.onShareCardRow);
+                if (quoteCardRow != null) {
+                    quoteCardRow.setOnClickListener(openQuoteCard);
+                }
 
                 View onBookSearch = view.findViewById(R.id.onBookSearch);
                 // onBookSearch.setText(controller.getString(R.string.search_in_the_book)

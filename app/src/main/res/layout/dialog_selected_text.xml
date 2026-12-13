@@ -271,7 +271,34 @@
 
         </LinearLayout>
 
+        <!-- Quote Card Studio, one visible tap from the selection: the card is the thing a
+             reader shares, so it is a row of its own rather than an icon in the top strip. -->
+        <LinearLayout
+            android:id="@+id/onShareCardRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/list_selector_background"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <ImageView
+                android:layout_width="@dimen/wh_button_small"
+                android:layout_height="@dimen/wh_button_small"
+                android:src="@drawable/ic_vr_quote"
+                android:tint="@color/tint_gray" />
+
+            <TextView
+
+                style="@style/textLink"
+                android:layout_width="match_parent"
+                android:layout_height="35dip"
+                android:gravity="center_vertical"
+                android:paddingLeft="10dip"
+                android:singleLine="true"
+                android:text="@string/share_quote_card"
+                android:textSize="15sp" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/onBookSearch"
