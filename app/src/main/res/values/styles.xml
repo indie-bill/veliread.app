@@ -300,4 +300,17 @@
         <item name="android:lineSpacingMultiplier">1.45</item>
         <item name="android:textColor">@color/vr_ink</item>
     </style>
+    <!-- A print layout chip in the quote card studio. -->
+    <style name="vrShareChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginRight">7dp</item>
+        <item name="android:background">@drawable/bg_vr_chip_off</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">13dp</item>
+        <item name="android:paddingRight">13dp</item>
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:singleLine">true</item>
+    </style>
 </resources>

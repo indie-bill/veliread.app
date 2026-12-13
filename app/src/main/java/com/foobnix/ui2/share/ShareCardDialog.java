@@ -15,11 +15,13 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
 import com.foobnix.android.utils.Apps;
@@ -75,13 +77,20 @@ public class ShareCardDialog {
             dialog.setCanceledOnTouchOutside(true);
             if (dialog.getWindow() != null) {
                 dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                WindowManager.LayoutParams wlp = dialog.getWindow().getAttributes();
+                wlp.width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.92f);
+                wlp.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                dialog.getWindow().setAttributes(wlp);
             }
 
             final ImageView preview = dialog.findViewById(R.id.cardPreview);
-            final TextView label = dialog.findViewById(R.id.cardTemplate);
-            final Button share = dialog.findViewById(R.id.cardShare);
-            final Button saveToGallery = dialog.findViewById(R.id.cardSave);
-            final Button cancel = dialog.findViewById(R.id.cardCancel);
+            final TextView share = dialog.findViewById(R.id.cardShare);
+            final TextView saveToGallery = dialog.findViewById(R.id.cardSave);
+            final TextView cancel = dialog.findViewById(R.id.cardCancel);
+            final TextView[] chips = {
+                    dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
+                    dialog.findViewById(R.id.cardT2), dialog.findViewById(R.id.cardT3),
+                    dialog.findViewById(R.id.cardT4)};
 
             int start = AppState.get().shareCardTemplate;
             if (start < 0 || start >= ShareQuoteCard.TEMPLATE_COUNT) {
@@ -89,16 +98,25 @@ public class ShareCardDialog {
             }
             final int[] current = {start};
             final Bitmap[] cover = {null};
-            render(preview, texts, current[0], label, cover[0]);
 
-            dialog.findViewById(R.id.cardPrev).setOnClickListener(v -> {
-                current[0] = (current[0] + ShareQuoteCard.TEMPLATE_COUNT - 1) % ShareQuoteCard.TEMPLATE_COUNT;
-                render(preview, texts, current[0], label, cover[0]);
-            });
-            dialog.findViewById(R.id.cardNext).setOnClickListener(v -> {
-                current[0] = (current[0] + 1) % ShareQuoteCard.TEMPLATE_COUNT;
-                render(preview, texts, current[0], label, cover[0]);
-            });
+            // The five print layouts are named chips: one tap is the whole navigation the
+            // studio needs, instead of stepping through them with arrows.
+            for (int i = 0; i < chips.length; i++) {
+                if (chips[i] == null) {
+                    continue;
+                }
+                final int template = i;
+                chips[i].setOnClickListener(v -> {
+                    if (template >= ShareQuoteCard.TEMPLATE_COUNT || template == current[0]) {
+                        return;
+                    }
+                    current[0] = template;
+                    render(preview, texts, template, cover[0]);
+                    styleChips(chips, template);
+                });
+            }
+            render(preview, texts, current[0], cover[0]);
+            styleChips(chips, current[0]);
             share.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
                 shareBitmap(activity, texts, current[0], cover[0]);
@@ -125,7 +143,7 @@ public class ShareCardDialog {
                     }
                     cover[0] = bitmap;
                     if (dialog != null && dialog.isShowing()) {
-                        render(preview, texts, current[0], label, bitmap);
+                        render(preview, texts, current[0], bitmap);
                     }
                 });
             }
@@ -219,11 +237,25 @@ public class ShareCardDialog {
     }
 
     private static void render(ImageView preview, ShareQuoteCard.Texts texts, int template,
-                               TextView label, Bitmap cover) {
+                               Bitmap cover) {
         Bitmap card = ShareQuoteCard.create(preview.getContext(), texts, template, cover).render();
         preview.setImageBitmap(card);
-        label.setText((template + 1) + " / " + ShareQuoteCard.TEMPLATE_COUNT);
         exportForVerification(preview.getContext(), card, template);
+    }
+
+    /** The chosen layout's chip takes the cinnabar ring; the rest stay paper. */
+    private static void styleChips(TextView[] chips, int selected) {
+        for (int i = 0; i < chips.length; i++) {
+            if (chips[i] == null) {
+                continue;
+            }
+            boolean on = i == selected;
+            chips[i].setBackgroundResource(on ? R.drawable.bg_vr_chip_on : R.drawable.bg_vr_chip_off);
+            chips[i].setTextColor(on
+                    ? ContextCompat.getColor(chips[i].getContext(), R.color.vr_cinnabar)
+                    : com.foobnix.pdf.info.TintUtil.chromeInkSecondary());
+            chips[i].setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
     }
 
     /**
