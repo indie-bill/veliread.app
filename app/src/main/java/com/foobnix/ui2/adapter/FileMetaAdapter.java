@@ -956,7 +956,11 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         TintUtil.setSerif(holder.title, true);
         holder.title.setTextColor(TintUtil.chromeInk());
         if (adapterType == ADAPTER_GRID || adapterType == ADAPTER_COVERS) {
+            // A narrow shelf column cannot hold a long title: it is cut with an ellipsis, as
+            // the design cuts it, rather than broken mid-word.
             holder.title.setTextSize(14);
+            holder.title.setSingleLine(true);
+            holder.title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         }
         if (holder.author != null) {
             holder.author.setTextSize(11);
