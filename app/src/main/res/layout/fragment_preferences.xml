@@ -231,6 +231,53 @@
             </LinearLayout>
 
 
+            <!-- Collapsible Supported Formats toggle (keeps Library Folders clean & calm) -->
+            <LinearLayout
+                android:id="@+id/formatsToggleRow"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_vr_chip_off"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.06"
+                    android:singleLine="true"
+                    android:tag="no_tint"
+                    android:text="PDF · EPUB · MOBI · +31"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:id="@+id/formatsToggleChevron"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="no_tint"
+                    android:text="\u25B8"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/formatsCollapseBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -400,6 +447,13 @@
                         android:text="@string/other"
                         android:textSize="11sp" />
                 </LinearLayout>
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <!-- Centred under the formats: the mark beside the button is folded into it, so
                      the button is all the row holds. -->
@@ -2106,17 +2160,17 @@
                 android:text="@string/telegram_channel"
                 android:visibility="gone" />
 
-            <!-- Third-party & open-source licenses: minimized discrete colophon at the very bottom -->
+            <!-- Third-party & open-source licenses: ultra-minimal quiet colophon at the absolute bottom -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="10dp"
-                android:alpha="0.48"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:alpha="0.36"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp">
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -2124,17 +2178,17 @@
                     android:tag="no_tint"
                     android:text="@string/licence_gnu_gpl_v3_0"
                     android:textColor="@color/vr_ink_tertiary"
-                    android:textSize="9.5sp" />
+                    android:textSize="8.5sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingLeft="6dp"
-                    android:paddingRight="6dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
                     android:tag="no_tint"
                     android:text="·"
                     android:textColor="@color/vr_ink_tertiary"
-                    android:textSize="9.5sp" />
+                    android:textSize="8.5sp" />
 
                 <TextView
                     android:id="@+id/libraryLicenses"
@@ -2143,12 +2197,12 @@
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
                     android:tag="no_tint"
                     android:text="@string/licenses_for_libraries"
                     android:textColor="@color/vr_ink_tertiary"
-                    android:textSize="9.5sp" />
+                    android:textSize="8.5sp" />
             </LinearLayout>
 
 

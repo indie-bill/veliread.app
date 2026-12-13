@@ -24,9 +24,10 @@ import java.io.InputStream;
 public class StarterBook {
 
     private static final String PREFS = "veliread_starter";
-    private static final String KEY_SEEDED = "seeded_v1";
+    private static final String KEY_SEEDED = "seeded_v2";
     private static final String ASSET = "demo/veliread-quick-start.epub";
-    private static final String FILE_NAME = "VeliRead - Quick Start.epub";
+    private static final String FILE_NAME = "VeliRead - Reader's Guide.epub";
+    private static final String LEGACY_FILE_NAME = "VeliRead - Quick Start.epub";
 
     public static void seedIfEmpty(Context context) {
         if (context == null) {
@@ -38,17 +39,19 @@ public class StarterBook {
             if (flags.getBoolean(KEY_SEEDED, false)) {
                 return;
             }
-            if (AppDB.get() == null || AppDB.get().getCount() > 0) {
-                // The shelf already has books; a welcome book would be clutter.
-                flags.edit().putBoolean(KEY_SEEDED, true).apply();
-                return;
-            }
             File books = AppProfile.SYNC_FOLDER_BOOKS;
             if (books == null) {
                 return;
             }
+            File legacy = new File(books, LEGACY_FILE_NAME);
+            boolean upgradingLegacy = legacy.isFile() && legacy.length() > 0 && legacy.length() < 15000;
+            if (!upgradingLegacy && (AppDB.get() == null || AppDB.get().getCount() > 0)) {
+                // The shelf already has user books and no legacy stub; do not clutter it.
+                flags.edit().putBoolean(KEY_SEEDED, true).apply();
+                return;
+            }
             File target = new File(books, FILE_NAME);
-            if (target.isFile() && target.length() > 0) {
+            if (!upgradingLegacy && target.isFile() && target.length() > 0) {
                 flags.edit().putBoolean(KEY_SEEDED, true).apply();
                 return;
             }
@@ -58,6 +61,10 @@ public class StarterBook {
             }
             copyAsset(context.getAssets(), ASSET, target);
             if (target.isFile() && target.length() > 0) {
+                if (upgradingLegacy) {
+                    //noinspection ResultOfMethodCallIgnored
+                    legacy.delete();
+                }
                 flags.edit().putBoolean(KEY_SEEDED, true).apply();
                 LOG.d("StarterBook", "seeded", target, target.length());
             }

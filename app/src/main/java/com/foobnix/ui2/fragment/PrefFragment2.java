@@ -753,8 +753,7 @@ public class PrefFragment2 extends UIFragment {
             ((TextView) inflate.findViewById(R.id.pVersion)).setText(
                     String.format("%s: %s", getString(R.string.version), version));
             ((TextView) inflate.findViewById(R.id.section6)).setText(
-                    String.format("%s: %s %s %s", Apps.getApplicationName(getActivity()), versionTitle,
-                            "SDK: " + Build.VERSION.SDK_INT, Build.MANUFACTURER));
+                    Apps.getApplicationName(getActivity()) + "  \u00B7  v" + packageInfo.versionName);
         } catch (final NameNotFoundException e) {
         }
 
@@ -3205,11 +3204,93 @@ public class PrefFragment2 extends UIFragment {
                 cardHasContent = true;
             }
         }
+        // Wire collapsible 34-format checkbox tray inside Library Folders
+        final View fmtToggle = root.findViewById(R.id.formatsToggleRow);
+        final View fmtBody = root.findViewById(R.id.formatsCollapseBody);
+        final TextView fmtChev = root.findViewById(R.id.formatsToggleChevron);
+        if (fmtToggle != null && fmtBody != null) {
+            fmtToggle.setOnClickListener(v -> {
+                boolean open = fmtBody.getVisibility() != View.VISIBLE;
+                fmtBody.setVisibility(open ? View.VISIBLE : View.GONE);
+                if (fmtChev != null) {
+                    fmtChev.setText(open ? "\u25BE" : "\u25B8");
+                }
+            });
+        }
+
+        // Collapse advanced / secondary cards into clean 1-line accordions by default so the
+        // Settings drawer opens calm, uncluttered, and easy to scan.
         for (View paper : paperCards) {
             if (!hasVisibleChild((ViewGroup) paper)) {
                 paper.setVisibility(View.GONE);
+                continue;
             }
+            LinearLayout cardGroup = (LinearLayout) paper;
+            if (cardGroup.getChildCount() <= 1) {
+                continue;
+            }
+            View firstChild = cardGroup.getChildAt(0);
+            if (!shouldCollapseByDefault(firstChild)) {
+                continue;
+            }
+            // Move all body children after the section head into a single collapsible body group
+            List<View> bodyViews = new ArrayList<>();
+            for (int i = 1; i < cardGroup.getChildCount(); i++) {
+                bodyViews.add(cardGroup.getChildAt(i));
+            }
+            for (View bv : bodyViews) {
+                cardGroup.removeView(bv);
+            }
+            final LinearLayout bodyBox = new LinearLayout(getContext());
+            bodyBox.setOrientation(LinearLayout.VERTICAL);
+            bodyBox.setVisibility(View.GONE);
+            for (View bv : bodyViews) {
+                bodyBox.addView(bv);
+            }
+            cardGroup.addView(bodyBox, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+            // Wrap header + right-aligned chevron so the entire card header is an easy tap target
+            cardGroup.removeView(firstChild);
+            LinearLayout headerRow = new LinearLayout(getContext());
+            headerRow.setOrientation(LinearLayout.HORIZONTAL);
+            headerRow.setGravity(Gravity.CENTER_VERTICAL);
+            headerRow.setClickable(true);
+            headerRow.setFocusable(true);
+
+            LinearLayout.LayoutParams headLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            headerRow.addView(firstChild, headLp);
+
+            final TextView chevron = new TextView(getContext());
+            chevron.setText("\u25B8");
+            chevron.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            chevron.setTextColor(TintUtil.chromeInkSecondary());
+            chevron.setPadding(Dips.dpToPx(8), 0, Dips.dpToPx(2), 0);
+            headerRow.addView(chevron);
+
+            // Make About/copyright card even quieter
+            if (firstChild.getId() == R.id.section6) {
+                cardGroup.setAlpha(0.72f);
+            }
+
+            headerRow.setOnClickListener(v -> {
+                boolean open = bodyBox.getVisibility() != View.VISIBLE;
+                bodyBox.setVisibility(open ? View.VISIBLE : View.GONE);
+                chevron.setText(open ? "\u25BE" : "\u25B8");
+                if (firstChild.getId() == R.id.section6) {
+                    cardGroup.setAlpha(open ? 1.0f : 0.72f);
+                }
+            });
+            cardGroup.addView(headerRow, 0, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         }
+    }
+
+    private boolean shouldCollapseByDefault(View head) {
+        if (head == null) return false;
+        int id = head.getId();
+        return id == R.id.section4 || id == R.id.section7 || id == R.id.section5
+                || id == R.id.section3 || id == R.id.sectionSync || id == R.id.section6;
     }
 
     private LinearLayout newCard(LinearLayout column) {

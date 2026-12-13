@@ -1204,7 +1204,7 @@ public class MainTabs2 extends AdsFragmentActivity {
         try {
             if (intent != null && intent.getBooleanExtra("EXPORT_10_SAMPLES", false)) {
                 intent.removeExtra("EXPORT_10_SAMPLES");
-                new Thread(() -> com.foobnix.ui2.share.ShareQuoteCard.exportTimelessSamples(getApplicationContext())).start();
+                new Thread(() -> com.foobnix.ui2.share.ShareQuoteCard.exportTimelessSamples(MainTabs2.this)).start();
             }
             int pos = intent.getIntExtra(EXTRA_PAGE_NUMBER, -1);
             if (pos != -1) {

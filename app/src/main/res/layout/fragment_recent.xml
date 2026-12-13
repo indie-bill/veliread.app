@@ -87,10 +87,10 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Solid Cinnabar VR Wax Seal -->
+            <!-- Solid Cinnabar VeliRead Brand Mark (full name, never ambiguous VR) -->
             <TextView
                 android:id="@+id/brandSeal"
-                android:layout_width="28dp"
+                android:layout_width="wrap_content"
                 android:layout_height="28dp"
                 android:layout_gravity="bottom"
                 android:layout_marginRight="8dp"
@@ -98,10 +98,14 @@
                 android:background="@drawable/bg_vr_seal_solid"
                 android:fontFamily="serif"
                 android:gravity="center"
+                android:letterSpacing="0.02"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:singleLine="true"
                 android:tag="no_tint"
-                android:text="VR"
+                android:text="VeliRead"
                 android:textColor="#FFFDF9"
-                android:textSize="11sp"
+                android:textSize="11.5sp"
                 android:textStyle="bold" />
 
             <ImageView

@@ -69,7 +69,7 @@ public class ShareCardDialog {
             texts.scan = activity.getString(R.string.share_card_scan);
             texts.url = activity.getString(R.string.share_card_url);
             texts.urlLabel = texts.url.replace("https://", "").replace("http://", "").replaceAll("/.*$", "");
-            ShareQuoteCard.fillDates(texts);
+            ShareQuoteCard.fillDates(texts, activity);
 
             dialog = new Dialog(activity, R.style.DialogRoundLight);
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -180,8 +180,8 @@ public class ShareCardDialog {
             }
             if (toggleSeal != null) {
                 toggleSeal.setOnClickListener(v -> {
-                    opts.showSeal = !opts.showSeal;
-                    styleToggle(toggleSeal, "VR Seal", opts.showSeal);
+                    opts.showDate = !opts.showDate;
+                    styleToggle(toggleSeal, "Date", opts.showDate);
                     render(preview, texts, current[0], cover[0], opts);
                 });
             }
@@ -197,7 +197,7 @@ public class ShareCardDialog {
             styleChips(chips, current[0]);
             styleRatios(ratios, opts.ratio);
             styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
-            styleToggle(toggleSeal, "VR Seal", opts.showSeal);
+            styleToggle(toggleSeal, "Date", opts.showDate);
             styleToggle(toggleQr, "QR Code", opts.showQr);
             render(preview, texts, current[0], cover[0], opts);
 
