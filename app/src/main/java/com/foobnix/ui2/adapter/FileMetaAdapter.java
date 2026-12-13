@@ -86,6 +86,8 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
     public static final int TEMP_VALUE_SERIES = 3;
     public static final int TEMP2_NONE = 0;
     public static final int TEMP2_RECENT_FROM_BOOK = 1;
+    /** The round of a book card in the editorial shelf; the cover inside keeps its own 10dp. */
+    private static final int CARD_RADIUS_DP = 14;
     public Fragment fragment;
     public int tempValue = TEMP_VALUE_NONE;
     public int tempValue2 = TEMP2_NONE;
@@ -725,14 +727,15 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         holder.browserExt.setText(bookExt);
 
         if (holder.size != null) {
+            String sizeTxt = fileMeta.getSizeTxt();
             if (fileMeta.getPages() != null && fileMeta.getPages() != 0) {
                 // ≈ for the standard pages of a reflowable book, which are estimated
                 String near = PageEstimate.isEstimated(fileMeta.getPath(), fileMeta.getChild()) ? "≈" : "";
-                holder.size.setText(fileMeta.getSizeTxt() + " (" + near + fileMeta.getPages() + ")");
-            } else {
-                holder.size.setText(fileMeta.getSizeTxt());
-
+                sizeTxt += " (" + near + fileMeta.getPages() + ")";
             }
+            // The line under the cover reads "PDF · 24.8 MB": the dot joins the format, drawn
+            // in its own view, to the size drawn here.
+            holder.size.setText("\u00B7 " + sizeTxt);
         }
         if (holder.date != null) {
             holder.date.setText(fileMeta.getDateTxt());
@@ -744,19 +747,17 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
         if (holder.idProgressBg != null && recentProgress > 0f) {
             LOG.d("getIsRecentProgress", recentProgress);
             holder.progresLayout.setVisibility(View.VISIBLE);
-            holder.idPercentText.setVisibility(View.VISIBLE);
             // The line is as wide as the row and filled by a fraction of itself, so it keeps
-            // the same air on both sides whatever the screen is.
+            // the same air on both sides whatever the screen is. It says how far in the reader
+            // is by its length alone - the percentage in words next to it said it twice.
             TintUtil.setProgressLine(holder.idProgressBg,
                                      ContextCompat.getColor(holder.idProgressBg.getContext(),
                                              R.color.lt_grey_dima),
                                      TintUtil.color,
                                      recentProgress);
-            holder.idPercentText.setText("" + Math.round(100f * recentProgress) + "%");
 
         } else if (holder.progresLayout != null) {
             holder.progresLayout.setVisibility(View.INVISIBLE);
-            holder.idPercentText.setVisibility(View.INVISIBLE);
         }
 
         View pinBadge = holder.itemView.findViewById(R.id.pinBadge);
@@ -774,25 +775,19 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             }
         }
 
-        if (adapterType == ADAPTER_GRID && recentProgress > 0f) {
-            holder.idPercentText.setText("" + (int) (100 * recentProgress) + "%");
-            if (AppState.get().coverBigSize < IMG.TWO_LINE_COVER_SIZE) {
-                holder.browserExt.setVisibility(View.GONE);
-            } else {
-                holder.browserExt.setVisibility(View.VISIBLE);
-            }
-        } else if (adapterType == ADAPTER_GRID) {
-            holder.idPercentText.setText("");
+        if (adapterType == ADAPTER_GRID) {
+            // The corner of the cover carries the reading position; the line under the cover
+            // only says what the book is and what it weighs, so the two never repeat. The
+            // format is not dropped for a small cover: the size follows it on the same line.
             holder.browserExt.setVisibility(View.VISIBLE);
         }
 
 
-        if (fileMeta.getIsStar() == null || fileMeta.getIsStar() == false) {
-            holder.star.setImageResource(R.drawable.glyphicons_9_heart_empty);
-        } else {
-            holder.star.setImageResource(R.drawable.glyphicons_13_heart);
-        }
-        TintUtil.setTintImageWithAlpha(holder.star, holder.parent.getContext() instanceof MainTabs2 ? TintUtil.getColorInDayNighth() : TintUtil.getColorInDayNighthBook());
+        final boolean isStarred = fileMeta.getIsStar() != null && fileMeta.getIsStar();
+        holder.star.setImageResource(isStarred ? R.drawable.glyphicons_13_heart : R.drawable.glyphicons_9_heart_empty);
+        // Cinnabar once the book is a favourite, the card's quiet ink before: the mark alone
+        // says where the book stands, with no patch behind it.
+        TintUtil.setTintImageNoAlpha(holder.star, starTint(holder.star.getContext(), isStarred));
 
         if (onStarClickListener != null) {
             holder.star.setContentDescription(holder.c.getString(fileMeta.getIsStar() != null && fileMeta.getIsStar() ? R.string.remove_from_favorites : R.string.add_to_favorites));
@@ -841,18 +836,16 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
 
         bindItemClickAndLongClickListeners(holder.parent, fileMeta);
 
-        // The cover fills the corners of its card, so the card is cut to the cover's round:
-        // with a round of its own it would clip the cover to that instead.
-        if (holder.parent instanceof CardView) {
-            ((CardView) holder.parent).setRadius(TintUtil.coverRadius());
-        }
+        // The card's own round and the cover's are set together in styleBookCard at the end of
+        // this method: the paper card is cut to 14dp and the cover inside keeps its 10dp.
 
         if (adapterType == ADAPTER_GRID || adapterType == ADAPTER_COVERS) {
             if (holder.path != null) {
                 holder.path.setVisibility(View.GONE);
             }
+            // The format and the size are the card's data line; it is shown, not hidden.
             if (holder.size != null) {
-                holder.size.setVisibility(View.GONE);
+                holder.size.setVisibility(View.VISIBLE);
             }
 
             int sizeDP = AppState.get().coverBigSize;
@@ -884,15 +877,9 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             // The cover runs the full height of the row instead of floating in the middle of
             // it: the slot keeps the cover width and stretches to whatever height the text
             // beside it needs, so no card is left showing above or below the image.
-            // The cover is cut flush into the corner of the card it fills the end of, and the
-            // card's own round is what rounds it. Where there is no card to see - the black
-            // theme, or borders turned off - the cover is a tile of its own and carries the
-            // round on all four corners instead.
-            if (holder.imageParent instanceof CardView) {
-                boolean cardShows = AppState.get().isBorderAndShadow &&
-                        AppState.get().appTheme != AppState.THEME_DARK_OLED;
-                ((CardView) holder.imageParent).setRadius(cardShows ? 0 : TintUtil.coverRadius());
-            }
+            // The cover keeps the 10dp round it is cut to; the paper card it stands on is cut to
+            // 14dp, so the two corners no longer have to be one.
+            TintUtil.roundCover(holder.imageParent);
 
             LayoutParams parentLp = IMG.updateImageSizeSmall(holder.imageParent);
             if (parentLp != null) {
@@ -942,14 +929,8 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             boolean coversOnly = adapterType == ADAPTER_COVERS;
             holder.layoutBootom.setVisibility(coversOnly ? View.GONE : View.VISIBLE);
             holder.infoLayout.setVisibility(coversOnly ? View.GONE : View.VISIBLE);
-            // In covers the tile is the cover and nothing else. The card that carries the
-            // title in the grid would only draw a pale edge around it, and the sheet the
-            // image is backed by would show wherever the cover does not fill it.
-            if (holder.parent instanceof CardView) {
-                CardView card = (CardView) holder.parent;
-                card.setCardBackgroundColor(coversOnly ? Color.TRANSPARENT : holder.cardColor);
-                card.setCardElevation(coversOnly ? 0 : holder.cardElevation);
-            }
+            // The card's own surface, its round and its hairline are painted in styleBookCard at
+            // the end of this method, after the border/shadow switch has had its say.
         }
 
         holder.authorParent.setVisibility(View.VISIBLE);
@@ -971,7 +952,7 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             }
         }
 
-        TintUtil.setTintImageWithAlpha(holder.menu, holder.parent.getContext() instanceof MainTabs2 ? TintUtil.getColorInDayNighth() : TintUtil.getColorInDayNighthBook());
+        TintUtil.setTintImageNoAlpha(holder.menu, TintUtil.chromeInk());
 
         if (holder.remove != null) {
             // The cross that drops a book takes the same day/night colour as the heart beside it,
@@ -1038,6 +1019,7 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             paintRow(holder.parent, Color.BLACK);
         }
         showShadow(holder.parent, AppState.get().isBorderAndShadow);
+        styleBookCard(holder.parent);
 
         if (tempValue == TEMP_VALUE_SERIES) {
             holder.menu.setVisibility(View.GONE);
@@ -1058,7 +1040,7 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             }
         }
 
-        TxtUtils.setInkTextView(holder.title, holder.author, holder.path, holder.browserExt, holder.size, holder.date, holder.series, holder.idPercentText);
+        TxtUtils.setInkTextView(holder.title, holder.author, holder.path, holder.browserExt, holder.size, holder.date, holder.series);
 
         Apps.accessibilityButtonSize(holder.star, holder.menu);
 
@@ -1140,13 +1122,10 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
     }
 
     public class FileMetaViewHolder extends ContextViewHolder {
-        public TextView title, author, path, browserExt, size, date, series, idPercentText;
+        public TextView title, author, path, browserExt, size, date, series;
         public LinearLayout tags;
         public ImageView image, star, signIcon, menu, cloudImage;
         public View authorParent, progresLayout, parent, remove, layoutBootom, infoLayout, idProgressBg, imageParent;
-        /** What the card looks like when it carries a title, kept so covers can drop it. */
-        private int cardColor;
-        private float cardElevation;
 
         public FileMetaViewHolder(View view) {
             super(view);
@@ -1159,7 +1138,6 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             browserExt = (TextView) view.findViewById(R.id.browserExt);
             date = (TextView) view.findViewById(R.id.browseDate);
             series = (TextView) view.findViewById(R.id.series);
-            idPercentText = (TextView) view.findViewById(R.id.idPercentText);
 
             image = (ImageView) view.findViewById(R.id.browserItemIcon);
             // Long press on the cover pins the book to the top of the shelf. It lives here
@@ -1211,14 +1189,6 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             remove = view.findViewById(R.id.delete);
 
             parent = view;
-            if (parent instanceof CardView) {
-                // Read rather than assumed: the card takes its colour from the theme, and
-                // on a dark one it is not white.
-                cardColor = ((CardView) parent).getCardBackgroundColor().getDefaultColor();
-                cardElevation = ((CardView) parent).getCardElevation();
-            }
-
-
         }
     }
 
@@ -1253,6 +1223,80 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             image = (ImageView) view.findViewById(R.id.image1);
             parent = view;
         }
+    }
+
+    /**
+     * The paper a book card stands on: warm paper on the day themes, the near-black sheet at
+     * night, the white sheet on Ink. Read from the theme rather than from the layout, so a card
+     * laid out once is still right when the reader turns the page to night.
+     */
+    private static int bookCardSurface(Context c) {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.WHITE;
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return ContextCompat.getColor(c, R.color.vr_night_card);
+            default:
+                return ContextCompat.getColor(c, R.color.vr_paper);
+        }
+    }
+
+    /**
+     * The heart on a card: cinnabar once the book is starred, the quiet ink of the card before.
+     * On night pages both step back so the mark stays legible on the night sheet.
+     */
+    private static int starTint(Context c, boolean starred) {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return starred ? ContextCompat.getColor(c, R.color.vr_cinnabar) : Color.BLACK;
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return ContextCompat.getColor(c, starred ? R.color.vr_cinnabar_light : R.color.vr_night_secondary);
+            default:
+                return ContextCompat.getColor(c, starred ? R.color.vr_cinnabar : R.color.vr_ink_tertiary);
+        }
+    }
+
+    /**
+     * The editorial book card: a 14dp paper card, flat on the page, with a 1dp hairline round
+     * it in place of a shadow. The hairline is the card's foreground because a CardView has no
+     * stroke of its own; its round matches the card's, so the line follows it.
+     * <p>
+     * Covers are not cards: there the shape is the cover's own, with no paper or line behind
+     * it. The cover inside keeps the 10dp round it is cut to - the two rounds differ on
+     * purpose, so the paper shows as a margin round the cover.
+     */
+    private void styleBookCard(View parent) {
+        if (!(parent instanceof CardView)) {
+            return;
+        }
+        CardView card = (CardView) parent;
+        boolean coversOnly = adapterType == ADAPTER_COVERS;
+        int radius = Dips.dpToPx(CARD_RADIUS_DP);
+        card.setRadius(coversOnly ? TintUtil.coverRadius() : radius);
+        card.setCardBackgroundColor(coversOnly ? Color.TRANSPARENT : bookCardSurface(card.getContext()));
+        // Flat on the page: the hairline takes the place of the shadow, not the other way round.
+        card.setCardElevation(0);
+        card.setMaxCardElevation(0);
+
+        // The ledge the cover stands on: no cover to stand on in covers, and its hairline is
+        // repainted for the night sheet.
+        View shelf = parent.findViewById(R.id.shelfLine);
+        if (shelf != null) {
+            shelf.setVisibility(coversOnly ? View.GONE : View.VISIBLE);
+            shelf.setBackgroundColor(TintUtil.chromeHairline());
+        }
+
+        if (coversOnly || !AppState.get().isBorderAndShadow) {
+            card.setForeground(null);
+            return;
+        }
+        GradientDrawable ring = new GradientDrawable();
+        ring.setColor(Color.TRANSPARENT);
+        ring.setCornerRadius(radius);
+        ring.setStroke(Dips.DP_1, TintUtil.chromeHairline());
+        card.setForeground(ring);
     }
 
     /**

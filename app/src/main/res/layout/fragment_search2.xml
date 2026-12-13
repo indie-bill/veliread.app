@@ -19,12 +19,14 @@
             android:id="@+id/filterLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/panel_padding"
-            android:background="@color/omni_primary"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginTop="@dimen/vr_gap_s"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="0dip"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingTop="6dip"
-            android:paddingBottom="6dip">
+            android:paddingTop="2dip"
+            android:paddingBottom="2dip">
 
             <ImageView
                 android:visibility="gone"
@@ -177,7 +179,50 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Shown only when something was read before. -->
+        <!-- The formats a reader can put on the shelf in one tap. The row scrolls sideways
+             when the names do not fit, and a tap filters the books already on screen: the
+             library itself is not asked again. Hidden while the page shows authors or tags,
+             where there is no format to choose. -->
+        <HorizontalScrollView
+            android:id="@+id/filterScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:fillViewport="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/filterChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingLeft="@dimen/vr_page_margin"
+                android:paddingTop="4dip"
+                android:paddingRight="@dimen/vr_page_margin"
+                android:paddingBottom="4dip" />
+        </HorizontalScrollView>
+
+        <!-- The shelf's own numbers, the one data line the design puts on the page. Only the
+             part the existing strings can say is written here: the count of books. -->
+        <TextView
+            android:id="@+id/libraryStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="6dip"
+            android:letterSpacing="0.10"
+            android:paddingLeft="12dip"
+            android:paddingTop="4dip"
+            android:paddingRight="12dip"
+            android:paddingBottom="4dip"
+            android:singleLine="true"
+            android:textAllCaps="true"
+            android:textSize="@dimen/vr_label_sp"
+            android:visibility="gone" />
+
+        <!-- The hero card lives on the Recent page now; the library keeps the shelf only. -->
         <LinearLayout
             android:id="@+id/continueCard"
             android:layout_width="match_parent"
