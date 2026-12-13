@@ -14,7 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/wh_button"
         android:layout_margin="@dimen/panel_padding"
-        android:background="@drawable/bg_search_second"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -43,7 +42,6 @@
             android:layout_marginLeft="10dip"
             android:layout_marginRight="@dimen/dv"
             android:layout_weight="0"
-            android:background="@drawable/bg_round_button"
             android:padding="6dip"
             android:src="@drawable/glyphicons_599_menu_close"
             android:tag="no_tint"
@@ -92,7 +90,6 @@
                 android:id="@+id/section9"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_search_second"
                 android:gravity="center_vertical"
                 android:visibility="gone">
 
@@ -166,8 +163,7 @@
             <LinearLayout
                 android:id="@+id/section1"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_search_second">
+                android:layout_height="wrap_content">
 
                 <TextView
                     style="@style/textSectionTitle"
@@ -429,7 +425,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dip"
-                android:background="@drawable/bg_search_second"
                 android:text="@string/general_settings" />
 
 
@@ -1242,7 +1237,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dip"
-                android:background="@drawable/bg_search_second"
                 android:text="@string/book_covers" />
 
             <TextView
@@ -1356,7 +1350,6 @@
                 style="@style/textSectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_search_second"
                 android:text="@string/tabs_position" />
 
             <CheckBox
@@ -1405,7 +1398,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dip"
-                android:background="@drawable/bg_search_second"
                 android:text="@string/widget" />
 
             <!-- Prefs. > Preferences > Widget -->
@@ -1492,7 +1484,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dip"
-                android:background="@drawable/bg_search_second"
                 android:text="@string/import_or_export_application_settings_to_json_file" />
 
             <TextView
@@ -1715,7 +1706,6 @@
                     android:id="@+id/section8"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_search_second"
                     android:gravity="center_vertical">
 
 
@@ -1844,7 +1834,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dip"
-                android:background="@drawable/bg_search_second"
                 android:text="Product: Lirbi Free" />
 
             <!-- Under the section title the app asks for its own rating first, then offers

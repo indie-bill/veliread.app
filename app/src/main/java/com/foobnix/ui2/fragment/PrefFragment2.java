@@ -31,6 +31,8 @@ import android.content.res.Resources;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.FragmentActivity;
@@ -190,6 +192,17 @@ public class PrefFragment2 extends UIFragment {
     private View inflate;
     ConfLineView configSingleClick;
 
+    /**
+     * The drawer as the design draws it: the page is paper, the settings sit in alabaster
+     * cards and every control is a cream pill or an ink-filled one. The preferences XML
+     * carries the settings themselves and is left as it is; the grouping and the paint are
+     * kept here, so the drawer follows the day / night / ink theme the rest of the chrome uses.
+     */
+    private final List<TextView> pillButtons = new ArrayList<>();
+    private final List<View> paperCards = new ArrayList<>();
+    private final List<View> sectionHeads = new ArrayList<>();
+    private final List<TextView> sectionKickers = new ArrayList<>();
+
     @Override public Pair<Integer, Integer> getNameAndIconRes() {
         return PAIR;
     }
@@ -205,19 +218,8 @@ public class PrefFragment2 extends UIFragment {
     }
 
     @Override public void onTintChanged() {
-
-        TintUtil.applySectionChrome(section1);
-        TintUtil.applySectionChrome(section2);
-        TintUtil.applySectionChrome(section3);
-        TintUtil.applySectionChrome(section4);
-        TintUtil.applySectionChrome(section5);
-        TintUtil.applySectionChrome(section6);
-        TintUtil.applySectionChrome(section7);
-        TintUtil.applySectionChrome(section8);
-        TintUtil.applySectionChrome(section9);
-        TintUtil.applyChromeBar(panelRecent);
-        if (inflate != null) {
-            paintOneAccent(inflate, TintUtil.color);
+        if (panelRecent != null) {
+            paintDrawerHeader();
         }
         if (statusBarHack != null) {
             statusBarHack.setBackgroundColor(TintUtil.chromeSurface());
@@ -230,21 +232,27 @@ public class PrefFragment2 extends UIFragment {
             profileLetter.setContentDescription(p + " " + getString(R.string.profile));
         }
 
+        if (inflate == null) {
+            return;
+        }
+        inflate.setBackgroundColor(TintUtil.chromeSurface());
         if (AppState.get().appTheme == AppState.THEME_INK) {
             TxtUtils.setInkTextView(inflate.getRootView());
         }
-        TxtUtils.updateAllLinks(inflate,true);
-        paintOneAccent(inflate, TintUtil.color);
-        paintLinkButtons(inflate);
+        // The profile's own link colour is written over the panel here; the accent pass
+        // after it is what the drawer actually settles on, whatever hue a profile written
+        // by an older build still holds.
+        TxtUtils.updateAllLinks(inflate, true);
+        paintPaperCards();
+        paintDrawerLinks();
         paintLibreraXBlock(inflate);   // hides the block
         paintLibraryFolders();
-
     }
 
     /**
-     * The library folders drawn again in the colours now picked: Update as a ringed button, the
-     * add buttons' marks and the folders' rounds in the link colour, none of them part of the
-     * panel's own colour pass.
+     * The library folders drawn again in the colours now picked: Update as the panel's one ink
+     * pill, the add buttons as cream pills and the folders' rounds in the accent, none of them
+     * part of the panel's own colour pass.
      */
     private void paintLibraryFolders() {
         if (inflate == null || getActivity() == null) {
@@ -253,9 +261,44 @@ public class PrefFragment2 extends UIFragment {
         View update = inflate.findViewById(R.id.onUpdateLibrary);
         asButton(update);
         if (inflate.findViewById(R.id.addLibraryFolder) != null) {
-            PrefDialogs.tintAddCards(inflate, TxtUtils.getLinkTextColor(getActivity()));
+            // The one accent the drawer settles on, not the link colour a profile written by
+            // an older build still carries.
+            PrefDialogs.tintAddCards(inflate, TintUtil.color);
+            paintAddFolderCards();
         }
         showSearchPaths();
+    }
+
+    /**
+     * The two ways a folder joins the library, re-cut from the dialog's rings to the cream
+     * pills the rest of the drawer uses. The dialog keeps its own rings; only this copy of
+     * the shared layout is painted here.
+     */
+    private void paintAddFolderCards() {
+        if (inflate == null) {
+            return;
+        }
+        int ink = TintUtil.chromeInk();
+        for (int id : new int[]{R.id.addLibraryFolder, R.id.addLibraryStorage}) {
+            View card = inflate.findViewById(id);
+            if (card == null) {
+                continue;
+            }
+            card.setBackground(editorialShape(creamSurface(), TintUtil.chromeHairline(), 999));
+            card.setPadding(Dips.dpToPx(14), Dips.dpToPx(10), Dips.dpToPx(14), Dips.dpToPx(10));
+            if (!(card instanceof ViewGroup)) {
+                continue;
+            }
+            ViewGroup group = (ViewGroup) card;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child instanceof ImageView) {
+                    ((ImageView) child).setColorFilter(ink);
+                } else if (child instanceof TextView) {
+                    ((TextView) child).setTextColor(ink);
+                }
+            }
+        }
     }
 
     @Subscribe public void updateSyncInfo(GDriveSycnEvent event) {
@@ -346,21 +389,25 @@ public class PrefFragment2 extends UIFragment {
     @Override public View onCreateView(final LayoutInflater inflater, final ViewGroup container,
                                        final Bundle savedInstanceState) {
         inflate = inflater.inflate(R.layout.fragment_preferences, container, false);
+        // A drawer rebuilt for a new theme starts from the plain layout again.
+        pillButtons.clear();
+        paperCards.clear();
+        sectionHeads.clear();
+        sectionKickers.clear();
         markAppBoxes(inflate);
-        insertSectionHeaders(inflate);
 
         singIn = inflate.findViewById(R.id.signIn);
         syncInfo = inflate.findViewById(R.id.syncInfo);
         syncInfo2 = inflate.findViewById(R.id.syncInfo2);
         syncProgress = inflate.findViewById(R.id.syncProgress);
-        syncProgress.setIndeterminateTintList(ColorStateList.valueOf(TintUtil.getColorInDayNighth()));
+        syncProgress.setIndeterminateTintList(ColorStateList.valueOf(TintUtil.color));
         // The last-sync line opens the sync log, where a running sync shows its progress.
         inflate.findViewById(R.id.syncStatus)
                .setOnClickListener(v -> Dialogs.showSyncLOGDialog(getActivity()));
         syncHeader = inflate.findViewById(R.id.syncHeader);
-        TintUtil.asLinkButton(syncInfo2);
+        asButton(syncInfo2);
         syncNow = inflate.findViewById(R.id.syncNow);
-        TintUtil.asLinkButton(syncNow);
+        asButton(syncNow);
         // A sync by hand. With sync switched off the service does nothing, so the button
         // switches it on through its own box, whose listener starts the first run.
         syncNow.setOnClickListener(v -> {
@@ -1897,7 +1944,7 @@ public class PrefFragment2 extends UIFragment {
         showSearchPaths();
 
         // The cards and the button the library folders dialog has, drawn the same here.
-        int accent = TxtUtils.getLinkTextColor(getActivity());
+        int accent = TintUtil.color;
         PrefDialogs.tintAddCards(inflate, accent);
         inflate.findViewById(R.id.addLibraryFolder).setOnClickListener(v -> onAddFolder());
         inflate.findViewById(R.id.addLibraryStorage).setOnClickListener(v -> onAddStorageFolder());
@@ -1909,6 +1956,8 @@ public class PrefFragment2 extends UIFragment {
         updateLibrary.setOnClickListener(v -> onScan());
         syncLibrary = inflate.findViewById(R.id.onSyncLibrary);
         PrefDialogs.asSyncButton(syncLibrary, accent);
+        // The dialog's own ring is re-cut as one of the panel's pills.
+        asButton(syncLibrary);
         syncLibrary.setOnClickListener(v -> GFile.runSyncService(getActivity(), true));
         updateSyncNow();
 
@@ -2576,8 +2625,8 @@ public class PrefFragment2 extends UIFragment {
         });
 
         // Which icon this is depends on the flavour installed, so it is asked of the package
-        // manager rather than named here. Set before paintLinkButtons runs, which is what folds
-        // the mark into the button beside it.
+        // manager rather than named here. Set before the panel is painted, which is what folds
+        // the mark into the pill beside it.
         ImageView rateItIcon = inflate.findViewById(R.id.rateItIcon);
         try {
             rateItIcon.setImageDrawable(squareAppIcon());
@@ -2972,41 +3021,348 @@ public class PrefFragment2 extends UIFragment {
                    }, () -> onDefaultProfile.onLongClick(v));
                });
 
+        // The drawer is cut into paper cards only once every row is in place: the folders,
+        // the tab order and the sync block are all filled while the panel is built. The
+        // accent pass comes after the profile's own, which is what puts the last of the old
+        // hues down.
+        buildPaperCards(inflate);
+        paintDrawerFrame(inflate);
         TxtUtils.updateAllLinks(inflate, true);
-        paintLinkButtons(inflate);
+        paintDrawerHeader();
+        paintPaperCards();
+        paintDrawerLinks();
         paintLibreraXBlock(inflate);   // hides the block
-        TintUtil.applyChromeBar(panelRecent);
         return inflate;
 
     }
 
+    // ------------------------------------------------------------------------------------
+    // Editorial settings drawer (design screen 06). Everything below paints the preferences
+    // XML that was already inflated: a paper head, one alabaster card a section, cream pills
+    // for the second-order choices and ink for the primary one, cinnabar for every mark.
+    // Painting it here rather than in the layout keeps the drawer on the day / night / ink
+    // theme the rest of the chrome follows.
+    // ------------------------------------------------------------------------------------
+
+    /** The sections the long preferences page is cut into; each carries its own words. */
+    private static final int[] SECTION_IDS = {R.id.section9, R.id.section1, R.id.section2,
+            R.id.section4, R.id.section7, R.id.section5, R.id.section3, R.id.sectionSync,
+            R.id.section6};
+
+    /** The surface one step off the page, as the design draws a settings card. */
+    private int cardSurface() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.WHITE;
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return ContextCompat.getColor(getContext(), R.color.vr_night_card);
+            default:
+                return ContextCompat.getColor(getContext(), R.color.vr_alabaster);
+        }
+    }
+
+    /** The cream a second-order pill is filled with. */
+    private int creamSurface() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.parseColor("#F2F2F2");
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return ContextCompat.getColor(getContext(), R.color.vr_night_paper);
+            default:
+                return ContextCompat.getColor(getContext(), R.color.vr_card);
+        }
+    }
+
+    /** A fill cut to the round of the design: a card at 14dp, a control as a stadium. */
+    private GradientDrawable editorialShape(int fill, int stroke, int radiusDp) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(fill);
+        shape.setCornerRadius(Dips.dpToPx(radiusDp));
+        if (stroke != Color.TRANSPARENT) {
+            shape.setStroke(Math.max(1, Dips.DP_1), stroke);
+        }
+        return shape;
+    }
+
+    /** The same shape, answered by a soft ripple of the page's own ink when it is pressed. */
+    private Drawable editorialControl(int fill, int stroke, boolean pill) {
+        GradientDrawable shape = editorialShape(fill, stroke, pill ? 999 : 18);
+        int ink = TintUtil.chromeInk();
+        int ripple = Color.argb(0x22, Color.red(ink), Color.green(ink), Color.blue(ink));
+        return new RippleDrawable(ColorStateList.valueOf(ripple), shape, null);
+    }
+
+    /** The page head: the drawer's own paper, a serif title, and a clean mark to close it. */
+    private void paintDrawerHeader() {
+        if (panelRecent == null) {
+            return;
+        }
+        panelRecent.setBackground(TintUtil.chromeBarBackground());
+        panelRecent.setElevation(0);
+        TextView title = panelRecent.findViewById(R.id.recentName);
+        if (title != null) {
+            title.setAllCaps(false);
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+            title.setLetterSpacing(-0.02f);
+            title.setTextColor(TintUtil.chromeInk());
+            title.setIncludeFontPadding(false);
+            TintUtil.setSerif(title, true);
+        }
+        ImageView close = panelRecent.findViewById(R.id.onCloseApp);
+        if (close != null) {
+            // A bare mark on the paper: the ring the old header drew round it is gone, and
+            // the tap is answered by a ripple of the ink rather than by a filled circle.
+            int ink = TintUtil.chromeInk();
+            int touch = Color.argb(0x22, Color.red(ink), Color.green(ink), Color.blue(ink));
+            close.setBackground(new RippleDrawable(ColorStateList.valueOf(touch), null, null));
+            close.setPadding(Dips.dpToPx(6), Dips.dpToPx(6), Dips.dpToPx(6), Dips.dpToPx(6));
+            close.setImageTintList(ColorStateList.valueOf(ink));
+        }
+    }
+
     /**
-     * The drawer carries one accent: every link word, dropdown word, ring and tick is put on
-     * it here, over whatever hue a profile written by an older build still holds.
+     * The drawer is 16dp of paper each side and 8dp at the top, under a head that keeps its
+     * own opaque paper while the settings scroll beneath it.
      */
-    private void paintOneAccent(View view, int color) {
+    private void paintDrawerFrame(View root) {
+        if (root == null) {
+            return;
+        }
+        root.setBackgroundColor(TintUtil.chromeSurface());
+        View header = root.findViewById(R.id.panelRecent);
+        if (header != null) {
+            ViewGroup.LayoutParams params = header.getLayoutParams();
+            if (params instanceof LinearLayout.LayoutParams) {
+                LinearLayout.LayoutParams margins = (LinearLayout.LayoutParams) params;
+                margins.leftMargin = Dips.dpToPx(16);
+                margins.rightMargin = Dips.dpToPx(16);
+                margins.topMargin = Dips.dpToPx(8);
+                margins.bottomMargin = Dips.dpToPx(4);
+                margins.height = Dips.dpToPx(56);
+                header.setLayoutParams(margins);
+            }
+        }
+        ScrollView scroller = root.findViewById(R.id.scroll);
+        if (scroller == null) {
+            return;
+        }
+        ViewGroup.LayoutParams params = scroller.getLayoutParams();
+        if (params instanceof LinearLayout.LayoutParams) {
+            // The page fills what the head leaves, so the head stays put - and stays paper -
+            // while the settings scroll under it.
+            LinearLayout.LayoutParams fill = (LinearLayout.LayoutParams) params;
+            fill.height = 0;
+            fill.weight = 1f;
+            scroller.setLayoutParams(fill);
+        }
+        if (scroller.getChildCount() > 0) {
+            scroller.getChildAt(0)
+                    .setPadding(Dips.dpToPx(16), Dips.dpToPx(8), Dips.dpToPx(16), Dips.dpToPx(28));
+        }
+    }
+
+    /** Cuts the long page into one paper card a section, each head inside its own card. */
+    private void buildPaperCards(View root) {
+        if (root == null || !paperCards.isEmpty()) {
+            return;
+        }
+        ScrollView scroller = root.findViewById(R.id.scroll);
+        if (scroller == null || !(scroller.getChildAt(0) instanceof LinearLayout)) {
+            return;
+        }
+        LinearLayout column = (LinearLayout) scroller.getChildAt(0);
+        List<View> children = new ArrayList<>();
+        for (int i = 0; i < column.getChildCount(); i++) {
+            children.add(column.getChildAt(i));
+        }
+        column.removeAllViews();
+
+        LinearLayout card = null;
+        boolean cardHasContent = false;
+        for (View child : children) {
+            boolean head = isSectionHead(child);
+            if (card == null || (head && cardHasContent)) {
+                card = newCard(column);
+                paperCards.add(card);
+                cardHasContent = false;
+            }
+            if (head && !sectionHeads.contains(child)) {
+                sectionHeads.add(child);
+            }
+            // The rule between rows is the page's own hairline, not the tint band the old
+            // table drew across it.
+            if ("with_tint1".equals(String.valueOf(child.getTag()))) {
+                child.setBackgroundColor(TintUtil.chromeHairline());
+            }
+            card.addView(child);
+            if (head) {
+                TextView kicker = headText(child);
+                if (kicker != null && !sectionKickers.contains(kicker)) {
+                    sectionKickers.add(kicker);
+                }
+            } else if (child.getVisibility() != View.GONE) {
+                cardHasContent = true;
+            }
+        }
+        for (View paper : paperCards) {
+            if (!hasVisibleChild((ViewGroup) paper)) {
+                paper.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    private LinearLayout newCard(LinearLayout column) {
+        LinearLayout card = new LinearLayout(getContext());
+        card.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = Dips.dpToPx(12);
+        column.addView(card, params);
+        return card;
+    }
+
+    private boolean hasVisibleChild(ViewGroup group) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            if (group.getChildAt(i).getVisibility() != View.GONE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isSectionHead(View view) {
+        if (view == null) {
+            return false;
+        }
+        for (int id : SECTION_IDS) {
+            if (view.getId() == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The words of a head, which is sometimes the view itself and sometimes the row above it. */
+    private TextView headText(View head) {
+        if (head instanceof TextView) {
+            return (TextView) head;
+        }
+        if (head instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) head;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child instanceof TextView) {
+                    return (TextView) child;
+                }
+                TextView nested = headText(child);
+                if (nested != null) {
+                    return nested;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The cards themselves: alabaster paper, one hairline, a 14dp round and 14dp of air. */
+    private void paintPaperCards() {
+        for (View head : sectionHeads) {
+            head.setBackground(null);
+        }
+        for (View card : paperCards) {
+            card.setBackground(editorialShape(cardSurface(), TintUtil.chromeHairline(), 14));
+            card.setPadding(Dips.dpToPx(14), Dips.dpToPx(14), Dips.dpToPx(14), Dips.dpToPx(14));
+        }
+        for (TextView kicker : sectionKickers) {
+            paintKicker(kicker);
+        }
+    }
+
+    /** A section head: 11sp, caps, open letter-spacing, in the drawer's secondary stone. */
+    private void paintKicker(TextView kicker) {
+        if (kicker == null) {
+            return;
+        }
+        kicker.setBackground(null);
+        kicker.setAllCaps(true);
+        kicker.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        kicker.setTextColor(TintUtil.chromeInkSecondary());
+        kicker.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        kicker.setLetterSpacing(0.14f);
+        kicker.setPadding(0, 0, 0, Dips.dpToPx(8));
+        kicker.setIncludeFontPadding(false);
+        ViewGroup.LayoutParams params = kicker.getLayoutParams();
+        if (params instanceof LinearLayout.LayoutParams) {
+            ((LinearLayout.LayoutParams) params).topMargin = 0;
+            kicker.setLayoutParams(params);
+        }
+    }
+
+    /**
+     * The one accent of the drawer, written over whatever hue the panel was built with:
+     * every link a pill or a cinnabar word, every tick cinnabar, every slider cinnabar and
+     * every chevron ink.
+     */
+    private void paintDrawerLinks() {
+        // The accent pass is unconditional: every word the preferences XML tags as a link, and
+        // every box and slider under it, is put on the one accent first, whatever colour the
+        // profile it was built with carried. The pills are then re-cut over it, because a pill
+        // says its word in ink or paper and the ring is what marks it as pressable.
+        paintAccentOver(inflate);
+        for (TextView button : new ArrayList<>(pillButtons)) {
+            styleEditorialButton(button, false);
+        }
+    }
+
+    private void paintAccentOver(View view) {
         if (view == null) {
             return;
         }
         if (view instanceof CheckBox) {
-            ((CheckBox) view).setButtonTintList(android.content.res.ColorStateList.valueOf(color));
-        }
-        if (view instanceof TextView) {
+            CheckBox box = (CheckBox) view;
+            box.setButtonTintList(ColorStateList.valueOf(TintUtil.color));
+            box.setTextColor(TintUtil.chromeInk());
+        } else if (view instanceof SeekBar) {
+            SeekBar slider = (SeekBar) view;
+            slider.setProgressTintList(ColorStateList.valueOf(TintUtil.color));
+            slider.setThumbTintList(ColorStateList.valueOf(TintUtil.color));
+            slider.setProgressBackgroundTintList(ColorStateList.valueOf(TintUtil.chromeHairline()));
+        } else if (view instanceof TextView) {
             TextView text = (TextView) view;
-            boolean link = "textLink".equals(text.getTag()) || "textLinkDropdown".equals(text.getTag());
-            // Any word still carrying the profile's old link colour is a link too: the tag
-            // is lost by the wrappers some rows are built from.
-            boolean oldAccent = text.getCurrentTextColor() == AppState.get().uiTextColor;
-            if (link || oldAccent) {
-                text.setTextColor(color);
+            String tag = String.valueOf(text.getTag());
+            boolean link = "textLink".equals(tag) || "textLinkDropdown".equals(tag);
+            // A word still carrying the profile's own link colour is a link too: the wrappers
+            // some rows are built from lose the tag.
+            boolean oldHue = text.getCurrentTextColor() == AppState.get().uiTextColor;
+            if (link || oldHue) {
+                text.setTextColor(TintUtil.color);
+                if ("textLinkDropdown".equals(tag)) {
+                    tintChevron(text);
+                }
             }
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
-                paintOneAccent(group.getChildAt(i), color);
+                paintAccentOver(group.getChildAt(i));
             }
         }
+    }
+
+    /** The chevron of a dropdown is a mark, not a word: ink, never the accent. */
+    private void tintChevron(TextView button) {
+        Drawable[] ends = button.getCompoundDrawablesRelative();
+        if (ends[2] == null) {
+            return;
+        }
+        Drawable chevron = ends[2].mutate();
+        int size = Dips.dpToPx(16);
+        chevron.setBounds(0, 0, size, size);
+        button.setCompoundDrawableTintList(null);
+        chevron.setColorFilter(new PorterDuffColorFilter(TintUtil.chromeInk(), PorterDuff.Mode.SRC_IN));
+        button.setCompoundDrawablesRelative(ends[0], ends[1], chevron, ends[3]);
+        button.setCompoundDrawablePadding(Dips.DP_8);
     }
 
     private void onEink() {
@@ -3028,27 +3384,80 @@ public class PrefFragment2 extends UIFragment {
     }
 
     /**
-     * A link in the panel is drawn as a button - a ring in the theme colour, cut to the same
-     * round the cards are - rather than as an underlined word. Every link that used to be
-     * underlined here goes through this instead.
+     * A link in the drawer is drawn the way the design draws a control: a cream pill for the
+     * second-order choices, an ink-filled one for the primary action of the panel. The ring
+     * the old console put round a word is gone. Every call site hands its link here, so the
+     * whole drawer comes out in one style.
      */
     public View asButton(View text) {
         if (!(text instanceof TextView)) {
             return text;
         }
         TextView button = (TextView) text;
-        TintUtil.asLinkButton(button);
-        if (Boolean.TRUE.equals(button.getTag(R.id.cardShape))) {
-            button.setBackgroundResource(R.drawable.bg_button_outline_card);
-        }
-        drawIconInside(button);
-        paintLinkButton(button);
+        styleEditorialButton(button, true);
         return button;
     }
 
     /**
+     * The same control, drawn again: the panel is painted more than once - once as it is
+     * built, and once for each theme the reader moves to - so this is kept safe to repeat.
+     */
+    private void styleEditorialButton(TextView button, boolean flatten) {
+        if (button == null) {
+            return;
+        }
+        if (!pillButtons.contains(button)) {
+            pillButtons.add(button);
+        }
+        button.setTag(R.id.linkButton, Boolean.TRUE);
+        if (flatten && button.getText() != null) {
+            // The pill says it can be pressed, so any underline the words carried goes.
+            button.setText(button.getText().toString());
+        }
+        boolean primary = isPrimaryAction(button);
+        boolean box = Boolean.TRUE.equals(button.getTag(R.id.cardShape));
+        int fill = primary ? TintUtil.chromeInk() : creamSurface();
+        int stroke = primary ? Color.TRANSPARENT : TintUtil.chromeHairline();
+        int textColor = primary ? TintUtil.chromeSurface() : TintUtil.chromeInk();
+        button.setTextColor(textColor);
+        button.setBackground(editorialControl(fill, stroke, !box));
+        button.setIncludeFontPadding(false);
+        if (!box) {
+            // Two pills share the drawer's width: at the old label size the words had to be
+            // cut ("Add fold..."). The pill keeps its word whole at 12sp.
+            button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+            button.setSingleLine(true);
+            button.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
+            button.setSelected(true);
+        }
+        button.setGravity(box ? Gravity.CENTER_VERTICAL | Gravity.START : Gravity.CENTER);
+        // A mark that stood beside the word is folded inside the control, so the two read as
+        // one thing to press rather than as a picture parked next to a box.
+        drawIconInside(button);
+        int horizontal = Dips.dpToPx(14);
+        int vertical = Dips.dpToPx(box ? 12 : 10);
+        button.setPadding(horizontal, vertical, horizontal, vertical);
+        // A glyph the button already carries is drawn in the colour of its word; a picture
+        // keeps its own colours.
+        for (Drawable icon : button.getCompoundDrawables()) {
+            if (icon != null && !(icon instanceof BitmapDrawable)) {
+                icon.setColorFilter(new PorterDuffColorFilter(textColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        tintChevron(button);
+    }
+
+    /** The one action of the drawer that carries the reader forward. */
+    private boolean isPrimaryAction(TextView button) {
+        int id = button.getId();
+        return id == R.id.onUpdateLibrary || id == R.id.tabsApply
+                || id == R.id.syncNow || id == R.id.signIn;
+    }
+
+    /**
      * The buttons about the app itself, under its section: boxes of several lines, most with an
-     * app's mark in them, kept to the round the cards are rather than drawn as pills.
+     * app's mark in them, kept to a round of their own rather than squeezed onto one line like
+     * the rest of the panel's pills.
      */
     private static final int[] APP_BOXES = {R.id.onRateIt, R.id.downloadPRO, R.id.libreraXGithub,
             R.id.whatIsNew, R.id.libraryLicenses, R.id.onMailSupport, R.id.openWeb, R.id.openBeta,
@@ -3059,20 +3468,6 @@ public class PrefFragment2 extends UIFragment {
             View view = root.findViewById(id);
             if (view != null) {
                 view.setTag(R.id.cardShape, Boolean.TRUE);
-            }
-        }
-    }
-
-    /** Cuts a button's ring and its mark from the colour its own word is drawn in. */
-    private void paintLinkButton(TextView button) {
-        int color = button.getCurrentTextColor();
-        TintUtil.setRingColor(button, color);
-        if (keepsOwnColour(markBeside(button))) {
-            return;
-        }
-        for (Drawable icon : button.getCompoundDrawables()) {
-            if (icon != null) {
-                icon.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
             }
         }
     }
@@ -3185,22 +3580,6 @@ public class PrefFragment2 extends UIFragment {
     }
 
     /**
-     * The colour pass over the panel's links runs after the buttons are built and leaves their
-     * rings behind, so every link is walked once the words have their final colour. A link
-     * that is not drawn as a button has no ring to cut, and the walk passes over it.
-     */
-    private void paintLinkButtons(View root) {
-        if (root instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) root;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                paintLinkButtons(group.getChildAt(i));
-            }
-        } else if (root instanceof TextView && "textLink".equals(root.getTag())) {
-            paintLinkButton((TextView) root);
-        }
-    }
-
-    /**
      * A link that stands next to a mark takes the mark inside the button, so the two read as
      * one thing to press rather than as a picture parked beside a box.
      */
@@ -3217,9 +3596,10 @@ public class PrefFragment2 extends UIFragment {
             return;
         }
         icon = icon.mutate();
-        // A mark asked to keep its own colours is a picture, not a glyph: it keeps them and is
-        // drawn at twice the size a glyph is, so the picture can be made out.
-        if (keepsOwnColour(mark)) {
+        // A mark asked to keep its own colours is a picture, not a glyph, and so is one that
+        // came from a bitmap - the app's own icon. Both keep their colours and are drawn at
+        // twice the size a glyph is, so the picture can be made out.
+        if (keepsOwnColour(mark) || icon instanceof BitmapDrawable) {
             icon = sizedPicture(icon, Dips.dpToPx(36));
         } else {
             int size = Dips.dpToPx(18);
@@ -3260,7 +3640,7 @@ public class PrefFragment2 extends UIFragment {
             ((MainTabs2) getActivity()).updateOnGrantPanels();
         }
         searchPaths.removeAllViews();
-        int accent = TxtUtils.getLinkTextColor(getActivity());
+        int accent = TintUtil.color;
         List<String> paths = JsonDB.get(BookCSS.get().searchPathsJson);
         Collections.sort(paths);
         for (final String path : paths) {
@@ -3478,6 +3858,11 @@ public class PrefFragment2 extends UIFragment {
 
     @Override public void onActivityCreated(final Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+        // The drawer the panel sits in is painted the same paper, so no strip of another
+        // colour shows at its edges while it is dragged open.
+        if (inflate != null && inflate.getParent() instanceof View) {
+            ((View) inflate.getParent()).setBackgroundColor(TintUtil.chromeSurface());
+        }
         rotationText();
 
         if (AppState.get().isSystemThemeColor) {
@@ -3520,48 +3905,5 @@ public class PrefFragment2 extends UIFragment {
         return getResources().getConfiguration().screenWidthDp;
     }
 
-
-    /**
-     * The page is one long list; a header every few rows tells the reader where they are
-     * without changing the layout. Titles reuse strings that exist in every locale.
-     */
-    private void insertSectionHeaders(View root) {
-        final ScrollView scroller = (ScrollView) root.findViewById(R.id.scroll);
-        if (scroller == null || scroller.getChildCount() == 0) {
-            return;
-        }
-        final ViewGroup column = (ViewGroup) scroller.getChildAt(0);
-
-        final int[][] sections = {
-                {R.string.library_settings, R.id.searchPaths},
-                {R.string.display_settings, R.id.tapPositionTop},
-                {R.string.general_settings, R.id.onKeyCode},
-                {R.string.folders, R.id.importButton},
-                {R.string.sync, R.id.sectionSync},
-        };
-
-        for (int[] section : sections) {
-            final View anchor = root.findViewById(section[1]);
-            if (anchor == null) {
-                continue;
-            }
-            // The anchor may sit nested; the header goes before its outermost row.
-            View direct = anchor;
-            while (direct.getParent() != column && direct.getParent() instanceof View) {
-                direct = (View) direct.getParent();
-            }
-            if (direct.getParent() != column) {
-                continue;
-            }
-            final TextView header = new TextView(getContext());
-            header.setText(section[0]);
-            header.setTextSize(13);
-            header.setTypeface(null, Typeface.BOLD);
-            header.setAllCaps(true);
-            header.setTextColor(TintUtil.chromeInk());
-            header.setPadding(Dips.dpToPx(16), Dips.dpToPx(14), Dips.dpToPx(16), Dips.dpToPx(6));
-            column.addView(header, column.indexOfChild(direct));
-        }
-    }
 
 }
