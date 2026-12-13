@@ -314,7 +314,11 @@ public abstract class UIFragment<T> extends Fragment {
         // Over a page the bar is held back the same amount the tabs are, so the two read as
         // one surface with the books showing faintly through. In a dialog there is no page
         // under it to show through, and a held-back bar only looks unlike the one above it.
-        if (getActivity() instanceof MainTabs2) {
+        if (getActivity() instanceof MainTabs2
+                && !(floatingHeader.getBackground() instanceof android.graphics.drawable.LayerDrawable)) {
+            // The tinted bands were held back so the books showed faintly through. The
+            // editorial paper chrome is solid: a half-transparent paper header would let the
+            // shelf print through it and read as overlapping cards.
             floatingHeader.getBackground()
                           .setAlpha(AppsConfig.APP_TRANSPARENCY);
         }
