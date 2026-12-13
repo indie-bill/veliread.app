@@ -1,0 +1,17 @@
+Nagbabasa ang VeliRead ng 34 na format sa Android, kasama ang PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ at CBR. Gumagana ang boses, highlight, tala at quote card kahit patay ang network. Walang ads, walang pagbili sa loob ng app, walang account. Pampubliko ang source code.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Nagbubukas ng 34 na format, kasama ang PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ at CBR.
+• Nagbabasa offline, kasama ang text-to-speech gamit ang boses ng device.
+• Mga highlight, note, bookmark, at share card para sa quote.
+• OPDS catalogue, kaya gumagana ang self-hosted na library nang walang desktop.
+• Interface sa 55 na wika, may kasamang serif para sa CJK na teksto.
+
+Pumili ng teksto habang nagbabasa at itatakda itong quote card ng VeliRead: limang layout, ang petsa, ang sipi at maliit na credit sa sulok na may QR code. Maliwanag, madilim o tipograpiko — sinusundan ng card ang temang binabasa mo. Ginagawa ang card sa telepono, mula sa file na nasa telepono na. Walang ina-upload, walang account na kasangkot, at maaari mong i-save o ipadala ito. Ito ang feature na ipinapakita ng mga mambabasa sa isa't isa, kaya ito ang pinakamaraming ginawa.
+
+Oo. Ang pagbukas, paglipat ng pahina, paghahanap, pag-highlight at text-to-speech ay gumagana lahat kahit patay ang network.
+Hindi. Walang sign-in at walang server na humahawak sa library mo. Ang mga libro at progreso ay nananatili sa device.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

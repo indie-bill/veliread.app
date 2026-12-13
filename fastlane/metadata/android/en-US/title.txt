@@ -1,1 +1,1 @@
-OmniShelf: PDF EPUB Reader
+VeliRead: PDF & EPUB Reader

@@ -603,7 +603,7 @@
                     style="@style/textLinkDropdown"
                     android:layout_width="@dimen/pref_value_width"
                     android:layout_height="wrap_content"
-                    android:text="OmniShelf_111" />
+                    android:text="VeliRead" />
             </LinearLayout>
 
             <LinearLayout

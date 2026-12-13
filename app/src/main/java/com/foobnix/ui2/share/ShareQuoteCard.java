@@ -56,8 +56,8 @@ public class ShareQuoteCard {
         public String chapter = "";
         public String intro = "";
         public String scan = "";
-        public String url = "https://omnishelf.cc";
-        public String urlLabel = "omnishelf.cc";
+        public String url = "https://veliread.com";
+        public String urlLabel = "veliread.com";
         public String day = "";
         public String monthLabel = "";
         public String year = "";
@@ -115,7 +115,7 @@ public class ShareQuoteCard {
         Bitmap bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         try {
-            serif = load("fonts/NotoSerifSC-OmniShelf.ttf");
+            serif = load("fonts/NotoSerifSC-VeliRead.ttf");
             sans = Typeface.SANS_SERIF;
             switch (template) {
                 case T_VERTICAL_SPINE_NIGHT: verticalSpine(canvas, bitmap); break;
@@ -402,7 +402,7 @@ public class ShareQuoteCard {
         int strong = dark ? NIGHT_TEXT : INK;
         int accent = dark ? ACCENT : CINNABAR;
 
-        String brand = "OmniShelf", claim = texts.intro, specs = "";
+        String brand = "VeliRead", claim = texts.intro, specs = "";
         int sep = texts.intro.indexOf('：');
         if (sep < 0) sep = texts.intro.indexOf(':');
         if (sep > 0) {

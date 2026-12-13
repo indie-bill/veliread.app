@@ -1,0 +1,1 @@
+오프라인 EPUB, PDF, MOBI, CBZ 전자책 리더 — 음성 읽기(TTS), 밑줄 메모, OPDS 및 E-Ink 지원.

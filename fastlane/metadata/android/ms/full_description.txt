@@ -1,0 +1,17 @@
+VeliRead membaca 34 format pada Android, termasuk PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ dan CBR. Pertuturan, sorotan, nota dan kad petikan semuanya berfungsi dengan rangkaian dimatikan. Tiada iklan, tiada pembelian dalam apl, tiada akaun. Kod sumber adalah awam.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Membuka 34 format, termasuk PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ dan CBR.
+• Membaca luar talian, termasuk teks-ke-pertuturan dengan suara peranti.
+• Serlahan, nota, penanda buku, dan kad kongsi untuk petikan.
+• Katalog OPDS, jadi pustaka yang dihoskan sendiri berfungsi tanpa komputer meja.
+• Antara muka dalam 55 bahasa, dengan serif terbina untuk teks CJK.
+
+Pilih teks semasa membaca dan VeliRead akan menetapkannya sebagai kad petikan: lima susun atur, tarikh, petikan dan kredit kecil di penjuru dengan kod QR. Cerah, gelap atau tipografi — kad mengikut tema yang anda baca. Kad dibuat pada telefon, daripada fail yang sudah ada pada telefon. Tiada apa dimuat naik, tiada akaun terlibat, dan anda boleh menyimpannya atau menghantarnya. Ia adalah ciri yang pembaca tunjukkan sesama sendiri, jadi ia mendapat kerja paling banyak.
+
+Ya. Membuka, melipat halaman, mencari, menyerlahkan dan teks-ke-ucapan semuanya berfungsi dengan rangkaian dimatikan.
+Tidak. Tiada log masuk dan tiada pelayan yang menyimpan perpustakaan anda. Buku dan kemajuan kekal pada peranti.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

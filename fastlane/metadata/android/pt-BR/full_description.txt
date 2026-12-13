@@ -1,0 +1,17 @@
+O VeliRead abre 34 formatos no Android: PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ e CBR. Voz, marcações, notas e cartões de citação funcionam sem conexão. Sem anúncios, sem compras no app, sem conta. O código é aberto.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Abre 34 formatos, incluindo PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ e CBR.
+• Funciona offline, incluindo conversão de texto em fala com a voz do aparelho.
+• Destaques, notas, favoritos e um cartão de compartilhamento para citações.
+• Catálogos OPDS, então uma biblioteca auto-hospedada funciona sem um computador.
+• Interface em 55 idiomas, com uma serifada embutida para texto CJK.
+
+Selecione texto durante a leitura e o VeliRead transforma em um cartão de citação: cinco layouts, a data, o trecho e um pequeno crédito com QR code no canto. Claro, escuro ou tipográfico — o cartão segue o tema em que você estava lendo. O cartão é feito no celular, a partir de um arquivo que já está no celular. Nada é enviado, nenhuma conta participa, e você pode salvar ou enviar. É a função que os leitores mostram uns aos outros, por isso recebeu o maior esforço.
+
+Sim. Abrir, virar páginas, buscar, marcar e a leitura em voz alta funcionam sem rede.
+Não. Não há login nem servidor guardando sua biblioteca. Livros e progresso ficam no aparelho.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

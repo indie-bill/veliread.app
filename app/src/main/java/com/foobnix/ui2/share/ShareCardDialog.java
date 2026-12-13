@@ -262,19 +262,19 @@ public class ShareCardDialog {
      * Writes the card into the phone's gallery.
      *
      * <p>On Android 10 and later this uses MediaStore with a relative path, which needs no
-     * permission at all and puts the file in Pictures/OmniShelf. Older releases insert through
+     * permission at all and puts the file in Pictures/VeliRead. Older releases insert through
      * MediaStore's data column and then ask the media scanner to index the file; the write
      * permission is already declared for those versions.
      */
     private static boolean saveToAlbum(Activity activity, Bitmap card) {
-        String name = "omnishelf-quote-" + System.currentTimeMillis() + ".png";
+        String name = "veliread-quote-" + System.currentTimeMillis() + ".png";
         ContentResolver resolver = activity.getContentResolver();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentValues values = new ContentValues();
             values.put(MediaStore.Images.Media.DISPLAY_NAME, name);
             values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
             values.put(MediaStore.Images.Media.RELATIVE_PATH,
-                    Environment.DIRECTORY_PICTURES + "/OmniShelf");
+                    Environment.DIRECTORY_PICTURES + "/VeliRead");
             values.put(MediaStore.Images.Media.IS_PENDING, 1);
             Uri uri = null;
             try {
@@ -303,7 +303,7 @@ public class ShareCardDialog {
         // Android 7-9: write into the public Pictures folder, then have it indexed.
         try {
             File dir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_PICTURES), "OmniShelf");
+                    Environment.DIRECTORY_PICTURES), "VeliRead");
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
             File file = new File(dir, name);

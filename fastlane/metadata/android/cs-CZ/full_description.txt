@@ -1,0 +1,17 @@
+VeliRead čte 34 formátů na Androidu, včetně PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ a CBR. Řeč, zvýraznění, poznámky a citační karty fungují všechny se sítí vypnutou. Žádné reklamy, žádné nákupy v aplikaci, žádný účet. Zdrojový kód je veřejný.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Otevírá 34 formátů, včetně PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ a CBR.
+• Čte offline, včetně předčítání hlasem zařízení.
+• Zvýraznění, poznámky, záložky a sdílecí karta pro citáty.
+• OPDS katalogy, takže vlastní knihovna funguje bez počítače.
+• Rozhraní v 55 jazycích, s přibaleným serifem pro CJK text.
+
+Označte text při čtení a VeliRead jej nastaví jako citační kartu: pět rozvržení, datum, pasáž a malý kredit v rohu s QR kódem. Světlá, tmavá nebo typografická — karta následuje motiv, ve kterém jste četli. Karta vzniká v telefonu, ze souboru, který už v telefonu je. Nic se nenahrává, není zapojen žádný účet a můžete ji uložit nebo poslat. Je to funkce, kterou si čtenáři ukazují navzájem, proto dostala nejvíc práce.
+
+Ano. Otevírání, stránkování, hledání, zvýrazňování a převod textu na řeč fungují všechny se sítí vypnutou.
+Ne. Neexistuje přihlášení ani server, který by držel vaši knihovnu. Knihy a průběh zůstávají v zařízení.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

@@ -1,0 +1,1 @@
+Lector offline de EPUB, PDF, MOBI y CBZ con voz TTS, notas y contraste e-ink.

@@ -1,0 +1,17 @@
+VeliRead lukee 34 muotoa Androidilla, mukaan lukien PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ ja CBR. Puhe, korostukset, muistiinpanot ja lainauskortit toimivat kaikki verkko pois päältä. Ei mainoksia, ei sovelluksen sisäisiä ostoja, ei tiliä. Lähdekoodi on julkinen.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Avaa 34 muotoa, mukaan lukien PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ ja CBR.
+• Lukee offline-tilassa, mukaan lukien tekstistä puheeksi laitteen äänellä.
+• Korostukset, muistiinpanot, kirjanmerkit ja jakokortti lainauksille.
+• OPDS-luettelot, joten itse isännöity kirjasto toimii ilman työpöytää.
+• Käyttöliittymä 55 kielellä, mukana antiikva CJK-tekstille.
+
+Valitse tekstiä lukemisen aikana, niin VeliRead asettaa sen lainauskortiksi: viisi asettelua, päivämäärä, katkelma ja pieni merkintä kulmassa QR-koodilla. Vaalea, tumma tai typografinen — kortti seuraa teemaa, jossa luit. Kortti tehdään puhelimessa, tiedostosta joka on jo puhelimessa. Mitään ei ladata, tili ei ole mukana, ja voit tallentaa sen tai lähettää sen. Se on ominaisuus, jonka lukijat näyttävät toisilleen, joten se sai eniten työtä.
+
+Kyllä. Avaaminen, sivunvaihto, haku, korostaminen ja tekstistä puheeksi toimivat kaikki verkko pois päältä.
+Ei. Kirjautumista ei ole eikä palvelinta, joka pitää kirjastoasi. Kirjat ja edistyminen pysyvät laitteella.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

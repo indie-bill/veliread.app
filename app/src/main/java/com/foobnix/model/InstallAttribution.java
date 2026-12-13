@@ -33,7 +33,7 @@ import java.util.Locale;
  * Records where an install came from, once, without collecting anything else, and supports
  * opt-in deferred deep-linking for public-domain books (`utm_content=book-<slug>`).
  *
- * <p>When a reader clicks "Read it in OmniShelf" on a public-domain book page at omnishelf.cc,
+ * <p>When a reader clicks "Read it in VeliRead" on a public-domain book page at veliread.com,
  * Play Install Referrer passes `utm_content=book-<slug>` to the app on first launch. We never
  * open an unconsented background connection: instead we ask the reader if they want to download
  * that free EPUB straight onto their shelf and open Page 1.
@@ -41,7 +41,7 @@ import java.util.Locale;
 public final class InstallAttribution {
 
     private static final String TAG = "InstallAttribution";
-    private static final String MANIFEST_URL = "https://omnishelf.cc/books-manifest.json";
+    private static final String MANIFEST_URL = "https://veliread.com/books-manifest.json";
 
     private InstallAttribution() {
     }
@@ -164,10 +164,10 @@ public final class InstallAttribution {
                 JSONObject item = root.getJSONObject(slug);
                 String epubUrl = item.getString("url");
                 if (epubUrl.startsWith("/")) {
-                    epubUrl = "https://omnishelf.cc" + epubUrl;
+                    epubUrl = "https://veliread.com" + epubUrl;
                 }
 
-                File baseDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "OmniShelf");
+                File baseDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "VeliRead");
                 if (!baseDir.exists() && !baseDir.mkdirs()) {
                     baseDir = activity.getExternalFilesDir("Books");
                     if (baseDir != null) baseDir.mkdirs();
@@ -205,7 +205,7 @@ public final class InstallAttribution {
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(15000);
         conn.setInstanceFollowRedirects(true);
-        conn.setRequestProperty("User-Agent", "OmniShelf-Android");
+        conn.setRequestProperty("User-Agent", "VeliRead-Android");
         try (InputStream in = conn.getInputStream()) {
             byte[] buf = new byte[8192];
             StringBuilder sb = new StringBuilder();
@@ -226,7 +226,7 @@ public final class InstallAttribution {
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
             conn.setInstanceFollowRedirects(true);
-            conn.setRequestProperty("User-Agent", "OmniShelf-Android");
+            conn.setRequestProperty("User-Agent", "VeliRead-Android");
             int code = conn.getResponseCode();
             if (code == HttpURLConnection.HTTP_MOVED_PERM || code == HttpURLConnection.HTTP_MOVED_TEMP || code == 307 || code == 308) {
                 String loc = conn.getHeaderField("Location");

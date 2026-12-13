@@ -1,27 +1,25 @@
-OmniShelf reads your books. No ads, no in-app purchases, no subscriptions, no trackers, and nothing locked behind an upgrade.
+VeliRead is an open-source, offline-first ebook and document reader for Android designed for deep reading across phones, tablets, and e-ink displays.
 
-WHAT IT OPENS
-34 file types: PDF, XPS, EPUB, MOBI, AZW3, AZW4, FB2, PDB, PRC, DJVU, the comic archives CBZ and CBR, DOCX (Android 8+), DOC, ODT, RTF, Markdown, TXT, HTML, XHTML, MHT, JSON and ZIP.
+34 SUPPORTED FORMATS IN ONE UNIFIED SHELF
+• Ebooks: EPUB, MOBI, AZW3, AZW4, FB2, PDB, PRC
+• Fixed-layout & academic papers: PDF, DJVU, XPS (with two-column reflow that preserves canonical page citations)
+• Comics & manga archives: CBZ, CBR, CBT
+• Documents & plain text: DOCX (Android 8+), DOC, ODT, RTF, Markdown, TXT, HTML, XHTML, MHT, ZIP
 
-READING
-- Day, night, sepia and fully custom themes
-- Fine control of font, margins, line spacing and alignment
-- Single page, two page and scrolling modes
-- Text-to-speech using your device's built-in voice, works offline
-- Highlights, notes and bookmarks with quick navigation
-- Continue reading: a card on the shelf takes you back to the last page
+BUILT FOR REAL READING
+• Day, sepia, OLED true-black night mode, and high-contrast greyscale palettes calibrated for E-Ink screens
+• Fine typography controls: fonts, margins, line spacing, alignment, optional hyphenation, single/two-page and continuous scroll
+• Offline Text-to-Speech (TTS): listen to any book in 55 languages using your device's built-in voice, even with the screen off or in airplane mode
+• Highlights, margin notes, and bookmarks that jump back to the exact paragraph
+• Print-inspired Quote Cards: long-press any passage to render 6 clean card layouts locally on your phone (1080×1440 PNG) to save or share
+• Self-hosted & public OPDS catalogues: connect Calibre-Web, Kavita, Komga, Nextcloud, Standard Ebooks, or Project Gutenberg directly
+• Ergonomic one-handed tap zones, volume-key page turns, auto-scroll, and instant library search
 
-LIBRARY
-- Five shelves: recent, library, folders, favourites, bookmarks
-- Grid, compact, list and cover layouts; sort by date, title, author, size
-- Instant search; pin a book to the top; long-press a cover to pin
-- OPDS catalogues for public and self-hosted libraries
+PRIVATE & OPEN SOURCE BY DESIGN
+• No user accounts or sign-in screens
+• No analytics SDKs, no telemetry, and no advertising ID permissions
+• Your library, reading positions, and notes remain locally on your device — we operate no servers
+• Interface translated into 55 languages
+• Published under the GNU AGPLv3 license: https://github.com/indie-bill/omnishelf
 
-PRIVACY
-No account. No sign-in. No analytics. No advertising ID. Books and progress stay on the device - we run no servers.
-
-LANGUAGES
-54 languages, following the system language, including complete Simplified and Traditional Chinese.
-
-FREE SOFTWARE
-AGPLv3. Source code: https://github.com/tt7247129-sys/omnishelf
+Engineering notes and documentation: https://veliread.com

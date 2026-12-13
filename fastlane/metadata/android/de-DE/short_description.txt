@@ -1,0 +1,1 @@
+Offline EPUB-, PDF-, MOBI- & CBZ-Reader mit Vorlesefunktion, OPDS und E-Ink.

@@ -1,0 +1,1 @@
+Lector offline de EPUB, PDF, MOBI, DJVU y CBZ con lectura en voz alta y OPDS.

@@ -1,0 +1,17 @@
+VeliRead citește 34 de formate pe Android, inclusiv PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ și CBR. Vocea, evidențierile, notele și cartonașele de citat funcționează toate cu rețeaua oprită. Fără reclame, fără achiziții în aplicație, fără cont. Codul sursă este public.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Deschide 34 de formate, inclusiv PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ și CBR.
+• Citește offline, inclusiv citirea cu voce cu vocea dispozitivului.
+• Evidențieri, notițe, semne de carte și o fișă de partajare pentru citate.
+• Cataloage OPDS, astfel încât o bibliotecă găzduită propriu funcționează fără un desktop.
+• Interfață în 55 de limbi, cu un serif inclus pentru text CJK.
+
+Selectează text în timp ce citești și VeliRead îl va seta ca un cartonaș de citat: cinci machete, data, pasajul și un mic credit în colț cu cod QR. Luminos, întunecat sau tipografic — cartonașul urmează tema în care citeai. Cartonașul este făcut pe telefon, dintr-un fișier care este deja pe telefon. Nimic nu este încărcat, niciun cont nu este implicat și îl poți salva sau trimite. Este funcția pe care cititorii și-o arată unii altora, așa că a primit cea mai multă muncă.
+
+Da. Deschiderea, paginarea, căutarea, evidențierea și textul în voce funcționează toate cu rețeaua oprită.
+Nu. Nu există autentificare și niciun server care să dețină biblioteca ta. Cărțile și progresul rămân pe dispozitiv.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

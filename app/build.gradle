@@ -7,8 +7,8 @@ def taskName = getGradle().getStartParameter().getTaskRequests().toString()
 
 
 ext {
-    FDroidCodeNumber = 7563
-    FDroidVersionNumber = "10.0.29"
+    FDroidCodeNumber = 11
+    FDroidVersionNumber = "1.3.4"
 }
 
 
@@ -75,7 +75,7 @@ android {
         }
     }
 
-    // OmniShelf: signing material lives outside the repository. When it is absent
+    // VeliRead: signing material lives outside the repository. When it is absent
     // (a fresh clone, or CI that only produces an unsigned bundle) the release build is
     // left unsigned instead of throwing during configuration, which is what upstream did.
     def hasReleaseKey = project.hasProperty('RELEASE_STORE_FILE') && file(RELEASE_STORE_FILE).exists()
@@ -137,9 +137,9 @@ android {
         fdroid {
             minSdk = libs.versions.minSdk.get().toInteger()
             dimension = "version"
-            applicationId = "com.foobnix.pro.pdf.reader"
+            applicationId = "cc.omnishelf.reader"
             manifestPlaceholders = [
-                    appName      : "Librera FD",
+                    appName      : "VeliRead",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: "",
@@ -150,7 +150,6 @@ android {
                     admobRewardId  : "",
                     appSafeMode  : "true"
             ]
-            versionNameSuffix = '-fdroid'
         }
         /**
          * fdroid and pro, built without MuPDF: a PDF is rendered by PDFium, a reflowable book is
@@ -167,9 +166,9 @@ android {
         fdroidJS {
             minSdk = libs.versions.minSdk.get().toInteger()
             dimension = "version"
-            applicationId = "com.foobnix.pro.pdf.reader"
+            applicationId = "cc.omnishelf.reader"
             manifestPlaceholders = [
-                    appName      : "Librera FD-JS",
+                    appName      : "VeliRead",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: "",
@@ -220,7 +219,7 @@ android {
             dimension = "version"
             applicationId 'cc.omnishelf.reader'
             manifestPlaceholders = [
-                    appName      : "OmniShelf",
+                    appName      : "VeliRead",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -374,8 +373,16 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     // QR codes for share cards; the target URL is a string resource
     implementation 'com.google.zxing:core:3.5.3'
-    // Where an install came from: Play Install Referrer, read once, stored on device
-    implementation 'com.android.installreferrer:installreferrer:2.2'
+    // Play Install Referrer: scoped exclusively to Play/GMS flavours so fdroid/fdroidJS stay 100% pure FOSS
+    def playReferrer = 'com.android.installreferrer:installreferrer:2.2'
+    proImplementation playReferrer
+    proJSImplementation playReferrer
+    libreraImplementation playReferrer
+    pdf_classicImplementation playReferrer
+    ebookaImplementation playReferrer
+    pdf_v2Implementation playReferrer
+    tts_readerImplementation playReferrer
+    epub_readerImplementation playReferrer
     proImplementation project(':libPro')
     fdroidImplementation project(':libPro')
     proJSImplementation project(':libPro')
@@ -487,10 +494,10 @@ androidComponents {
             if (abi != null) {
                 def abiName = abi.replace("arm64-v8a", "arm64").replace("armeabi-v7a", "arm")
                 output.versionCode.set(abiCodes.get(abi, 0) + codeNumber)
-                output.outputFileName.set("OmniShelf ${flavor}-${versionNumber}${suffix}-${abiName}.apk")
+                output.outputFileName.set("VeliRead ${flavor}-${versionNumber}${suffix}-${abiName}.apk")
             } else {
                 output.versionCode.set(codeNumber)
-                output.outputFileName.set("OmniShelf ${flavor}-${versionNumber}${suffix}-uni.apk")
+                output.outputFileName.set("VeliRead ${flavor}-${versionNumber}${suffix}-uni.apk")
             }
         }
     }

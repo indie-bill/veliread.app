@@ -1,0 +1,17 @@
+VeliRead mở 34 định dạng trên Android: PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ và CBR. Đọc thành tiếng, bôi đậm, ghi chú và thẻ trích dẫn đều chạy ngoại tuyến. Không quảng cáo, không mua trong ứng dụng, không cần tài khoản. Mã nguồn mở.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• Mở 34 định dạng, gồm PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ và CBR.
+• Đọc ngoại tuyến, kể cả đọc thành tiếng bằng giọng của thiết bị.
+• Bôi đậm, ghi chú, đánh dấu trang và thẻ chia sẻ câu trích dẫn.
+• Hỗ trợ catalog OPDS, nên thư viện tự host hoạt động không cần máy tính.
+• Giao diện 55 ngôn ngữ, kèm phông serif cho chữ Trung – Nhật – Hàn.
+
+Chọn chữ khi đang đọc và VeliRead sẽ đặt nó thành thẻ trích dẫn: năm bố cục, ngày, đoạn văn và một dòng ghi công nhỏ ở góc kèm mã QR. Sáng, tối hay kiểu chữ — thẻ theo đúng giao diện bạn đang đọc. Thẻ được tạo ngay trên điện thoại, từ tệp đã có trên điện thoại. Không gì bị tải lên, không liên quan tài khoản, và bạn có thể lưu hoặc gửi. Đây là tính năng mà người đọc hay khoe nhau, nên nó được đầu tư nhiều nhất.
+
+Có. Mở sách, tìm kiếm, bôi đậm và đọc thành tiếng đều chạy khi không có mạng.
+Không. Không có đăng nhập và không có máy chủ giữ thư viện của bạn. Sách và tiến độ nằm trên thiết bị.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com
