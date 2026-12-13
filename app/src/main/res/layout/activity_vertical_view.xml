@@ -138,14 +138,21 @@
             android:tint="@color/white"
             android:visibility="gone" />
 
-        <include
-
-            android:id="@+id/menuLayout"
-            layout="@layout/document_title_buttons"
+        <!-- The tools strip keeps its ids and listeners but waits off the reading bar; the
+             overflow menu on the bar opens the marks by name. -->
+        <FrameLayout
+            android:id="@+id/legacyMenuHolder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/document_title_bar"
-            android:layout_centerHorizontal="true" />
+            android:visibility="gone">
+
+            <include
+                android:id="@+id/menuLayout"
+                layout="@layout/document_title_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/floatingBookmark"
@@ -191,12 +198,10 @@
                 android:id="@+id/bottomBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="8dp"
-                android:layout_marginRight="8dp"
-                android:layout_marginBottom="8dp"
-                android:background="@color/vr_paper"
-                android:paddingLeft="4dp"
-                android:paddingRight="4dp">
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@android:color/transparent">
 
                 <include layout="@layout/document_footer" />
             </FrameLayout>

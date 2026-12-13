@@ -48,6 +48,7 @@ import com.foobnix.pdf.info.ExtUtils;
 import com.foobnix.pdf.info.OutlineHelper;
 import com.foobnix.pdf.info.OutlineHelper.Info;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.Typeface;
 import android.graphics.PorterDuffColorFilter;
 import com.foobnix.pdf.info.R;
 import com.foobnix.pdf.info.TintUtil;
@@ -786,6 +787,7 @@ public class DocumentWrapperUI {
         }
 
         showChapter();
+        updateVerticalPill();
 
         hideShow();
         initNextType();
@@ -919,18 +921,14 @@ public class DocumentWrapperUI {
     public void updateLock() {
         // int mode = View.VISIBLE;
 
-        if (AppSP.get().isLocked) {
-            lockUnlock.setImageResource(R.drawable.glyphicons_217_lock);
-            lockUnlockTop.setImageResource(R.drawable.glyphicons_217_lock);
-            // lockUnlock.setColorFilter(a.getResources().getColor(R.color.tint_yellow));
-            // lockUnlockTop.setColorFilter(a.getResources().getColor(R.color.tint_yellow));
-            // mode = View.VISIBLE;
-        } else {
-            lockUnlock.setImageResource(R.drawable.glyphicons_218_lock_open);
-            lockUnlockTop.setImageResource(R.drawable.glyphicons_218_lock_open);
-            // lockUnlock.setColorFilter(a.getResources().getColor(R.color.tint_white));
-            // lockUnlockTop.setColorFilter(a.getResources().getColor(R.color.tint_white));
-            // mode = View.GONE;
+        final int mark = AppSP.get().isLocked ? R.drawable.ic_vr_lock : R.drawable.ic_vr_lock_open;
+        if (lockUnlock != null) {
+            lockUnlock.setImageResource(mark);
+            TintUtil.setDrawableTint(lockUnlock.getDrawable(), TintUtil.chromeInk());
+        }
+        if (lockUnlockTop != null) {
+            lockUnlockTop.setImageResource(mark);
+            TintUtil.setDrawableTint(lockUnlockTop.getDrawable(), TintUtil.chromeInk());
         }
         //TxtUtils.updateAllLinks(parentParent);
 //        if (AppState.get().l) {
@@ -1429,6 +1427,8 @@ public class DocumentWrapperUI {
         dc.initAnchor(anchor);
         TxtUtils.updateAllLinks(parentParent);
 
+        initReadingBar();
+
         // Painted last: the pass above colours the small links, and the chrome is the
         // surface they end up standing on.
         paintEditorialChrome();
@@ -1449,81 +1449,233 @@ public class DocumentWrapperUI {
         if (a == null) {
             return;
         }
-        if (documentTitleBar != null) {
-            documentTitleBar.setBackground(TintUtil.chromeBarBackground());
-            paintChromeInk(documentTitleBar);
-        }
-        if (menuLayout != null) {
-            menuLayout.setBackgroundColor(TintUtil.chromeSurface());
-            paintChromeInk(menuLayout);
-        }
+        paintTopCard();
         if (lirbiLogo != null) {
             lirbiLogo.setTextColor(TintUtil.chromeInk());
         }
         // The book's name over the page is set in type, not in the UI's sans.
         if (bookName != null) {
             TintUtil.setSerif(bookName, false);
+            // The bar names the chapter in a pill; the book's name waits for its information.
+            bookName.setVisibility(View.GONE);
         }
-        stylePageCountPill();
         if (progressDraw != null) {
             progressDraw.updateColor(cinnabar());
+            // The dock's slider is the page rule now; the old strip above the page stays off.
+            progressDraw.setVisibility(View.GONE);
         }
         // A mark that is switched on is cinnabar, a mark that is merely available is ink.
         markOn(a.findViewById(R.id.crop), AppSP.get().isCrop);
         markOn(a.findViewById(R.id.cut), AppSP.get().isCut);
         markOn(a.findViewById(R.id.onBC), AppState.get().isEnableBCOptional1);
 
-        // The card is drawn on the bar the reader hides when the panels close, not on the
-        // frame that only keeps clear of the system buttons: a closed panel leaves nothing.
         if (bottomBar != null) {
-            paintChromeInk(bottomBar);
-            GradientDrawable card = new GradientDrawable();
-            card.setColor(TintUtil.chromeSurface());
-            card.setCornerRadius(Dips.dpToPx(16));
-            card.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
-            bottomBar.setBackground(card);
-            bottomBar.setElevation(Dips.dpToPx(2));
+            // The dock: paper at 94%, the design's 20dp corner, a light shadow.
+            applyFloatingCard(bottomBar, 20, 240);
+            bottomBar.setElevation(Dips.dpToPx(6));
+            bottomBar.setPadding(0, 0, 0, 0);
         }
         styleDockLabels();
     }
 
-    /** The page in the book, named in a paper pill outlined with a hairline. */
-    private void stylePageCountPill() {
-        if (pagesCountIndicator == null) {
-            return;
+    /** The floating card at the head of the page: paper at 92%, a hairline, ink marks. */
+    private void paintTopCard() {
+        View card = a.findViewById(R.id.readerTopCard);
+        applyFloatingCard(card, 14, 235);
+        tintMark(a.findViewById(R.id.onLibrary), TintUtil.chromeInk());
+        tintMark(a.findViewById(R.id.topBookmark), cinnabar());
+        tintMark(a.findViewById(R.id.topToc), TintUtil.chromeInk());
+        tintMark(a.findViewById(R.id.topOverflow), TintUtil.chromeInk());
+        TextView aa = a.findViewById(R.id.topAa);
+        if (aa != null) {
+            aa.setTextColor(TintUtil.chromeInk());
+            aa.setTypeface(TintUtil.literata(a, Typeface.BOLD), Typeface.BOLD);
         }
-        pagesCountIndicator.setTextSize(11);
-        pagesCountIndicator.setTextColor(TintUtil.chromeInk());
-        pagesCountIndicator.setGravity(Gravity.CENTER);
-        pagesCountIndicator.setPadding(Dips.dpToPx(12), Dips.dpToPx(2), Dips.dpToPx(12), Dips.dpToPx(2));
-        GradientDrawable pill = new GradientDrawable();
-        pill.setColor(TintUtil.chromeSurface());
-        pill.setCornerRadius(Dips.dpToPx(999));
-        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
-        pagesCountIndicator.setBackground(pill);
+        styleChapterPill();
     }
 
+    /** One floating paper card, as the design draws the reading chrome. */
+    private void applyFloatingCard(View card, int radiusDp, int alpha) {
+        if (card == null) {
+            return;
+        }
+        GradientDrawable paper = new GradientDrawable();
+        paper.setColor(ColorUtils.setAlphaComponent(TintUtil.chromeFloating(), alpha));
+        paper.setCornerRadius(Dips.dpToPx(radiusDp));
+        paper.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        card.setBackground(paper);
+    }
+
+    /** The chapter named over the page, in a mono pill outlined with a hairline. */
+    private void styleChapterPill() {
+        TextView pillView = a == null ? null : (TextView) a.findViewById(R.id.vrChapterPill);
+        if (pillView == null) {
+            return;
+        }
+        pillView.setTextSize(11);
+        pillView.setTypeface(Typeface.MONOSPACE);
+        pillView.setTextColor(TintUtil.chromeInk());
+        pillView.setGravity(Gravity.CENTER);
+        pillView.setPadding(Dips.dpToPx(12), Dips.dpToPx(4), Dips.dpToPx(12), Dips.dpToPx(4));
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(TintUtil.chromeFloating());
+        pill.setCornerRadius(Dips.dpToPx(999));
+        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        pillView.setBackground(pill);
+    }
+
+    /** The dock's mono meta, the cinnabar slider and the four quick marks. */
     private void styleDockLabels() {
         if (currentSeek != null) {
             currentSeek.setTextColor(TintUtil.chromeInk());
+            currentSeek.setTextSize(10);
+            currentSeek.setTypeface(Typeface.MONOSPACE);
+            currentSeek.setVisibility(View.VISIBLE);
         }
         if (maxSeek != null) {
             maxSeek.setTextColor(TintUtil.chromeInkSecondary());
+            maxSeek.setTextSize(10);
+            maxSeek.setTypeface(Typeface.MONOSPACE);
+            maxSeek.setVisibility(View.VISIBLE);
+        }
+        if (seekBar != null) {
+            seekBar.setVisibility(View.VISIBLE);
+        }
+        TextView scrubTime = a == null ? null : (TextView) a.findViewById(R.id.scrubTime);
+        if (scrubTime != null) {
+            scrubTime.setTextColor(TintUtil.chromeInkSecondary());
+            scrubTime.setTextSize(10);
+            scrubTime.setTypeface(Typeface.MONOSPACE);
         }
         if (nextTypeBootom != null) {
             nextTypeBootom.setTextColor(TintUtil.chromeInk());
         }
-        if (seekBar != null) {
-            try {
-                int accent = cinnabar();
-                seekBar.getProgressDrawable().mutate().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
-                seekBar.getThumb().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
-            } catch (Exception e) {
-                LOG.e(e);
+        // The slider draws its own 4dp hairline track and cinnabar-ringed thumb; a colour
+        // filter would paint the hairline too, so the track is left as drawn.
+        tintMark(a == null ? null : a.findViewById(R.id.lockUnlock), TintUtil.chromeInk());
+        tintQuickMark(a == null ? null : a.findViewById(R.id.dockNight), R.drawable.ic_vr_moon);
+        tintQuickMark(a == null ? null : a.findViewById(R.id.dockSearch), R.drawable.ic_vr_search);
+        tintQuickMark(a == null ? null : a.findViewById(R.id.dockNotes), R.drawable.ic_vr_pen);
+        tintQuickMark(a == null ? null : a.findViewById(R.id.dockFocus), R.drawable.ic_vr_focus);
+    }
+
+    /** A quick mark on the dock: a 14dp ink icon beside its 11sp charcoal word. */
+    private void tintQuickMark(View group, int iconRes) {
+        if (!(group instanceof ViewGroup)) {
+            return;
+        }
+        ViewGroup row = (ViewGroup) group;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View child = row.getChildAt(i);
+            if (child instanceof ImageView) {
+                ((ImageView) child).setImageResource(iconRes);
+                TintUtil.setDrawableTint(((ImageView) child).getDrawable(), TintUtil.chromeInk());
+            } else if (child instanceof TextView) {
+                ((TextView) child).setTextColor(TintUtil.chromeInkSecondary());
             }
         }
     }
 
+    private void tintMark(View mark, int color) {
+        if (mark instanceof ImageView) {
+            TintUtil.setDrawableTint(((ImageView) mark).getDrawable(), color);
+        } else if (mark instanceof TextView) {
+            ((TextView) mark).setTextColor(color);
+        }
+    }
+
+    /** The chapter in the bar's pill, and the time the rest of the book still asks for. */
+    private void updateVerticalPill() {
+        if (a == null || dc == null) {
+            return;
+        }
+        TextView pillView = a.findViewById(R.id.vrChapterPill);
+        if (pillView != null) {
+            String chapter = dc.getCurrentChapter();
+            if (chapter == null || chapter.trim().length() == 0) {
+                chapter = dc.getTitle();
+            }
+            if (chapter == null || chapter.trim().length() == 0) {
+                pillView.setVisibility(View.GONE);
+            } else {
+                pillView.setText(chapter.trim());
+                pillView.setVisibility(View.VISIBLE);
+            }
+        }
+        if (bookName != null) {
+            bookName.setVisibility(View.GONE);
+        }
+        TextView scrubTime = a.findViewById(R.id.scrubTime);
+        if (scrubTime == null) {
+            return;
+        }
+        final int pageCount = dc.getPageCount();
+        final int page = dc.getCurentPage();
+        if (pageCount <= 0) {
+            scrubTime.setText("");
+            return;
+        }
+        if (page >= pageCount - 1) {
+            scrubTime.setText("0\u2032");
+            return;
+        }
+        // A page of the design's prose is a little over half a minute of reading; the note is
+        // a guide, not a stopwatch, so the dock marks it with a prime rather than a clock.
+        final int minutes = Math.max(1, (pageCount - page - 1) * 6 / 10);
+        scrubTime.setText(minutes + "\u2032");
+    }
+
+    /**
+     * The marks of the reading bar: the three at its head, the four quick marks on the dock,
+     * and the overflow that opens the tools the card no longer carries. Each opens the tool it
+     * stands for - the tools themselves keep their ids, listeners and places in the layout.
+     */
+    private void initReadingBar() {
+        bindBarMark(R.id.topBookmark, R.id.onBookmarks);
+        bindBarMark(R.id.topToc, R.id.onDocDontext);
+        bindBarMark(R.id.topAa, R.id.prefTop);
+        bindBarMark(R.id.dockNight, R.id.brightness);
+        bindBarMark(R.id.dockSearch, R.id.onShowSearch);
+        bindBarMark(R.id.dockNotes, R.id.onBookmarks);
+        bindBarMark(R.id.dockFocus, R.id.fullscreen);
+
+        final View overflow = a.findViewById(R.id.topOverflow);
+        if (overflow != null) {
+            overflow.setOnClickListener(v -> Views.showActionMenu(a, v,
+                    a.findViewById(R.id.textToSpeach),
+                    a.findViewById(R.id.onBookmarks),
+                    a.findViewById(R.id.onDocDontext),
+                    a.findViewById(R.id.editTop2),
+                    a.findViewById(R.id.onShowSearch),
+                    a.findViewById(R.id.bookMenu),
+                    a.findViewById(R.id.onModeChange),
+                    a.findViewById(R.id.autoScroll),
+                    a.findViewById(R.id.moveLeft),
+                    a.findViewById(R.id.moveCenter),
+                    a.findViewById(R.id.moveRight),
+                    a.findViewById(R.id.onBC),
+                    a.findViewById(R.id.crop),
+                    a.findViewById(R.id.cut),
+                    a.findViewById(R.id.fullscreen),
+                    a.findViewById(R.id.onTextReplacement),
+                    a.findViewById(R.id.imageNextScreen),
+                    a.findViewById(R.id.thumbnail),
+                    a.findViewById(R.id.linkHistory),
+                    a.findViewById(R.id.toPage),
+                    a.findViewById(R.id.textToSpeachTop),
+                    a.findViewById(R.id.prefTop),
+                    a.findViewById(R.id.close)));
+        }
+    }
+
+    private void bindBarMark(int markId, int actionId) {
+        final View mark = a.findViewById(markId);
+        final View action = a.findViewById(actionId);
+        if (mark == null || action == null) {
+            return;
+        }
+        mark.setOnClickListener(v -> action.performClick());
+    }
     private void markOn(View mark, boolean on) {
         if (!(mark instanceof ImageView)) {
             return;
@@ -1579,11 +1731,11 @@ public class DocumentWrapperUI {
         // under it stands on the same paper, and lirbiLogo is a mark on that paper, not a
         // strip of its own.
         if (documentTitleBar != null) {
-            documentTitleBar.setBackground(TintUtil.chromeBarBackground());
+            documentTitleBar.setBackground(null);
         }
         titleBar.setBackground(null);
         if (menuLayout != null) {
-            menuLayout.setBackgroundColor(TintUtil.chromeSurface());
+            menuLayout.setBackgroundColor(Color.TRANSPARENT);
         }
         lirbiLogo.setBackground(null);
 

@@ -6,6 +6,8 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -89,24 +91,43 @@ public class Views {
         textView.setFocusable(true);
         textView.setFocusableInTouchMode(true);
 
-        TintUtil.setDrawableTint(anchor.getDrawable(), Color.YELLOW);
-
-        // TintUtil.setDrawableTint(anchor.getDrawable(), Color.WHITE);
-
-        textView.setCompoundDrawablesWithIntrinsicBounds(anchor.getDrawable(), null, null, null);
+        // The hint used to tint the anchor's own mark yellow and leave it yellow while the
+        // popup stood. The reading chrome paints its marks in ink and restores them when it
+        // repaints, so the popup draws a copy of the mark in the toast's white instead.
+        Drawable mark = null;
+        try {
+            Drawable source = anchor.getDrawable();
+            if (source != null && source.getConstantState() != null) {
+                mark = source.getConstantState().newDrawable().mutate();
+                TintUtil.setDrawableTint(mark, Color.WHITE);
+            }
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+        textView.setCompoundDrawablesWithIntrinsicBounds(mark, null, null, null);
         int dp = Dips.dpToPx(8);
         textView.setCompoundDrawablePadding(dp * 2);
         textView.setPadding(dp * 2, dp, dp * 2, dp);
 
         final PopupWindow mPopupWindow = new PopupWindow(textView, LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         mPopupWindow.setFocusable(true);
-        mPopupWindow.showAsDropDown(anchor, 0, -Dips.dpToPx(180));
+        // A bar at the head of the screen has no room above it for a popup; put the hint
+        // under the mark it names, and keep it above a mark near the foot of the page.
+        boolean anchorNearTop = false;
+        try {
+            final int[] location = new int[2];
+            anchor.getLocationOnScreen(location);
+            anchorNearTop = location[1] < Dips.screenHeight() / 2;
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+        mPopupWindow.showAsDropDown(anchor, 0, anchorNearTop ? Dips.dpToPx(8) : -Dips.dpToPx(180));
 
         mPopupWindow.setOnDismissListener(new OnDismissListener() {
 
             @Override
             public void onDismiss() {
-                TintUtil.setTintImageNoAlpha(anchor, Color.WHITE);
+                // The mark is the screen's own; its colour is left exactly as it was.
             }
         });
 
@@ -132,6 +153,97 @@ public class Views {
 
         Keyboards.hideNavigation((Activity) anchor.getContext());
 
+    }
+
+    /**
+     * The overflow menu of the reading bar: the tools the bar is too small to carry, by name.
+     * Each row keeps the action's own mark and label and clicks the action's own view, so the
+     * listeners stay exactly where they were; only their door through the chrome changed.
+     */
+    public static void showActionMenu(final Activity activity, final View anchor, final View... actions) {
+        if (activity == null || anchor == null || actions == null) {
+            return;
+        }
+        try {
+            final Context context = anchor.getContext();
+            final int ink = TintUtil.chromeInk();
+
+            final LinearLayout list = new LinearLayout(context);
+            list.setOrientation(LinearLayout.VERTICAL);
+            list.setPadding(Dips.dpToPx(6), Dips.dpToPx(6), Dips.dpToPx(6), Dips.dpToPx(6));
+            GradientDrawable paper = new GradientDrawable();
+            paper.setColor(TintUtil.chromeSurface());
+            paper.setCornerRadius(Dips.dpToPx(14));
+            paper.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+            list.setBackground(paper);
+
+            final PopupWindow[] holder = new PopupWindow[1];
+            for (final View action : actions) {
+                if (action == null) {
+                    continue;
+                }
+                final LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(Dips.dpToPx(12), Dips.dpToPx(9), Dips.dpToPx(12), Dips.dpToPx(9));
+                row.setBackground(context.getResources().getDrawable(android.R.drawable.list_selector_background));
+
+                final ImageView mark = new ImageView(context);
+                mark.setLayoutParams(new LinearLayout.LayoutParams(Dips.dpToPx(20), Dips.dpToPx(20)));
+                if (action instanceof ImageView) {
+                    Drawable source = ((ImageView) action).getDrawable();
+                    if (source != null && source.getConstantState() != null) {
+                        try {
+                            Drawable copy = source.getConstantState().newDrawable().mutate();
+                            TintUtil.setDrawableTint(copy, ink);
+                            mark.setImageDrawable(copy);
+                        } catch (Exception e) {
+                            LOG.e(e);
+                        }
+                    }
+                }
+                row.addView(mark);
+
+                final TextView label = new TextView(context);
+                label.setSingleLine(true);
+                label.setTextColor(ink);
+                label.setTextSize(14);
+                label.setPadding(Dips.dpToPx(12), 0, Dips.dpToPx(4), 0);
+                CharSequence text = action.getContentDescription();
+                if (text == null && action instanceof TextView) {
+                    text = ((TextView) action).getText();
+                }
+                label.setText(text == null ? "" : text);
+                LinearLayout.LayoutParams labelParams =
+                        new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                row.addView(label, labelParams);
+
+                row.setOnClickListener(new OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            if (holder[0] != null) {
+                                holder[0].dismiss();
+                            }
+                        } catch (Exception e) {
+                            LOG.e(e);
+                        }
+                        action.performClick();
+                    }
+                });
+                list.addView(row);
+            }
+
+            final PopupWindow popup = new PopupWindow(list, Dips.dpToPx(232), LinearLayout.LayoutParams.WRAP_CONTENT);
+            popup.setOutsideTouchable(true);
+            popup.setFocusable(true);
+            popup.setBackgroundDrawable(new BitmapDrawable());
+            popup.setElevation(Dips.dpToPx(8));
+            holder[0] = popup;
+            popup.showAsDropDown(anchor, -Dips.dpToPx(196), Dips.dpToPx(4));
+        } catch (Exception e) {
+            LOG.e(e);
+        }
     }
 
     public static View activate(View view, boolean isActive) {
