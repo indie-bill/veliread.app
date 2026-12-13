@@ -3425,7 +3425,7 @@ public class PrefFragment2 extends UIFragment {
         if (!box) {
             // Two pills share the drawer's width: at the old label size the words had to be
             // cut ("Add fold..."). The pill keeps its word whole at 12sp.
-            button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+            button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
             button.setSingleLine(true);
             button.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
             button.setSelected(true);
@@ -3434,7 +3434,7 @@ public class PrefFragment2 extends UIFragment {
         // A mark that stood beside the word is folded inside the control, so the two read as
         // one thing to press rather than as a picture parked next to a box.
         drawIconInside(button);
-        int horizontal = Dips.dpToPx(14);
+        int horizontal = Dips.dpToPx(box ? 14 : 10);
         int vertical = Dips.dpToPx(box ? 12 : 10);
         button.setPadding(horizontal, vertical, horizontal, vertical);
         // A glyph the button already carries is drawn in the colour of its word; a picture
