@@ -12,6 +12,7 @@ import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
@@ -312,7 +313,9 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
         PageImageState.get().cleanSelectedWords();
 
         setContentView(R.layout.activity_horiziontal_view);
-        DocumentController.applyEdgeToEdge(this);
+        // The strip kept for the status bar is the paper the top bar is painted in, so the
+        // two read as one surface and the system's icons go dark on it.
+        DocumentController.applyEdgeToEdge(this, false, TintUtil.chromeSurface());
 
 //        if (!Android6.canWrite(this)) {
 //            Android6.checkPermissions(this, true);
@@ -502,7 +505,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
 
         View onLibrary = findViewById(R.id.onLibrary);
         if (onLibrary != null) {
-            TintUtil.setRingColor(onLibrary, MagicHelper.getTextOrIconColor());
+            TintUtil.setRingColor(onLibrary, TintUtil.chromeInk());
             onLibrary.setOnClickListener(new OnClickListener() {
 
                 @Override public void onClick(View v) {
@@ -529,7 +532,8 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
 
         applyRTL();
 
-        int color = MagicHelper.getTextOrIconColor();
+        // The page slider is the one cinnabar mark on the reading dock.
+        int color = cinnabar();
 
         seekBar.getProgressDrawable().mutate().setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
 
@@ -919,8 +923,9 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
         });
 
         onClose = findViewById(R.id.bookClose);
-        // Same ring, same rule: it takes the colour the rest of the marks are drawn in.
-        TintUtil.setRingColor(onClose, MagicHelper.getTextOrIconColor());
+        // Same ring, same rule: it takes the colour the rest of the marks are drawn in -
+        // ink on the paper bar, not the white of the old coloured one.
+        TintUtil.setRingColor(onClose, TintUtil.chromeInk());
         Apps.accessibilityButtonSize(onClose);
         onClose.setVisibility(View.VISIBLE);
 
@@ -1397,11 +1402,13 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
 
     public void updateSeekBarColorAndSize() {
 
-        TintUtil.setTintText(pagesPower, TintUtil.getStatusBarTextColor());
-        TintUtil.setTintText(pagesTime, TintUtil.getStatusBarTextColor());
-        TintUtil.setTintText(pagesCountIndicator, TintUtil.getStatusBarTextColor());
-        TintUtil.setTintText(pannelBookTitle, TintUtil.getStatusBarTextColor());
-        TintUtil.setTintText(flippingIntervalView, TintUtil.getStatusBarTextColor());
+        // The reading chrome is paper: the small type it carries is ink, and the one mark
+        // that stands out - the line that shows how far the book has been read - is cinnabar.
+        TintUtil.setTintText(pagesPower, TintUtil.chromeInk());
+        TintUtil.setTintText(pagesTime, TintUtil.chromeInk());
+        TintUtil.setTintText(pagesCountIndicator, TintUtil.chromeInk());
+        TintUtil.setTintText(pannelBookTitle, TintUtil.chromeInkSecondary());
+        TintUtil.setTintText(flippingIntervalView, TintUtil.chromeInkSecondary());
 
         if (false) {
             GradientDrawable bg = (GradientDrawable) pagesPower.getBackground();
@@ -1417,10 +1424,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
         pannelBookTitle.setTextSize((AppState.get().statusBarTextSizeEasy + 2));
         flippingIntervalView.setTextSize(AppState.get().statusBarTextSizeEasy);
 
-        int
-                progressColor =
-                AppState.get().isDayNotInvert ? AppState.get().statusBarColorDay : MagicHelper.otherColor(AppState.get().statusBarColorNight, +0.2f);
-        progressDraw.updateColor(progressColor);
+        progressDraw.updateColor(cinnabar());
 
         progressDraw.getLayoutParams().height = Dips.dpToPx(AppState.get().progressLineHeight);
         progressDraw.requestLayout();
@@ -2054,13 +2058,112 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
     }
 
     private void tinUI() {
-        // The bars are painted first: on Ink a mark takes its colour from the surface under it.
-        TintUtil.setTintBgSimple(actionBar, AppState.get().transparencyUI);
-        TintUtil.setTintBgSimple(bottomBar, AppState.get().transparencyUI);
+        // Links are coloured by their own pass; the chrome is painted after it so the
+        // editorial ink is what is left on screen.
         TxtUtils.updateAllLinks(parentParent);
-        // TintUtil.setBackgroundFillColorBottomRight(ttsActive,
-        // ColorUtils.setAlphaComponent(TintUtil.color, 230));
+        applyEditorialChrome();
+    }
 
+    /**
+     * The reading chrome in editorial dress: paper bars with a hairline, ink type and marks,
+     * the chapter in a paper pill, and the dock at the foot a floating paper card whose page
+     * slider is drawn in cinnabar. Only paint is changed here - the ids, the click listeners,
+     * the text selection and the page rendering are left exactly as they are.
+     */
+    private void applyEditorialChrome() {
+        if (actionBar != null) {
+            TintUtil.applyChromeBar(actionBar);
+            // The cover in front of the title is a picture, never a mark: it is not tinted.
+            if (bookCover != null) {
+                bookCover.setColorFilter(null);
+            }
+            styleChapterPill();
+            // The book's name over the page is set in type, not in the UI's sans.
+            TintUtil.setSerif(titleTxt, false);
+            tintChromeRing(findViewById(R.id.onLibrary));
+            tintChromeRing(onClose);
+        }
+
+        if (bottomBar != null) {
+            TintUtil.applyChromeBar(bottomBar);
+            bottomBar.setBackground(scrubDockBackground());
+            bottomBar.setElevation(Dips.dpToPx(2));
+            styleScrubDock();
+        }
+    }
+
+    /** The floating card the page slider and the reading actions stand in. */
+    private Drawable scrubDockBackground() {
+        GradientDrawable card = new GradientDrawable();
+        card.setColor(TintUtil.chromeSurface());
+        card.setCornerRadius(Dips.dpToPx(16));
+        card.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        return card;
+    }
+
+    /** The chapter named over the page, in a paper pill outlined with a hairline. */
+    private void styleChapterPill() {
+        if (chapterView == null) {
+            return;
+        }
+        chapterView.setTextSize(11);
+        chapterView.setTextColor(TintUtil.chromeInk());
+        chapterView.setGravity(Gravity.CENTER);
+        chapterView.setPadding(Dips.dpToPx(12), Dips.dpToPx(2), Dips.dpToPx(12), Dips.dpToPx(2));
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(TintUtil.chromeSurface());
+        pill.setCornerRadius(Dips.dpToPx(999));
+        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        chapterView.setBackground(pill);
+    }
+
+    /** The dock's numbers in ink, the slider and any mark that is on in cinnabar. */
+    private void styleScrubDock() {
+        if (currentSeek != null) {
+            currentSeek.setTextColor(TintUtil.chromeInk());
+            currentSeek.setTextSize(12);
+        }
+        if (maxSeek != null) {
+            maxSeek.setTextColor(TintUtil.chromeInkSecondary());
+            maxSeek.setTextSize(12);
+        }
+        if (modeName != null) {
+            modeName.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        if (seekBar != null) {
+            int accent = cinnabar();
+            try {
+                seekBar.getProgressDrawable().mutate().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
+                seekBar.getThumb().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+        }
+        tintSelectedMark(findViewById(R.id.onBC), AppState.get().isEnableBCOptional1);
+        tintSelectedMark(findViewById(R.id.onCrop), AppSP.get().isCrop);
+    }
+
+    /** A mark that is merely available is ink; one that is switched on is cinnabar. */
+    private void tintSelectedMark(View mark, boolean on) {
+        if (!(mark instanceof ImageView)) {
+            return;
+        }
+        TintUtil.setDrawableTint(((ImageView) mark).getDrawable(), on ? cinnabar() : TintUtil.chromeInk());
+    }
+
+    /** The ring round a corner button, and the mark inside it, both in ink. */
+    private void tintChromeRing(View button) {
+        if (button == null) {
+            return;
+        }
+        TintUtil.setRingColor(button, TintUtil.chromeInk());
+        if (button instanceof ImageView) {
+            TintUtil.setDrawableTint(((ImageView) button).getDrawable(), TintUtil.chromeInk());
+        }
+    }
+
+    private int cinnabar() {
+        return getResources().getColor(R.color.vr_cinnabar);
     }
 
     // The name and chapter keep a fixed width, 60% of the screen but clear of the corner

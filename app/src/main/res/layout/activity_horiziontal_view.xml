@@ -91,7 +91,7 @@
             android:layout_marginLeft="10dip"
             android:singleLine="true"
             android:text="--:--"
-            android:textColor="@color/tint_gray"
+            android:textColor="@color/vr_ink_secondary"
             android:textSize="9sp" />
 
         <LinearLayout
@@ -118,7 +118,7 @@
                     android:minWidth="50dip"
                     android:singleLine="true"
                     android:text="--:--"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="9sp" />
 
                 <TextView
@@ -133,7 +133,7 @@
                     android:gravity="center"
                     android:singleLine="true"
                     android:text="-/-"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -146,7 +146,7 @@
                     android:minEms="3"
                     android:singleLine="true"
                     android:text="{10}"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="12sp"
                     android:visibility="gone" />
 
@@ -161,7 +161,7 @@
                     android:minWidth="50dip"
                     android:singleLine="true"
                     android:text="--%"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="9sp" />
             </LinearLayout>
 
@@ -177,7 +177,7 @@
             android:id="@+id/actionBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#96aa39"
+            android:background="@color/vr_paper"
             android:clickable="true"
             android:gravity="center"
             android:orientation="vertical"
@@ -239,7 +239,7 @@
                         android:gravity="center"
                         android:singleLine="true"
                         android:text="@string/msg_loading"
-                        android:textColor="#ffffff"
+                        android:textColor="@color/vr_ink"
                         android:textSize="16sp"
                         android:textStyle="normal"></TextView>
 
@@ -251,8 +251,8 @@
                         android:gravity="center"
                         android:singleLine="true"
                         android:text="@string/msg_loading"
-                        android:textColor="#ffffff"
-                        android:textSize="12sp"
+                        android:textColor="@color/vr_ink"
+                        android:textSize="11sp"
                         android:visibility="gone"></TextView>
                 </LinearLayout>
                 </LinearLayout>
@@ -436,7 +436,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="#96aa39">
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@color/vr_paper"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp">
 
             <include layout="@layout/document_footer" />
         </FrameLayout>

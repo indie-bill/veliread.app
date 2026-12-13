@@ -1361,11 +1361,13 @@ public class DocumentWrapperUI {
         updateSeekBarColorAndSize();
         BrightnessHelper.updateOverlay(overlay);
 
-        TintUtil.setTintBgSimple(a.findViewById(R.id.menuLayout), AppState.get().transparencyUI);
-        TintUtil.setTintBgSimple(a.findViewById(R.id.bottomBar1), AppState.get().transparencyUI);
-        // The name of the mode is set in the colour the book's own title beside it is, rather
-        // than in a white of its own.
-        lirbiLogo.setTextColor(MagicHelper.getTextOrIconColor());
+        // The tools row on the top bar is paper; the frame the dock stands in only keeps clear
+        // of the system buttons, so it stays transparent and the card is painted by
+        // paintEditorialChrome on the bar inside it.
+        a.findViewById(R.id.menuLayout).setBackgroundColor(TintUtil.chromeSurface());
+        a.findViewById(R.id.bottomBar1).setBackgroundColor(Color.TRANSPARENT);
+        // The name of the mode is set in ink, like the book's own title beside it.
+        lirbiLogo.setTextColor(TintUtil.chromeInk());
         tintSpeed();
 
         pageshelper = (LinearLayout) a.findViewById(R.id.pageshelper);
@@ -1426,6 +1428,128 @@ public class DocumentWrapperUI {
         hideShowPrevNext();
         dc.initAnchor(anchor);
         TxtUtils.updateAllLinks(parentParent);
+
+        // Painted last: the pass above colours the small links, and the chrome is the
+        // surface they end up standing on.
+        paintEditorialChrome();
+    }
+
+    // ------------------------------------------------------------------------------------
+    // Editorial chrome (VeliRead 2026-12 UI). The reading screen keeps its ids, listeners,
+    // page rendering and text selection; what changes here is only paint: the two bars are
+    // paper with a hairline, their type and marks are ink, the dock at the foot is a
+    // floating paper card and the one cinnabar mark is the page slider.
+    // ------------------------------------------------------------------------------------
+
+    private int cinnabar() {
+        return a != null ? a.getResources().getColor(R.color.vr_cinnabar) : Color.RED;
+    }
+
+    private void paintEditorialChrome() {
+        if (a == null) {
+            return;
+        }
+        if (documentTitleBar != null) {
+            documentTitleBar.setBackground(TintUtil.chromeBarBackground());
+            paintChromeInk(documentTitleBar);
+        }
+        if (menuLayout != null) {
+            menuLayout.setBackgroundColor(TintUtil.chromeSurface());
+            paintChromeInk(menuLayout);
+        }
+        if (lirbiLogo != null) {
+            lirbiLogo.setTextColor(TintUtil.chromeInk());
+        }
+        // The book's name over the page is set in type, not in the UI's sans.
+        if (bookName != null) {
+            TintUtil.setSerif(bookName, false);
+        }
+        stylePageCountPill();
+        if (progressDraw != null) {
+            progressDraw.updateColor(cinnabar());
+        }
+        // A mark that is switched on is cinnabar, a mark that is merely available is ink.
+        markOn(a.findViewById(R.id.crop), AppSP.get().isCrop);
+        markOn(a.findViewById(R.id.cut), AppSP.get().isCut);
+        markOn(a.findViewById(R.id.onBC), AppState.get().isEnableBCOptional1);
+
+        // The card is drawn on the bar the reader hides when the panels close, not on the
+        // frame that only keeps clear of the system buttons: a closed panel leaves nothing.
+        if (bottomBar != null) {
+            paintChromeInk(bottomBar);
+            GradientDrawable card = new GradientDrawable();
+            card.setColor(TintUtil.chromeSurface());
+            card.setCornerRadius(Dips.dpToPx(16));
+            card.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+            bottomBar.setBackground(card);
+            bottomBar.setElevation(Dips.dpToPx(2));
+        }
+        styleDockLabels();
+    }
+
+    /** The page in the book, named in a paper pill outlined with a hairline. */
+    private void stylePageCountPill() {
+        if (pagesCountIndicator == null) {
+            return;
+        }
+        pagesCountIndicator.setTextSize(11);
+        pagesCountIndicator.setTextColor(TintUtil.chromeInk());
+        pagesCountIndicator.setGravity(Gravity.CENTER);
+        pagesCountIndicator.setPadding(Dips.dpToPx(12), Dips.dpToPx(2), Dips.dpToPx(12), Dips.dpToPx(2));
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(TintUtil.chromeSurface());
+        pill.setCornerRadius(Dips.dpToPx(999));
+        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        pagesCountIndicator.setBackground(pill);
+    }
+
+    private void styleDockLabels() {
+        if (currentSeek != null) {
+            currentSeek.setTextColor(TintUtil.chromeInk());
+        }
+        if (maxSeek != null) {
+            maxSeek.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        if (nextTypeBootom != null) {
+            nextTypeBootom.setTextColor(TintUtil.chromeInk());
+        }
+        if (seekBar != null) {
+            try {
+                int accent = cinnabar();
+                seekBar.getProgressDrawable().mutate().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
+                seekBar.getThumb().setColorFilter(new PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN));
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+        }
+    }
+
+    private void markOn(View mark, boolean on) {
+        if (!(mark instanceof ImageView)) {
+            return;
+        }
+        TintUtil.setDrawableTint(((ImageView) mark).getDrawable(), on ? cinnabar() : TintUtil.chromeInk());
+    }
+
+    /** Ink type and ink marks all the way down the bar; the page's own cover is not in one. */
+    private static void paintChromeInk(View view) {
+        if (view == null) {
+            return;
+        }
+        if (view instanceof ImageView) {
+            TintUtil.setDrawableTint(((ImageView) view).getDrawable(), TintUtil.chromeInk());
+            return;
+        }
+        if (view instanceof TextView) {
+            ((TextView) view).setTextColor(TintUtil.chromeInk());
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                paintChromeInk(group.getChildAt(i));
+            }
+        }
     }
 
     public void updateSeekBarColorAndSize() {
@@ -1433,8 +1557,8 @@ public class DocumentWrapperUI {
         // TintUtil.setBackgroundFillColorBottomRight(ttsActive,
         // ColorUtils.setAlphaComponent(TintUtil.color, 230));
 
-        //int textColor = MagicHelper.getTextOrIconColor();
-        int textColor = TintUtil.getStatusBarTextColor();
+        // The reading chrome is paper now, so the type and the marks on it are ink.
+        int textColor = TintUtil.chromeInk();
 
         TintUtil.setTintText(bookName, textColor);
         TintUtil.setTintImageWithAlpha(textToSpeachTop, textColor);
@@ -1451,14 +1575,20 @@ public class DocumentWrapperUI {
         TintUtil.setTintImageWithAlpha(clockIcon, textColor).setImageAlpha(200);
         TintUtil.setTintImageWithAlpha(batteryIcon, textColor).setImageAlpha(200);
 
-        //int titleColor = AppState.get().isDayNotInvert ? MagicHelper.otherColor(AppState.get().colorDayBg, -0.05f) : MagicHelper.otherColor(AppState.get().colorNigthBg, 0.05f);
-        titleBar.setBackgroundColor(TintUtil.color);
-        lirbiLogo.setBackgroundColor(TintUtil.color);
-
-        int progressColor = TintUtil.color;
+        // The bar above the page is paper with a hairline along its foot; the row of tools
+        // under it stands on the same paper, and lirbiLogo is a mark on that paper, not a
+        // strip of its own.
+        if (documentTitleBar != null) {
+            documentTitleBar.setBackground(TintUtil.chromeBarBackground());
+        }
+        titleBar.setBackground(null);
+        if (menuLayout != null) {
+            menuLayout.setBackgroundColor(TintUtil.chromeSurface());
+        }
+        lirbiLogo.setBackground(null);
 
         //progressDraw.setBackgroundColor(TintUtil.color);
-        progressDraw.updateColor(progressColor);
+        progressDraw.updateColor(cinnabar());
         progressDraw.getLayoutParams().height = Dips.dpToPx(AppState.get().progressLineHeight);
         progressDraw.requestLayout();
 
@@ -1484,6 +1614,7 @@ public class DocumentWrapperUI {
 
         // lirbiLogo.getLayoutParams().height = panelSize;
 
+        paintEditorialChrome();
     }
 
     @Subscribe
