@@ -517,6 +517,20 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
         recentAdapter.getItemsList()
                      .addAll(items);
         recentAdapter.notifyDataSetChanged();
+        View empty = getView() == null ? null : getView().findViewById(R.id.favoritesEmpty);
+        if (empty != null) {
+            // The list also carries section dividers, so "empty" means no real file in it.
+            boolean isEmpty = true;
+            if (items != null) {
+                for (FileMeta meta : items) {
+                    if (meta != null && meta.getPath() != null && meta.getPath().length() > 0) {
+                        isEmpty = false;
+                        break;
+                    }
+                }
+            }
+            empty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        }
     }
 
     public void onGridList() {

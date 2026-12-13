@@ -461,8 +461,8 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
 
             adapter.getItemsList().clear();
 
-            TintUtil.setBackgroundFillColor(holder.panelRecent, TintUtil.color);
-            TintUtil.setBackgroundFillColor(holder.panelStars, TintUtil.color);
+            TintUtil.applyChromeBar(holder.panelRecent);
+            TintUtil.applyChromeBar(holder.panelStars);
 
             List<FileMeta> allStars = AppData.get().getAllFavoriteFiles(false);
 
@@ -471,8 +471,8 @@ public class FileMetaAdapter extends AppRecycleAdapter<FileMeta, RecyclerView.Vi
             final String STARRED = holder.getString(R.string.starred).toUpperCase(Locale.US) + " (" + allStars.size() + ")";
 
             holder.recentName.setText(holder.getString(R.string.recent) + " (" + (getItemCount() - 1) + ")");
-            holder.starredNameIcon.setImageResource(R.drawable.glyphicons_13_heart);
-            TintUtil.setTintImageNoAlpha(holder.starredNameIcon, Color.WHITE);
+            holder.starredNameIcon.setImageResource(R.drawable.ic_vr_heart);
+            TintUtil.setTintImageNoAlpha(holder.starredNameIcon, TintUtil.chromeInk());
 
             holder.starredName.setOnClickListener(new OnClickListener() {
 

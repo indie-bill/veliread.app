@@ -33,6 +33,7 @@ public class RebrandMigration {
     private static final String KEY_UI = "ui_defaults_v2";
     private static final String KEY_COLOUR = "ui_colour_v3";
     private static final String KEY_PALETTE = "ui_palette_v4";
+    private static final String KEY_V21 = "ui_v21_secondary";
     private static final int NEW_TINT = Color.parseColor("#B83B28");
     private static final int CINNABAR = Color.parseColor("#B83B28");
 
@@ -114,6 +115,9 @@ public class RebrandMigration {
             state.coverRadius = 4;
             // The design's Recent page is a shelf of covers, not a file list.
             state.recentMode = AppState.MODE_GRID;
+            // The editorial Favorites page is the reader's own shelf: the old "Synced books"
+            // block was a second, half-drawn shelf. Sync stays available, off by default.
+            state.isShowSyncBooks = false;
             TintUtil.color = NEW_TINT;
 
             if (AppProfile.syncState == null) {
@@ -157,6 +161,33 @@ public class RebrandMigration {
         }
     }
 
+
+    /**
+     * The v2.1 secondary surfaces: the favourites page is the reader's own shelf again, so the
+     * half-drawn "Synced books" block leaves it (sync stays available in the menu, off by default).
+     */
+    public static void applySecondary(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            SharedPreferences flags = context.getApplicationContext()
+                                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            if (flags.getBoolean(KEY_V21, false)) {
+                return;
+            }
+            AppState state = AppState.get();
+            if (state == null) {
+                return;
+            }
+            state.isShowSyncBooks = false;
+            state.save(context);
+            flags.edit().putBoolean(KEY_V21, true).apply();
+            LOG.d("RebrandMigration", "secondary surfaces applied");
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
 
     /**
      * The editorial palette for the controls, once per install: the tint, the link colour and

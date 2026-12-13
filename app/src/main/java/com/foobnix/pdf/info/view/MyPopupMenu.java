@@ -111,6 +111,12 @@ public class MyPopupMenu {
         }
 
         final ListPopupWindow p1 = new ListPopupWindow(c);
+        // The menu is a paper sheet of the design's width, not a wrap-content box that
+        // stretched around the longest row.
+        p1.setWidth(Math.min(Dips.dpToPx(300),
+                             c.getResources().getDisplayMetrics().widthPixels - Dips.dpToPx(48)));
+        p1.setBackgroundDrawable(androidx.core.content.ContextCompat.getDrawable(c, R.drawable.bg_popup_round));
+        p1.setVerticalOffset(Dips.dpToPx(6));
 
 
         if (AppState.get().isEnableAccessibility) {
