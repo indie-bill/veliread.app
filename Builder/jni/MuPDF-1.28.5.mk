@@ -63,7 +63,7 @@ LOCAL_CFLAGS += -D_FILE_OFFSET_BITS=32
 # Strip ~14 MB of compiled-in Noto/Droid/SIL/CJK fallback fonts (resolved at runtime from Android
 # /system/fonts/*.ttf|*.ttc|*.otf via androidfonts.c) while retaining 100% of PDF Base-14 URW fonts.
 ifndef MUPDF_KEEP_BUNDLED_FONTS
-LOCAL_CFLAGS += -DTOFU -DTOFU_CJK_EXT
+LOCAL_CFLAGS += -DTOFU -DTOFU_CJK -DTOFU_CJK_EXT
 else
 LOCAL_CFLAGS += -DTOFU_CJK_EXT
 endif

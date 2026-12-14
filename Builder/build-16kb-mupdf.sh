@@ -37,9 +37,8 @@ APP_ABIS="${APP_ABIS:-arm64-v8a armeabi-v7a x86_64 x86}"
 READELF="$NDK_DIR/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf"
 
 cd "$MUPDF_ROOT"
-if [ ! -d "build/release" ]; then
+if [ ! -d "generated" ]; then
   make generate
-  make release
 fi
 
 cp -rp "$SRC/css-apply.c"         "$DEST/html/css-apply.c"
