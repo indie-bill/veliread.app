@@ -302,6 +302,23 @@ public class ImageExtractor {
             }
         }
 
+        // Single-file crash circuit breaker: if this file killed the native parser on an earlier
+        // run, render a clean typographic cover immediately instead of entering a crash loop.
+        if (ScanCrashGuard.isPoisoned(LibreraApp.context, path)) {
+            LOG.d("ScanCrashGuard: skipping poisoned cover decode", path);
+            pageUrl.tempWithWatermakr = true;
+            return BaseExtractor.getBookCoverWithTitle("", ExtUtils.getFileName(path), true);
+        }
+
+        final String crashSig = ScanCrashGuard.entering(LibreraApp.context, path);
+        try {
+            return proccessCoverPageGuarded(pageUrl, path);
+        } finally {
+            ScanCrashGuard.exited(LibreraApp.context, crashSig);
+        }
+    }
+
+    private Bitmap proccessCoverPageGuarded(PageUrl pageUrl, String path) {
         // The copy of a storage book lives in the cache and is not a book of the user's, so it
         // gets a record of its own instead of one in the library.
         final boolean isSafCopy = CacheZipUtils.isSafBookCopy(path);

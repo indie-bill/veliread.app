@@ -237,6 +237,15 @@ class FoliateRenderer {
             public void onPageFinished(final WebView view, final String url) {
                 LOG.d("FOLIATE!loaded", url);
             }
+
+            @Override
+            public boolean onRenderProcessGone(final WebView view,
+                                               final android.webkit.RenderProcessGoneDetail detail) {
+                LOG.e(new RuntimeException("FOLIATE! WebView render process gone, didCrash="
+                        + (detail != null && android.os.Build.VERSION.SDK_INT >= 26 && detail.didCrash())));
+                destroy();
+                return true;
+            }
         });
         // Whatever the page says about itself goes to logcat: a module that fails to import, or a
         // book whose own script throws, is otherwise invisible from here.

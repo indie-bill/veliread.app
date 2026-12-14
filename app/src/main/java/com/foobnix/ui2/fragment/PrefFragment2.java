@@ -2792,6 +2792,20 @@ public class PrefFragment2 extends UIFragment {
                         view.loadUrl(url);
                         return true;
                     }
+
+                    @Override
+                    public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                        try {
+                            if (view != null) {
+                                if (view.getParent() instanceof ViewGroup) {
+                                    ((ViewGroup) view.getParent()).removeView(view);
+                                }
+                                view.destroy();
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        return true;
+                    }
                 });
 
                 alert.setView(wv);
@@ -2945,43 +2959,48 @@ public class PrefFragment2 extends UIFragment {
 
             AlertDialogs.showOkDialog(getActivity(), getString(R.string.restore_defaults_full), new Runnable() {
                 @Override public void run() {
-                    //AppProfile.clear();
-                    DragingPopup.resetCache(getActivity());
-
-                    CacheZipUtils.emptyAllCacheDirs();
-                    // The copies of storage books outlive the clean-up that opening a book does,
-                    // so they go here.
-                    CacheZipUtils.removeSafBookCopies();
-
-
-                    final BookCSS b = new BookCSS();
-                    b.resetToDefault(getActivity());
-                    IO.writeObjSync(AppProfile.syncCSS, b);
-
-                    final AppState o = new AppState();
-                    o.defaults(getActivity());
-
-                    IO.writeObjSync(AppProfile.syncState, o);
-
-                    AppProfile.syncExclude.delete();
-
-                    File rootFiles = AppProfile.SYNC_FOLDER_DEVICE_PROFILE;
-                    if (rootFiles != null && rootFiles.listFiles()!=null) {
-                        for (File file : rootFiles.listFiles()) {
-                            String name = file.getName();
-                            if (name.endsWith(".css")) {
-                                file.delete();
-                                LOG.d("Delete-css", file);
-
-                            }
-                        }
+                    final android.app.Activity act = getActivity();
+                    if (act == null) {
+                        return;
                     }
+                    DragingPopup.resetCache(act);
+                    AppsConfig.executorServiceSingle.execute(() -> {
+                        try {
+                            CacheZipUtils.emptyAllCacheDirs();
+                            CacheZipUtils.removeSafBookCopies();
 
-                    //AppProfile.init(getActivity());
-                    //BooksService.startForeground(getActivity(), BooksService.ACTION_SEARCH_ALL);
-                    SearchAllBooksWorker.run(getActivity());
-                    onTheme();
+                            final BookCSS b = new BookCSS();
+                            b.resetToDefault(act);
+                            IO.writeObjSync(AppProfile.syncCSS, b);
 
+                            final AppState o = new AppState();
+                            o.defaults(act);
+                            IO.writeObjSync(AppProfile.syncState, o);
+
+                            if (AppProfile.syncExclude != null) {
+                                AppProfile.syncExclude.delete();
+                            }
+
+                            File rootFiles = AppProfile.SYNC_FOLDER_DEVICE_PROFILE;
+                            File[] children = rootFiles != null ? rootFiles.listFiles() : null;
+                            if (children != null) {
+                                for (File file : children) {
+                                    if (file != null && file.getName().endsWith(".css")) {
+                                        file.delete();
+                                        LOG.d("Delete-css", file);
+                                    }
+                                }
+                            }
+                        } catch (Throwable e) {
+                            LOG.e(e);
+                        }
+                        if (!act.isFinishing()) {
+                            act.runOnUiThread(() -> {
+                                SearchAllBooksWorker.run(act);
+                                onTheme();
+                            });
+                        }
+                    });
                 }
             });
 

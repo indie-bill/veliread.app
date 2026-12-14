@@ -375,11 +375,12 @@ import java.util.concurrent.Executors;
 
         try {
             if (Build.VERSION.SDK_INT >= 26) {
-                LibreraApp.context.startForegroundService(intent);
+                ContextCompat.startForegroundService(LibreraApp.context, intent);
             } else {
                 LibreraApp.context.startService(intent);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            // Android 12+ throws ForegroundServiceStartNotAllowedException if triggered strictly from background
             LOG.e(e);
         }
     }
@@ -731,8 +732,18 @@ import java.util.concurrent.Executors;
 //            startForeground(TTSNotification.NOT_ID, notification);
 //
 //        }
-        ServiceCompat.startForeground(this, TTSNotification.NOT_ID, notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        try {
+            ServiceCompat.startForeground(this, TTSNotification.NOT_ID, notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        } catch (Throwable e) {
+            // Guard against ForegroundServiceStartNotAllowedException / SecurityException on Android 12-16
+            LOG.e(e);
+            isStartForeground = false;
+            try {
+                stopSelf();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public static boolean isServiceRunning(Class<?> serviceClass, Context context) {
@@ -753,7 +764,10 @@ import java.util.concurrent.Executors;
 
         LOG.d(TAG, "onStartCommand", intent);
         if (intent == null) {
-            return START_STICKY;
+            if (!isStartForeground) {
+                stopSelf();
+            }
+            return START_NOT_STICKY;
         }
 
         updateTimer();

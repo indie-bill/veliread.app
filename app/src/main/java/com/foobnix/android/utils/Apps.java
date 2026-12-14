@@ -258,10 +258,41 @@ public class Apps {
 
     }
 
+    public static final String EXTRA_BOOK_PATH = "EXTRA_BOOK_PATH";
+
+    public static Intent buildSafeBookViewIntent(Context c, java.io.File file, Class<?> targetClass) {
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        if (targetClass != null) {
+            intent.setClassName(c, targetClass.getName());
+        }
+        if (file != null) {
+            intent.putExtra(EXTRA_BOOK_PATH, file.getPath());
+            try {
+                android.net.Uri contentUri = androidx.core.content.FileProvider.getUriForFile(
+                        c, c.getPackageName() + ".provider", file);
+                intent.setData(contentUri);
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (Throwable e) {
+                LOG.e(e);
+                intent.setData(android.net.Uri.fromFile(file));
+            }
+        }
+        return intent;
+    }
+
     public static String getBookPathFromActivity(Activity a) {
-        return a.getIntent()
-                .getData()
-                .getPath();
+        if (a == null || a.getIntent() == null) {
+            return "";
+        }
+        String extra = a.getIntent().getStringExtra(EXTRA_BOOK_PATH);
+        if (TxtUtils.isNotEmpty(extra)) {
+            return extra;
+        }
+        if (a.getIntent().getData() == null) {
+            return "";
+        }
+        String path = a.getIntent().getData().getPath();
+        return path == null ? "" : path;
     }
 
 }

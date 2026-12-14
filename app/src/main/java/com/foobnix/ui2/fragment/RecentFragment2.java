@@ -126,14 +126,20 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
 
         @Override
         public void run() {
-            AppDB.get().clearAllRecent();
-
-
-            CacheZipUtils.removeFiles(CacheZipUtils.CACHE_RECENT.listFiles());
-
-            AppData.get().clearRecents();
-
-            populate();
+            com.foobnix.pdf.info.AppsConfig.executorServiceSingle.execute(() -> {
+                try {
+                    AppDB.get().clearAllRecent();
+                    if (CacheZipUtils.CACHE_RECENT != null) {
+                        CacheZipUtils.removeFiles(CacheZipUtils.CACHE_RECENT.listFiles());
+                    }
+                    AppData.get().clearRecents();
+                } catch (Throwable e) {
+                    LOG.e(e);
+                }
+                if (getActivity() != null && !getActivity().isFinishing()) {
+                    getActivity().runOnUiThread(() -> populate());
+                }
+            });
         }
     };
     int count = 0;

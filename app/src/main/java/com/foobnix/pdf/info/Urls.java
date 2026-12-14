@@ -73,6 +73,20 @@ public class Urls {
                 return true;
             }
 
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    if (view != null) {
+                        if (view.getParent() instanceof android.view.ViewGroup) {
+                            ((android.view.ViewGroup) view.getParent()).removeView(view);
+                        }
+                        view.destroy();
+                    }
+                } catch (Throwable ignored) {
+                }
+                return true;
+            }
+
         });
 
         wrapper.setOrientation(LinearLayout.VERTICAL);

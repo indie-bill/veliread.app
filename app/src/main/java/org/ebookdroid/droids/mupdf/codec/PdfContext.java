@@ -33,7 +33,8 @@ public class PdfContext extends MuPdfContext {
      *             on MuPDF, since foliate is only given books it can read
      */
     protected AbstractCodecDocument openReflowable(final String path, final String password) {
-        if (isFoliateWanted(path)) {
+        final boolean foliateFirst = isFoliateWanted(path);
+        if (foliateFirst) {
             final FoliateDocument document = new FoliateDocument(this, path);
             if (document.openEngine()) {
                 return document;
@@ -43,13 +44,27 @@ public class PdfContext extends MuPdfContext {
             LOG.d("openReflowable foliate failed, falling back to MuPDF", path);
         }
         if (!Engines.IS_MUPDF) {
-            // Nothing to fall back to. foliate reads an .epub, so the formats that are converted
-            // to one open; the ones handed to this engine as .html or .txt do not, and the reader
-            // reports them as files it cannot open rather than dying on a missing native symbol.
             LOG.d("openReflowable has no engine for this book, MuPDF is not in this build", path);
             return null;
         }
-        return new MuPdfDocument(this, MuPdfDocument.FORMAT_PDF, path, password);
+        try {
+            return new MuPdfDocument(this, MuPdfDocument.FORMAT_PDF, path, password);
+        } catch (org.ebookdroid.droids.mupdf.codec.exceptions.MuPdfPasswordException e) {
+            throw e;
+        } catch (Throwable e) {
+            LOG.e(e);
+            // Reverse hot-standby: if MuPDF was primary and failed on an .epub, rescue with Foliate
+            if (!foliateFirst && path != null && path.toLowerCase(Locale.US).endsWith(".epub")
+                    && FoliateContext.isAvailable()) {
+                LOG.d("openReflowable MuPDF failed, hot-falling back to Foliate", path);
+                final FoliateDocument rescue = new FoliateDocument(this, path);
+                if (rescue.openEngine()) {
+                    return rescue;
+                }
+                rescue.disposeEngine();
+            }
+            return null;
+        }
     }
 
     /**

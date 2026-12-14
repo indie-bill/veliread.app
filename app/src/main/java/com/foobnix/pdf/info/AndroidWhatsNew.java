@@ -129,6 +129,20 @@ public class AndroidWhatsNew {
                 return true;
             }
 
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    if (view != null) {
+                        if (view.getParent() instanceof android.view.ViewGroup) {
+                            ((android.view.ViewGroup) view.getParent()).removeView(view);
+                        }
+                        view.destroy();
+                    }
+                } catch (Throwable ignored) {
+                }
+                return true;
+            }
+
         });
 
         TextView wiki = (TextView) inflate.findViewById(R.id.wiki);

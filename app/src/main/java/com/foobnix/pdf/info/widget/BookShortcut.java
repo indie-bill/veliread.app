@@ -56,8 +56,8 @@ public class BookShortcut {
 
     private static void request(Activity a, File file, String title, IconCompat icon) {
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.fromFile(file));
-            intent.setClassName(a, LibreraX.readerClass().getName());
+            Intent intent = com.foobnix.android.utils.Apps.buildSafeBookViewIntent(
+                    a, file, LibreraX.readerClass());
 
             String label = TxtUtils.isEmpty(title) ? file.getName() : title;
             ShortcutInfoCompat shortcut = new ShortcutInfoCompat.Builder(a, "book:" + file.getPath())

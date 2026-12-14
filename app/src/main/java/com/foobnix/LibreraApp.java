@@ -188,32 +188,21 @@ public class LibreraApp extends Application {
 
         TTSNotification.initChannels(this);
 
-        CacheZipUtils.init(this);
+        // Non-blocking path initialization on UI thread; actual mkdirs(), crash-guard reaping,
+        // and WorkManager pruning run asynchronously after cold-start critical path.
+        CacheZipUtils.initPaths(this);
 
         IMG.init(this);
         TempHolder.get().loadingCancelled.set(true);
-
-        LOG.d("Build", "Build.MANUFACTURER", Build.MANUFACTURER);
-        LOG.d("Build", "Build.PRODUCT", Build.PRODUCT);
-        LOG.d("Build", "Build.DEVICE", Build.DEVICE);
-        LOG.d("Build", "Build.BRAND", Build.BRAND);
-        LOG.d("Build", "Build.MODEL", Build.MODEL);
-        LOG.d("Build", "Build.VERSION.SDK_INT", Build.VERSION.SDK_INT);
-
-        LOG.d("Build", "Build.screenWidth", Dips.screenWidthDP(), Dips.screenWidth());
-
-        LOG.d("Build.Context", "Context.getFilesDir()", getFilesDir());
-        LOG.d("Build.Context", "Context.getCacheDir()", getCacheDir());
-        LOG.d("Build.Context", "Context.getExternalCacheDir", getExternalCacheDir());
-        LOG.d("Build.Context", "Context.getExternalFilesDir(null)", getExternalFilesDir(null));
-        LOG.d("Build.Context", "Environment.getExternalStorageDirectory()", Environment.getExternalStorageDirectory());
-        LOG.d("Build.Height", Dips.screenHeight());
 
         if (TxtUtils.isEmpty(AppsConfig.FLAVOR)) {
             throw new RuntimeException("Application not configured correctly!");
         }
 
-        if (AppsConfig.IS_WRITE_LOGS) {
+        // Never swallow uncaught exceptions with System.exit(0) in Play release builds so
+        // Google Play Vitals receives complete symbolicated stack traces.
+        boolean isDebuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (AppsConfig.IS_WRITE_LOGS && isDebuggable) {
             LOG.writeCrashTofile = true;
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
                 @Override
@@ -230,8 +219,18 @@ public class LibreraApp extends Application {
             });
         }
 
-        WorkManager.getInstance(context).cancelUniqueWork(SEARCH_FRAGMENT_WORKER_NAME);
-        WorkManager.getInstance(context).pruneWork();
+        AppsConfig.executorServiceSingle.execute(() -> {
+            try {
+                CacheZipUtils.createAllCacheDirs();
+                CacheZipUtils.CacheDir.createCacheDirs();
+                com.foobnix.sys.ScanCrashGuard.reapPreviousCrash(context);
+                com.foobnix.sys.DeviceRamTier.isLowRamDevice(context);
+                WorkManager.getInstance(context).cancelUniqueWork(SEARCH_FRAGMENT_WORKER_NAME);
+                WorkManager.getInstance(context).pruneWork();
+            } catch (Throwable e) {
+                LOG.e(e);
+            }
+        });
 
 
 

@@ -15,7 +15,8 @@ public class BitmapManager {
     static int partSize = 1 << CoreSettings.getInstance().bitmapSize;
 
     public static BitmapRef getBitmap(final String name, final int width, final int height, final Bitmap.Config config) {
-        return new BitmapRef(Bitmap.createBitmap(width, height, AppsConfig.CURRENT_BITMAP_ARGB), 0l);
+        return new BitmapRef(com.foobnix.sys.DeviceRamTier.allocatePageBitmap(
+                width, height, AppsConfig.CURRENT_BITMAP_ARGB), 0l);
     }
 
     public static void release(final BitmapRef ref) {

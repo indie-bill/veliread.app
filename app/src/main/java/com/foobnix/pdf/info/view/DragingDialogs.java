@@ -257,6 +257,20 @@ public class DragingDialogs {
                         view.loadUrl(url);
                         return true;
                     }
+
+                    @Override
+                    public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                        try {
+                            if (view != null) {
+                                if (view.getParent() instanceof ViewGroup) {
+                                    ((ViewGroup) view.getParent()).removeView(view);
+                                }
+                                view.destroy();
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        return true;
+                    }
                 });
 
                 return wv;

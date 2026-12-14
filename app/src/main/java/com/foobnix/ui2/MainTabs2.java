@@ -1038,6 +1038,11 @@ public class MainTabs2 extends AdsFragmentActivity {
                 LOG.d("Open Last book not found");
                 return;
             }
+            if (com.foobnix.librerax.BookOpenGuard.crashedLastTime(this, AppSP.get().lastBookPath)
+                    || com.foobnix.sys.ScanCrashGuard.isPoisoned(this, AppSP.get().lastBookPath)) {
+                LOG.d("Open Last book skipped due to prior crash guard", AppSP.get().lastBookPath);
+                return;
+            }
 
             try {
                 AppBook book = SharedBooks.load(AppSP.get().lastBookPath);
