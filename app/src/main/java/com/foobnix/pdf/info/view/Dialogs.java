@@ -1152,18 +1152,45 @@ public class Dialogs {
 
     public static void showTagsDialog(final Activity a, final File file,
                                       final boolean isReadBookOption, final Runnable refresh) {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(a);
+        final AlertDialog.Builder builder = new AlertDialog.Builder(a, R.style.DialogRoundLight);
 
         View inflate = LayoutInflater.from(a).inflate(R.layout.dialog_tags, null, false);
 
+        final TextView titleView = (TextView) inflate.findViewById(R.id.dialogTitle);
+        final TextView eyebrowView = (TextView) inflate.findViewById(R.id.dialogEyebrow);
+        final TextView subtitleView = (TextView) inflate.findViewById(R.id.dialogSubtitle);
+        final View emptyState = inflate.findViewById(R.id.emptyState);
+        final TextView emptyStateText = (TextView) inflate.findViewById(R.id.emptyStateText);
+        if (titleView != null) {
+            titleView.setText(R.string.tags);
+            TintUtil.setSerif(titleView, true);
+        }
+        if (eyebrowView != null) {
+            eyebrowView.setText("VELIREAD · " + a.getString(R.string.library));
+        }
+        if (subtitleView != null && file != null) {
+            subtitleView.setText(file.getName());
+            subtitleView.setVisibility(View.VISIBLE);
+        }
+
         final ListView list = (ListView) inflate.findViewById(R.id.listView1);
         final TextView add = (TextView) inflate.findViewById(R.id.addTag);
-        TxtUtils.underline(add, a.getString(R.string.create_tag));
-        // Drawn as the settings panel draws its buttons: a ring in the colour of the word.
-        TintUtil.asLinkButton(add);
+        add.setText("+  " + a.getString(R.string.create_tag));
 
         final List<String> allTags = Tags2.getAllTags();
         final List<String> fileTags = Tags2.getAllTagsByFile(file);
+
+        final Runnable syncEmpty = () -> {
+            boolean empty = allTags.isEmpty();
+            if (emptyState != null) {
+                emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+            }
+            if (emptyStateText != null && empty) {
+                emptyStateText.setText(a.getString(R.string.tags) + " · " + a.getString(R.string.create_tag));
+            }
+            list.setVisibility(empty ? View.GONE : View.VISIBLE);
+        };
+        syncEmpty.run();
 
         final Set<Integer> checked = new HashSet<>();
 
@@ -1191,9 +1218,6 @@ public class Dialogs {
                 text.setChecked(fileTags.contains(tagName));
 
                 ImageView delete = (ImageView) layout.findViewById(R.id.deleteTag);
-                // The cross in the colour links are drawn in.
-                final int deleteColor = TxtUtils.getLinkTextColor(a);
-                TintUtil.setTintImageNoAlpha(delete, deleteColor);
                 delete.setOnClickListener(new OnClickListener() {
 
                     @Override
@@ -1210,6 +1234,7 @@ public class Dialogs {
                                 allTags.addAll(Tags2.getAllTags());
 
                                 notifyDataSetChanged();
+                                syncEmpty.run();
 
                             }
                         });
@@ -1227,6 +1252,7 @@ public class Dialogs {
                 allTags.clear();
                 allTags.addAll(Tags2.getAllTags());
                 adapter.notifyDataSetChanged();
+                syncEmpty.run();
 
             }
         }));

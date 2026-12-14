@@ -105,9 +105,19 @@ android {
                 signingConfig = signingConfigs.debug
             }
             debuggable = false
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
         }
         debug {
             debuggable = true
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Required by Google Play for 16 KB page-aligned uncompressed native libraries
+            useLegacyPackaging = false
         }
     }
 

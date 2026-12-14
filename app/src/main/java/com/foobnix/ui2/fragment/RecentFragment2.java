@@ -244,7 +244,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         }
         if (brandSeal != null) {
             TintUtil.setSerif(brandSeal, true);
-            brandSeal.setTextColor(0xFFFFFDF9);
+            brandSeal.setTextColor(ContextCompat.getColor(brandSeal.getContext(), R.color.vr_cinnabar));
         }
     }
 

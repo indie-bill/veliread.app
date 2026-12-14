@@ -588,7 +588,8 @@ import java.util.concurrent.Executors;
         filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED);
         filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECT_REQUESTED);
         filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
-        registerReceiver(blueToothReceiver, filter);
+        androidx.core.content.ContextCompat.registerReceiver(
+                this, blueToothReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_EXPORTED);
     }
 
     @Override public IBinder onBind(Intent intent) {

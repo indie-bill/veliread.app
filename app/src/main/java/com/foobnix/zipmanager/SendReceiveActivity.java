@@ -40,6 +40,7 @@ import androidx.core.content.IntentCompat;
 public class SendReceiveActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
 
         try {
             new AsyncProgressTask<Object>() {

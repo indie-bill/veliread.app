@@ -67,9 +67,11 @@ public class ShareCardDialog {
             texts.chapter = "";
             texts.intro = activity.getString(R.string.share_card_intro);
             texts.scan = activity.getString(R.string.share_card_scan);
-            texts.url = activity.getString(R.string.share_card_url);
-            texts.urlLabel = texts.url.replace("https://", "").replace("http://", "").replaceAll("/.*$", "");
+            texts.url = ShareQuoteCard.PLAY_STORE_URL;
+            texts.urlLabel = "Google Play · VeliRead";
             ShareQuoteCard.fillDates(texts, activity);
+
+            final ShareStudioL10n.Labels l10n = ShareStudioL10n.of(activity);
 
             dialog = new Dialog(activity, R.style.DialogRoundLight);
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -89,12 +91,21 @@ public class ShareCardDialog {
             final TextView cancel = dialog.findViewById(R.id.cardCancel);
             final TextView editQuote = dialog.findViewById(R.id.cardEditQuote);
             final TextView studioTitle = dialog.findViewById(R.id.cardStudioTitle);
+            final TextView ratioLabel = dialog.findViewById(R.id.ratioLabel);
+            if (ratioLabel != null) {
+                ratioLabel.setText(l10n.ratio);
+            }
             final TextView[] chips = {
                     dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
                     dialog.findViewById(R.id.cardT2), dialog.findViewById(R.id.cardT3),
                     dialog.findViewById(R.id.cardT4), dialog.findViewById(R.id.cardT5),
                     dialog.findViewById(R.id.cardT6), dialog.findViewById(R.id.cardT7),
                     dialog.findViewById(R.id.cardT8), dialog.findViewById(R.id.cardT9)};
+            for (int i = 0; i < chips.length && i < l10n.editions.length; i++) {
+                if (chips[i] != null) {
+                    chips[i].setText(l10n.editions[i]);
+                }
+            }
             final TextView[] ratios = {
                     dialog.findViewById(R.id.ratio45),
                     dialog.findViewById(R.id.ratio916),
@@ -113,7 +124,7 @@ public class ShareCardDialog {
 
             final Runnable updateHeader = () -> {
                 if (studioTitle != null) {
-                    studioTitle.setText(String.format(Locale.US, "EDITION %02d / %02d",
+                    studioTitle.setText(String.format(Locale.US, l10n.editionFmt,
                             current[0] + 1, ShareQuoteCard.TEMPLATE_COUNT));
                 }
             };
@@ -174,21 +185,21 @@ public class ShareCardDialog {
             if (toggleGrain != null) {
                 toggleGrain.setOnClickListener(v -> {
                     opts.cottonGrain = !opts.cottonGrain;
-                    styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
+                    styleToggle(toggleGrain, l10n.grain, opts.cottonGrain);
                     render(preview, texts, current[0], cover[0], opts);
                 });
             }
             if (toggleSeal != null) {
                 toggleSeal.setOnClickListener(v -> {
                     opts.showDate = !opts.showDate;
-                    styleToggle(toggleSeal, "Date", opts.showDate);
+                    styleToggle(toggleSeal, l10n.date, opts.showDate);
                     render(preview, texts, current[0], cover[0], opts);
                 });
             }
             if (toggleQr != null) {
                 toggleQr.setOnClickListener(v -> {
                     opts.showQr = !opts.showQr;
-                    styleToggle(toggleQr, "QR Code", opts.showQr);
+                    styleToggle(toggleQr, l10n.qr, opts.showQr);
                     render(preview, texts, current[0], cover[0], opts);
                 });
             }
@@ -196,9 +207,9 @@ public class ShareCardDialog {
             updateHeader.run();
             styleChips(chips, current[0]);
             styleRatios(ratios, opts.ratio);
-            styleToggle(toggleGrain, "Paper Grain", opts.cottonGrain);
-            styleToggle(toggleSeal, "Date", opts.showDate);
-            styleToggle(toggleQr, "QR Code", opts.showQr);
+            styleToggle(toggleGrain, l10n.grain, opts.cottonGrain);
+            styleToggle(toggleSeal, l10n.date, opts.showDate);
+            styleToggle(toggleQr, l10n.qr, opts.showQr);
             render(preview, texts, current[0], cover[0], opts);
 
             share.setOnClickListener(v -> {

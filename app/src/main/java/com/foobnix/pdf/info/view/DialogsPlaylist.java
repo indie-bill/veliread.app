@@ -85,31 +85,51 @@ public class DialogsPlaylist {
     static AlertDialog create;
 
     public static void showPlaylistsDialog(final Context a, final Runnable refresh, final File file) {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(a);
-
-        if (file != null) {
-            builder.setTitle(R.string.add_to_playlist);
-        }
+        final AlertDialog.Builder builder = new AlertDialog.Builder(a, R.style.DialogRoundLight);
 
         View inflate = LayoutInflater.from(a)
                                      .inflate(R.layout.dialog_tags, null, false);
 
+        final TextView titleView = (TextView) inflate.findViewById(R.id.dialogTitle);
+        final TextView eyebrowView = (TextView) inflate.findViewById(R.id.dialogEyebrow);
+        final TextView subtitleView = (TextView) inflate.findViewById(R.id.dialogSubtitle);
+        final View emptyState = inflate.findViewById(R.id.emptyState);
+        final TextView emptyStateText = (TextView) inflate.findViewById(R.id.emptyStateText);
+        if (titleView != null) {
+            titleView.setText(file != null ? R.string.add_to_playlist : R.string.playlists);
+            TintUtil.setSerif(titleView, true);
+        }
+        if (eyebrowView != null) {
+            eyebrowView.setText("VELIREAD · " + a.getString(R.string.playlists));
+        }
+        if (subtitleView != null && file != null) {
+            subtitleView.setText(file.getName());
+            subtitleView.setVisibility(View.VISIBLE);
+        }
+
         final ListView list = (ListView) inflate.findViewById(R.id.listView1);
         final TextView add = (TextView) inflate.findViewById(R.id.addTag);
-        TxtUtils.underline(add, a.getString(R.string.create_playlist));
-        // Drawn as the settings panel draws its buttons: a ring in the colour of the word.
-        TintUtil.asLinkButton(add);
+        add.setText("+  " + a.getString(R.string.create_playlist));
 
         final List<String> items = Playlists.getAllPlaylists();
+
+        final Runnable syncEmpty = () -> {
+            boolean empty = items.isEmpty();
+            if (emptyState != null) {
+                emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+            }
+            if (emptyStateText != null && empty) {
+                emptyStateText.setText(a.getString(R.string.playlists) + " · " + a.getString(R.string.create_playlist));
+            }
+            list.setVisibility(empty ? View.GONE : View.VISIBLE);
+        };
+        syncEmpty.run();
 
         final BaseItemLayoutAdapter<String> adapter =
                 new BaseItemLayoutAdapter<String>(a, R.layout.tag_item_text, items) {
                     @Override public void populateView(View layout, final int position, final String tagName) {
                         TextView text = (TextView) layout.findViewById(R.id.text1);
                         text.setText(Playlists.formatPlaylistName(a, tagName));
-                        if (file == null) {
-                            TxtUtils.underlineTextView(text);
-                        }
 
                         layout.setOnClickListener(new OnClickListener() {
 
@@ -127,9 +147,6 @@ public class DialogsPlaylist {
                         if (file != null) {
                             img.setVisibility(View.GONE);
                         }
-                        // The cross in the colour links are drawn in.
-                        final int deleteColor = TxtUtils.getLinkTextColor(a);
-                        TintUtil.setTintImageNoAlpha(img, deleteColor);
                         img.setOnClickListener(new OnClickListener() {
 
                             @Override public void onClick(View v) {
@@ -141,6 +158,7 @@ public class DialogsPlaylist {
                                                 items.clear();
                                                 items.addAll(Playlists.getAllPlaylists());
                                                 notifyDataSetChanged();
+                                                syncEmpty.run();
 
                                                 if (refresh != null) {
                                                     refresh.run();
@@ -164,6 +182,7 @@ public class DialogsPlaylist {
                         items.clear();
                         items.addAll(Playlists.getAllPlaylists());
                         adapter.notifyDataSetChanged();
+                        syncEmpty.run();
                     }
                 });
             }

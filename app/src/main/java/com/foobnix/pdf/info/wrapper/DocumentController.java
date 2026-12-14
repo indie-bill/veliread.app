@@ -520,13 +520,8 @@ public abstract class DocumentController {
                               lightChrome ? SystemBarStyle.light(barColor, barColor)
                                           : SystemBarStyle.dark(barColor));
         }
-        // From Android 10 on, the style above leaves the bar clear and lets the system put its
-        // own scrim over whatever shows through. The colour is set here instead, and the scrim
-        // turned off, so the strip is the app's colour under buttons and under a gesture bar
-        // alike rather than a dark band on one and the page on the other.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            a.getWindow().setNavigationBarColor(barColor);
-        }
+        // EdgeToEdge.enable() configures status/navigation bar styling across all API levels
+        // without calling deprecated Window.setNavigationBarColor (flagged by Play Console on API 35+).
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             a.getWindow().setNavigationBarContrastEnforced(false);
         }
@@ -576,15 +571,9 @@ public abstract class DocumentController {
                     padUnderBars(top, over.left, over.top, over.right, 0);
                     padUnderBars(bottomPanel, over.left, 0, over.right, over.bottom);
 
-                    // Nothing over the buttons at the foot while the panel is under them, so
-                    // they stand on the panel's own colour; once the panel goes, the strip is
-                    // painted in the app's colour rather than left to the system's scrim.
-                    boolean overPanel = over.bottom > 0 || over.left > 0 || over.right > 0;
+                    // Let EdgeToEdge + insets handle transparent navigation bar without deprecated setNavigationBarColor.
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         a.getWindow().setNavigationBarContrastEnforced(false);
-                    }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        a.getWindow().setNavigationBarColor(overPanel ? Color.TRANSPARENT : barColor);
                     }
                 }
 

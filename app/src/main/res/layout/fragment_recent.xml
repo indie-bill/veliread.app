@@ -18,12 +18,12 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_search_second"
             android:gravity="bottom"
-            android:minHeight="56dp"
+            android:minHeight="62dp"
             android:orientation="horizontal"
             android:paddingLeft="@dimen/vr_page_margin"
-            android:paddingTop="8dp"
+            android:paddingTop="10dp"
             android:paddingRight="@dimen/vr_page_margin"
-            android:paddingBottom="10dp">
+            android:paddingBottom="12dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -31,6 +31,7 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
+                <!-- Editorial Masthead Row: Cinnabar dot + VeliRead serif wordmark + quiet mono subtitle -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -44,21 +45,37 @@
                         android:background="@drawable/bg_vr_cinnabar_dot" />
 
                     <TextView
+                        android:id="@+id/brandSeal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.02"
+                        android:singleLine="true"
+                        android:tag="no_tint"
+                        android:text="VeliRead"
+                        android:textColor="@color/vr_cinnabar"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
                         android:id="@+id/recentKicker"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginLeft="6dp"
+                        android:ellipsize="end"
                         android:fontFamily="monospace"
-                        android:letterSpacing="0.12"
-                        android:text="OFFLINE · QUIET MODE"
+                        android:letterSpacing="0.10"
+                        android:singleLine="true"
+                        android:text="·  0 ADS · OFFLINE"
                         android:textAllCaps="true"
                         android:textColor="@color/vr_ink_tertiary"
-                        android:textSize="9.5sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:gravity="bottom"
                     android:orientation="horizontal">
 
@@ -71,7 +88,7 @@
                         android:singleLine="true"
                         android:text="@string/recent"
                         android:textColor="@color/vr_ink"
-                        android:textSize="27sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -87,33 +104,12 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Solid Cinnabar VeliRead Brand Mark (full name, never ambiguous VR) -->
-            <TextView
-                android:id="@+id/brandSeal"
-                android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:layout_gravity="bottom"
-                android:layout_marginRight="8dp"
-                android:layout_marginBottom="4dp"
-                android:background="@drawable/bg_vr_seal_solid"
-                android:fontFamily="serif"
-                android:gravity="center"
-                android:letterSpacing="0.02"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:singleLine="true"
-                android:tag="no_tint"
-                android:text="VeliRead"
-                android:textColor="#FFFDF9"
-                android:textSize="11.5sp"
-                android:textStyle="bold" />
-
             <ImageView
                 android:id="@+id/onListGrid"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:layout_gravity="bottom"
-                android:layout_marginRight="6dp"
+                android:layout_marginRight="8dp"
                 android:background="@drawable/bg_vr_icon_btn"
                 android:contentDescription="@string/menu"
                 android:padding="9dp"
@@ -122,8 +118,8 @@
 
             <ImageView
                 android:id="@+id/settingsGear"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:layout_gravity="bottom"
                 android:background="@drawable/bg_vr_icon_btn"
                 android:contentDescription="@string/preferences"

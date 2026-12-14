@@ -80,6 +80,9 @@ public class ShareQuoteCard {
         public boolean showQr = true; // Mandatory by default for viral download attribution
     }
 
+    public static final String PLAY_STORE_URL =
+            "https://play.google.com/store/apps/details?id=cc.omnishelf.reader";
+
     public static class Texts {
         public String quote = "";
         public String title = "";
@@ -87,8 +90,8 @@ public class ShareQuoteCard {
         public String chapter = "";
         public String intro = "";
         public String scan = "";
-        public String url = "https://veliread.com/go";
-        public String urlLabel = "veliread.com";
+        public String url = PLAY_STORE_URL;
+        public String urlLabel = "Google Play · VeliRead";
         public String langTag = "en";
         public String day = "";
         public String monthLabel = "";
@@ -215,16 +218,13 @@ public class ShareQuoteCard {
     }
 
     /**
-     * Builds a short, scannable, source-trackable download URL for QR attribution:
-     * https://veliread.com/go?src=card&ed=01&lang=en
+     * Builds a direct, scannable, Play Console UTM-trackable app download URL:
+     * https://play.google.com/store/apps/details?id=cc.omnishelf.reader&referrer=utm_source%3Dcard%26utm_campaign%3De01
      */
     private String buildTrackableQrUrl() {
-        String lang = (texts.langTag == null || texts.langTag.isEmpty()) ? "en" : texts.langTag;
-        if (lang.length() > 8) {
-            lang = lang.substring(0, 8);
-        }
-        return String.format(Locale.US, "https://veliread.com/go?src=card&ed=%02d&lang=%s",
-                template + 1, lang);
+        return String.format(Locale.US,
+                "%s&referrer=utm_source%%3Dcard%%26utm_campaign%%3De%02d",
+                PLAY_STORE_URL, template + 1);
     }
 
     public static void pruneOldCards(File dir) {
@@ -1138,8 +1138,8 @@ public class ShareQuoteCard {
             t.author = samples[i][2];
             t.intro = context.getString(R.string.share_card_intro);
             t.scan = context.getString(R.string.share_card_scan);
-            t.url = "https://veliread.com/go";
-            t.urlLabel = "veliread.com";
+            t.url = PLAY_STORE_URL;
+            t.urlLabel = "Google Play · VeliRead";
             fillDates(t, context);
 
             Options o = new Options();

@@ -10,5 +10,7 @@ APP_CFLAGS := -Os -Wfatal-errors
 APP_CPPFLAGS := -O2 -Wfatal-errors
 
 APP_STL := c++_static
+APP_SUPPORT_FLEXIBLE_PAGE_SIZES := true
+APP_LDFLAGS += -Wl,-z,max-page-size=16384
 
 

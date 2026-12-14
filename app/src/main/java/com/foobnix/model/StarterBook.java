@@ -24,7 +24,7 @@ import java.io.InputStream;
 public class StarterBook {
 
     private static final String PREFS = "veliread_starter";
-    private static final String KEY_SEEDED = "seeded_v2";
+    private static final String KEY_SEEDED = "seeded_v3";
     private static final String ASSET = "demo/veliread-quick-start.epub";
     private static final String FILE_NAME = "VeliRead - Reader's Guide.epub";
     private static final String LEGACY_FILE_NAME = "VeliRead - Quick Start.epub";
@@ -44,13 +44,14 @@ public class StarterBook {
                 return;
             }
             File legacy = new File(books, LEGACY_FILE_NAME);
-            boolean upgradingLegacy = legacy.isFile() && legacy.length() > 0 && legacy.length() < 15000;
+            File target = new File(books, FILE_NAME);
+            boolean upgradingLegacy = (legacy.isFile() && legacy.length() > 0 && legacy.length() < 15000)
+                    || (target.isFile() && target.length() > 0 && target.length() < 120000);
             if (!upgradingLegacy && (AppDB.get() == null || AppDB.get().getCount() > 0)) {
-                // The shelf already has user books and no legacy stub; do not clutter it.
+                // The shelf already has user books and no older guide; do not clutter it.
                 flags.edit().putBoolean(KEY_SEEDED, true).apply();
                 return;
             }
-            File target = new File(books, FILE_NAME);
             if (!upgradingLegacy && target.isFile() && target.length() > 0) {
                 flags.edit().putBoolean(KEY_SEEDED, true).apply();
                 return;
