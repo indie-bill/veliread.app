@@ -28,19 +28,33 @@
 
 static fz_font *load_noto(fz_context *ctx, const char *a, const char *b, const char *c, int idx)
 {
+	static const char *const exts[] = { "ttf", "ttc", "otf" };
+	static const char *const dirs[] = {
+		"/system/fonts",
+		"/storage/emulated/0/VeliRead/Fonts",
+		"/storage/emulated/0/Librera/Fonts",
+		"/storage/sdcard/Librera/Fonts"
+	};
 	char buf[500];
 	fz_font *font = NULL;
+	int d, e;
 	fz_try(ctx)
 	{
-		fz_snprintf(buf, sizeof buf, "/system/fonts/%s%s%s.ttf", a, b, c);
-		if (!fz_file_exists(ctx, buf))
-			fz_snprintf(buf, sizeof buf, "/storage/emulated/0/Librera/Fonts/%s%s%s.ttf", a, b, c);
-		if (!fz_file_exists(ctx, buf))
-			fz_snprintf(buf, sizeof buf, "/storage/sdcard/Librera/Fonts/%s%s%s.ttf", a, b, c);
-
-		if (fz_file_exists(ctx, buf)){
-			font = fz_new_font_from_file(ctx, NULL, buf, idx, 0);
-			__android_log_print(ANDROID_LOG_DEBUG, "MuPDF-load-font", "%s",buf);
+		for (d = 0; d < (int)(sizeof(dirs) / sizeof(dirs[0])) && !font; d++)
+		{
+			for (e = 0; e < (int)(sizeof(exts) / sizeof(exts[0])); e++)
+			{
+				fz_snprintf(buf, sizeof buf, "%s/%s%s%s.%s", dirs[d], a, b, c, exts[e]);
+				if (fz_file_exists(ctx, buf))
+				{
+					font = fz_new_font_from_file(ctx, NULL, buf, idx, 0);
+					if (font)
+					{
+						__android_log_print(ANDROID_LOG_DEBUG, "MuPDF-load-font", "%s (idx=%d)", buf, idx);
+						break;
+					}
+				}
+			}
 		}
 	}
 	fz_catch(ctx)
@@ -49,7 +63,9 @@ static fz_font *load_noto(fz_context *ctx, const char *a, const char *b, const c
 }
 static fz_font *load_my_font(fz_context *ctx)
 {
-	return NULL;
+	fz_font *font = load_noto(ctx, "Roboto", "", "-Regular", 0);
+	if (!font) font = load_noto(ctx, "DroidSans", "", "", 0);
+	return font;
 }
 
 static fz_font *load_noto_cjk(fz_context *ctx, int lang)
@@ -75,7 +91,9 @@ static fz_font *load_noto_arabic(fz_context *ctx)
 static fz_font *load_noto_try(fz_context *ctx, const char *stem)
 {
 	fz_font *font = load_noto(ctx, "NotoSerif", stem, "-Regular", 0);
+	if (!font) font = load_noto(ctx, "NotoSerif", stem, "-VF", 0);
 	if (!font) font = load_noto(ctx, "NotoSans", stem, "-Regular", 0);
+	if (!font) font = load_noto(ctx, "NotoSans", stem, "-VF", 0);
 	if (!font) font = load_noto(ctx, "DroidSans", stem, "-Regular", 0);
 	return font;
 }

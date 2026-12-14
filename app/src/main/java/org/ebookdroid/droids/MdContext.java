@@ -11,8 +11,6 @@ import com.foobnix.model.AppData;
 import com.foobnix.model.AppSP;
 import com.foobnix.model.SimpleMeta;
 import com.foobnix.pdf.info.model.BookCSS;
-import com.google.common.io.CharSource;
-import com.google.common.io.Files;
 
 import org.commonmark.Extension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
@@ -165,8 +163,15 @@ public class MdContext extends PdfContext {
         try {
             //String line2 = convertMdToHtml(inputPath);
 
-            CharSource source = Files.asCharSource(new File(inputPath), StandardCharsets.UTF_8);
-            String content = source.read();
+            java.io.ByteArrayOutputStream rawMd = new java.io.ByteArrayOutputStream();
+            try (FileInputStream fis = new FileInputStream(new File(inputPath))) {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = fis.read(buf)) != -1) {
+                    rawMd.write(buf, 0, n);
+                }
+            }
+            String content = new String(rawMd.toByteArray(), StandardCharsets.UTF_8);
 
             List<Extension> tables = Collections.singletonList(TablesExtension.create());
 

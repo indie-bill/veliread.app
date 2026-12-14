@@ -1083,18 +1083,50 @@ public class ShareQuoteCard {
         return false;
     }
 
+    private static volatile boolean sCjkSerifProbed = false;
+    private static volatile Typeface sSystemCjkSerif = null;
+
+    private static Typeface getSystemCjkSerif() {
+        if (!sCjkSerifProbed) {
+            String[] candidates = {
+                    "/system/fonts/NotoSerifCJK-Regular.ttc",
+                    "/system/fonts/NotoSerifSC-Regular.otf",
+                    "/system/fonts/SourceHanSerifSC-Regular.otf",
+                    "/system/fonts/DroidSansFallback.ttf"
+            };
+            for (String path : candidates) {
+                try {
+                    File f = new File(path);
+                    if (f.isFile() && f.canRead()) {
+                        Typeface tf = Typeface.createFromFile(f);
+                        if (tf != null) {
+                            sSystemCjkSerif = tf;
+                            break;
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            sCjkSerifProbed = true;
+        }
+        return sSystemCjkSerif;
+    }
+
     private Typeface resolveSerif(boolean cjk, boolean bold) {
+        int style = bold ? Typeface.BOLD : Typeface.NORMAL;
         try {
             if (cjk) {
-                Typeface sc = Typeface.createFromAsset(context.getAssets(),
-                        bold ? "fonts/NotoSerifSC-SemiBold.otf" : "fonts/NotoSerifSC-Regular.otf");
-                if (sc != null) return sc;
+                Typeface sysCjk = getSystemCjkSerif();
+                if (sysCjk != null) {
+                    return Typeface.create(sysCjk, style);
+                }
+                return Typeface.create(Typeface.SERIF, style);
             }
-            Typeface lit = TintUtil.literata(context, bold ? Typeface.BOLD : Typeface.NORMAL);
+            Typeface lit = TintUtil.literata(context, style);
             if (lit != null) return lit;
         } catch (Throwable ignored) {
         }
-        return Typeface.create(Typeface.SERIF, bold ? Typeface.BOLD : Typeface.NORMAL);
+        return Typeface.create(Typeface.SERIF, style);
     }
 
     /**

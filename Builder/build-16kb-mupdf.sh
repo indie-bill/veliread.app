@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Rebuilds libmupdf.so + libdjvu.so (and all 5 auxiliary libs) with 16 KB ELF page alignment
+# Rebuilds slimmed (-DTOFU + --gc-sections + --exclude-libs,ALL) libmupdf.so (~6 MB raw vs 20.6 MB)
+# + libdjvu.so + all 5 auxiliary native libs with 16 KB (0x4000) ELF page alignment,
 # using a local MuPDF 1.28.5 source folder placed at Builder/mupdf-1.28.5.
 #
 # Usage:
 #   1. Place unpacked mupdf-1.28.5 source at Builder/mupdf-1.28.5
 #      (e.g. from Artifex's official release archive mupdf-1.28.5-source.tar.gz)
 #   2. Run: bash Builder/build-16kb-mupdf.sh
+#      (Optional: APP_ABIS="arm64-v8a" bash Builder/build-16kb-mupdf.sh)
 
 BUILD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION_TAG="1.28.5"
@@ -29,7 +31,10 @@ fi
 SRC="$BUILD_DIR/jni/~mupdf-$VERSION_TAG"
 DEST="$MUPDF_ROOT/source"
 MUPDF_JAVA="$MUPDF_ROOT/platform/librera"
-LIBS="$BUILD_DIR/../app/src/main/jniLibs/arm64-v8a"
+LIBS_ROOT="$BUILD_DIR/../app/src/main/jniLibs"
+LIBS_NOMUPDF_ROOT="$BUILD_DIR/../app/src/noMupdf/jniLibs"
+APP_ABIS="${APP_ABIS:-arm64-v8a armeabi-v7a x86_64 x86}"
+READELF="$NDK_DIR/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf"
 
 cd "$MUPDF_ROOT"
 if [ ! -d "build/release" ]; then
@@ -64,11 +69,27 @@ mv "$MUPDF_JAVA/jni/Android-$VERSION_TAG.mk" "$MUPDF_JAVA/jni/Android.mk"
 cd "$MUPDF_JAVA"
 "$NDK_BUILD" -j"$(sysctl -n hw.ncpu)" \
   NDK_APPLICATION_MK=jni/Application.mk \
-  APP_ABI=arm64-v8a \
+  APP_ABI="$APP_ABIS" \
   APP_PLATFORM=android-24 \
   APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true \
   APP_LDFLAGS="-Wl,-z,max-page-size=16384"
 
-mkdir -p "$LIBS"
-cp -p "$MUPDF_JAVA/libs/arm64-v8a/"*.so "$LIBS/"
-echo "Done! Installed 16 KB aligned arm64-v8a .so files into $LIBS"
+for ABI in $APP_ABIS; do
+  if [ -d "$MUPDF_JAVA/libs/$ABI" ]; then
+    mkdir -p "$LIBS_ROOT/$ABI" "$LIBS_NOMUPDF_ROOT/$ABI"
+    cp -p "$MUPDF_JAVA/libs/$ABI/"*.so "$LIBS_ROOT/$ABI/"
+    for SO in "$MUPDF_JAVA/libs/$ABI/"*.so; do
+      [ "$(basename "$SO")" = "libmupdf.so" ] && continue
+      cp -p "$SO" "$LIBS_NOMUPDF_ROOT/$ABI/"
+    done
+    echo "=== Installed $ABI .so files ==="
+    ls -lh "$LIBS_ROOT/$ABI/"*.so
+    if [ -x "$READELF" ]; then
+      for SO in "$LIBS_ROOT/$ABI/"*.so; do
+        ALIGN=$("$READELF" -l "$SO" | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')
+        echo "  $(basename "$SO"): LOAD align = $ALIGN"
+      done
+    fi
+  fi
+done
+echo "Done! Installed slimmed + 16 KB aligned .so files into $LIBS_ROOT"

@@ -41,7 +41,7 @@ LOCAL_SRC_FILES  := DjvuDroidBridge.cpp
 LOCAL_STATIC_LIBRARIES := djvu_static djvu_libjpeg
 LOCAL_LDLIBS     := -ljnigraphics -llog
 # the static libraries' own symbols stay inside, the JNI entry points are all that is exported
-LOCAL_LDFLAGS    := -Wl,--exclude-libs,ALL
+LOCAL_LDFLAGS    := -Wl,--exclude-libs,ALL -Wl,--gc-sections -Wl,-z,max-page-size=16384
 include $(BUILD_SHARED_LIBRARY)
 
 # --- libmobi.so ---
@@ -51,6 +51,7 @@ LOCAL_MODULE    := mobi
 # the JNI entry point is in the static library, which is why the whole of it goes in
 LOCAL_WHOLE_STATIC_LIBRARIES := libmobi_012
 LOCAL_LDLIBS    := -lz -llog -lm
+LOCAL_LDFLAGS   := -Wl,-z,max-page-size=16384
 include $(BUILD_SHARED_LIBRARY)
 
 # --- libantiword.so ---
@@ -60,6 +61,7 @@ LOCAL_MODULE    := antiword
 # the JNI entry point is in the static library, which is why the whole of it goes in
 LOCAL_WHOLE_STATIC_LIBRARIES := antiword_static
 LOCAL_LDLIBS    := -llog -lm
+LOCAL_LDFLAGS   := -Wl,-z,max-page-size=16384
 include $(BUILD_SHARED_LIBRARY)
 
 # --- libhqx.so ---
@@ -71,5 +73,5 @@ LOCAL_C_INCLUDES := $(TOP_LOCAL_PATH)/libhqx-1.2
 LOCAL_SRC_FILES  := cbdroidbridge.c
 LOCAL_STATIC_LIBRARIES := hqx_static
 LOCAL_LDLIBS     := -llog
-LOCAL_LDFLAGS    := -Wl,--exclude-libs,ALL
+LOCAL_LDFLAGS    := -Wl,--exclude-libs,ALL -Wl,--gc-sections -Wl,-z,max-page-size=16384
 include $(BUILD_SHARED_LIBRARY)

@@ -49,7 +49,7 @@ LOCAL_LDLIBS += -lz
 LOCAL_LDLIBS += -lm
 # the knobs of MuPDF's own makefile: only a shared library can honour them
 LOCAL_LDLIBS += $(MUPDF_EXTRA_LDLIBS)
-LOCAL_LDFLAGS += $(MUPDF_EXTRA_LDFLAGS)
+LOCAL_LDFLAGS += -Wl,--exclude-libs,ALL -Wl,--gc-sections -Wl,-z,max-page-size=16384 $(MUPDF_EXTRA_LDFLAGS)
 
 
 

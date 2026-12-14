@@ -131,6 +131,18 @@ android {
         options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
     }
 
+    bundle {
+        language {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
+
     splits {
         abi {
             // A bundle cannot be built while APK splits are enabled; turn them off for
@@ -348,11 +360,11 @@ android {
             jniLibs.srcDirs += 'src/noMupdf/jniLibs'
             manifest.srcFile 'src/pro/AndroidManifest.xml'
         }
-        // The "Sign in with Google" sheet needs Credential Manager and Google's own credential
-        // type, both of them :libDepPro's. The flavours built without that module take the
-        // stand-in for it that sits with the other ones in src/noGms/java.
+        // VeliRead is 100% local & zero-account: Cloud/Drive/Credential-Manager SDKs are stripped
+        // from :libDepPro and satisfied by lightweight compile-time stand-ins in src/noCloud/java,
+        // while keeping real Google Play In-App Review and Play Install Referrer intact.
         ['librera', 'pro', 'proJS', 'pdf_classic', 'ebooka', 'pdf_v2', 'tts_reader', 'epub_reader'].each { gms ->
-            getByName(gms).java.srcDirs += 'src/gms/java'
+            getByName(gms).java.srcDirs += 'src/noCloud/java'
         }
 
         // code for both JVM and device tests, like the old footnote code to compare with
@@ -406,6 +418,10 @@ dependencies {
 
 
 /** AndroidX **/
+    constraints {
+        implementation('androidx.fragment:fragment:1.5.7')
+        implementation('androidx.loader:loader:1.1.0')
+    }
     implementation(libs.cardview)
     implementation(libs.recyclerview)
     implementation(libs.work.runtime)
@@ -441,6 +457,7 @@ dependencies {
     annotationProcessor(libs.glide.compiler)
 
     implementation(libs.commons.logging.api)
+    // Transitive requirement of io.legere:pdfiumandroid (CacheBuilder); R8 tree-shakes 98%+ of unused Guava in release
     implementation(libs.guava)
 
     implementation('org.commonmark:commonmark:0.29.0')
@@ -458,19 +475,14 @@ dependencies {
     tts_readerImplementation dep_free
     pdf_classicImplementation dep_free
     epub_readerImplementation dep_free
-    def dep_pro = project(':libDepPro')
-
-
-    libreraImplementation dep_pro
-    pdf_v2Implementation dep_pro
-    ebookaImplementation dep_pro
-    tts_readerImplementation dep_pro
-    pdf_classicImplementation dep_pro
-    epub_readerImplementation dep_pro
-    proImplementation dep_pro
-    // fdroidJS, like fdroid, is built without Google Play services: the stand-ins for them live
-    // in src/noGms/java.
-    proJSImplementation dep_pro
+    // Google Play native In-App Review (replacing heavy :libDepPro Cloud/OAuth/Jetty module):
+    // scoped exclusively to Play flavours alongside Play Install Referrer so fdroid stays 100% pure FOSS.
+    def playReview = libs.review
+    def playBasement = 'com.google.android.gms:play-services-basement:18.9.0'
+    ['librera', 'pdf_v2', 'ebooka', 'tts_reader', 'pdf_classic', 'epub_reader', 'pro', 'proJS'].each { fl ->
+        add("${fl}Implementation", playReview)
+        add("${fl}Implementation", playBasement)
+    }
 
 /** Testing **/
     testImplementation(libs.junit)

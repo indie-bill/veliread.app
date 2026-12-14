@@ -114,5 +114,6 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
-# Play Install Referrer is a thin AIDL client; keep its surface intact.
+# Play Install Referrer and Play In-App Review are thin AIDL clients; keep their surfaces intact.
 -keep class com.android.installreferrer.** { *; }
+-keep class com.google.android.play.core.review.** { *; }
