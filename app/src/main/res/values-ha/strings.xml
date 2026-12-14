@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: mai karatu ba tare da talla ba. Tsari 34, karatu ba intanet, harsuna 92.</string>
+    <string name="share_card_scan">Duba don karantawa</string>
+    <string name="recent_empty_hint">Ba a karanta komai ba tukuna. Buɗe littafi.</string>
+    <string name="recent">Kwanan nan</string>
+    <string name="library">Laburare</string>
+    <string name="folders">Fayiloli</string>
+    <string name="favorites">Waɗanda aka fi so</string>
+    <string name="bookmarks">Alamomi</string>
+    <string name="share">Raba</string>
+    <string name="save">Ajiye</string>
+    <string name="cancel">Soke</string>
+    <string name="close">Rufe</string>
+    <string name="ok">OK</string>
+</resources>

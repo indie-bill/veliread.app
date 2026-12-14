@@ -15,7 +15,7 @@
    <string name="contact_source_other">Máshonnan</string>
    <string name="contact_source_thanks">Köszönöm. Elküldöd ezt a választ a fejlesztőnek? Semmi nem kerül elküldésre, ha nem nyomod meg a Küldés gombot.</string>
    <string name="contact_source_send">Küldés</string>
-   <string name="share_card_intro">VeliRead: reklámmentes olvasó. 34 formátum, offline felolvasás, 55 nyelv.</string>
+   <string name="share_card_intro">VeliRead: reklámmentes olvasó. 34 formátum, offline felolvasás, 92 nyelv.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Szkenneld be és olvass</string>
    <string name="contact_source_play">Google Play</string>

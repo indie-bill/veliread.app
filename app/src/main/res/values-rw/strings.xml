@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: umusomyi utagira amatangazo. Uburyo 34, gusoma nta murandasi, indimi 92.</string>
+    <string name="share_card_scan">Sikana kugira ngo usome</string>
+    <string name="recent_empty_hint">Nta kintu cyarasomwe. Fungura igitabo.</string>
+    <string name="recent">Vuba aha</string>
+    <string name="library">Isomero</string>
+    <string name="folders">Ububiko</string>
+    <string name="favorites">Ibyo ukunda</string>
+    <string name="bookmarks">Ibimenyetso</string>
+    <string name="share">Sangiza</string>
+    <string name="save">Bika</string>
+    <string name="cancel">Hagarika</string>
+    <string name="close">Funga</string>
+    <string name="ok">Yego</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: oluka laisi ipolowo. Fọọmu 34, kika aisinipo, ede 92.</string>
+    <string name="share_card_scan">Ṣayẹwo lati ka</string>
+    <string name="recent_empty_hint">Ko si nkankan ti a ka sibẹ. Ṣii iwe kan.</string>
+    <string name="recent">Lọwọlọwọ</string>
+    <string name="library">Ile-ikawe</string>
+    <string name="folders">Awọn folda</string>
+    <string name="favorites">Awọn ayanfẹ</string>
+    <string name="bookmarks">Awọn bukumaaki</string>
+    <string name="share">Pin</string>
+    <string name="save">Fipamọ</string>
+    <string name="cancel">Fagilee</string>
+    <string name="close">Pa</string>
+    <string name="ok">O dara</string>
+</resources>

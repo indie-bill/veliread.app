@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: მკითხველი რეკლამის გარეშე. 34 ფორმატი, ოფლაინ გახმოვანება, 78+ ენა.</string>
+    <string name="share_card_intro">VeliRead: მკითხველი რეკლამის გარეშე. 34 ფორმატი, ოფლაინ გახმოვანება, 92 ენა.</string>
     <string name="share_card_scan">დაასკანერეთ წასაკითხად</string>
     <string name="recent_empty_hint">ჯერ არაფერი წაგიკითხავთ. გახსენით წიგნი და აქ დაგელოდებათ.</string>
     <string name="recent">ბოლო</string>

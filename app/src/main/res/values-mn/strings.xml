@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: зар сурталчилгаагүй уншигч. 34 формат, офлайн дуугаар унших, 78+ хэл.</string>
+    <string name="share_card_intro">VeliRead: зар сурталчилгаагүй уншигч. 34 формат, офлайн дуугаар унших, 92 хэл.</string>
     <string name="share_card_scan">Уншихын тулд уншуулна уу</string>
     <string name="recent_empty_hint">Одоогоор уншсан ном алга. Ном нээхэд энд хадгалагдана.</string>
     <string name="recent">Сүүлийн</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: දැන්වීම් රහිත කියවනය. ආකෘති 34ක්, නොබැඳි හඬ කියවීම, භාෂා 78+.</string>
+    <string name="share_card_intro">VeliRead: දැන්වීම් රහිත කියවනය. ආකෘති 34ක්, නොබැඳි හඬ කියවීම, භාෂා 92.</string>
     <string name="share_card_scan">කියවීමට ස්කෑන් කරන්න</string>
     <string name="recent_empty_hint">තවම කිසිවක් කියවා නැත. පොතක් විවෘත කරන්න, එය මෙහි රැඳී සිටිනු ඇත.</string>
     <string name="recent">මෑත</string>

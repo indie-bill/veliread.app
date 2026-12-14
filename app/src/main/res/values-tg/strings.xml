@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: китобхони бе реклама. 34 формат, хониши офлайн, 92 забон.</string>
+    <string name="share_card_scan">Барои хондан скан кунед</string>
+    <string name="recent_empty_hint">Ҳоло чизе хонда нашудааст. Китоберо кушоед.</string>
+    <string name="recent">Охирин</string>
+    <string name="library">Китобхона</string>
+    <string name="folders">Ҷузвдонҳо</string>
+    <string name="favorites">Дӯстдошта</string>
+    <string name="bookmarks">Хатчӯбҳо</string>
+    <string name="share">Мубодила</string>
+    <string name="save">Нигоҳ доштан</string>
+    <string name="cancel">Бекор кардан</string>
+    <string name="close">Пӯшидан</string>
+    <string name="ok">Хуб</string>
+</resources>

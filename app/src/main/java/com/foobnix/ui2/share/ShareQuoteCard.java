@@ -815,22 +815,22 @@ public class ShareQuoteCard {
     private void drawVeliReadFooter(Canvas c, Edition ed, Typeface serifRegular, Typeface serifBold,
                                     Typeface sansRegular, Typeface mono,
                                     float left, float right, float topY) {
-        float qrSize = options.showQr ? 118f : 0f;
-        float qrColW = options.showQr ? (qrSize + 36f) : 0f;
-        float leftMaxW = (right - left) - qrColW - 22f;
+        float qrSize = options.showQr ? 160f : 0f;
+        float qrColW = options.showQr ? (qrSize + 44f) : 0f;
+        float leftMaxW = (right - left) - qrColW - 20f;
 
         // Short cinnabar accent dash above "VeliRead"
         Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
         dash.setColor(ed.accentColor);
         dash.setStrokeWidth(3.5f);
-        c.drawLine(left, topY + 6f, left + 36f, topY + 6f, dash);
+        c.drawLine(left, topY + 12f, left + 36f, topY + 12f, dash);
 
         // Full brand name "VeliRead" + optional personalized Ex Libris cinnabar stamp
         TextPaint brandP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         brandP.setTypeface(serifBold);
-        brandP.setTextSize(28f);
+        brandP.setTextSize(30f);
         brandP.setColor(ed.accentColor);
-        c.drawText("VeliRead", left, topY + 46f, brandP);
+        c.drawText("VeliRead", left, topY + 54f, brandP);
 
         if (texts.exLibris != null && !texts.exLibris.trim().isEmpty()) {
             String rawSeal = texts.exLibris.trim();
@@ -842,7 +842,7 @@ public class ShareQuoteCard {
             sealP.setLetterSpacing(sealCjk ? 0.04f : 0.08f);
             sealP.setColor(ed.accentColor);
             float sx = left + brandP.measureText("VeliRead") + 16f;
-            float availSealW = (left + leftMaxW) - sx - 16f;
+            float availSealW = (left + leftMaxW) - sx - 12f;
             if (availSealW > 60f) {
                 String fitted = ellipsize(sealLabel, sealP, availSealW);
                 float tw = sealP.measureText(fitted);
@@ -851,58 +851,46 @@ public class ShareQuoteCard {
                 box.setStrokeWidth(2f);
                 box.setColor(ed.accentColor);
                 box.setAlpha(185);
-                RectF rf = new RectF(sx, topY + 19f, sx + tw + 18f, topY + 51f);
+                RectF rf = new RectF(sx, topY + 27f, sx + tw + 18f, topY + 59f);
                 c.drawRoundRect(rf, 5f, 5f, box);
-                c.drawText(fitted, sx + 9f, topY + 41f, sealP);
+                c.drawText(fitted, sx + 9f, topY + 49f, sealP);
             }
         }
 
-        // Localized download pitch (strips leading "VeliRead:" / "VeliRead：" so brand isn't duplicated)
+        // Localized download pitch (auto-tracks 34 formats, offline TTS, 92 languages)
         String pitch = resolvePitchText();
         boolean pitchCjk = containsCjk(pitch);
         TextPaint pitchP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         pitchP.setTypeface(resolveSerif(pitchCjk, false));
-        pitchP.setTextSize(pitchCjk ? 22f : 23f);
+        pitchP.setTextSize(pitchCjk ? 23f : 23.5f);
         pitchP.setColor(ed.inkColor);
-        pitchP.setAlpha(220);
+        pitchP.setAlpha(222);
 
         List<String> pitchLines = wrapLines(pitch, pitchP, leftMaxW, pitchCjk);
-        float py = topY + 86f;
+        float py = topY + 98f;
         int maxLines = Math.min(3, pitchLines.size());
         for (int i = 0; i < maxLines; i++) {
             String line = (i == maxLines - 1 && pitchLines.size() > maxLines)
                     ? ellipsize(pitchLines.get(i), pitchP, leftMaxW)
                     : pitchLines.get(i);
             c.drawText(line, left, py, pitchP);
-            py += pitchCjk ? 32f : 31f;
+            py += pitchCjk ? 34f : 32f;
         }
 
-        // Right column: Scan prompt + Scannable Trackable QR + veliread.com
+        // Right column: Large 160px scannable QR code + clean "Google Play" caption centered below
         if (options.showQr) {
             float qrX = right - qrSize;
             float qrCenterX = qrX + qrSize / 2f;
-
-            String scanLabel = (texts.scan != null && !texts.scan.trim().isEmpty())
-                    ? texts.scan.trim()
-                    : safeString(R.string.share_card_scan, "Scan to read");
-            TextPaint scanP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-            scanP.setTypeface(sansRegular);
-            scanP.setTextSize(16.5f);
-            scanP.setColor(ed.mutedColor);
-            scanP.setTextAlign(Paint.Align.CENTER);
-            c.drawText(scanLabel, qrCenterX, topY + 9f, scanP);
-
-            float qrY = topY + 26f;
+            float qrY = topY + 8f;
             drawQrCode(c, qrX, qrY, (int) qrSize, ed.darkQr);
 
             TextPaint domP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             domP.setTypeface(mono);
-            domP.setTextSize(15f);
-            domP.setLetterSpacing(0.04f);
+            domP.setTextSize(17.5f);
+            domP.setLetterSpacing(0.06f);
             domP.setColor(ed.mutedColor);
             domP.setTextAlign(Paint.Align.CENTER);
-            String domain = (texts.urlLabel == null || texts.urlLabel.isEmpty()) ? "veliread.com" : texts.urlLabel;
-            c.drawText(domain, qrCenterX, qrY + qrSize + 24f, domP);
+            c.drawText("Google Play", qrCenterX, qrY + qrSize + 28f, domP);
         }
     }
 
@@ -910,7 +898,7 @@ public class ShareQuoteCard {
         String raw = texts.intro;
         if (raw == null || raw.trim().isEmpty()) {
             raw = safeString(R.string.share_card_intro,
-                    "VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 55 languages.");
+                    "VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 92 languages.");
         }
         String trimmed = raw.trim();
         // Strip leading "VeliRead:" or "VeliRead：" since "VeliRead" is already set cleanly above

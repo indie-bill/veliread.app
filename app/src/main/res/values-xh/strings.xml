@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: umfundi ongenazintengiso. Iifomathi ezingama-34, ukufunda ngaphandle kwe-intanethi, iilwimi ezingama-92.</string>
+    <string name="share_card_scan">Skena ukuze ufunde</string>
+    <string name="recent_empty_hint">Akukho nto ifundiweyo okwangoku. Vula incwadi.</string>
+    <string name="recent">Kutshanje</string>
+    <string name="library">Ithala leencwadi</string>
+    <string name="folders">Iifolda</string>
+    <string name="favorites">Izintandokazi</string>
+    <string name="bookmarks">Iibhukmakhi</string>
+    <string name="share">Yabelana</string>
+    <string name="save">Gcina</string>
+    <string name="cancel">Rhoxisa</string>
+    <string name="close">Vala</string>
+    <string name="ok">Kulungile</string>
+</resources>

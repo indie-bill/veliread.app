@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: qarrej mingħajr reklami. 34 format, qari offline, 92 lingwa.</string>
+    <string name="share_card_scan">Skennja biex taqra</string>
+    <string name="recent_empty_hint">Għadu ma nqara xejn. Iftaħ ktieb u jistenniek hawn.</string>
+    <string name="recent">Riċenti</string>
+    <string name="library">Librerija</string>
+    <string name="folders">Fowlders</string>
+    <string name="favorites">Favoriti</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="share">Aqsam</string>
+    <string name="save">Issejvja</string>
+    <string name="cancel">Ikkanċella</string>
+    <string name="close">Agħlaq</string>
+    <string name="ok">OK</string>
+</resources>

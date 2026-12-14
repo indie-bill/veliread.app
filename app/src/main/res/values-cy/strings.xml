@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: darllenydd heb hysbysebion. 34 fformat, darllen all-lein, 92 iaith.</string>
+    <string name="share_card_scan">Sganiwch i ddarllen</string>
+    <string name="recent_empty_hint">Dim byd wedi\'i ddarllen eto. Agorwch lyfr.</string>
+    <string name="recent">Diweddar</string>
+    <string name="library">Llyfrgell</string>
+    <string name="folders">Ffolderi</string>
+    <string name="favorites">Ffefrynnau</string>
+    <string name="bookmarks">Nodau tudalen</string>
+    <string name="share">Rhannu</string>
+    <string name="save">Cadw</string>
+    <string name="cancel">Canslo</string>
+    <string name="close">Cau</string>
+    <string name="ok">Iawn</string>
+</resources>

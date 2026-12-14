@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: বিজ্ঞাপনমুক্ত ৰিডাৰ। ৩৪ টা ফৰ্মেট, অফলাইন পঢ়া, ৯২ টা ভাষা।</string>
+    <string name="share_card_scan">পঢ়িবলৈ স্কেন কৰক</string>
+    <string name="recent_empty_hint">এতিয়ালৈকে একো পঢ়া নাই। এখন কিতাপ খোলক, ইয়াত অপেক্ষা কৰিব।</string>
+    <string name="recent">শেহতীয়া</string>
+    <string name="library">লাইব্ৰেৰী</string>
+    <string name="folders">ফোল্ডাৰ</string>
+    <string name="favorites">প্ৰিয়</string>
+    <string name="bookmarks">বুকমাৰ্ক</string>
+    <string name="share">শ্বেয়াৰ</string>
+    <string name="save">সংৰক্ষণ</string>
+    <string name="cancel">বাতিল</string>
+    <string name="close">বন্ধ</string>
+    <string name="ok">ঠিক</string>
+</resources>

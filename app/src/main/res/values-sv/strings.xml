@@ -15,7 +15,7 @@
    <string name="contact_source_other">Någon annanstans</string>
    <string name="contact_source_thanks">Tack. Skicka det här svaret till utvecklaren? Inget skickas om du inte trycker på Skicka.</string>
    <string name="contact_source_send">Skicka</string>
-   <string name="share_card_intro">VeliRead: en läsare utan annonser. 34 format, uppläsning offline, 55 språk.</string>
+   <string name="share_card_intro">VeliRead: en läsare utan annonser. 34 format, uppläsning offline, 92 språk.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skanna för att läsa</string>
    <string name="contact_source_play">Google Play</string>

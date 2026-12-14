@@ -1856,6 +1856,7 @@ public class DragingDialogs {
         }
         if (selectionClose != null) {
             selectionClose.setOnClickListener(v -> {
+                TTSEngine.get().stop();
                 controller.clearSelectedText();
                 closeDialog.run();
             });
@@ -2043,19 +2044,50 @@ public class DragingDialogs {
             ListBoxHelper.showAddDialog(controller, null, null, null, editText.getText().toString().trim(), null);
         });
 
-        view.findViewById(R.id.readTTS).setOnClickListener(v -> {
-            TTSEngine.get().stop();
+        final View readTtsBtn = view.findViewById(R.id.readTTS);
+        final boolean[] ttsSelectionActive = {false};
+        final Runnable resetTtsUi = () -> {
+            ttsSelectionActive[0] = false;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText(l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_ink));
+            }
+        };
+        readTtsBtn.setOnClickListener(v -> {
+            if (ttsSelectionActive[0] || TTSEngine.get().isPlaying()) {
+                TTSEngine.get().stop();
+                resetTtsUi.run();
+                return;
+            }
             String text = editText.getText().toString().trim();
             text = TxtUtils.replaceHTMLforTTS(text);
             text = text.replace(TxtUtils.TTS_PAUSE, "");
+            if (TxtUtils.isEmpty(text)) {
+                return;
+            }
             TTSEngine.get().speek(text);
-            Toast.makeText(activity, text, Toast.LENGTH_SHORT).show();
+            ttsSelectionActive[0] = true;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText("\u25A0 " + l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_cinnabar));
+            }
         });
-        view.findViewById(R.id.readTTS).setOnLongClickListener(v -> {
-            TTSEngine.get().stop();
+        readTtsBtn.setOnLongClickListener(v -> {
+            if (ttsSelectionActive[0] || TTSEngine.get().isPlaying()) {
+                TTSEngine.get().stop();
+                resetTtsUi.run();
+                return true;
+            }
             String text = editText.getText().toString().trim();
+            if (TxtUtils.isEmpty(text)) {
+                return true;
+            }
             TTSEngine.get().speek(text);
-            Toast.makeText(activity, text, Toast.LENGTH_SHORT).show();
+            ttsSelectionActive[0] = true;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText("\u25A0 " + l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_cinnabar));
+            }
             return true;
         });
 

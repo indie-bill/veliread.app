@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: onye na-agụ akwụkwọ na-enweghị mgbasa ozi. Ụdị 34, ọgụgụ na-anọghị n\'ịntanetị, asụsụ 92.</string>
+    <string name="share_card_scan">Nyochaa ka ị gụọ</string>
+    <string name="recent_empty_hint">Ọ dịghị ihe a gụrụla. Mepee akwụkwọ.</string>
+    <string name="recent">Nso nso a</string>
+    <string name="library">Ọbá akwụkwọ</string>
+    <string name="folders">Folda</string>
+    <string name="favorites">Ọkacha mmasị</string>
+    <string name="bookmarks">Ihe ncheta</string>
+    <string name="share">Kekọrịta</string>
+    <string name="save">Chekwaa</string>
+    <string name="cancel">Kagbuo</string>
+    <string name="close">Mechie</string>
+    <string name="ok">Ọ dị mma</string>
+</resources>

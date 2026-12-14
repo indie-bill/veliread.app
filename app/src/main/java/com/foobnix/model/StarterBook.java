@@ -24,7 +24,7 @@ import java.io.InputStream;
 public class StarterBook {
 
     private static final String PREFS = "veliread_starter";
-    private static final String KEY_SEEDED = "seeded_v3";
+    private static final String KEY_SEEDED = "seeded_v4";
     private static final String ASSET = "demo/veliread-quick-start.epub";
     private static final String FILE_NAME = "VeliRead - Reader's Guide.epub";
     private static final String LEGACY_FILE_NAME = "VeliRead - Quick Start.epub";
