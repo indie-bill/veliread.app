@@ -77,7 +77,7 @@
    <string name="automatic_export_backup">Auto-export current session on exit (back up)</string>
    <string name="product">Product</string>
    <string name="version">Version</string>
-   <string name="licence_gnu_gpl_v3_0">License: GNU GPL v3.0</string>
+   <string name="licence_gnu_gpl_v3_0">Open Source · GNU GPL v3.0</string>
    <string name="licenses_for_libraries">Libraries\' Licenses</string>
    <string name="autor_ivan_ivanenko">Developer: Ivan Ivanenko</string>
    <string name="support">Support</string>
