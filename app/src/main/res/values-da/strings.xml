@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: en læser uden reklamer. 34 formater, offline oplæsning, 78+ sprog.</string>
+    <string name="share_card_scan">Scan for at læse</string>
+    <string name="recent_empty_hint">Intet læst endnu. Åbn en bog, så venter den her.</string>
+    <string name="recent">Seneste</string>
+    <string name="library">Bibliotek</string>
+    <string name="folders">Mapper</string>
+    <string name="favorites">Favoritter</string>
+    <string name="bookmarks">Bogmærker</string>
+    <string name="share">Del</string>
+    <string name="save">Gem</string>
+    <string name="cancel">Annuller</string>
+    <string name="close">Luk</string>
+    <string name="ok">OK</string>
+</resources>

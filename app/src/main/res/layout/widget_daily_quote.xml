@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetQuoteRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_vr_card"
+    android:orientation="vertical"
+    android:paddingLeft="18dp"
+    android:paddingTop="14dp"
+    android:paddingRight="18dp"
+    android:paddingBottom="14dp">
+
+    <TextView
+        android:id="@+id/widgetQuoteEyebrow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.12"
+        android:singleLine="true"
+        android:text="VELIREAD · 0 ADS · OFFLINE"
+        android:textAllCaps="true"
+        android:textColor="@color/vr_cinnabar"
+        android:textSize="9.5sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widgetQuoteText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="7dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="serif"
+        android:gravity="center_vertical"
+        android:lineSpacingMultiplier="1.28"
+        android:maxLines="4"
+        android:textColor="@color/vr_ink"
+        android:textSize="14.5sp"
+        android:textStyle="italic" />
+
+    <TextView
+        android:id="@+id/widgetQuoteSource"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:fontFamily="monospace"
+        android:singleLine="true"
+        android:textColor="@color/vr_ink_tertiary"
+        android:textSize="10sp" />
+</LinearLayout>

@@ -1157,7 +1157,12 @@ public abstract class DocumentController {
 
     public void saveCurrentPage() {
         int current1 = getCurentPageFirst1();
+        int totalPages = getPageCount();
         com.foobnix.model.ReviewPrompt.onPageChanged(current1);
+        if (totalPages >= 8 && current1 >= totalPages && getActivity() != null && getCurrentBook() != null) {
+            com.foobnix.ui2.share.BookFinishedDialog.maybeShowOnLastPage(
+                    getActivity(), getCurrentBook().getPath(), getTitle(), "", totalPages);
+        }
         AppBook bs = SettingsManager.getBookSettings();
         if (bs != null) {
             bs.updateFromAppState();

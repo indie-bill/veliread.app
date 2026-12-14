@@ -322,6 +322,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH1" />
                 <category android:name="android.intent.category.DEFAULT1" />
@@ -363,6 +367,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/book_cover_provider" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DailyQuoteWidget"
+            android:exported="false"
+            android:label="${appName} · Quote">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_daily_quote_info" />
         </receiver>
 
         <service

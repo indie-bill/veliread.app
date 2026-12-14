@@ -77,6 +77,7 @@ public final class ReviewPrompt {
             return;
         }
         final long spent = System.currentTimeMillis() - started;
+        ReadingStats.recordSession(context, spent, turned);
         final boolean qualifiesAsSession = spent >= MIN_SESSION_MS || turned >= MIN_ACTIVE_SESSION_PAGES;
         if (!qualifiesAsSession && turned <= 0) {
             return;
@@ -128,7 +129,16 @@ public final class ReviewPrompt {
         }
         try {
             final AppState state = AppState.get();
-            if (state == null || state.reviewPromptShown) {
+            if (state == null) {
+                return;
+            }
+            if (state.reviewPromptShown) {
+                // Second-stage compliant milestone for veteran loyal readers (>=14d or >=5h read):
+                // shows a warm offline stats thank-you card with Share + direct Play Store review CTA.
+                if (ReadingStats.isVeteranMilestoneDue(activity)) {
+                    ReadingStats.markVeteranMilestoneShown(activity);
+                    showVeteranMilestone(activity);
+                }
                 return;
             }
             final boolean deepReaderDue =
@@ -147,6 +157,35 @@ public final class ReviewPrompt {
                     state.reviewPagesTurned, state.reviewTtsChars, state.shareCardExportCount);
             mobi.librera.libgooglepro.RefiewForm.show(activity, () -> {
             });
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private static void showVeteranMilestone(Activity activity) {
+        try {
+            boolean isZh = com.foobnix.ui2.share.ShareQuoteCard.activeLocale(activity) != null
+                    && "zh".equalsIgnoreCase(com.foobnix.ui2.share.ShareQuoteCard.activeLocale(activity).getLanguage());
+            int totalMin = Math.max(1, ReadingStats.getTotalMinutes(activity));
+            int hours = totalMin / 60;
+            int pages = ReadingStats.getTotalPages(activity);
+            String title = isZh ? "感谢你的安静相伴" : "Thank you for reading quietly";
+            String msg = isZh
+                    ? String.format(java.util.Locale.US,
+                    "你已经在零广告、零追踪的 VeliRead 中累计阅读了 %d 小时（%d 页）。\n\nVeliRead 永久免费且无商业化，如果它陪伴了你的好时光，欢迎在 Google Play 留下一句真实评价，让更多爱读书的人看到它。",
+                    Math.max(1, hours), pages)
+                    : String.format(java.util.Locale.US,
+                    "You have spent %d+ hours (%d pages) reading quietly in VeliRead with zero ads and zero tracking.\n\nVeliRead is 100%% free and open-source. A short honest review on Google Play helps more readers discover it.",
+                    Math.max(1, hours), pages);
+            new android.app.AlertDialog.Builder(activity, com.foobnix.pdf.info.R.style.DialogRoundLight)
+                    .setTitle(title)
+                    .setMessage(msg)
+                    .setPositiveButton(isZh ? "去 Google Play 写评价" : "Write a Review on Play", (d, w) ->
+                            com.foobnix.ui2.share.BookFinishedDialog.openPlayStoreListing(activity))
+                    .setNeutralButton(isZh ? "查看我的阅读热力图" : "My Reading Journal", (d, w) ->
+                            com.foobnix.ui2.share.ReadingStatsDialog.show(activity))
+                    .setNegativeButton(com.foobnix.pdf.info.R.string.close, (d, w) -> d.dismiss())
+                    .show();
         } catch (Throwable e) {
             LOG.e(e);
         }

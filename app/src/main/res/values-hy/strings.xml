@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead՝ ընթերցիչ առանց գովազդի։ 34 ձևաչափ, օֆլայն բարձրաձայն ընթերցում, 78+ լեզու։</string>
+    <string name="share_card_scan">Սկանավորեք կարդալու համար</string>
+    <string name="recent_empty_hint">Դեռ ոչինչ չի կարդացվել։ Բացեք գիրքը, և այն կսպասի այստեղ։</string>
+    <string name="recent">Վերջին</string>
+    <string name="library">Գրադարան</string>
+    <string name="folders">Պանակներ</string>
+    <string name="favorites">Ընտրյալներ</string>
+    <string name="bookmarks">Էջանիշեր</string>
+    <string name="share">Կիսվել</string>
+    <string name="save">Պահել</string>
+    <string name="cancel">Չեղարկել</string>
+    <string name="close">Փակել</string>
+    <string name="ok">Լավ</string>
+</resources>

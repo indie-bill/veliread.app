@@ -92,6 +92,7 @@ public class ShareQuoteCard {
         public String scan = "";
         public String url = PLAY_STORE_URL;
         public String urlLabel = "Google Play · VeliRead";
+        public String exLibris = "";
         public String langTag = "en";
         public String day = "";
         public String monthLabel = "";
@@ -824,12 +825,37 @@ public class ShareQuoteCard {
         dash.setStrokeWidth(3.5f);
         c.drawLine(left, topY + 6f, left + 36f, topY + 6f, dash);
 
-        // Full brand name "VeliRead"
+        // Full brand name "VeliRead" + optional personalized Ex Libris cinnabar stamp
         TextPaint brandP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         brandP.setTypeface(serifBold);
         brandP.setTextSize(28f);
         brandP.setColor(ed.accentColor);
         c.drawText("VeliRead", left, topY + 46f, brandP);
+
+        if (texts.exLibris != null && !texts.exLibris.trim().isEmpty()) {
+            String rawSeal = texts.exLibris.trim();
+            boolean sealCjk = containsCjk(rawSeal);
+            String sealLabel = sealCjk ? (rawSeal + " · 藏书") : ("EX LIBRIS · " + rawSeal.toUpperCase(Locale.US));
+            TextPaint sealP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            sealP.setTypeface(sealCjk ? resolveSerif(true, true) : mono);
+            sealP.setTextSize(sealCjk ? 17.5f : 15f);
+            sealP.setLetterSpacing(sealCjk ? 0.04f : 0.08f);
+            sealP.setColor(ed.accentColor);
+            float sx = left + brandP.measureText("VeliRead") + 16f;
+            float availSealW = (left + leftMaxW) - sx - 16f;
+            if (availSealW > 60f) {
+                String fitted = ellipsize(sealLabel, sealP, availSealW);
+                float tw = sealP.measureText(fitted);
+                Paint box = new Paint(Paint.ANTI_ALIAS_FLAG);
+                box.setStyle(Paint.Style.STROKE);
+                box.setStrokeWidth(2f);
+                box.setColor(ed.accentColor);
+                box.setAlpha(185);
+                RectF rf = new RectF(sx, topY + 19f, sx + tw + 18f, topY + 51f);
+                c.drawRoundRect(rf, 5f, 5f, box);
+                c.drawText(fitted, sx + 9f, topY + 41f, sealP);
+            }
+        }
 
         // Localized download pitch (strips leading "VeliRead:" / "VeliRead：" so brand isn't duplicated)
         String pitch = resolvePitchText();

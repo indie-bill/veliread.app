@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: bralnik brez oglasov. 34 formatov, glasno branje brez povezave, 78+ jezikov.</string>
+    <string name="share_card_scan">Skenirajte za branje</string>
+    <string name="recent_empty_hint">Nič še ni prebrano. Odprite knjigo in počakala vas bo tukaj.</string>
+    <string name="recent">Nedavno</string>
+    <string name="library">Knjižnica</string>
+    <string name="folders">Mape</string>
+    <string name="favorites">Priljubljene</string>
+    <string name="bookmarks">Zaznamki</string>
+    <string name="share">Deli</string>
+    <string name="save">Shrani</string>
+    <string name="cancel">Prekliči</string>
+    <string name="close">Zapri</string>
+    <string name="ok">V redu</string>
+</resources>

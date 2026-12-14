@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: um leitor sem anúncios. 34 formatos, leitura em voz alta offline, 78+ idiomas.</string>
+    <string name="share_card_scan">Escaneie para ler</string>
+    <string name="recent_empty_hint">Nada lido ainda. Abra um livro e ele ficará esperando aqui.</string>
+    <string name="recent">Recentes</string>
+    <string name="library">Biblioteca</string>
+    <string name="folders">Pastas</string>
+    <string name="favorites">Favoritos</string>
+    <string name="bookmarks">Marcadores</string>
+    <string name="share">Compartilhar</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Fechar</string>
+    <string name="ok">OK</string>
+</resources>

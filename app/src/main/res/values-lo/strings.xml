@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: ໂປຣແກຣມອ່ານທີ່ບໍ່ມີໂຄສະນາ. 34 ຮູບແບບ, ອ່ານອອກສຽງອອຟໄລນ໌, 78+ ພາສາ.</string>
+    <string name="share_card_scan">ສະແກນເພື່ອອ່ານ</string>
+    <string name="recent_empty_hint">ຍັງບໍ່ທັນມີປຶ້ມທີ່ອ່ານ. ເປີດປຶ້ມແລ້ວມັນຈະລໍຖ້າຢູ່ທີ່ນີ້.</string>
+    <string name="recent">ຫຼ້າສຸດ</string>
+    <string name="library">ຫ້ອງສະໝຸດ</string>
+    <string name="folders">ໂຟນເດີ</string>
+    <string name="favorites">ລາຍການໂປດ</string>
+    <string name="bookmarks">ບຸກມາກ</string>
+    <string name="share">ແບ່ງປັນ</string>
+    <string name="save">ບັນທຶກ</string>
+    <string name="cancel">ຍົກເລີກ</string>
+    <string name="close">ປິດ</string>
+    <string name="ok">ຕົກລົງ</string>
+</resources>

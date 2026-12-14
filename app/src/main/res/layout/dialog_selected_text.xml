@@ -302,6 +302,40 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/onSpeedRead"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_vr_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="500"
+                    android:textColor="@color/vr_cinnabar"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:singleLine="true"
+                    android:text="WPM"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/onAddToBookmark"
                 android:layout_width="0dp"
                 android:layout_height="54dp"

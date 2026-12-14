@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: читач без реклами. 34 формати, офлајн читање наглас, 78+ јазици.</string>
+    <string name="share_card_scan">Скенирај за читање</string>
+    <string name="recent_empty_hint">Сè уште нема прочитано. Отворете книга и ќе ве чека тука.</string>
+    <string name="recent">Неодамна</string>
+    <string name="library">Библиотека</string>
+    <string name="folders">Папки</string>
+    <string name="favorites">Омилени</string>
+    <string name="bookmarks">Обележувачи</string>
+    <string name="share">Сподели</string>
+    <string name="save">Зачувај</string>
+    <string name="cancel">Откажи</string>
+    <string name="close">Затвори</string>
+    <string name="ok">Во ред</string>
+</resources>

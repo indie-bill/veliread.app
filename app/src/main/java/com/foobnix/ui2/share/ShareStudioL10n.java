@@ -204,6 +204,126 @@ public final class ShareStudioL10n {
                             "Zwitsers", "Oxford", "Botanisch", "Bundel", "Galerie"}
             );
         }
+        if ("bn".equals(lang)) {
+            return new Labels(
+                    "সংস্করণ %02d / %02d", "অনুপাত", "কাগজের টেক্সচার", "তারিখ", "QR কোড",
+                    "সম্পাদনা করতে কার্ডে ট্যাপ করুন", "১০টি ক্লাসিক কার্ড · ডাউনলোড QR", "পড়ে শোনান", "আরও", "উদ্ধৃতি",
+                    new String[]{"দৈনিক", "ক্লাসিক", "মার্জিন", "রাত্রি", "সিঁদুর",
+                            "সুইস গ্রিড", "অক্সফোর্ড", "উদ্ভিদ", "কাব্য", "গ্যালারি"}
+            );
+        }
+        if ("ur".equals(lang)) {
+            return new Labels(
+                    "ایڈیشن %02d / %02d", "تناسب", "کاغذ کی بناوٹ", "تاریخ", "QR کوڈ",
+                    "ترمیم کے لیے کارڈ پر ٹیپ کریں", "10 کلاسک کارڈز · ڈاؤن لوڈ QR", "سنیں", "مزید", "اقتباس",
+                    new String[]{"روزنامہ", "کلاسک", "حاشیہ", "شب", "شنگرفی",
+                            "سوئس گرڈ", "آکسفورڈ", "نباتاتی", "بیاض", "گیلری"}
+            );
+        }
+        if ("fa".equals(lang)) {
+            return new Labels(
+                    "نسخه %02d / %02d", "نسبت", "بافت کاغذ", "تاریخ", "کد QR",
+                    "برای ویرایش روی کارت بزنید", "۱۰ طرح ماندگار · کد دانلود", "خواندن", "بیشتر", "بریده",
+                    new String[]{"روزنامه", "کلاسیک", "حاشیه", "شبانه", "شنگرف",
+                            "شبکه سوئیسی", "آکسفورد", "گیاه‌شناسی", "دفترچه", "گالری"}
+            );
+        }
+        if ("fil".equals(lang) || "tl".equals(lang)) {
+            return new Labels(
+                    "EDISYON %02d / %02d", "SUKAT", "Tekstura", "Petsa", "QR Code",
+                    "I-tap ang card upang i-edit", "10 klasikong card · May QR download", "Basahin", "Higit pa", "SIPI",
+                    new String[]{"Pahayagan", "Klasiko", "Margin", "Gabi", "Pula",
+                            "Swiss Grid", "Oxford", "Botanical", "Tula", "Galeriya"}
+            );
+        }
+        if ("ms".equals(lang)) {
+            return new Labels(
+                    "EDISI %02d / %02d", "NISBAH", "Tekstur kertas", "Tarikh", "Kod QR",
+                    "Ketik kad untuk menyunting", "10 edisi klasik · QR muat turun", "Baca kuat", "Lagi", "PETIKAN",
+                    new String[]{"Akhbar", "Klasik", "Jidar", "Malam", "Merah Bata",
+                            "Grid Swiss", "Oxford", "Botani", "Puisi", "Galeri"}
+            );
+        }
+        if ("ta".equals(lang)) {
+            return new Labels(
+                    "பதிப்பு %02d / %02d", "விகிதம்", "தாள் அமைப்பு", "தேதி", "QR குறியீடு",
+                    "திருத்த அட்டையைத் தட்டவும்", "10 கிளாசிக் அட்டைகள் · QR குறியீடு", "வாசிக்க", "மேலும்", "மேற்கோள்",
+                    new String[]{"நாளிதழ்", "கிளாசிக்", "ஓரம்", "இரவு", "செந்நிறம்",
+                            "சுவிஸ்", "ஆக்ஸ்போர்டு", "தாவரவியல்", "கவிதை", "காட்சியகம்"}
+            );
+        }
+        if ("te".equals(lang)) {
+            return new Labels(
+                    "ఎడిషన్ %02d / %02d", "నిష్పత్తి", "కాగితం ఆకృతి", "తేదీ", "QR కోడ్",
+                    "సవరించడానికి కార్డ్‌పై నొక్కండి", "10 క్లాసిక్ కార్డులు · QR కోడ్", "వినండి", "మరిన్ని", "ఉల్లేఖనం",
+                    new String[]{"దినపత్రిక", "క్లాసిక్", "మార్జిన్", "రాత్రి", "సిందూరం",
+                            "స్విస్", "ఆక్స్‌ఫర్డ్", "వృక్షశాస్త్రం", "కావ్యం", "గ్యాలరీ"}
+            );
+        }
+        if ("mr".equals(lang)) {
+            return new Labels(
+                    "आवृत्ती %02d / %02d", "गुणोत्तर", "कागद पोत", "तारीख", "QR कोड",
+                    "संपादित करण्यासाठी कार्डवर टॅप करा", "10 क्लासिक कार्ड्स · डाउनलोड QR", "ऐका", "अधिक", "अवतरण",
+                    new String[]{"दैनिक", "क्लासिक", "समास", "रात्र", "सिंदूरी",
+                            "स्विस ग्रिड", "ऑक्सफर्ड", "वनस्पती", "काव्य", "गॅलरी"}
+            );
+        }
+        if ("sw".equals(lang)) {
+            return new Labels(
+                    "TOLEO %02d / %02d", "UWIANO", "Karatasi", "Tarehe", "Msimbo QR",
+                    "Gusa kadi kuhariri nukuu", "Miundo 10 ya kipekee · QR ya kupakua", "Soma", "Zaidi", "NUKUU",
+                    new String[]{"Gazeti", "Klasiki", "Ukingo", "Usiku", "Nyekundu",
+                            "Gridi", "Oxford", "Mimea", "Shairi", "Matunzio"}
+            );
+        }
+        if ("cs".equals(lang) || "sk".equals(lang)) {
+            return new Labels(
+                    "EDICE %02d / %02d", "POMĚR", "Struktura", "Datum", "QR kód",
+                    "Klepnutím na kartu upravíte text", "10 nadčasových karet · QR ke stažení", "Číst", "Více", "CITÁT",
+                    new String[]{"Noviny", "Klasika", "Okraj", "Nokturno", "Rumělka",
+                            "Švýcarská", "Oxford", "Botanika", "Sbírka", "Galerie"}
+            );
+        }
+        if ("ro".equals(lang)) {
+            return new Labels(
+                    "EDIȚIA %02d / %02d", "RAPORT", "Textură", "Dată", "Cod QR",
+                    "Atinge cardul pentru editare", "10 ediții clasice · Cod QR", "Citește", "Mai mult", "CITAT",
+                    new String[]{"Ziar", "Clasic", "Margine", "Nocturn", "Cinabru",
+                            "Elvețian", "Oxford", "Botanic", "Caiet", "Galerie"}
+            );
+        }
+        if ("sv".equals(lang) || "da".equals(lang) || "no".equals(lang) || "nb".equals(lang)) {
+            return new Labels(
+                    "UTGÅVA %02d / %02d", "FORMAT", "Papperskorn", "Datum", "QR-kod",
+                    "Tryck på kortet för att redigera", "10 tidlösa kort · Nedladdnings-QR", "Läs upp", "Mer", "CITAT",
+                    new String[]{"Dagblad", "Linne", "Marginal", "Nokturn", "Cinnober",
+                            "Schweizisk", "Oxford", "Botanik", "Diktsamling", "Galleri"}
+            );
+        }
+        if ("el".equals(lang)) {
+            return new Labels(
+                    "ΕΚΔΟΣΗ %02d / %02d", "ΑΝΑΛΟΓΙΑ", "Υφή χαρτιού", "Ημερομηνία", "Κωδικός QR",
+                    "Πατήστε την κάρτα για επεξεργασία", "10 κλασικές κάρτες · QR λήψης", "Ανάγνωση", "Περισσότερα", "ΑΠΟΣΠΑΣΜΑ",
+                    new String[]{"Εφημερίδα", "Κλασικό", "Περιθώριο", "Νυχτερινό", "Κιννάβαρι",
+                            "Ελβετικό", "Οξφόρδη", "Βοτανικό", "Ποιητικό", "Γκαλερί"}
+            );
+        }
+        if ("hu".equals(lang)) {
+            return new Labels(
+                    "KIADÁS %02d / %02d", "ARÁNY", "Papírtextúra", "Dátum", "QR-kód",
+                    "Koppints a kártyára a szerkesztéshez", "10 időtálló kártya · Letöltő QR", "Felolvasás", "Több", "IDÉZET",
+                    new String[]{"Napilap", "Klasszikus", "Margó", "Noktürn", "Cinóber",
+                            "Svájci", "Oxford", "Botanika", "Füzet", "Galéria"}
+            );
+        }
+        if ("he".equals(lang) || "iw".equals(lang)) {
+            return new Labels(
+                    "מהדורה %02d / %02d", "יחס", "מרקם נייר", "תאריך", "קוד QR",
+                    "לחץ על הכרטיס לעריכה", "10 עיצובים קלאסיים · קוד הורדה", "הקראה", "עוד", "ציטוט",
+                    new String[]{"עיתון", "קלאסי", "שוליים", "לילי", "אדום",
+                            "רשת שווייצרית", "אוקספורד", "בוטני", "מחברת", "גלריה"}
+            );
+        }
 
         // Default English (crisp, museum editorial)
         return new Labels(

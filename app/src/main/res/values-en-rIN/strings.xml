@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 78+ languages.</string>
+    <string name="share_card_scan">Scan to read</string>
+    <string name="recent_empty_hint">Nothing read yet. Open a book and it will be waiting here.</string>
+    <string name="recent">Recent</string>
+    <string name="library">Library</string>
+    <string name="folders">Folder</string>
+    <string name="favorites">Favourites</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="share">Share</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+</resources>

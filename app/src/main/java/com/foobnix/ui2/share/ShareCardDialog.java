@@ -69,6 +69,8 @@ public class ShareCardDialog {
             texts.scan = activity.getString(R.string.share_card_scan);
             texts.url = ShareQuoteCard.PLAY_STORE_URL;
             texts.urlLabel = "Google Play · VeliRead";
+            texts.exLibris = AppState.get() != null && AppState.get().exLibrisName != null
+                    ? AppState.get().exLibrisName : "";
             ShareQuoteCard.fillDates(texts, activity);
 
             final ShareStudioL10n.Labels l10n = ShareStudioL10n.of(activity);
@@ -91,6 +93,7 @@ public class ShareCardDialog {
             final TextView copyCaption = dialog.findViewById(R.id.cardCopyCaption);
             final TextView cancel = dialog.findViewById(R.id.cardCancel);
             final TextView editQuote = dialog.findViewById(R.id.cardEditQuote);
+            final TextView exLibrisBtn = dialog.findViewById(R.id.cardExLibris);
             final TextView studioTitle = dialog.findViewById(R.id.cardStudioTitle);
             final TextView ratioLabel = dialog.findViewById(R.id.ratioLabel);
             if (ratioLabel != null) {
@@ -158,6 +161,40 @@ public class ShareCardDialog {
             };
             if (editQuote != null) {
                 editQuote.setOnClickListener(openEditor);
+            }
+            if (exLibrisBtn != null) {
+                exLibrisBtn.setOnClickListener(v -> {
+                    boolean isZh = ShareQuoteCard.activeLocale(activity) != null
+                            && "zh".equalsIgnoreCase(ShareQuoteCard.activeLocale(activity).getLanguage());
+                    android.app.AlertDialog.Builder eb = new android.app.AlertDialog.Builder(activity, R.style.DialogRoundLight);
+                    eb.setTitle(isZh ? "定制我的专属藏书印" : "Personal Ex Libris Seal");
+                    final android.widget.EditText input = new android.widget.EditText(activity);
+                    input.setSingleLine(true);
+                    input.setHint(isZh ? "输入署名或笔名（留空隐藏）" : "Your name or pen name (blank to hide)");
+                    input.setText(texts.exLibris == null ? "" : texts.exLibris);
+                    input.setSelection(input.getText().length());
+                    int pad = com.foobnix.android.utils.Dips.dpToPx(18);
+                    android.widget.FrameLayout box = new android.widget.FrameLayout(activity);
+                    box.setPadding(pad, com.foobnix.android.utils.Dips.dpToPx(8), pad, com.foobnix.android.utils.Dips.dpToPx(4));
+                    box.addView(input);
+                    eb.setView(box);
+                    eb.setNegativeButton(R.string.cancel, (d, which) -> d.dismiss());
+                    eb.setPositiveButton(R.string.ok, (d, which) -> {
+                        String val = input.getText() == null ? "" : input.getText().toString().trim();
+                        if (val.length() > 24) val = val.substring(0, 24);
+                        texts.exLibris = val;
+                        if (AppState.get() != null) {
+                            AppState.get().exLibrisName = val;
+                            if (AppProfile.syncState != null) {
+                                try {
+                                    com.foobnix.android.utils.IO.writeObjSync(AppProfile.syncState, AppState.get());
+                                } catch (Throwable ignored) {}
+                            }
+                        }
+                        render(preview, texts, current[0], cover[0], opts);
+                    });
+                    eb.show();
+                });
             }
             preview.setOnClickListener(openEditor);
 

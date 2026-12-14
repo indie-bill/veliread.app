@@ -488,6 +488,8 @@ public class AppState {
     public int reviewReadingSessions = 0;
     /** Cumulative error-free pages turned across reading sessions, paired with reviewReadingSessions. */
     public int reviewPagesTurned = 0;
+    /** Personalized Ex Libris seal engraved on quote cards & completion certificates (Endowment Effect). */
+    public String exLibrisName = "";
     /** Characters read aloud so far: a quarter of an hour is about thirteen thousand of them. */
     public int reviewTtsChars = 0;
     /** Public-domain book slug passed via Play Install Referrer (`utm_content=book-<slug>`). */

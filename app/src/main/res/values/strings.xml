@@ -17,7 +17,7 @@
    <string name="contact_source_other">Somewhere else</string>
    <string name="contact_source_thanks">Thanks. Send this answer to the developer? Nothing is sent unless you press Send.</string>
    <string name="contact_source_send">Send</string>
-   <string name="share_card_intro">VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 55 languages.</string>
+   <string name="share_card_intro">VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 78+ languages.</string>
    <string name="share_card_url" translatable="false">https://veliread.com/share/</string>
    <string name="share_card_scan">Scan to read</string>
    <string name="contact_source_play">Google Play</string>

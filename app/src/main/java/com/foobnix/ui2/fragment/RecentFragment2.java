@@ -168,6 +168,18 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         recentChrome = view.findViewById(R.id.recentChrome);
         recentCount = view.findViewById(R.id.recentCount);
         brandSeal = view.findViewById(R.id.brandSeal);
+        View.OnClickListener openJournal = v -> {
+            if (getActivity() != null) {
+                com.foobnix.ui2.share.ReadingStatsDialog.show(getActivity());
+            }
+        };
+        if (brandSeal != null) {
+            brandSeal.setOnClickListener(openJournal);
+        }
+        View kicker = view.findViewById(R.id.recentKicker);
+        if (kicker != null) {
+            kicker.setOnClickListener(openJournal);
+        }
 
         currentlyReadingCard = view.findViewById(R.id.currentlyReadingCard);
         heroCoverFrame = view.findViewById(R.id.heroCoverFrame);

@@ -40,6 +40,20 @@
             android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/cardExLibris"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="Ex Libris"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="\u5370"
+            android:textColor="@color/vr_cinnabar"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/cardStudioTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

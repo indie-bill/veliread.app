@@ -2142,6 +2142,15 @@ public class DragingDialogs {
             quoteCardRow.setOnClickListener(openQuoteCard);
         }
 
+        View speedReadBtn = view.findViewById(R.id.onSpeedRead);
+        if (speedReadBtn != null) {
+            speedReadBtn.setOnClickListener(v -> {
+                String txt = editText.getText() == null ? "" : editText.getText().toString().trim();
+                closeDialog.run();
+                com.foobnix.ui2.share.SpeedReadDialog.show(activity, txt);
+            });
+        }
+
         View onBookSearch = view.findViewById(R.id.onBookSearch);
         if (onBookSearch != null) {
             onBookSearch.setVisibility(

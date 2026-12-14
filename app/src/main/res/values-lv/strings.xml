@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: lasītājs bez reklāmām. 34 formāti, bezsaistes lasīšana balsī, 78+ valodas.</string>
+    <string name="share_card_scan">Skenēt lasīšanai</string>
+    <string name="recent_empty_hint">Vēl nekas nav lasīts. Atveriet grāmatu, un tā gaidīs šeit.</string>
+    <string name="recent">Nesenie</string>
+    <string name="library">Bibliotēka</string>
+    <string name="folders">Mapes</string>
+    <string name="favorites">Izlase</string>
+    <string name="bookmarks">Grāmatzīmes</string>
+    <string name="share">Kopīgot</string>
+    <string name="save">Saglabāt</string>
+    <string name="cancel">Atcelt</string>
+    <string name="close">Aizvērt</string>
+    <string name="ok">Labi</string>
+</resources>

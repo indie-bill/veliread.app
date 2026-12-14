@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: ’n leser sonder advertensies. 34 formate, vanlyn voorlees, 78+ tale.</string>
+    <string name="share_card_scan">Skandeer om te lees</string>
+    <string name="recent_empty_hint">Nog niks gelees nie. Maak ’n boek oop en dit sal hier wag.</string>
+    <string name="recent">Onlangs</string>
+    <string name="library">Biblioteek</string>
+    <string name="folders">Vouers</string>
+    <string name="favorites">Gunstelinge</string>
+    <string name="bookmarks">Boekmerke</string>
+    <string name="share">Deel</string>
+    <string name="save">Stoor</string>
+    <string name="cancel">Kanselleer</string>
+    <string name="close">Maak toe</string>
+    <string name="ok">OK</string>
+</resources>

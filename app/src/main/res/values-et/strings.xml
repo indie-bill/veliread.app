@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: reklaamivaba lugeja. 34 vormingut, võrguühenduseta ettelugemine, 78+ keelt.</string>
+    <string name="share_card_scan">Skanni lugemiseks</string>
+    <string name="recent_empty_hint">Midagi pole veel loetud. Ava raamat ja see ootab sind siin.</string>
+    <string name="recent">Hiljutised</string>
+    <string name="library">Raamatukogu</string>
+    <string name="folders">Kaustad</string>
+    <string name="favorites">Lemmikud</string>
+    <string name="bookmarks">Järjehoidjad</string>
+    <string name="share">Jaga</string>
+    <string name="save">Salvesta</string>
+    <string name="cancel">Tühista</string>
+    <string name="close">Sulge</string>
+    <string name="ok">OK</string>
+</resources>

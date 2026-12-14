@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead៖ កម្មវិធីអានគ្មានពាណិជ្ជកម្ម។ 34 ទម្រង់ អានសំឡេងក្រៅបណ្ដាញ 78+ ភាសា។</string>
+    <string name="share_card_scan">ស្កេនដើម្បីអាន</string>
+    <string name="recent_empty_hint">មិនទាន់មានសៀវភៅបានអានទេ។ បើកសៀវភៅមួយ ហើយវានឹងរង់ចាំនៅទីនេះ។</string>
+    <string name="recent">ថ្មីៗ</string>
+    <string name="library">បណ្ណាល័យ</string>
+    <string name="folders">ថតឯកសារ</string>
+    <string name="favorites">ចូលចិត្ត</string>
+    <string name="bookmarks">ចំណាំ</string>
+    <string name="share">ចែករំលែក</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="close">បិទ</string>
+    <string name="ok">យល់ព្រម</string>
+</resources>

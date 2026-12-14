@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_card_intro">VeliRead: isifundi esingenazikhangiso. Amafomethi angu-34, ukufunda ungaxhunyiwe ku-inthanethi, izilimi ezingu-78+.</string>
+    <string name="share_card_scan">Skena ukuze ufunde</string>
+    <string name="recent_empty_hint">Akukho okufundiwe okwamanje. Vula incwadi futhi izokulinda lapha.</string>
+    <string name="recent">Kwakamuva</string>
+    <string name="library">Umtapo</string>
+    <string name="folders">Amafolda</string>
+    <string name="favorites">Izintandokazi</string>
+    <string name="bookmarks">Amabhukhimakhi</string>
+    <string name="share">Yabelana</string>
+    <string name="save">Londoloza</string>
+    <string name="cancel">Khansela</string>
+    <string name="close">Vala</string>
+    <string name="ok">KULUNGILE</string>
+</resources>

@@ -1211,6 +1211,45 @@ public class MainTabs2 extends AdsFragmentActivity {
                 intent.removeExtra("EXPORT_10_SAMPLES");
                 new Thread(() -> com.foobnix.ui2.share.ShareQuoteCard.exportTimelessSamples(MainTabs2.this)).start();
             }
+            if (intent != null && intent.hasExtra("EXTRA_OPEN_QUOTE_TEXT")) {
+                String q = intent.getStringExtra("EXTRA_OPEN_QUOTE_TEXT");
+                String t = intent.getStringExtra("EXTRA_OPEN_QUOTE_TITLE");
+                intent.removeExtra("EXTRA_OPEN_QUOTE_TEXT");
+                intent.removeExtra("EXTRA_OPEN_QUOTE_TITLE");
+                if (TxtUtils.isNotEmpty(q)) {
+                    new Handler(Looper.getMainLooper()).postDelayed(() ->
+                            com.foobnix.ui2.share.ShareCardDialog.show(MainTabs2.this, q, t == null ? "" : t, "", null), 220);
+                }
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_PASTE_QUOTE_CARD", false)) {
+                intent.removeExtra("EXTRA_PASTE_QUOTE_CARD");
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    String clip = "";
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip() != null && cm.getPrimaryClip().getItemCount() > 0) {
+                            CharSequence cs = cm.getPrimaryClip().getItemAt(0).coerceToText(MainTabs2.this);
+                            if (cs != null) clip = cs.toString().trim();
+                        }
+                    } catch (Throwable ignored) {}
+                    if (TxtUtils.isEmpty(clip)) {
+                        clip = "Quiet reading, zero ads — tap to edit this passage.";
+                    }
+                    com.foobnix.ui2.share.ShareCardDialog.show(MainTabs2.this, clip, "", "", null);
+                }, 250);
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_OPEN_STATS", false)) {
+                intent.removeExtra("EXTRA_OPEN_STATS");
+                new Handler(Looper.getMainLooper()).postDelayed(() ->
+                        com.foobnix.ui2.share.ReadingStatsDialog.show(MainTabs2.this), 220);
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_OPEN_SPEED_READ", false)) {
+                intent.removeExtra("EXTRA_OPEN_SPEED_READ");
+                String txt = intent.getStringExtra("EXTRA_SPEED_READ_TEXT");
+                intent.removeExtra("EXTRA_SPEED_READ_TEXT");
+                new Handler(Looper.getMainLooper()).postDelayed(() ->
+                        com.foobnix.ui2.share.SpeedReadDialog.show(MainTabs2.this, txt), 220);
+            }
             int pos = intent.getIntExtra(EXTRA_PAGE_NUMBER, -1);
             if (pos != -1) {
                 pager.setCurrentItem(pos);
