@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Hot-standby Google Play pure-SAF compliance overlay (-PpureSaf=true):
+         Strips MANAGE_EXTERNAL_STORAGE and legacy broad storage permissions at manifest-merge time
+         so VeliRead switches cleanly to Android's native Storage Access Framework (SAF). -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+
+    <application tools:replace="android:requestLegacyExternalStorage"
+        android:requestLegacyExternalStorage="false">
+        <service
+            android:name="mobi.librera.djvu.DjvuRenderService"
+            android:exported="false"
+            android:process=":djvu">
+            <intent-filter>
+                <action android:name="mobi.librera.djvu.RENDER" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

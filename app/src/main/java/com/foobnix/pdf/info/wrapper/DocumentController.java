@@ -1156,10 +1156,12 @@ public abstract class DocumentController {
     }
 
     public void saveCurrentPage() {
+        int current1 = getCurentPageFirst1();
+        com.foobnix.model.ReviewPrompt.onPageChanged(current1);
         AppBook bs = SettingsManager.getBookSettings();
         if (bs != null) {
             bs.updateFromAppState();
-            bs.currentPageChanged(getCurentPageFirst1(), getPageCount());
+            bs.currentPageChanged(current1, getPageCount());
 
             handler2.removeCallbacks(saveCurrentPageRunnable);
             handler2.postDelayed(saveCurrentPageRunnable, 1000);

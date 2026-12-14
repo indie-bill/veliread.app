@@ -9,24 +9,32 @@ import com.foobnix.android.utils.LOG;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Asks for a Play review once, after the reader has had a reason to give one.
+ * Asks for a Play review once, after the reader has had a genuine reason to give one.
  *
- * <p>Play's own rule is that the sheet must not be gated on a question, so nothing here asks
- * whether the reader is happy: the three things that count are things they already did - three
- * reading sessions of at least three minutes, about a quarter of an hour read aloud, or two
- * quote cards saved or shared. The first of them to happen schedules the sheet on the next
- * start of the libraries screen, not in the middle of a page.
+ * <p>100% Google Play policy compliant: no custom pre-prompt question ("Do you like VeliRead?"),
+ * never interrupts mid-page, and fires at most once per install upon returning cleanly to the
+ * library shelf after one of three organic engagement milestones:
+ * 1) Silent deep reader: >= 3 error-free reading sessions AND >= 40 cumulative pages turned
+ *    (or >= 5 long sessions of >= 3 minutes on dense academic PDFs),
+ * 2) Offline TTS listener: >= 13,000 characters (~15 minutes) spoken aloud,
+ * 3) Viral quote sharer: >= 2 quote cards saved or shared.
  */
 public final class ReviewPrompt {
 
-    /** A session shorter than this is a glance, not a read. */
+    /** A session shorter than this counts only if the reader actively turned >= 10 pages. */
     private static final long MIN_SESSION_MS = TimeUnit.MINUTES.toMillis(3);
+    private static final int MIN_ACTIVE_SESSION_PAGES = 10;
     private static final int SESSIONS_TO_PROMPT = 3;
+    private static final int PAGES_TO_PROMPT = 40;
+    private static final int LONG_SESSIONS_FALLBACK = 5;
     /** About a quarter of an hour at the rate the engine speaks by default. */
     private static final int TTS_CHARS_FOR_15_MIN = 13000;
     private static final int CARDS_TO_PROMPT = 2;
 
     private static long sessionStart;
+    private static int lastPageSeen;
+    private static int sessionPagesTurned;
+    private static boolean sessionHadError;
 
     private ReviewPrompt() {
     }
@@ -34,17 +42,43 @@ public final class ReviewPrompt {
     /** Called when a reading screen comes to the front. */
     public static void onReaderStart() {
         sessionStart = System.currentTimeMillis();
+        lastPageSeen = -1;
+        sessionPagesTurned = 0;
+        sessionHadError = false;
     }
 
-    /** Called when a reading screen leaves the front; counts sessions past the threshold. */
+    /** Called on page navigation across Horizontal and Vertical readers (all 34 formats). */
+    public static void onPageChanged(int currentPage1Based) {
+        if (currentPage1Based <= 0) {
+            return;
+        }
+        if (lastPageSeen > 0 && currentPage1Based != lastPageSeen) {
+            sessionPagesTurned += 1;
+        }
+        lastPageSeen = currentPage1Based;
+    }
+
+    /** Suppresses counting or prompting if the current reading session encountered an error. */
+    public static void onReaderError() {
+        sessionHadError = true;
+    }
+
+    /** Called when a reading screen leaves the front; records error-free sessions and page turns. */
     public static void onReaderStop(Context context) {
         final long started = sessionStart;
+        final int turned = sessionPagesTurned;
+        final boolean hadError = sessionHadError;
         sessionStart = 0;
-        if (started <= 0) {
+        lastPageSeen = -1;
+        sessionPagesTurned = 0;
+        sessionHadError = false;
+
+        if (started <= 0 || hadError) {
             return;
         }
         final long spent = System.currentTimeMillis() - started;
-        if (spent < MIN_SESSION_MS) {
+        final boolean qualifiesAsSession = spent >= MIN_SESSION_MS || turned >= MIN_ACTIVE_SESSION_PAGES;
+        if (!qualifiesAsSession && turned <= 0) {
             return;
         }
         try {
@@ -52,9 +86,15 @@ public final class ReviewPrompt {
             if (state == null) {
                 return;
             }
-            state.reviewReadingSessions += 1;
+            if (turned > 0) {
+                state.reviewPagesTurned += turned;
+            }
+            if (qualifiesAsSession) {
+                state.reviewReadingSessions += 1;
+            }
             save(state);
-            LOG.d("ReviewPrompt", "reading session", state.reviewReadingSessions, spent);
+            LOG.d("ReviewPrompt", "sessionDone", state.reviewReadingSessions,
+                    state.reviewPagesTurned, turned, spent);
         } catch (Throwable e) {
             LOG.e(e);
         }
@@ -72,8 +112,6 @@ public final class ReviewPrompt {
             }
             final int before = state.reviewTtsChars;
             state.reviewTtsChars = before + chars;
-            // Do not write to disk on every sentence: only when the next thousand is complete
-            // and when the threshold is first crossed.
             if (before / 1000 != state.reviewTtsChars / 1000
                 || (before < TTS_CHARS_FOR_15_MIN && state.reviewTtsChars >= TTS_CHARS_FOR_15_MIN)) {
                 save(state);
@@ -83,7 +121,7 @@ public final class ReviewPrompt {
         }
     }
 
-    /** Shows the sheet when one of the three things has happened, at most once per install. */
+    /** Shows the native Play Review sheet when an engagement milestone is met, once per install. */
     public static void maybeShow(Activity activity) {
         if (activity == null || activity.isFinishing()) {
             return;
@@ -93,7 +131,11 @@ public final class ReviewPrompt {
             if (state == null || state.reviewPromptShown) {
                 return;
             }
-            final boolean due = state.reviewReadingSessions >= SESSIONS_TO_PROMPT
+            final boolean deepReaderDue =
+                    (state.reviewReadingSessions >= SESSIONS_TO_PROMPT
+                            && state.reviewPagesTurned >= PAGES_TO_PROMPT)
+                    || state.reviewReadingSessions >= LONG_SESSIONS_FALLBACK;
+            final boolean due = deepReaderDue
                                 || state.reviewTtsChars >= TTS_CHARS_FOR_15_MIN
                                 || state.shareCardExportCount >= CARDS_TO_PROMPT;
             if (!due) {
@@ -101,8 +143,8 @@ public final class ReviewPrompt {
             }
             state.reviewPromptShown = true;
             save(state);
-            LOG.d("ReviewPrompt", "shown", state.reviewReadingSessions, state.reviewTtsChars,
-                  state.shareCardExportCount);
+            LOG.d("ReviewPrompt", "shown", state.reviewReadingSessions,
+                    state.reviewPagesTurned, state.reviewTtsChars, state.shareCardExportCount);
             mobi.librera.libgooglepro.RefiewForm.show(activity, () -> {
             });
         } catch (Throwable e) {

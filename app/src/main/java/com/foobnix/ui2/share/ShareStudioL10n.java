@@ -213,4 +213,127 @@ public final class ShareStudioL10n {
                         "Swiss Grid", "Oxford", "Botanical", "Chapbook", "Gallery"}
         );
     }
+
+    /** Localized label for Quote Card Studio's 1-tap "Copy Caption + Download Link" action. */
+    public static String copyCaptionLabel(Context context) {
+        Locale loc = ShareQuoteCard.activeLocale(context);
+        String lang = loc == null ? "en" : loc.getLanguage().toLowerCase(Locale.US);
+        String country = loc == null ? "" : loc.getCountry().toUpperCase(Locale.US);
+        String script = loc == null ? "" : loc.getScript();
+        if ("zh".equals(lang)) {
+            boolean trad = "TW".equals(country) || "HK".equals(country) || "MO".equals(country)
+                    || "Hant".equalsIgnoreCase(script);
+            return trad ? "複製書摘配文 + 下載連結" : "复制书摘配文 + 下载链接";
+        }
+        switch (lang) {
+            case "ja": return "引用文とダウンロードURLをコピー";
+            case "ko": return "문구 + 다운로드 링크 복사";
+            case "es": return "Copiar cita + enlace";
+            case "fr": return "Copier citation + lien";
+            case "de": return "Zitat + Link kopieren";
+            case "ru": return "Копировать цитату + ссылку";
+            case "pt": return "Copiar citação + link";
+            case "it": return "Copia citazione + link";
+            case "ar": return "نسخ الاقتباس + رابط التنزيل";
+            case "tr": return "Alıntıyı + Bağlantıyı Kopyala";
+            case "vi": return "Sao chép trích dẫn + link tải";
+            case "id": return "Salin kutipan + tautan";
+            case "pl": return "Kopiuj cytat + link";
+            case "uk": return "Копіювати цитату + посилання";
+            case "hi": return "उद्धरण + डाउनलोड लिंक कॉपी करें";
+            case "th": return "คัดลอกคำคม + ลิงก์ดาวน์โหลด";
+            case "nl": return "Citaat + link kopiëren";
+            default:   return "Copy Caption + Link";
+        }
+    }
+
+    public static final class Onboarding {
+        public final String eyebrow;
+        public final String title;
+        public final String body;
+        public final String scanCta;
+        public final String folderCta;
+        public final String scanningToast;
+
+        Onboarding(String eyebrow, String title, String body,
+                   String scanCta, String folderCta, String scanningToast) {
+            this.eyebrow = eyebrow;
+            this.title = title;
+            this.body = body;
+            this.scanCta = scanCta;
+            this.folderCta = folderCta;
+            this.scanningToast = scanningToast;
+        }
+    }
+
+    /** Localized copy for the Home Empty-Shelf 1-tap "Scan Downloads / Pick Folder" paper card. */
+    public static Onboarding onboardingOf(Context context) {
+        Locale loc = ShareQuoteCard.activeLocale(context);
+        String lang = loc == null ? "en" : loc.getLanguage().toLowerCase(Locale.US);
+        String country = loc == null ? "" : loc.getCountry().toUpperCase(Locale.US);
+        String script = loc == null ? "" : loc.getScript();
+        if ("zh".equals(lang)) {
+            boolean trad = "TW".equals(country) || "HK".equals(country) || "MO".equals(country)
+                    || "Hant".equalsIgnoreCase(script);
+            if (trad) {
+                return new Onboarding(
+                        "本地書架 · 零上傳",
+                        "一鍵導入手機中的電子書",
+                        "3 秒掃描 Downloads 與 Books 目錄中的 PDF / EPUB，或僅授權單個資料夾。",
+                        "一鍵掃描導書", "選擇資料夾", "正在掃描本地電子書…"
+                );
+            }
+            return new Onboarding(
+                    "本地书架 · 零上传",
+                    "一键导入手机里的电子书",
+                    "3 秒扫描 Downloads 与 Books 目录中的 PDF / EPUB，或仅授权单个文件夹。",
+                    "一键扫描导书", "选择文件夹", "正在扫描本地电子书…"
+            );
+        }
+        switch (lang) {
+            case "ja":
+                return new Onboarding("100% ローカル · ゼロ追跡", "端末内の本を本棚に追加",
+                        "Downloads 内の PDF / EPUB を一括スキャン、またはフォルダを1つ選択できます。",
+                        "Downloads をスキャン", "フォルダを選択", "端末内の本をスキャン中…");
+            case "ko":
+                return new Onboarding("100% 로컬 · 무추적", "내 기기의 전자책 불러오기",
+                        "Downloads 폴더의 PDF / EPUB을 3초 만에 스캔하거나 특정 폴더만 선택하세요.",
+                        "Downloads 스캔", "폴더 선택", "로컬 도서를 스캔하는 중…");
+            case "es":
+                return new Onboarding("100% LOCAL · CERO RASTREO", "Importa tus libros en 3 segundos",
+                        "Escanea PDF y EPUB en Descargas automáticamente o elige una sola carpeta.",
+                        "Escanear Descargas", "Elegir carpeta", "Escaneando libros locales…");
+            case "fr":
+                return new Onboarding("100% LOCAL · ZÉRO PISTAGE", "Importez vos PDF et EPUB",
+                        "Analysez Téléchargements en 3 secondes ou choisissez un seul dossier.",
+                        "Analyser Téléchargements", "Choisir un dossier", "Analyse des livres locaux…");
+            case "de":
+                return new Onboarding("100% LOKAL · OHNE TRACKING", "Eigene PDFs & EPUBs laden",
+                        "Downloads in 3 Sekunden nach Büchern durchsuchen oder einzelnen Ordner wählen.",
+                        "Downloads scannen", "Ordner wählen", "Lokale Bücher werden gesucht…");
+            case "ru":
+                return new Onboarding("100% ЛОКАЛЬНО · БЕЗ СЛЕЖКИ", "Добавьте свои книги на полку",
+                        "Найдите PDF и EPUB в «Загрузках» за 3 секунды или выберите одну папку.",
+                        "Сканировать Загрузки", "Выбрать папку", "Поиск книг на устройстве…");
+            case "pt":
+                return new Onboarding("100% LOCAL · ZERO RASTREIO", "Traga seus PDFs e EPUBs",
+                        "Escaneie a pasta Downloads em 3 segundos ou escolha apenas uma pasta.",
+                        "Escanear Downloads", "Escolher pasta", "Procurando livros locais…");
+            case "it":
+                return new Onboarding("100% LOCALE · ZERO TRACCIAMENTO", "Importa i tuoi PDF ed EPUB",
+                        "Scansiona Download in 3 secondi oppure scegli una singola cartella.",
+                        "Scansiona Download", "Scegli cartella", "Ricerca libri locali…");
+            case "ar":
+                return new Onboarding("محلي 100% · بدون تتبع", "أضف كتبك من جهازك فوراً",
+                        "افحص مجلد التنزيلات بحثاً عن PDF وEPUB في ثوانٍ أو اختر مجلداً محدداً.",
+                        "فحص التنزيلات", "اختيار مجلد", "جارٍ البحث عن الكتب المحلية…");
+            default:
+                return new Onboarding(
+                        "YOUR BOOKS · 100% LOCAL",
+                        "Bring your PDFs & EPUBs onto the shelf",
+                        "Scan Downloads & Books in 3 seconds, or pick a single folder with zero broad permissions.",
+                        "Scan Downloads", "Pick Folder", "Scanning local books…"
+                );
+        }
+    }
 }

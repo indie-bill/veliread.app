@@ -75,10 +75,14 @@ cd "$MUPDF_JAVA"
   APP_LDFLAGS="-Wl,-z,max-page-size=16384"
 
 for ABI in $APP_ABIS; do
-  if [ -d "$MUPDF_JAVA/libs/$ABI" ]; then
+  # Prefer unstripped obj/local/$ABI/*.so so AGP (ndk.debugSymbolLevel = 'FULL') automatically
+  # strips user APKs while bundling .so.dbg DWARF crash symbol tables into the Play Store AAB.
+  SRC_SO_DIR="$MUPDF_JAVA/obj/local/$ABI"
+  [ -d "$SRC_SO_DIR" ] || SRC_SO_DIR="$MUPDF_JAVA/libs/$ABI"
+  if [ -d "$SRC_SO_DIR" ]; then
     mkdir -p "$LIBS_ROOT/$ABI" "$LIBS_NOMUPDF_ROOT/$ABI"
-    cp -p "$MUPDF_JAVA/libs/$ABI/"*.so "$LIBS_ROOT/$ABI/"
-    for SO in "$MUPDF_JAVA/libs/$ABI/"*.so; do
+    cp -p "$SRC_SO_DIR/"*.so "$LIBS_ROOT/$ABI/"
+    for SO in "$SRC_SO_DIR/"*.so; do
       [ "$(basename "$SO")" = "libmupdf.so" ] && continue
       cp -p "$SO" "$LIBS_NOMUPDF_ROOT/$ABI/"
     done

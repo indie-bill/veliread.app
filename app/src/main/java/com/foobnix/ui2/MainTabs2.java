@@ -577,12 +577,12 @@ public class MainTabs2 extends AdsFragmentActivity {
     }
 
     /** The system's folder picker, opened in Download, where books usually land. */
-    private static void openLibraryStoragePicker(Activity activity) {
+    public static void openLibraryStoragePicker(Activity activity) {
         openLibraryStoragePicker(activity, null);
     }
 
     /** @param at the tree uri of the folder to open on, or null for Download */
-    private static void openLibraryStoragePicker(Activity activity, Uri at) {
+    public static void openLibraryStoragePicker(Activity activity, Uri at) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION //
                         | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION //
@@ -1273,6 +1273,23 @@ public class MainTabs2 extends AdsFragmentActivity {
         }
 
         IMG.resumeRequests(this);
+        // Trigger Play In-App Review smoothly upon returning from a completed reading session,
+        // and auto-start book scan if user just returned from granting All-Files storage access.
+        com.foobnix.model.ReviewPrompt.maybeShow(this);
+        try {
+            android.content.SharedPreferences ob = getApplicationContext()
+                    .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE);
+            if (ob.getBoolean("pending_auto_scan", false) && Android6.canWrite(this)) {
+                ob.edit()
+                        .putBoolean("pending_auto_scan", false)
+                        .putBoolean("scan_banner_dismissed", true)
+                        .apply();
+                com.foobnix.work.SearchAllBooksWorker.run(this);
+                EventBus.getDefault().post(new SearchMetaMsg());
+            }
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
         //AppSP.get().lastClosedActivity = MainTabs2.class.getSimpleName();
         //LOG.d("lasta save", AppSP.get().lastClosedActivity);
 

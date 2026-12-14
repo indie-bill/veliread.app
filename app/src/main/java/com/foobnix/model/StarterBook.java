@@ -67,6 +67,20 @@ public class StarterBook {
                     legacy.delete();
                 }
                 flags.edit().putBoolean(KEY_SEEDED, true).apply();
+                try {
+                    com.foobnix.dao2.FileMeta meta = com.foobnix.ui2.FileMetaCore.get().createMetaIfNeed(target.getPath(), false);
+                    if (meta != null) {
+                        meta.setIsRecent(true);
+                        meta.setIsRecentTime(System.currentTimeMillis());
+                        if (meta.getIsRecentProgress() == null || meta.getIsRecentProgress() <= 0f) {
+                            meta.setIsRecentProgress(0.05f);
+                        }
+                        AppDB.get().save(meta);
+                    }
+                    AppData.get().addRecent(new SimpleMeta(target.getPath(), System.currentTimeMillis()));
+                } catch (Throwable e) {
+                    LOG.e(e);
+                }
                 LOG.d("StarterBook", "seeded", target, target.length());
             }
         } catch (Throwable e) {

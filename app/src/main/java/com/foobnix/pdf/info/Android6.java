@@ -25,10 +25,43 @@ public class Android6 {
     public static final int MY_PERMISSIONS_REQUEST_FINGER_PRINT = 2;
 
     public static final int ANDROID_12_INT = 30;//30
+    private static volatile Boolean sPureSafMode;
 
+    /**
+     * Returns true when this build stripped MANAGE_EXTERNAL_STORAGE (-PpureSaf=true),
+     * automatically routing all storage onboarding to Android's native SAF folder picker.
+     */
+    public static boolean isPureSafMode(Context c) {
+        if (sPureSafMode != null) {
+            return sPureSafMode;
+        }
+        if (c == null) {
+            return false;
+        }
+        boolean hasManagePerm = false;
+        try {
+            android.content.pm.PackageInfo pi = c.getPackageManager()
+                    .getPackageInfo(c.getPackageName(), PackageManager.GET_PERMISSIONS);
+            if (pi != null && pi.requestedPermissions != null) {
+                for (String p : pi.requestedPermissions) {
+                    if ("android.permission.MANAGE_EXTERNAL_STORAGE".equals(p)) {
+                        hasManagePerm = true;
+                        break;
+                    }
+                }
+            }
+            sPureSafMode = !hasManagePerm;
+            return sPureSafMode;
+        } catch (Throwable e) {
+            LOG.e(e);
+            return false;
+        }
+    }
 
     public static boolean canWrite(Context c) {
-
+        if (isPureSafMode(c)) {
+            return false;
+        }
         if (Build.VERSION.SDK_INT >= ANDROID_12_INT && Environment.isExternalStorageManager()) {
             return true;
         }
@@ -56,6 +89,13 @@ public class Android6 {
     }
 
     public static void checkPermissions(final Activity a, boolean checkWhatIsNew) {
+        if (a == null) {
+            return;
+        }
+        if (isPureSafMode(a)) {
+            com.foobnix.ui2.MainTabs2.openLibraryStoragePicker(a);
+            return;
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             LOG.d("Environment.isExternalStorageManager()", Environment.isExternalStorageManager(), Build.VERSION.SDK_INT);
 

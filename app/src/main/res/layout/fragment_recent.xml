@@ -320,6 +320,116 @@
             </LinearLayout>
         </FrameLayout>
 
+        <!-- EMPTY-SHELF 1-TAP ONBOARDING CARD (visible only while user has 0 personal books) -->
+        <LinearLayout
+            android:id="@+id/quickImportCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_vr_card"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="13dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/quickImportEyebrow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.12"
+                    android:singleLine="true"
+                    android:text="YOUR BOOKS · 100% LOCAL"
+                    android:textAllCaps="true"
+                    android:textColor="@color/vr_cinnabar"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/quickImportClose"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:contentDescription="@string/close"
+                    android:gravity="center"
+                    android:text="\u2715"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/quickImportTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="serif"
+                android:text="Bring your PDFs &amp; EPUBs onto the shelf"
+                android:textColor="@color/vr_ink"
+                android:textSize="15.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/quickImportBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:lineSpacingMultiplier="1.22"
+                android:text="Scan Downloads &amp; Books in 3 seconds, or pick a single folder with zero broad permissions."
+                android:textColor="@color/vr_ink_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/quickImportScanBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_vr_pill_ink"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:singleLine="true"
+                    android:text="Scan Downloads"
+                    android:textColor="@color/vr_paper"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/quickImportFolderBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginLeft="8dp"
+                    android:background="@drawable/bg_vr_pill_paper"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:singleLine="true"
+                    android:text="Pick Folder"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
         <!-- TODAY'S EXCERPT -->
         <TextView
             android:id="@+id/excerptLabel"

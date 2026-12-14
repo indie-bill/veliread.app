@@ -360,6 +360,15 @@ android {
             jniLibs.srcDirs += 'src/noMupdf/jniLibs'
             manifest.srcFile 'src/pro/AndroidManifest.xml'
         }
+        // Hot-standby Play Store policy fallback: pass -PpureSaf=true to strip MANAGE_EXTERNAL_STORAGE
+        // and switch automatically to pure SAF folder/document picking without changing flavor/task names.
+        if (project.findProperty("pureSaf")?.toString()?.toBoolean()) {
+            println ">>> [PURE-SAF MODE] Stripping MANAGE_EXTERNAL_STORAGE via src/pureSaf/AndroidManifest.xml <<<"
+            pro.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            proJS.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            fdroid.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            fdroidJS.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+        }
         // VeliRead is 100% local & zero-account: Cloud/Drive/Credential-Manager SDKs are stripped
         // from :libDepPro and satisfied by lightweight compile-time stand-ins in src/noCloud/java,
         // while keeping real Google Play In-App Review and Play Install Referrer intact.

@@ -88,12 +88,16 @@ public class ShareCardDialog {
             final ImageView preview = dialog.findViewById(R.id.cardPreview);
             final TextView share = dialog.findViewById(R.id.cardShare);
             final TextView saveToGallery = dialog.findViewById(R.id.cardSave);
+            final TextView copyCaption = dialog.findViewById(R.id.cardCopyCaption);
             final TextView cancel = dialog.findViewById(R.id.cardCancel);
             final TextView editQuote = dialog.findViewById(R.id.cardEditQuote);
             final TextView studioTitle = dialog.findViewById(R.id.cardStudioTitle);
             final TextView ratioLabel = dialog.findViewById(R.id.ratioLabel);
             if (ratioLabel != null) {
                 ratioLabel.setText(l10n.ratio);
+            }
+            if (copyCaption != null) {
+                copyCaption.setText(ShareStudioL10n.copyCaptionLabel(activity));
             }
             final TextView[] chips = {
                     dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
@@ -228,6 +232,22 @@ public class ShareCardDialog {
                     Toast.makeText(activity, R.string.fail, Toast.LENGTH_SHORT).show();
                 }
             });
+            if (copyCaption != null) {
+                copyCaption.setOnClickListener(v -> {
+                    try {
+                        String caption = buildShareCaption(texts, current[0]);
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                activity.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("VeliRead", caption));
+                            Toast.makeText(activity, activity.getString(R.string.success) + " \u2713",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Throwable e) {
+                        LOG.e(e);
+                    }
+                });
+            }
             cancel.setOnClickListener(v -> dismiss());
             dialog.show();
 
@@ -534,21 +554,33 @@ public class ShareCardDialog {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("image/png");
             intent.putExtra(Intent.EXTRA_STREAM, uri);
-            StringBuilder shareCopy = new StringBuilder();
-            shareCopy.append("“").append(texts.quote).append("”");
-            if (texts.title != null && texts.title.length() > 0) {
-                shareCopy.append("\n— ").append(texts.title);
-                if (texts.author != null && texts.author.length() > 0) {
-                    shareCopy.append(" (").append(texts.author).append(")");
-                }
-            }
-            shareCopy.append("\n\n").append(texts.url);
-            intent.putExtra(Intent.EXTRA_TEXT, shareCopy.toString());
+            intent.putExtra(Intent.EXTRA_TEXT, buildShareCaption(texts, template));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(Intent.createChooser(intent, null));
         } catch (Throwable e) {
             LOG.e(e);
         }
+    }
+
+    private static String buildShareCaption(ShareQuoteCard.Texts texts, int template) {
+        StringBuilder shareCopy = new StringBuilder();
+        shareCopy.append("\u201C").append(texts.quote).append("\u201D");
+        if (texts.title != null && texts.title.length() > 0) {
+            shareCopy.append("\n\u2014 ").append(texts.title);
+            if (texts.author != null && texts.author.length() > 0) {
+                shareCopy.append(" (").append(texts.author).append(")");
+            }
+        }
+        if (texts.intro != null && texts.intro.length() > 0) {
+            shareCopy.append("\n\nVeliRead \u00B7 ").append(texts.intro);
+        } else {
+            shareCopy.append("\n");
+        }
+        String link = String.format(Locale.US,
+                "%s&referrer=utm_source%%3Dcard%%26utm_medium%%3Dcaption%%26utm_campaign%%3De%02d",
+                ShareQuoteCard.PLAY_STORE_URL, Math.max(1, template + 1));
+        shareCopy.append("\n").append(link);
+        return shareCopy.toString();
     }
 
     /**

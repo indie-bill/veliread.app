@@ -87,6 +87,15 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
     TextView excerptText;
     TextView excerptMeta;
 
+    View quickImportCard;
+    TextView quickImportEyebrow;
+    TextView quickImportTitle;
+    TextView quickImportBody;
+    TextView quickImportScanBtn;
+    TextView quickImportFolderBtn;
+    TextView quickImportClose;
+    volatile boolean showQuickImport;
+
     // Read off the history and the marks in the background, written into the cards on the
     // UI thread. Null/empty means the card is not shown: nothing here is invented.
     volatile FileMeta heroBook;
@@ -179,6 +188,27 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         excerptLabel = view.findViewById(R.id.excerptLabel);
         excerptText = view.findViewById(R.id.excerptText);
         excerptMeta = view.findViewById(R.id.excerptMeta);
+
+        quickImportCard = view.findViewById(R.id.quickImportCard);
+        quickImportEyebrow = view.findViewById(R.id.quickImportEyebrow);
+        quickImportTitle = view.findViewById(R.id.quickImportTitle);
+        quickImportBody = view.findViewById(R.id.quickImportBody);
+        quickImportScanBtn = view.findViewById(R.id.quickImportScanBtn);
+        quickImportFolderBtn = view.findViewById(R.id.quickImportFolderBtn);
+        quickImportClose = view.findViewById(R.id.quickImportClose);
+        if (quickImportClose != null) {
+            quickImportClose.setOnClickListener(v -> dismissQuickImportCard());
+        }
+        if (quickImportFolderBtn != null) {
+            quickImportFolderBtn.setOnClickListener(v -> {
+                if (getActivity() != null) {
+                    com.foobnix.ui2.MainTabs2.openLibraryStoragePicker(getActivity());
+                }
+            });
+        }
+        if (quickImportScanBtn != null) {
+            quickImportScanBtn.setOnClickListener(v -> onQuickImportScanClicked());
+        }
 
         onListGrid = (ImageView) view.findViewById(R.id.onListGrid);
         {
@@ -296,6 +326,31 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             excerptLabel.setTextColor(tertiaryColor());
             excerptMeta.setTextColor(tertiaryColor());
         }
+        if (quickImportCard != null) {
+            quickImportCard.setBackground(cardBackground());
+            if (quickImportEyebrow != null) quickImportEyebrow.setTextColor(accentColor());
+            if (quickImportTitle != null) {
+                TintUtil.setSerif(quickImportTitle, true);
+                quickImportTitle.setTextColor(inkColor());
+            }
+            if (quickImportBody != null) quickImportBody.setTextColor(secondaryColor());
+            if (quickImportClose != null) quickImportClose.setTextColor(tertiaryColor());
+            if (quickImportScanBtn != null) {
+                GradientDrawable scanPill = new GradientDrawable();
+                scanPill.setColor(inkColor());
+                scanPill.setCornerRadius(Dips.dpToPx(16));
+                quickImportScanBtn.setBackground(scanPill);
+                quickImportScanBtn.setTextColor(paperColor());
+            }
+            if (quickImportFolderBtn != null) {
+                GradientDrawable folderPill = new GradientDrawable();
+                folderPill.setColor(paperColor());
+                folderPill.setCornerRadius(Dips.dpToPx(16));
+                folderPill.setStroke(Math.max(1, Dips.DP_1), hairlineColor());
+                quickImportFolderBtn.setBackground(folderPill);
+                quickImportFolderBtn.setTextColor(inkColor());
+            }
+        }
         View emptyText = getView() == null ? null : getView().findViewById(R.id.recentEmptyText);
         if (emptyText instanceof TextView) {
             ((TextView) emptyText).setTextColor(secondaryColor());
@@ -389,7 +444,136 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         count = oldSize - allRecent.size();
         prepareHero(allRecent);
         prepareExcerpt();
+        showQuickImport = computeShouldShowQuickImport(allRecent);
         return allRecent;
+    }
+
+    private boolean isStarterBookPath(String path) {
+        if (TxtUtils.isEmpty(path)) return true;
+        return path.endsWith("VeliRead - Reader's Guide.epub")
+                || path.endsWith("VeliRead - Quick Start.epub")
+                || path.endsWith("veliread-quick-start.epub");
+    }
+
+    private boolean isRealUserBook(FileMeta fm) {
+        if (fm == null) return false;
+        Integer cus = fm.getCusType();
+        if (cus != null && cus == FileMetaAdapter.DISPLAY_TYPE_DIRECTORY) {
+            return false;
+        }
+        String path = fm.getPath();
+        if (TxtUtils.isEmpty(path) || isStarterBookPath(path)) {
+            return false;
+        }
+        if (!ExtUtils.isExteralSD(path) && !Clouds.isCloud(path)) {
+            File f = new File(path);
+            if (f.isDirectory()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean computeShouldShowQuickImport(List<FileMeta> allRecent) {
+        try {
+            Context ctx = getContext();
+            if (ctx == null) return false;
+            android.content.SharedPreferences sp = ctx.getApplicationContext()
+                    .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE);
+            if (sp.getBoolean("scan_banner_dismissed", false)) {
+                return false;
+            }
+            if (allRecent != null) {
+                for (FileMeta fm : allRecent) {
+                    if (isRealUserBook(fm)) {
+                        return false;
+                    }
+                }
+            }
+            long total = AppDB.get().getCount();
+            if (total > 15) {
+                return false;
+            }
+            if (total > 0) {
+                List<FileMeta> dbBooks = AppDB.get().getAll();
+                if (dbBooks != null) {
+                    for (FileMeta fm : dbBooks) {
+                        if (isRealUserBook(fm)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        } catch (Throwable e) {
+            LOG.e(e);
+            return false;
+        }
+    }
+
+    private void dismissQuickImportCard() {
+        showQuickImport = false;
+        if (quickImportCard != null) {
+            quickImportCard.setVisibility(View.GONE);
+        }
+        Context ctx = getContext();
+        if (ctx != null) {
+            ctx.getApplicationContext()
+                    .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("scan_banner_dismissed", true)
+                    .apply();
+        }
+    }
+
+    private void onQuickImportScanClicked() {
+        android.app.Activity act = getActivity();
+        if (act == null) return;
+        if (com.foobnix.pdf.info.Android6.isPureSafMode(act)) {
+            com.foobnix.ui2.MainTabs2.openLibraryStoragePicker(act);
+            return;
+        }
+        if (com.foobnix.pdf.info.Android6.canWrite(act)) {
+            com.foobnix.ui2.share.ShareStudioL10n.Onboarding copy =
+                    com.foobnix.ui2.share.ShareStudioL10n.onboardingOf(act);
+            android.widget.Toast.makeText(act, copy.scanningToast, android.widget.Toast.LENGTH_SHORT).show();
+            dismissQuickImportCard();
+            com.foobnix.work.SearchAllBooksWorker.run(act);
+            org.greenrobot.eventbus.EventBus.getDefault()
+                    .post(new com.foobnix.pdf.search.activity.msg.SearchMetaMsg());
+        } else {
+            act.getApplicationContext()
+                    .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("pending_auto_scan", true)
+                    .apply();
+            com.foobnix.pdf.info.Android6.checkPermissions(act, false);
+        }
+    }
+
+    private void bindQuickImportCard() {
+        if (quickImportCard == null) return;
+        if (!showQuickImport) {
+            quickImportCard.setVisibility(View.GONE);
+            return;
+        }
+        Context ctx = getContext();
+        if (ctx != null) {
+            com.foobnix.ui2.share.ShareStudioL10n.Onboarding copy =
+                    com.foobnix.ui2.share.ShareStudioL10n.onboardingOf(ctx);
+            if (quickImportEyebrow != null) quickImportEyebrow.setText(copy.eyebrow);
+            if (quickImportTitle != null) quickImportTitle.setText(copy.title);
+            if (quickImportBody != null) quickImportBody.setText(copy.body);
+            boolean pureSaf = com.foobnix.pdf.info.Android6.isPureSafMode(ctx);
+            if (quickImportScanBtn != null) {
+                quickImportScanBtn.setText(pureSaf ? copy.folderCta : copy.scanCta);
+            }
+            if (quickImportFolderBtn != null) {
+                quickImportFolderBtn.setText(copy.folderCta);
+                quickImportFolderBtn.setVisibility(pureSaf ? View.GONE : View.VISIBLE);
+            }
+        }
+        quickImportCard.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -422,6 +606,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         }
         updateHeaderCount(items);
         bindHeroCard(empty);
+        bindQuickImportCard();
         bindExcerptCard(empty);
     }
 
