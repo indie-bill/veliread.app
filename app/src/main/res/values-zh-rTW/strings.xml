@@ -18,6 +18,10 @@
    <string name="share_card_intro">VeliRead：無廣告、免登入、無付費牆。PDF/EPUB 等 34 種格式離線秒開，92 種語言，離線朗讀。</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">掃碼 · 讀同款</string>
+   <string name="rate_card_body">別人用彈窗和年費賺錢，VeliRead 只想安靜陪你讀書。花 5 秒去 Google Play 留個評價，就是給獨立開發者最好的打賞。</string>
+   <string name="rate_card_cta">去評價 ›</string>
+   <string name="rate_card_dismiss">已評價</string>
+   <string name="rate_card_toast">感謝你的支持！</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>

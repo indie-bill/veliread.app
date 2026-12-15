@@ -22,21 +22,19 @@ import java.util.concurrent.TimeUnit;
 public final class ReviewPrompt {
 
     /** A session shorter than this counts only if the reader actively turned >= 10 pages. */
-    private static final long MIN_SESSION_MS = TimeUnit.MINUTES.toMillis(5);
-    private static final long EYE_CARE_SESSION_MS = TimeUnit.MINUTES.toMillis(60);
+    private static final long MIN_SESSION_MS = TimeUnit.MINUTES.toMillis(8);
     private static final int MIN_ACTIVE_SESSION_PAGES = 10;
-    private static final int SESSIONS_TO_PROMPT = 7;
-    private static final int PAGES_TO_PROMPT = 120;
-    private static final int LONG_SESSIONS_FALLBACK = 10;
-    /** ~45–60 minutes of uninterrupted offline TTS listening. */
-    private static final int TTS_CHARS_FOR_15_MIN = 40000;
-    private static final int CARDS_TO_PROMPT = 4;
+    private static final int SESSIONS_TO_PROMPT = 12;
+    private static final int PAGES_TO_PROMPT = 250;
+    private static final int LONG_SESSIONS_FALLBACK = 15;
+    /** ~90–100 minutes of uninterrupted offline TTS listening. */
+    private static final int TTS_CHARS_FOR_15_MIN = 80000;
+    private static final int CARDS_TO_PROMPT = 6;
 
     private static long sessionStart;
     private static int lastPageSeen;
     private static int sessionPagesTurned;
     private static boolean sessionHadError;
-    private static int pendingEyeCareMinutes;
 
     private ReviewPrompt() {
     }
@@ -80,9 +78,6 @@ public final class ReviewPrompt {
         }
         final long spent = System.currentTimeMillis() - started;
         ReadingStats.recordSession(context, spent, turned);
-        if (spent >= EYE_CARE_SESSION_MS) {
-            pendingEyeCareMinutes = (int) TimeUnit.MILLISECONDS.toMinutes(spent);
-        }
         final boolean qualifiesAsSession = spent >= MIN_SESSION_MS || turned >= MIN_ACTIVE_SESSION_PAGES;
         if (!qualifiesAsSession && turned <= 0) {
             return;
@@ -133,11 +128,6 @@ public final class ReviewPrompt {
             return;
         }
         try {
-            if (pendingEyeCareMinutes >= 60 && maybeShowEyeCareReminder(activity, pendingEyeCareMinutes)) {
-                pendingEyeCareMinutes = 0;
-                return;
-            }
-            pendingEyeCareMinutes = 0;
             final AppState state = AppState.get();
             if (state == null) {
                 return;
@@ -198,34 +188,6 @@ public final class ReviewPrompt {
                     .show();
         } catch (Throwable e) {
             LOG.e(e);
-        }
-    }
-
-    private static boolean maybeShowEyeCareReminder(Activity activity, int minutes) {
-        try {
-            android.content.SharedPreferences sp = activity.getSharedPreferences("veliread_eyecare", Context.MODE_PRIVATE);
-            String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
-            if (today.equals(sp.getString("last_shown_day", ""))) {
-                return false;
-            }
-            sp.edit().putString("last_shown_day", today).apply();
-            boolean isZh = com.foobnix.ui2.share.ShareQuoteCard.activeLocale(activity) != null
-                    && "zh".equalsIgnoreCase(com.foobnix.ui2.share.ShareQuoteCard.activeLocale(activity).getLanguage());
-            String title = isZh ? "专注阅读已达 " + minutes + " 分钟，注意护眼休息" : minutes + "+ Minutes of Quiet Reading";
-            String msg = isZh
-                    ? "你刚刚连续专注阅读了 " + minutes + " 分钟。建议让眼睛休息 20 秒、远眺放松，夜间也可开启暖纸护眼模式或蓝光过滤。"
-                    : "You've been immersed for " + minutes + " minutes straight. Take 20 seconds to rest your eyes and look into the distance. You can also enable Warm Paper or Blue-Light Filter in Reader settings.";
-            new android.app.AlertDialog.Builder(activity, com.foobnix.pdf.info.R.style.DialogRoundLight)
-                    .setTitle(title)
-                    .setMessage(msg)
-                    .setPositiveButton(com.foobnix.pdf.info.R.string.close, (d, w) -> d.dismiss())
-                    .setNeutralButton(isZh ? "我的阅读手账" : "Reading Journal", (d, w) ->
-                            com.foobnix.ui2.share.ReadingStatsDialog.show(activity))
-                    .show();
-            return true;
-        } catch (Throwable e) {
-            LOG.e(e);
-            return false;
         }
     }
 

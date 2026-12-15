@@ -2623,35 +2623,70 @@ public class PrefFragment2 extends UIFragment {
             }
         });
 
-        // Which icon this is depends on the flavour installed, so it is asked of the package
-        // manager rather than named here. Set before the panel is painted, which is what folds
-        // the mark into the pill beside it.
-        ImageView rateItIcon = inflate.findViewById(R.id.rateItIcon);
-        try {
-            rateItIcon.setImageDrawable(squareAppIcon());
-        } catch (Exception e) {
-            LOG.e(e);
-        }
-
-        // The LibreraX mark is drawn square; the two app icons above it are not, so it is
-        // given the same round rather than standing as the one hard-cornered tile of three.
+        // The LibreraX mark is drawn square; stand cleanly with rounded corners.
         roundCorners(inflate.findViewById(R.id.libreraXIcon));
 
-        TextView rateIt = inflate.findViewById(R.id.onRateIt);
-        // The words ask for a review on Google Play, which is not where an F-Droid build came
-        // from, so that build is not asked for one.
-        ((View) rateIt.getParent()).setVisibility(TxtUtils.visibleIf(!AppsConfig.IS_FDROID));
-        asButton(rateIt);
-        // Set after asButton, which flattens a button's text to strip any underline it was
-        // carrying and would take the bold with it. Whichever flavour this is names itself.
-        rateIt.setText(TxtUtils.fromHtml("<b>" + Apps.getApplicationName(getActivity()) + "</b>: "
-                + getString(R.string.rate_pdf_reader1)));
-        rateIt.setOnClickListener(new OnClickListener() {
-
-            @Override public void onClick(final View v) {
-                Urls.rateIT(getActivity());
+        // Standalone VeliRead Rate Card with 14-day cooldown & permanent dismissal state machine
+        final View rateCard = inflate.findViewById(R.id.rateCard);
+        final ImageView rateItIcon = inflate.findViewById(R.id.rateItIcon);
+        if (rateItIcon != null) {
+            rateItIcon.setImageResource(R.mipmap.icon_pdf_pro);
+            if (Build.VERSION.SDK_INT >= 21) {
+                rateItIcon.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, android.graphics.Outline outline) {
+                        float radius = 8f * view.getResources().getDisplayMetrics().density;
+                        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+                    }
+                });
+                rateItIcon.setClipToOutline(true);
             }
-        });
+        }
+
+        if (rateCard != null) {
+            final android.content.SharedPreferences rateSp = requireContext()
+                    .getSharedPreferences("veliread_rate_card", android.content.Context.MODE_PRIVATE);
+            boolean dismissed = rateSp.getBoolean("rate_card_dismissed", false);
+            int clickCount = rateSp.getInt("rate_click_count", 0);
+            long lastClickTs = rateSp.getLong("last_rate_click_ts", 0L);
+            long cooldownMs = 14L * 24 * 60 * 60 * 1000;
+            boolean inCooldown = lastClickTs > 0 && (System.currentTimeMillis() - lastClickTs) < cooldownMs;
+
+            if (AppsConfig.IS_FDROID || dismissed || clickCount >= 2 || inCooldown) {
+                rateCard.setVisibility(View.GONE);
+            } else {
+                rateCard.setVisibility(View.VISIBLE);
+            }
+
+            View rateIt = inflate.findViewById(R.id.onRateIt);
+            if (rateIt != null) {
+                rateIt.setOnClickListener(v -> {
+                    int nextCount = rateSp.getInt("rate_click_count", 0) + 1;
+                    rateSp.edit()
+                          .putInt("rate_click_count", nextCount)
+                          .putLong("last_rate_click_ts", System.currentTimeMillis())
+                          .apply();
+                    rateCard.setVisibility(View.GONE);
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW,
+                                android.net.Uri.parse("market://details?id=cc.omnishelf.reader")));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        startActivity(new Intent(Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://play.google.com/store/apps/details?id=cc.omnishelf.reader")));
+                    }
+                });
+            }
+
+            View rateDismiss = inflate.findViewById(R.id.rateCardDismiss);
+            if (rateDismiss != null) {
+                rateDismiss.setOnClickListener(v -> {
+                    rateSp.edit().putBoolean("rate_card_dismissed", true).apply();
+                    rateCard.setVisibility(View.GONE);
+                    android.widget.Toast.makeText(v.getContext(), R.string.rate_card_toast,
+                            android.widget.Toast.LENGTH_SHORT).show();
+                });
+            }
+        }
 
         asButton(inflate.findViewById(R.id.openWeb)).
 

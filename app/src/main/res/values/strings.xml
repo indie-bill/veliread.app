@@ -20,6 +20,10 @@
    <string name="share_card_intro">VeliRead: No ads, login, or paywalls. Fast offline PDF/EPUB, 34 formats, 92-language TTS.</string>
    <string name="share_card_url" translatable="false">https://veliread.com/share/</string>
    <string name="share_card_scan">Scan to read</string>
+   <string name="rate_card_body">Others charge subscriptions or flood you with ads—VeliRead just lets you read. A 5-second Google Play rating is the best tip you can give an indie dev.</string>
+   <string name="rate_card_cta">Rate on Play ›</string>
+   <string name="rate_card_dismiss">Already rated</string>
+   <string name="rate_card_toast">Thank you for your support!</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>
