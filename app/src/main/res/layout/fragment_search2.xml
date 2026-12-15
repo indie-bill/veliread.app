@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <!-- Wrapped so the continue card rides with the search bar: everything above the list
+         is measured into the space the list is pushed down by, and lifted over it. -->
+    <LinearLayout
+        android:id="@+id/libraryChrome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Editorial Library Kicker (full-width, aligned identically to Home's OFFLINE · QUIET MODE) -->
+        <TextView
+            android:id="@+id/libraryStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.10"
+            android:singleLine="true"
+            android:textAllCaps="true"
+            android:textColor="@color/vr_ink_tertiary"
+            android:textSize="9.5sp"
+            android:visibility="gone" />
+
+        <!-- Editorial Library Row 1: Serif Display Title + Delicate Bordered Action Tiles -->
+        <LinearLayout
+            android:id="@+id/libraryHeaderRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/libraryDisplayTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:letterSpacing="-0.02"
+                android:singleLine="true"
+                android:text="@string/library"
+                android:textColor="@color/vr_ink"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/secondTopPanel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/onUpdateLibrary"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginRight="6dp"
+                    android:background="@drawable/bg_vr_icon_btn"
+                    android:clickable="true"
+                    android:contentDescription="@string/update_library"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vr_refresh"
+                    android:tint="@color/vr_ink" />
+
+                <ImageView
+                    android:id="@+id/sortBy"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginRight="6dp"
+                    android:background="@drawable/bg_vr_icon_btn"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_sort_results"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vr_sliders"
+                    android:tint="@color/vr_ink" />
+
+                <ImageView
+                    android:id="@+id/sortOrder"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_vr_icon_btn"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_sort_order"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_vr_chevron_down"
+                    android:tint="@color/vr_ink"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/onGridList"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginRight="6dp"
+                    android:background="@drawable/bg_vr_icon_btn"
+                    android:contentDescription="@string/cd_view_menu"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vr_grid"
+                    android:tint="@color/vr_ink" />
+
+                <ImageView
+                    android:id="@+id/settingsGear"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_vr_icon_btn"
+                    android:contentDescription="@string/preferences"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vr_settings"
+                    android:tint="@color/vr_ink" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Editorial Library Row 2: Full-width sleek pill search well -->
+        <LinearLayout
+            android:id="@+id/filterLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/vr_page_margin"
+            android:layout_marginRight="@dimen/vr_page_margin"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/menu2"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_marginLeft="@dimen/top_button_margin"
+                android:layout_marginRight="@dimen/top_button_margin"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_search_edit"
+                android:contentDescription="@string/cd_application_menu"
+                android:cropToPadding="true"
+                android:padding="3dip"
+                android:src="@drawable/ic_vr_list"
+                android:visibility="gone" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:focusableInTouchMode="true">
+
+                <AutoCompleteTextView
+                    android:id="@+id/filterLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_search_edit"
+                    android:contentDescription="@string/filter"
+                    android:drawablePadding="8dp"
+                    android:ellipsize="end"
+                    android:hint="@string/search"
+                    android:imeOptions="actionDone"
+                    android:inputType="textEmailAddress"
+                    android:paddingLeft="14dip"
+                    android:paddingTop="0dip"
+                    android:paddingRight="42dip"
+                    android:paddingBottom="0dip"
+                    android:singleLine="true"
+                    android:textColor="@color/vr_ink"
+                    android:textColorHint="@color/vr_ink_tertiary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/countBooks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="12dip"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="@color/vr_ink_tertiary"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/myAutoCompleteImage"
+                    style="@style/buttonClear"
+                    android:layout_width="@dimen/wh_button_small"
+                    android:layout_height="@dimen/wh_button_small"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="-4dip"
+                    android:layout_toLeftOf="@+id/cleanFilter"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_vr_check" />
+
+                <ImageView
+                    android:id="@+id/cleanFilter"
+                    style="@style/buttonClear"
+                    android:layout_width="@dimen/wh_button_small"
+                    android:layout_height="@dimen/wh_button_small"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/countBooks"
+                    android:contentDescription="@string/cd_clear_search_reasult"
+                    android:src="@drawable/ic_vr_close" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- Editorial Library Row 3: Format filter capsules -->
+        <HorizontalScrollView
+            android:id="@+id/filterScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:fillViewport="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/filterChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingLeft="@dimen/vr_page_margin"
+                android:paddingTop="2dip"
+                android:paddingRight="@dimen/vr_page_margin"
+                android:paddingBottom="8dip" />
+        </HorizontalScrollView>
+
+        <!-- The hero card lives on the Recent page now; the library keeps the shelf only. -->
+        <LinearLayout
+            android:id="@+id/continueCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/panel_padding"
+            android:layout_marginRight="@dimen/panel_padding"
+            android:layout_marginBottom="6dip"
+            android:background="#22FFFFFF"
+            android:orientation="horizontal"
+            android:padding="8dip"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/continueCover"
+                android:layout_width="48dip"
+                android:layout_height="68dip"
+                android:contentDescription="@string/cover"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dip"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="10dip"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/continue_reading"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:id="@+id/continueTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dip"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/continueProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dip"
+                    android:textSize="12sp" />
+
+                <!-- How far in, drawn where a line of text says it: the same idea as the
+                     badge on the cover, for the book being read. -->
+                <ProgressBar
+                    android:id="@+id/continueBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dip"
+                    android:layout_marginTop="5dip"
+                    android:max="100"
+                    android:progressTint="@color/omni_accent"
+                    android:progressBackgroundTint="@color/tint_gray"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <include layout="@layout/panel_on_grant" />
+
+    <LinearLayout
+        android:id="@+id/layoutError"
+        android:background="@color/green_msg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="4dip"
+        android:gravity="center_vertical"
+        >
+
+        <TextView
+            android:id="@+id/hypenLangLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dip"
+            android:layout_weight="1"
+            android:textColor="@color/white"
+            android:text="@string/search_error_msg1" />
+
+        <!-- The answer to the notice, drawn as the notice above it draws its own: a ring
+             around the word rather than an underlined one. -->
+        <TextView
+            android:id="@+id/layoutErrorOnRestart"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dip"
+            android:layout_marginRight="6dip"
+            android:layout_weight="0"
+            android:gravity="center"
+            android:background="@drawable/bg_pill_outline"
+            android:paddingLeft="16dip"
+            android:paddingRight="16dip"
+            android:paddingTop="5dip"
+            android:paddingBottom="5dip"
+            android:textAllCaps="true"
+            android:text="@string/search" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.foobnix.ui2.fast.FastScrollRecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:bubbleColor="#00bb00"
+            app:bubbleTextColor="#ffffff"
+            app:handleColor="#999999"
+            app:hideScrollbar="true"
+            app:showTrack="false"
+            app:trackColor="#bbbbbb"></com.foobnix.ui2.fast.FastScrollRecyclerView>
+
+        <!-- 扫描中的骨架：每行一条书脊块 + 两行纸色占位，页头一根朱砂细线 -->
+        <LinearLayout
+            android:id="@+id/librarySkeleton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingTop="6dp"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:background="#66B83B28" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingTop="12dp"
+                android:paddingRight="16dp">
+
+                <View
+                    android:layout_width="44dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_vr_skeleton" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="210dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+
+                    <View
+                        android:layout_width="140dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingTop="12dp"
+                android:paddingRight="16dp">
+
+                <View
+                    android:layout_width="44dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_vr_skeleton" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="180dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+
+                    <View
+                        android:layout_width="120dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingTop="12dp"
+                android:paddingRight="16dp">
+
+                <View
+                    android:layout_width="44dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_vr_skeleton" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="196dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+
+                    <View
+                        android:layout_width="132dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingTop="12dp"
+                android:paddingRight="16dp">
+
+                <View
+                    android:layout_width="44dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_vr_skeleton" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="170dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+
+                    <View
+                        android:layout_width="110dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_vr_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Drawn over the list rather than beside it: the page runs under the chrome, so
+             anything placed before the list would be covered by it. -->
+        <LinearLayout
+            android:id="@+id/emptyLibrary"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingLeft="32dip"
+            android:paddingRight="32dip"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="56dip"
+                android:layout_height="56dip"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_vr_library"
+                android:tint="@color/omni_primary" />
+
+            <TextView
+                android:id="@+id/emptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dip"
+                android:text="@string/empty_no_books"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/emptyHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dip"
+                android:gravity="center"
+                android:lineSpacingExtra="3dip"
+                android:text="@string/empty_hint_books"
+                android:textSize="13sp"
+                tools:ignore="HardcodedText" />
+
+            <!-- The first thing a new reader should be able to do is point at their books. -->
+            <TextView
+                android:id="@+id/emptyAddFolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dip"
+                android:paddingLeft="14dip"
+                android:paddingRight="14dip"
+                android:paddingTop="8dip"
+                android:paddingBottom="8dip"
+                android:background="@drawable/bg_progress_badge"
+                android:text="@string/add_folder"
+                android:textColor="#ffffff"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </FrameLayout>
+
+</LinearLayout>

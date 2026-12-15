@@ -1,0 +1,343 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../site';
+import { ui } from '../i18n/ui';
+import { appLanguages } from '../data/appLanguages';
+import '@fontsource/literata/400.css';
+import '@fontsource/literata/600.css';
+import '@fontsource/literata/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  /** Raw JSON-LD object, serialised into a script tag. */
+  jsonLd?: Record<string, unknown>;
+  ogType?: string;
+}
+
+const { title, description, canonical, jsonLd, ogType = 'website' } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const i18nVars = {
+  min: SITE.app.minAndroid,
+  formats: String(SITE.app.formats),
+  languages: String(SITE.app.languages),
+  version: SITE.app.version,
+  year: String(new Date().getFullYear()),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="OmniShelf" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a18" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href={url} />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+    {SITE.analytics.umamiSrc && SITE.analytics.umamiWebsiteId && (
+      <script
+        defer
+        src={SITE.analytics.umamiSrc}
+        data-website-id={SITE.analytics.umamiWebsiteId}
+      />
+    )}
+    {SITE.verification.google && (
+      <meta name="google-site-verification" content={SITE.verification.google} />
+    )}
+    {SITE.verification.bing && (
+      <meta name="msvalidate.01" content={SITE.verification.bing} />
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip_text">Skip to the text</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      // Count calls to action without any third party: one listener, no cookies.
+      document.addEventListener('click', function (event) {
+        var el = event.target;
+        while (el && el !== document.body && !(el.dataset && el.dataset.track)) el = el.parentElement;
+        if (!el || !el.dataset || !el.dataset.track) return;
+        try {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track(el.dataset.track, { src: el.dataset.src || 'unknown' });
+          }
+        } catch (error) {}
+      });
+    </script>
+    <script type="application/json" id="i18n-strings" set:html={JSON.stringify(ui)} />
+    <script type="application/json" id="app-languages" set:html={JSON.stringify(appLanguages)} />
+    <script is:inline define:vars={{ i18nVars }}>
+      (function () {
+        // ---------------------------------------------------------------- constants
+        var LOCALES = ['en', 'ar', 'be', 'bg', 'bn', 'ca', 'cs', 'de', 'el', 'es', 'eu', 'fa', 'fi', 'fil', 'fr', 'ga', 'gl', 'gu', 'he', 'hi', 'hu', 'id', 'it', 'iw', 'ja', 'kk', 'kn', 'ko', 'la', 'lt', 'ml', 'mr', 'ms', 'my', 'ne', 'nl', 'no', 'pa', 'pl', 'pt', 'ro', 'ru', 'sc', 'sk', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'uz', 'vi', 'zh-rCN', 'zh-rTW'];
+        var RTL = ['ar', 'fa', 'he', 'iw', 'ur'];
+        var FULL = { 'zh-rCN': 'zh', iw: 'he', es: 'es', fr: 'fr', de: 'de', pt: 'pt', ru: 'ru', ja: 'ja', ko: 'ko', ar: 'ar', en: 'en' };
+        // Visitor country code -> interface language. Anything not listed falls back to English.
+        var CC = {
+          zh: ['CN', 'TW', 'HK', 'MO', 'SG'],
+          es: ['MX', 'AR', 'CL', 'CO', 'PE', 'VE', 'UY', 'PY', 'BO', 'EC', 'GT', 'CR', 'CU', 'DO', 'HN', 'SV', 'NI', 'PA', 'PR'],
+          fr: ['FR', 'BE', 'LU', 'MC', 'SN', 'CI', 'ML', 'BF', 'NE', 'TD', 'CM', 'CG', 'GA', 'CD', 'BI', 'RW', 'DJ', 'KM', 'HT'],
+          de: ['DE', 'AT', 'LI', 'CH'],
+          pt: ['BR', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL'],
+          ru: ['RU', 'BY', 'KZ', 'KG'],
+          ja: ['JP'],
+          ko: ['KR', 'KP'],
+          ar: ['SA', 'AE', 'EG', 'QA', 'KW', 'BH', 'OM', 'JO', 'LB', 'IQ', 'SY', 'YE', 'LY', 'DZ', 'MA', 'TN', 'SD', 'PS', 'MR'],
+        };
+        var CC_TO_LANG = {};
+        Object.keys(CC).forEach(function (lang) {
+          CC[lang].forEach(function (code) { CC_TO_LANG[code] = lang; });
+        });
+
+        var dataEl = document.getElementById('i18n-strings');
+        if (!dataEl) return;
+        var dict = JSON.parse(dataEl.textContent || '{}');
+        var appEl = document.getElementById('app-languages');
+        var appData = appEl ? JSON.parse(appEl.textContent || '[]') : [];
+        var select = document.querySelector('[data-lang-select]');
+        var copyCache = {};
+        var copyLoaded = {};
+        var current = 'en';
+
+        // ------------------------------------------------------------- application
+        function varsFor(el) {
+          var extra = {};
+          if (el && el.dataset && el.dataset.i18nVars) {
+            try { extra = JSON.parse(el.dataset.i18nVars); } catch (error) { extra = {}; }
+          }
+          return Object.assign({}, i18nVars, extra);
+        }
+        function fill(str, el) {
+          var vars = varsFor(el);
+          return String(str).replace(/\{(\w+)\}/g, function (whole, key) {
+            return Object.prototype.hasOwnProperty.call(vars, key) ? vars[key] : whole;
+          });
+        }
+        function paint(table, code) {
+          var nodes = document.querySelectorAll('[data-i18n]');
+          Array.prototype.forEach.call(nodes, function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (!key || key.indexOf('{') > -1) return; // dynamic keys are resolved in a second pass
+            var txt = table[key];
+            if (typeof txt !== 'string') return;
+            if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+              el.setAttribute('placeholder', fill(txt, el));
+              return;
+            }
+            if (el.hasAttribute('data-i18n-html')) el.innerHTML = fill(txt, el);
+            else el.textContent = fill(txt, el);
+          });
+          // Dynamic keys: templates emit placeholders like data-i18n="cmp_{x}_lead".
+          // The build replaces these with real keys per element, so nothing to do here.
+          var app = appData.find(function (item) { return item.code === code; });
+          document.documentElement.lang = app ? app.htmlCode : code;
+          document.documentElement.dir = (app && app.rtl) || RTL.indexOf(code) > -1 ? 'rtl' : 'ltr';
+          if (select) select.value = code;
+          current = code;
+        }
+        function applyPage(code) {
+          var host = document.querySelector('[data-page-content]');
+          if (!host) return;
+          if (!applyPage.original) applyPage.original = host.innerHTML;
+          if (code === 'en') {
+            host.innerHTML = applyPage.original;
+            return;
+          }
+          var tpl = document.querySelector('template[data-page-i18n="' + code + '"]');
+          if (tpl) {
+            host.innerHTML = '';
+            host.appendChild(tpl.content.cloneNode(true));
+          }
+        }
+        function tableFor(code) {
+          var key = FULL[code] || code;
+          if (dict[key]) return dict[key];
+          var app = appData.find(function (item) { return item.code === code; });
+          if (!app) return {};
+          var partial = Object.assign({}, dict.en);
+          partial.nav_download = app.strings.download;
+          partial.nav_books = app.strings.books;
+          partial.lang_label = app.strings.language;
+          partial.hero_cta = app.strings.download + ' · Google Play';
+          return partial;
+        }
+        function apply(code) {
+          var key = FULL[code] || code;
+          var table = Object.assign({}, dict.en, tableFor(code), copyLoaded[key] || {});
+          paint(table, code);
+          applyPage(key);
+          if (code !== 'en' && table.notice && !sessionStorage.getItem('lang-notice-' + code)) {
+            showNotice(table);
+          }
+        }
+        function fetchCopy(code, done) {
+          var key = FULL[code] || code;
+          if (code === 'en' || !dict[key] || copyLoaded[key]) { done(); return; }
+          fetch('/i18n/' + key + '.json?v=20261208a')
+            .then(function (response) { return response.ok ? response.json() : null; })
+            .then(function (json) { copyLoaded[key] = json || {}; done(); })
+            .catch(function () { copyLoaded[code] = {}; done(); });
+        }
+        function setLang(code) { fetchCopy(code, function () { apply(code); }); }
+
+        function showNotice(table) {
+          var old = document.getElementById('lang-notice');
+          if (old) old.remove();
+          var bar = document.createElement('div');
+          bar.id = 'lang-notice';
+          bar.className = 'lang-notice';
+          bar.innerHTML =
+            '<span></span><button type="button" aria-label="close">' + table.notice_dismiss + '</button>';
+          bar.firstChild.textContent = fill(table.notice, bar.firstChild);
+          bar.lastChild.addEventListener('click', function () {
+            sessionStorage.setItem('lang-notice-' + document.documentElement.lang, '1');
+            bar.remove();
+          });
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+
+        // ------------------------------------------------------------- resolution
+        function explicit() {
+          var fromUrl;
+          try {
+            fromUrl = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+          } catch (error) { fromUrl = ''; }
+          if (LOCALES.indexOf(fromUrl) > -1) return fromUrl;
+          var lowered = LOCALES.filter(function (code) { return code.toLowerCase() === fromUrl; });
+          if (lowered.length) return lowered[0];
+          var saved = null;
+          try { saved = localStorage.getItem('omnishelf-lang'); } catch (error) {}
+          if (saved && LOCALES.indexOf(saved) > -1) return saved;
+          return null;
+        }
+        function fromBrowser() {
+          var list = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < list.length; i++) {
+            var base = String(list[i] || '').toLowerCase().split('-')[0];
+            if (LOCALES.indexOf(base) > -1) return base;
+          }
+          return null;
+        }
+        function fromIP(done) {
+          var cached = null;
+          try { cached = localStorage.getItem('omnishelf-ip-lang'); } catch (error) {}
+          if (cached && LOCALES.indexOf(cached) > -1) { done(cached, true); return; }
+          var settled = false;
+          var finish = function (code, lookupOk) {
+            if (settled) return;
+            settled = true;
+            if (lookupOk) {
+              try { localStorage.setItem('omnishelf-ip-lang', code || 'en'); } catch (error) {}
+            }
+            done(code || null, !!lookupOk);
+          };
+          var timer = setTimeout(function () { finish(null, false); }, 4500);
+          var lookupCountry = function () {
+            // First-party country code when the domain sits behind Cloudflare; the request
+            // simply 404s on plain GitHub Pages and we fall through to the lookup below.
+            return fetchWithTimeout('/cdn-cgi/trace', 1200)
+              .then(function (response) {
+                return response.ok ? response.text() : '';
+              })
+              .then(function (text) {
+                var match = /(?:^|\n)loc=([A-Za-z]{2})(?:\n|$)/.exec(text || '');
+                if (match) return match[1].toUpperCase();
+                // api.country.is answers in 42 bytes, allows CORS and needs no key.
+                return fetchWithTimeout('https://api.country.is/', 2500)
+                  .then(function (response) {
+                    return response.ok ? response.json() : null;
+                  })
+                  .then(function (json) {
+                    if (json && json.country) return String(json.country).toUpperCase();
+                    return fetchWithTimeout('https://ipwho.is/', 2000)
+                      .then(function (response) { return response.json(); })
+                      .then(function (who) {
+                        return who && who.country_code ? String(who.country_code).toUpperCase() : '';
+                      })
+                      .catch(function () { return ''; });
+                  })
+                  .catch(function () { return ''; });
+              });
+          };
+          lookupCountry()
+            .then(function (cc) {
+              clearTimeout(timer);
+              if (!cc) { finish(null, false); return; }
+              finish(CC_TO_LANG[cc] || null, true);
+            })
+            .catch(function () { clearTimeout(timer); finish(null, false); });
+        }
+        function fetchWithTimeout(url, ms) {
+          var controller = new AbortController();
+          var timer = setTimeout(function () { controller.abort(); }, ms);
+          return fetch(url, { signal: controller.signal }).finally(function () { clearTimeout(timer); });
+        }
+
+        // ----------------------------------------------------------------- boot
+        apply('en'); // never flash a half-empty page: English is the markup itself
+        var chosen = explicit();
+        if (chosen) {
+          setLang(chosen);
+        } else {
+          fromIP(function (code, lookupOk) {
+            if (code && code !== 'en') { setLang(code); return; }
+            // The country was resolved but is not one the site speaks: English, by design.
+            if (lookupOk) return;
+            // No answer at all (offline, blocked): the browser's own preference is better
+            // than a guess.
+            var browser = fromBrowser();
+            if (browser && browser !== 'en') setLang(browser);
+          });
+        }
+
+        if (select) {
+          select.addEventListener('change', function () {
+            var code = select.value;
+            if (LOCALES.indexOf(code) < 0) return;
+            try { localStorage.setItem('omnishelf-lang', code); } catch (error) {}
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', code);
+            history.replaceState(null, '', url.toString());
+            setLang(code);
+          });
+        }
+
+        // Small lookup helper for page-local scripts (search results count, etc.).
+        window.omniT = function (key) {
+          var table = Object.assign({}, dict.en, dict[current] || {}, copyLoaded[current] || {});
+          return table[key];
+        };
+        window.omniFill = function (str, vars) {
+          var table = Object.assign({}, i18nVars, vars || {});
+          return String(window.omniT(str) !== undefined ? window.omniT(str) : str).replace(/\{(\w+)\}/g, function (whole, key) {
+            return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : whole;
+          });
+        };
+      })();
+    </script>
+  </body>
+</html>

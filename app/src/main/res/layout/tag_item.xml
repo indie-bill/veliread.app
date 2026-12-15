@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_vr_card"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingLeft="12dp"
+    android:paddingTop="8dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="8dp">
+
+    <CheckBox
+        android:id="@+id/tagName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:paddingLeft="6dp"
+        android:singleLine="true"
+        android:text="Sample 1"
+        android:textColor="@color/vr_ink"
+        android:textSize="14.5sp" />
+
+    <ImageView
+        android:id="@+id/deleteTag"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginLeft="8dp"
+        android:background="@drawable/bg_vr_icon_btn"
+        android:contentDescription="@string/remove"
+        android:padding="7dp"
+        android:src="@drawable/glyphicons_599_menu_close"
+        android:tint="@color/vr_ink_tertiary"
+        android:visibility="visible" />
+
+</LinearLayout>

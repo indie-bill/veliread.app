@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const title = 'OmniShelf — closed testing complete';
+const description =
+  'The closed test is over. OmniShelf has passed Google review and is available on Google Play.';
+
+---
+
+<Base title={title} description={description}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">Closed testing complete</p>
+      <h1 data-i18n="beta_h1">OmniShelf is live on Google Play</h1>
+      <p class="page-head__lead" data-i18n="beta_lead">
+        Closed testing and Google review are finished. There is no need to join a test any more —
+        open the public store listing and install the latest version (1.3.3) directly.
+      </p>
+      <p>
+        <a class="cta cta--primary" href={SITE.play.storeUrl} rel="nofollow" data-i18n="beta_cta">Get it on Google Play →</a>
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="beta_install_title">Install the release</h2>
+      <ol class="steps">
+        <li>
+          <strong data-i18n="beta_s1_b">Open Google Play.</strong> <span data-i18n="beta_s1_t">The public listing is live; no tester account or
+          invitation is needed.</span>
+        </li>
+        <li>
+          <strong data-i18n="beta_s2_b">Install version 1.3.3.</strong> <span data-i18n="beta_s2_t">Quote share cards can now save straight to your
+          gallery as a 1080×1440 image.</span>
+        </li>
+      </ol>
+      <p>
+        <a class="cta cta--primary" href={SITE.play.storeUrl} rel="nofollow" data-track="download_click" data-src="beta-primary" data-i18n="beta_open">
+          Open the Google Play listing →
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="beta_try_title">What to try</h2>
+      <ul class="check-list">
+        <li data-i18n="beta_try1">Open one EPUB and one PDF from your own folder.</li>
+        <li data-i18n="beta_try2">Long-press a paragraph, highlight it, and share a quote card.</li>
+        <li data-i18n="beta_try3">Press the audio button and listen with the screen off for a minute.</li>
+        <li data-i18n="beta_try4">Rotate the phone mid-page, then change the font size.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="beta_help_title">What helps most</h2>
+      <p data-i18n="beta_help_p1">
+        A sentence about what you expected and what happened — plus the phone model and Android
+        version — is worth more than a polished report. Crashes are best sent with the Play
+        Console feedback form, or by mail.
+      </p>
+      <p data-i18n="beta_help_p2" data-i18n-html>
+        Feedback is still welcome at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you
+        installed a test build, installing from the public listing simply updates it.
+      </p>
+    </section>
+
+    <p class="meta" data-i18n="beta_footer" data-i18n-html>
+      <a href="/download/">The download page</a> explains what the app does; the
+      <a href="/reading-craft/">reading notes</a> are open to everyone.
+    </p>
+  </div>
+</Base>

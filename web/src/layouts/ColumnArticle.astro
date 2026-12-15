@@ -1,0 +1,152 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from './Base.astro';
+import Prose from '../components/Prose.astro';
+import ArticleEndCta from '../components/ArticleEndCta.astro';
+import { getColumnBodyVariants } from '../i18n/columnBody';
+
+interface Props {
+  entry: any;
+  collection: 'readingCraft' | 'whereToRead' | 'readingLife';
+}
+
+const { entry, collection } = Astro.props;
+const { Content } = await render(entry);
+const bodyVariants = await getColumnBodyVariants(collection, entry.id);
+
+const categoryPath = {
+  readingCraft: '/reading-craft/',
+  whereToRead: '/where-to-read/',
+  readingLife: '/reading-life/',
+}[collection];
+
+const all = await getCollection(collection);
+const related = (entry.data.related ?? [])
+  .map((slug: string) => all.find((item) => item.id === slug))
+  .filter(Boolean);
+
+const url = new URL(categoryPath, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.pubDate,
+  dateModified: entry.data.updatedDate ?? entry.data.pubDate,
+  mainEntityOfPage: `${url}${entry.id}/`,
+  author: { '@type': 'Organization', name: 'OmniShelf' },
+  publisher: { '@type': 'Organization', name: 'OmniShelf' },
+  articleSection: entry.data.category,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://omnishelf.cc/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: entry.data.category,
+          item: `https://omnishelf.cc${categoryPath}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: entry.data.title,
+          item: `https://omnishelf.cc${categoryPath}${entry.id}/`,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${entry.data.title} — OmniShelf`} description={entry.data.description} jsonLd={jsonLd} ogType="article">
+  <div class="shell">
+    <Prose>
+      <p class="meta">
+        <a href={categoryPath}>{entry.data.category}</a> ·
+        <time datetime={entry.data.pubDate}>{entry.data.pubDate}</time>
+        {` · ${entry.data.readingMinutes} min`}
+      </p>
+      <p class="byline"><span data-i18n="author_by">By</span> <a href="/authors/">Bill</a></p>
+      <h1>{entry.data.title}</h1>
+      <div data-page-content>
+        <Content />
+      </div>
+      {bodyVariants.map((variant) => {
+        const VariantContent = variant.Content;
+        return (
+          <template data-page-i18n={variant.locale} hidden>
+            <VariantContent />
+          </template>
+        );
+      })}
+    </Prose>
+
+    <ArticleEndCta src={`article-${collection}-${entry.id}`} />
+
+    <aside class="author-note">
+      <p class="meta" data-i18n="author_about">About the author</p>
+      <p>
+        <strong>Bill</strong> builds the reader and writes these notes.
+        {entry.data.authorNote ?? 'The notes record what changed the design of the reader, and what did not.'}
+        {' '}<a href="/authors/" data-i18n="author_more">More about the author</a>.
+      </p>
+    </aside>
+
+    {related.length > 0 && (
+      <aside class="related" aria-label="Related reading">
+        <p class="meta" data-i18n="related_reading">Related reading</p>
+        <ul>
+          {related.map((item) => (
+            <li>
+              <a href={`${categoryPath}${item.id}/`}>{item.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<style>
+  .byline {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    margin: calc(var(--space-2) * -1) 0 var(--space-3);
+  }
+
+  .author-note {
+    max-width: var(--measure);
+    border-top: 1px solid var(--rule);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .related {
+    max-width: var(--measure);
+    border-top: 1px solid var(--rule);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+  }
+
+  .related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .related li + li {
+    margin-top: var(--space-2);
+  }
+
+  .related a {
+    font-size: var(--text-lg);
+    line-height: 1.4;
+  }
+</style>

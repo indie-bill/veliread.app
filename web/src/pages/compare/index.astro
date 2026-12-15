@@ -1,0 +1,237 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import StickyDownload from '../../components/StickyDownload.astro';
+import { byWeight } from '../../data/competitors';
+import { SITE } from '../../site';
+
+const title = 'Android ebook reader comparisons — ads, purchases and sync | OmniShelf';
+const description =
+  'Six honest comparisons of Android ebook readers: ReadEra, Moon+ Reader, Librera, KOReader, Koodo Reader and Readest. Which ones show ads, which charge once, which sync, and which are open source.';
+
+const matrix = [
+  { name: 'OmniShelf', us: true, fields: ['Free', 'None', 'None', 'No', 'No', 'AGPL-3.0'] },
+  { name: 'ReadEra', fields: ['Free + Premium', 'None', 'One-off', 'No', 'Premium', 'Closed'] },
+  { name: 'Moon+ Reader', fields: ['Free + Pro', 'Yes', 'One-off', 'Optional', 'Yes', 'Closed'] },
+  { name: 'Librera', fields: ['Free + PRO', 'Yes', 'One-off', 'No', 'PRO', 'Open'] },
+  { name: 'KOReader', fields: ['Free', 'None', 'None', 'No', 'Self-hosted', 'Open'] },
+  { name: 'Koodo Reader', fields: ['Free', 'None', 'None', 'For sync', 'Yes', 'AGPL-3.0'] },
+  { name: 'Readest', fields: ['Free', 'None', 'None', 'Optional', 'Yes', 'Open'] },
+];
+const cellKeys = ['price', 'ads', 'iap', 'account', 'sync', 'source'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Android ebook reader comparisons',
+      url: `${SITE.origin}/compare/`,
+      description,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE.origin}/compare/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/" data-i18n="crumb_home">Home</a> · <span data-i18n="nav_compare">Compare</span></nav>
+
+    <section class="page-head">
+      <p class="meta" data-i18n="cmp_hub_meta">Comparisons · six readers · updated December 2026</p>
+      <h1 data-i18n="cmp_hub_h1">Every Android reader has a business model. Here is what each one costs you.</h1>
+      <p class="page-head__lead" data-i18n="cmp_hub_lead">
+        There is no “best” ebook reader for Android — there is a reader whose trade-offs match how you
+        read. These pages compare OmniShelf with the five apps people most often shortlist, using facts
+        taken from each vendor’s own site. Where a competitor is stronger, the page says so.
+      </p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="compare-hub" />
+        <p class="download__status" data-i18n="cmp_hub_status">OmniShelf: free, no ads, no in-app purchases, no account, AGPL-3.0</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_hub_table_title">The whole category in one table</h2>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_reader">Reader</th>
+              <th scope="col" data-i18n="cmp_hub_th_price">Price</th>
+              <th scope="col" data-i18n="th_ads">Ads</th>
+              <th scope="col" data-i18n="th_iap">In-app purchase</th>
+              <th scope="col" data-i18n="th_account">Account</th>
+              <th scope="col" data-i18n="cmp_hub_th_sync">Cross-device sync</th>
+              <th scope="col" data-i18n="cmp_hub_th_source">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.map((row, rowIndex) => (
+              <tr class:list={[{ 'is-us': row.us }]}>
+                <th scope="row">
+                  {row.us ? row.name : <a href={`/compare/${byWeight.find((c) => c.name === row.name)?.slug}/`}>{row.name}</a>}
+                </th>
+                {row.fields.map((cell, cellIndex) => (
+                  <td data-i18n={`cmp_hub_m${rowIndex + 1}_${cellKeys[cellIndex]}`}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="meta" data-i18n="cmp_hub_note">
+        Sources: each vendor’s own site and Google Play listing, December 2026. “One-off” means a single
+        purchase unlocks a paid tier; “Ads” means advertising appears in the build you get for free.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_hub_what_title">What we are, in one sentence</h2>
+      <p class="lede" data-i18n="cmp_hub_what1">
+        OmniShelf is a free, open-source Android reader with no advertising, no in-app purchases, no
+        account and no monetisation of any kind — no telemetry, no ad SDK, no paid tier, nothing to
+        upsell. It reads 34 formats offline, speaks them aloud in 55 languages, and turns a passage into
+        a quote card you can share.
+      </p>
+      <p data-i18n="cmp_hub_what2">
+        That is not a marketing position; it is the reason the comparison table above looks the way it
+        does. Every other app on this page has to earn something from you — a purchase, an ad impression,
+        a subscription, a cloud plan. We do not, and the cost of that is stated plainly on each page: no
+        sync, no iOS version, no DRM.
+      </p>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_hub_six_title">The six comparisons</h2>
+      <ul class="cmp-cards">
+        {byWeight.map((item) => (
+          <li>
+            <a class="cmp-card" href={`/compare/${item.slug}/`}>
+              <span class="cmp-card__name" data-i18n="cmp_hub_vs" data-i18n-vars={`{"name":"${item.name}"}`}>vs {item.name}</span>
+              <span class="cmp-card__text" data-i18n={`cmp_${item.slug}_summary`}>{item.summary}</span>
+              <span class="cmp-card__more" data-i18n="cmp_hub_more">Read the comparison →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_hub_also_title">Also useful</h2>
+      <ul class="plain-list">
+        <li data-i18n="cmp_hub_also_formats" data-i18n-html><a href="/formats/">All 34 formats</a> — grouped by the four kinds of document, with the caveats.</li>
+        <li data-i18n="cmp_hub_also_apk" data-i18n-html><a href="/apk/">Install without Google Play</a> — signed APK and checksums.</li>
+        <li data-i18n="cmp_hub_also_faq" data-i18n-html><a href="/faq/">Questions people actually ask</a> — offline, DRM, sync, permissions.</li>
+        <li data-i18n="cmp_hub_also_download" data-i18n-html><a href="/download/">What you get, and what we do not do</a>.</li>
+      </ul>
+    </section>
+
+    <StickyDownload src="compare-hub-sticky" />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    margin: var(--space-2) 0 0;
+  }
+  .matrix-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-2);
+  }
+  .matrix {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .matrix th,
+  .matrix td {
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  .matrix thead th {
+    color: var(--ink-muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .matrix tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .matrix tr.is-us th,
+  .matrix tr.is-us td {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    font-weight: 600;
+  }
+  .cmp-cards {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .cmp-card {
+    display: block;
+    padding: var(--space-2);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    height: 100%;
+  }
+  .cmp-card:hover {
+    border-color: var(--accent);
+  }
+  .cmp-card__name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+  }
+  .cmp-card__text {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    margin: var(--space-1) 0;
+  }
+  .cmp-card__more {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--accent);
+  }
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    max-width: 64ch;
+  }
+  .plain-list li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 46rem) {
+    .cmp-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import DownloadCta from './DownloadCta.astro';
+
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<aside class="end-cta">
+  <p class="meta" data-i18n="end_eyebrow">The app behind these notes</p>
+  <p class="end-cta__line" data-i18n="end_line">
+    Everything described here runs in OmniShelf, the Android reader these notes were written
+    for. 34 formats, offline reading, speech in 55 languages, highlights, quote cards. No ads,
+    no in-app purchases, no account, and the source is on GitHub.
+  </p>
+  <p class="end-cta__actions">
+    <DownloadCta src={src} />
+    <a class="end-cta__link" href="/compare/" data-i18n="end_compare">How it compares with other readers</a>
+  </p>
+</aside>
+
+<style>
+  .end-cta {
+    max-width: var(--measure);
+    border: 1px solid var(--rule);
+    padding: var(--space-3);
+    margin: var(--space-5) 0 0;
+  }
+  .end-cta__line {
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+  .end-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+</style>

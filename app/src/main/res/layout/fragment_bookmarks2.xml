@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/topPanel"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="4dp"
+        android:background="@drawable/bg_search_second"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/allBookmarks"
+            android:layout_width="@dimen/wh_button_medium"
+            android:layout_height="@dimen/wh_button_medium"
+            android:layout_marginLeft="@dimen/dv"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_button"
+            android:contentDescription="@string/back"
+            android:padding="6dip"
+            android:src="@drawable/ic_vr_chevron_left"
+            android:tag="no_tint"
+            android:tint="@color/vr_ink" />
+
+        <TextView
+            android:id="@+id/searchOld"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dip"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_search_in_bookmarks"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/search"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/exportBookmarks"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_export"
+            android:drawablePadding="4dip"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:minWidth="100dip"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/export_bookmarks"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+
+        <TextView
+            android:id="@+id/favoritesName"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/wh_button"
+            android:layout_marginLeft="@dimen/panel_title_padding"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:text="@string/bookmarks"
+            android:textColor="@color/vr_ink"
+            android:textSize="26sp"
+            android:textAllCaps="false"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/importBookmarks"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="@string/cd_import"
+            android:drawablePadding="4dip"
+            android:ellipsize="end"
+            android:gravity="left"
+            android:minWidth="100dip"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/import_bookmarks"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+
+        <ImageView
+            android:id="@+id/onSettings"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
+
+        <ImageView
+            android:id="@+id/search"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/search"
+            android:src="@drawable/ic_vr_search"
+            android:tint="@color/vr_ink" />
+
+
+        <ImageView
+            android:id="@+id/onListGrid"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/menu"
+            android:src="@drawable/ic_vr_grid"
+            android:tint="@color/vr_ink" />
+
+        <ImageView
+            android:id="@+id/settingsGear"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/preferences"
+            android:src="@drawable/ic_vr_settings"
+            android:tint="@color/vr_ink" />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/bookmarksSearchContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="2dip"
+        android:layout_marginRight="2dip">
+
+        <EditText
+            android:id="@+id/bookmarksEditSearch"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/wh_button"
+            android:layout_centerVertical="true"
+            android:layout_margin="2dip"
+            android:background="@drawable/bg_search_edit"
+            android:ellipsize="end"
+            android:hint="@string/filter"
+            android:paddingLeft="5dip"
+            android:paddingTop="5dip"
+            android:paddingRight="25dip"
+            android:paddingBottom="5dip"
+            android:singleLine="true"></EditText>
+
+        <ImageView
+            android:id="@+id/bookmarksClearFilter"
+            android:layout_width="@dimen/wh_button_small"
+            android:contentDescription="@string/clear_all"
+            android:layout_height="@dimen/wh_button_small"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_press"
+            android:clickable="true"
+            android:padding="8dip"
+            android:src="@drawable/glyphicons_599_menu_close"
+            android:tint="@color/tint_gray" />
+    </RelativeLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- 空态：发丝线书页 + 衬线标题 + 既有说明，不再是一行孤零零的灰字。 -->
+        <LinearLayout
+            android:id="@+id/bookmarksEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="72dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/vr_empty_folio" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="serif"
+                android:text="@string/bookmarks"
+                android:textColor="@color/vr_ink"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:maxWidth="270dp"
+                android:text="@string/bookmarks_empty_hint"
+                android:textColor="@color/vr_ink_secondary"
+                android:textSize="13sp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </FrameLayout>
+
+</LinearLayout>

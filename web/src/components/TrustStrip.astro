@@ -1,0 +1,22 @@
+---
+import { SITE } from '../site';
+
+const facts = [
+  { value: `${SITE.app.formats}`, label: 'formats', key: 'trust_formats' },
+  { value: `${SITE.app.languages}`, label: 'languages', key: 'trust_languages' },
+  { value: '0', label: 'ads', key: 'trust_ads' },
+  { value: '0', label: 'accounts', key: 'trust_accounts' },
+  { value: '0', label: 'trackers', key: 'trust_trackers' },
+];
+---
+
+<ul class="trust" aria-label="What OmniShelf is">
+  {
+    facts.map((fact) => (
+      <li>
+        <strong>{fact.value}</strong>
+        <span data-i18n={fact.key}>{fact.label}</span>
+      </li>
+    ))
+  }
+</ul>

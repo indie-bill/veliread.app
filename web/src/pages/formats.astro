@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'The 34 formats OmniShelf opens — and what each one actually needs | OmniShelf';
+const description =
+  'Every format OmniShelf opens on Android, grouped by the kind of document it is: fixed layout (PDF, DJVU, CBZ), reflowable (EPUB, MOBI, FB2), Office (DOCX, ODT) and plain text — with the caveats that matter.';
+
+const groups = [
+  {
+    name: 'Fixed layout — the page is the unit',
+    note: 'Zoom, crop and rendering quality decide whether these are readable. The original layout is the document, so reflow is optional and always reversible.',
+    rows: [
+      ['PDF', 'Yes', 'Text selection and highlights where the file carries a text layer; scans open as images.'],
+      ['XPS', 'Yes', 'Microsoft’s fixed-page format; opens the same way as PDF.'],
+      ['DJVU', 'Yes', 'Native rendering, zoom stays sharp, file sizes are smaller than the equivalent scan.'],
+      ['CBZ', 'Yes', 'A ZIP of images. Covers are read from the archive.'],
+      ['CBR', 'Yes', 'A RAR of images; same handling as CBZ.'],
+      ['CBT', 'Yes', 'A TAR of images. Rare, but it opens.'],
+    ],
+  },
+  {
+    name: 'Reflowable — the reader makes the page',
+    note: 'Typography, hyphenation and progress tracking are the whole experience here, and the file’s own CSS often fights the app’s settings.',
+    rows: [
+      ['EPUB', 'Yes', 'EPUB 2 and 3, including the fixed-layout variant.'],
+      ['MOBI', 'Yes', 'Kindle’s older format, DRM-free files only.'],
+      ['AZW', 'Yes', 'Same parser as MOBI.'],
+      ['AZW3', 'Yes', 'Kindle’s KF8 format, DRM-free.'],
+      ['AZW4', 'Yes', 'Print-replica Kindle format; treated as fixed layout.'],
+      ['PDB', 'Yes', 'Palm-era container; the reader detects whether it holds text or an image.'],
+      ['PRC', 'Yes', 'The same family as MOBI under a different extension.'],
+      ['FB2', 'Yes', 'Popular in Russian-language libraries; XML inside.'],
+      ['FB2.ZIP', 'Yes', 'Compressed FB2, opened without unpacking.'],
+    ],
+  },
+  {
+    name: 'Office documents — converted, not rendered',
+    note: 'A DOCX with complex tables will not look like it did in Word. Pretending otherwise creates support tickets, so we say it here.',
+    rows: [
+      ['DOCX', 'Android 8+', 'Requires a newer Android API for the conversion library; absent on older devices rather than failing at open time.'],
+      ['DOC', 'Android 8+', 'Legacy Word format.'],
+      ['ODT', 'Yes', 'OpenDocument text.'],
+      ['RTF', 'Yes', 'Rich text, converted to readable text with basic styling.'],
+    ],
+  },
+  {
+    name: 'Containers, plain text and the long tail',
+    note: 'Trivial to parse and easy to get subtly wrong — encoding, line endings, and the fact that an archive may hold a book or something else entirely.',
+    rows: [
+      ['TXT', 'Yes', 'Encoding is guessed, and can be corrected when the guess is wrong.'],
+      ['HTML', 'Yes', 'Single-file HTML, including HTMLZ.'],
+      ['Markdown', 'Yes', 'Rendered as a document, not as source.'],
+      ['ZIP', 'Yes', 'Browsed as an archive, so a book inside can be opened without unpacking.'],
+      ['RAR / 7z', 'Yes', 'Opened as archives; a book inside can be read directly.'],
+      ['CHM', 'Yes', 'Compiled Windows help files.'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does OmniShelf open DRM-protected books?',
+    a: 'No. Adobe DRM, Kindle DRM and LCP are not supported, and no amount of format breadth changes that. DRM-free files only.',
+  },
+  {
+    q: 'Why does the number say 34 when the table has fewer rows?',
+    a: 'The number counts extensions, not engines: one parser reads MOBI, AZW, AZW3, AZW4, PDB and PRC. That is not dishonest — they are six real formats — but it explains why the number grows faster than the capability does. The engineering note on this subject is linked below.',
+  },
+  {
+    q: 'Why is DOCX marked “Android 8+” instead of a plain yes?',
+    a: 'The conversion library needs a newer Android API. On older devices the format is absent from the list rather than present and broken.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+        { '@type': 'ListItem', position: 2, name: 'Formats', item: `${SITE.origin}/formats/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/" data-i18n="crumb_home">Home</a> · <span data-i18n="nav_formats">Formats</span></nav>
+
+    <section class="page-head">
+      <p class="meta" data-i18n="fmt_meta">OmniShelf for Android · {SITE.app.formats} formats</p>
+      <h1 data-i18n="fmt_h1">Every format, grouped by the problem it actually is</h1>
+      <p class="page-head__lead" data-i18n="fmt_lead">
+        A format list is usually read as a score. It is better read as a promise about what happens
+        when you open the file: which parser runs, whether it is native code, and how the app behaves
+        when the file is malformed. Below, every extension OmniShelf opens, with the caveat attached
+        to each one.
+      </p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="formats-hub" />
+        <p class="download__status" data-i18n="status_free_version">Free · no ads · no in-app purchases · AGPL-3.0 · version {SITE.app.version}</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    {groups.map((group, groupIndex) => (
+      <section>
+        <h2 class="section-title" data-i18n={`fmt_g${groupIndex + 1}_name`}>{group.name}</h2>
+        <p class="lede" data-i18n={`fmt_g${groupIndex + 1}_note`}>{group.note}</p>
+        <div class="fmt-wrap">
+          <table class="fmt">
+            <thead>
+              <tr><th scope="col" data-i18n="fmt_th_format">Format</th><th scope="col" data-i18n="fmt_th_opens">Opens</th><th scope="col" data-i18n="fmt_th_means">What that means</th></tr>
+            </thead>
+            <tbody>
+              {group.rows.map((row, rowIndex) => (
+                <tr>
+                  <th scope="row">{row[0]}</th>
+                  <td data-i18n={row[1] === 'Yes' ? 'c_yes' : 'c_android8'}>{row[1]}</td>
+                  <td data-i18n={`fmt_g${groupIndex + 1}_r${rowIndex + 1}`}>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
+    <TrustStrip />
+
+    <section class="prose">
+      <h2 data-i18n="fmt_notsup_h">What is not supported, and why</h2>
+      <p data-i18n="fmt_notsup_p1">
+        DRM. Adobe DRM, Kindle DRM and Readium LCP are all absent. Supporting them means licensing a
+        server, agreeing to terms that forbid open source distribution, and checking in with an
+        authority every time you open a book. That is the opposite of a reader that works with the
+        radio off, so we left it out and say so on the store listing too.
+      </p>
+      <p data-i18n="fmt_notsup_p2">
+        OCR and PDF reflow are also absent. If your library is mostly scanned academic papers, KOReader
+        does those things well and our comparison page says as much.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((faq, index) => (
+          <>
+            <dt data-i18n={`fmt_faq${index + 1}_q`}>{faq.q}</dt>
+            <dd data-i18n={`fmt_faq${index + 1}_a`}>{faq.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_keep_reading">Keep reading</h2>
+      <ul class="plain-list">
+        <li data-i18n="fmt_kr1" data-i18n-html><a href="/pdf-reader-android/">PDF reader for Android</a></li>
+        <li data-i18n="fmt_kr2" data-i18n-html><a href="/epub-reader-offline/">Offline EPUB reader</a></li>
+        <li data-i18n="fmt_kr3" data-i18n-html><a href="/mobi-reader/">MOBI and AZW3 reader</a></li>
+        <li data-i18n="fmt_kr4" data-i18n-html><a href="/cbz-comic-reader/">CBZ and CBR comic reader</a></li>
+        <li data-i18n="fmt_kr5" data-i18n-html><a href="/notes/08-format-list/">Note: thirty-four formats is a promise about failure</a></li>
+        <li data-i18n="fmt_kr6" data-i18n-html><a href="/compare/">How this compares with ReadEra, KOReader and the rest</a></li>
+      </ul>
+    </section>
+
+    <StickyDownload src="formats-hub-sticky" />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    margin: var(--space-2) 0 0;
+  }
+  .fmt-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-3);
+  }
+  .fmt {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .fmt th,
+  .fmt td {
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .fmt thead th {
+    color: var(--ink-muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .fmt tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .fmt tbody td:nth-child(2) {
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    max-width: 64ch;
+  }
+  .plain-list li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+  }
+</style>

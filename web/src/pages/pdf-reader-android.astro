@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'PDF reader for Android — offline, no ads | OmniShelf';
+const description = 'OmniShelf is a PDF reader for Android that works offline: page and scroll modes, text selection, highlights, notes and text-to-speech. No account, no ads, no tracking.';
+
+const faqs = [
+  {
+    q: 'Does the PDF reader need an internet connection?',
+    a: 'No. Opening, reading, highlighting and text-to-speech all work offline. The app only uses the network when you open an online catalog or download a book.',
+  },
+  {
+    q: 'Can I highlight and take notes in a PDF?',
+    a: 'Yes. Long-press text to select it, then highlight, add a note, or turn the passage into a quote card you can save or share.',
+  },
+  {
+    q: 'Which Android versions are supported?',
+    a: 'Android 7.0 and newer.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android</p>
+      <h1 data-i18n="land_pdf_h1">A PDF reader for Android that works offline</h1>
+      <p class="page-head__lead" data-i18n="land_pdf_lead">OmniShelf opens PDF and XPS files straight from your phone, with no account, no advertising and no network connection required. It is a full reader, not a viewer: you can select text, highlight it, take notes and listen to it.</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="pdf-reader-android-primary" />
+        <p class="download__status" data-i18n="land_status">Available on Google Play — version {SITE.app.version}.</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        <li data-i18n="land_pdf_li1">Single page, two page and continuous scrolling modes</li>
+        <li data-i18n="land_pdf_li2">Text selection, highlights, notes and bookmarks with quick navigation</li>
+        <li data-i18n="land_pdf_li3">Text-to-speech with your device voice — works with the screen off</li>
+        <li data-i18n="land_pdf_li4">Day, night, sepia and fully custom themes, plus fine control of margins and zoom</li>
+        <li data-i18n="land_pdf_li5">Reopens exactly where you stopped, even across a restart</li>
+        <li data-i18n="land_pdf_li6">Opens the rest of your library too: EPUB, MOBI, AZW3, FB2, DJVU, CBZ, CBR and more</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((item, index) => (
+          <>
+            <dt data-i18n={`land_pdf_faq${index + 1}_q`}>{item.q}</dt>
+            <dd data-i18n={`land_pdf_faq${index + 1}_a`}>{item.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="land_more" data-i18n-html>
+      More: <a href="/download/">all formats and install steps</a> ·
+      <a href="/books/">free public-domain books to read</a> ·
+      <a href="/reading-craft/">reading notes</a>
+    </p>
+
+    <StickyDownload src="pdf-reader-android-sticky" />
+  </div>
+</Base>

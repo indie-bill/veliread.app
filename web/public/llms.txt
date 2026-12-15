@@ -1,0 +1,28 @@
+# OmniShelf
+
+> OmniShelf is a free, ad-free, open-source ebook and document reader for Android. It opens 34 formats (PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ, CBR, DOCX and more), works fully offline, includes offline text-to-speech, highlights, notes and quote cards. No account, no advertising, no tracking, no in-app purchases. Licensed under the AGPLv3.
+
+## Facts
+
+- Platform: Android 7.0 and newer
+- Formats: 34 file types, including PDF, XPS, EPUB, MOBI, AZW3, AZW4, FB2, PDB, PRC, DJVU, CBZ, CBR, DOCX, DOC, ODT, RTF, Markdown, TXT, HTML, XHTML, MHT, JSON, ZIP
+- Interface languages: 55
+- Text-to-speech: offline, using the device voice
+- Privacy: no account, no analytics SDK, no advertising ID, no servers; books, notes and reading progress stay in local storage
+- Price: free, no subscription, no in-app purchases
+- License: AGPLv3 — https://github.com/tt7247129-sys/omnishelf
+- Current version: 1.3.3
+- Store listing: https://play.google.com/store/apps/details?id=cc.omnishelf.reader
+
+## Pages
+
+- https://omnishelf.cc/ — overview
+- https://omnishelf.cc/download/ — install steps and what the app does
+- https://omnishelf.cc/pdf-reader-android/ — PDF reader
+- https://omnishelf.cc/epub-reader-offline/ — EPUB reader
+- https://omnishelf.cc/mobi-reader/ — MOBI and AZW3
+- https://omnishelf.cc/cbz-comic-reader/ — CBZ and CBR comics
+- https://omnishelf.cc/offline-tts/ — offline text-to-speech
+- https://omnishelf.cc/books/ — free public-domain books in EPUB
+- https://omnishelf.cc/reading-craft/ — reading technique notes
+- https://omnishelf.cc/privacy/ — privacy policy

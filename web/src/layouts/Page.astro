@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from './Base.astro';
+import Prose from '../components/Prose.astro';
+import { getPageVariants } from '../i18n/pages';
+
+interface Props {
+  entry: any;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { entry, jsonLd } = Astro.props;
+const { Content } = await render(entry);
+
+// Translated copies are rendered at build time as inert <template> elements; the
+// client swaps the visible content when the language changes.
+const variants = await getPageVariants(entry);
+---
+
+<Base title={entry.data.title} description={entry.data.description} jsonLd={jsonLd}>
+  <div class="shell">
+    <Prose>
+      <div data-page-content>
+        {entry.data.eyebrow && <p class="meta">{entry.data.eyebrow}</p>}
+        <Content />
+      </div>
+      {variants.map((variant) => {
+        const VariantContent = variant.Content;
+        return (
+          <template data-page-i18n={variant.locale} hidden>
+            {variant.eyebrow && <p class="meta">{variant.eyebrow}</p>}
+            <VariantContent />
+          </template>
+        );
+      })}
+    </Prose>
+    <slot />
+  </div>
+</Base>

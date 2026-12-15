@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'CBZ and CBR comic reader for Android — offline | OmniShelf';
+const description = 'Read CBZ and CBR comic archives on Android with OmniShelf: single and two-page modes, right-to-left support, offline reading. No ads, no account.';
+
+const faqs = [
+  {
+    q: 'Do I need to unzip my comics first?',
+    a: 'No. OmniShelf reads the archive directly.',
+  },
+  {
+    q: 'Does it support right-to-left comics?',
+    a: 'Yes.',
+  },
+  {
+    q: 'Can I read offline?',
+    a: 'Yes — comic reading never needs a connection.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android</p>
+      <h1 data-i18n="land_cbz_h1">A comic reader for CBZ and CBR archives</h1>
+      <p class="page-head__lead" data-i18n="land_cbz_lead">OmniShelf opens comic archives straight from your phone. Flip through single or two-page spreads, in left-to-right or right-to-left order, with no account and no network connection.</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="cbz-comic-reader-primary" />
+        <p class="download__status" data-i18n="land_status">Available on Google Play — version {SITE.app.version}.</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        <li data-i18n="land_cbz_li1">Opens CBZ and CBR archives without unpacking them</li>
+        <li data-i18n="land_cbz_li2">Single page, two page and scrolling modes, with right-to-left support</li>
+        <li data-i18n="land_cbz_li3">Volume-key page turns and tap zones for one-handed reading</li>
+        <li data-i18n="land_cbz_li4">Shelves and tags so a long series stays organised</li>
+        <li data-i18n="land_cbz_li5">The same app also reads PDF, EPUB, MOBI, AZW3, FB2 and DJVU</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((item, index) => (
+          <>
+            <dt data-i18n={`land_cbz_faq${index + 1}_q`}>{item.q}</dt>
+            <dd data-i18n={`land_cbz_faq${index + 1}_a`}>{item.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="land_more" data-i18n-html>
+      More: <a href="/download/">all formats and install steps</a> ·
+      <a href="/books/">free public-domain books to read</a> ·
+      <a href="/reading-craft/">reading notes</a>
+    </p>
+
+    <StickyDownload src="cbz-comic-reader-sticky" />
+  </div>
+</Base>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'MOBI and AZW3 reader for Android — offline | OmniShelf';
+const description = 'Open MOBI, AZW3, AZW4, FB2, PDB and PRC files on Android with OmniShelf. Offline reading, highlights, notes and text-to-speech. No ads, no account.';
+
+const faqs = [
+  {
+    q: 'Do I need to convert my MOBI files first?',
+    a: 'No. OmniShelf opens them directly.',
+  },
+  {
+    q: 'Does it work with DRM-protected files?',
+    a: 'No. Only DRM-free files are supported.',
+  },
+  {
+    q: 'Are my notes kept private?',
+    a: 'Yes. Notes and reading progress stay in local storage on your device; OmniShelf runs no servers.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android</p>
+      <h1 data-i18n="land_mobi_h1">Read MOBI and AZW3 files on Android</h1>
+      <p class="page-head__lead" data-i18n="land_mobi_lead">OmniShelf opens the ebook formats most readers leave behind — MOBI, AZW3, AZW4, FB2, PDB and PRC — alongside PDF, EPUB and comics, in one offline app.</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="mobi-reader-primary" />
+        <p class="download__status" data-i18n="land_status">Available on Google Play — version {SITE.app.version}.</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        <li data-i18n="land_mobi_li1">Opens MOBI, AZW3, AZW4, FB2, PDB and PRC without conversion</li>
+        <li data-i18n="land_mobi_li2">The same reading controls as every other format: themes, fonts, margins, tap zones</li>
+        <li data-i18n="land_mobi_li3">Highlights, notes and bookmarks that stay on your device</li>
+        <li data-i18n="land_mobi_li4">Offline text-to-speech with the device voice</li>
+        <li data-i18n="land_mobi_li5">Covers and metadata are read directly from your files</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((item, index) => (
+          <>
+            <dt data-i18n={`land_mobi_faq${index + 1}_q`}>{item.q}</dt>
+            <dd data-i18n={`land_mobi_faq${index + 1}_a`}>{item.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="land_more" data-i18n-html>
+      More: <a href="/download/">all formats and install steps</a> ·
+      <a href="/books/">free public-domain books to read</a> ·
+      <a href="/reading-craft/">reading notes</a>
+    </p>
+
+    <StickyDownload src="mobi-reader-sticky" />
+  </div>
+</Base>

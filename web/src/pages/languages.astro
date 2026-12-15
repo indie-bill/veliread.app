@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import { appLanguages } from '../data/appLanguages';
+import { SITE } from '../site';
+
+const title = 'All 55 languages — OmniShelf';
+const description = 'OmniShelf is translated into 55 languages, matching the app. The reader follows the language of your phone, including right-to-left scripts.';
+const rtl = appLanguages.filter((l) => l.rtl);
+const ltr = appLanguages.filter((l) => !l.rtl);
+---
+
+<Base title={title} description={description}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android · {SITE.app.languages} languages</p>
+      <h1>Fifty-five languages, in the app and on this site</h1>
+      <p class="page-head__lead">
+        The reader follows the language of your phone. The site's language menu now carries the
+        same {SITE.app.languages} locales as the app, including right-to-left scripts. Interface
+        copy is translated into the twenty most widely used of them; in the rest, the navigation
+        and the download button use the app's own translated words. Long material — the books
+        and the essays — remains in English, and the site says so rather than pretending
+        otherwise.
+      </p>
+      <div class="hero__actions">
+        <DownloadCta src="languages-page" variant="xl" i18n="hero_cta" />
+        <a class="cta cta--secondary" href="/download/">What you get</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Twenty languages with a translated interface</h2>
+      <p class="lede">
+        English, 简体中文, Español, Français, Deutsch, Português, Русский, 日本語, 한국어, العربية,
+        Italiano, Nederlands, Polski, Türkçe, Українська, हिन्दी, Bahasa Indonesia, ไทย, Tiếng Việt, 繁體中文.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Right to left ({rtl.length})</h2>
+      <ul class="lang-grid">
+        {rtl.map((item) => (
+          <li lang={item.htmlCode} dir="rtl">
+            <strong>{item.label}</strong>
+            <span>{item.code}</span>
+            <span>{item.strings.download}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Left to right ({ltr.length})</h2>
+      <ul class="lang-grid">
+        {ltr.map((item) => (
+          <li lang={item.htmlCode}>
+            <strong>{item.label}</strong>
+            <span>{item.code}</span>
+            <span>{item.strings.download}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>What changes when you switch</h2>
+      <p>
+        Everything the site controls changes with the menu: the navigation, the headings, the
+        download button and the short explanation at the top of the page. The long material does
+        not. Three hundred book pages and forty essays are not something a dropdown can translate
+        well, so they stay in English and the site says so rather than pretending otherwise.
+      </p>
+      <p>
+        The words in the menu and in the navigation for the smaller locales are taken from the
+        app's own string resources. That means the word for “Books” or “Download” on this site is
+        the same word the reader uses on a phone set to that language.
+      </p>
+    </section>
+
+    <p class="meta"><a href="/">Home</a> · <a href="/faq/">FAQ</a> · <a href="/formats/">Formats</a></p>
+  </div>
+</Base>
+
+<style>
+  .lang-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .lang-grid li {
+    border: 1px solid var(--rule);
+    padding: 0.7rem 0.8rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .lang-grid strong {
+    display: block;
+    font-weight: 500;
+  }
+  .lang-grid span {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 46rem) {
+    .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

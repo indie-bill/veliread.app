@@ -1,0 +1,58 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from './Base.astro';
+import Prose from '../components/Prose.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getPageVariants } from '../i18n/pages';
+
+interface Props {
+  collection: 'readingCraft' | 'whereToRead' | 'readingLife';
+  page: string;
+  path: string;
+}
+
+const { collection, page, path } = Astro.props;
+
+const intro = await getEntry('pages', page);
+if (!intro) throw new Error(`missing intro page: ${page}`);
+const { Content: Intro } = await render(intro);
+
+// Translated intro copies: `reading-craft.zh.md` next to `reading-craft.md`.
+const variants = await getPageVariants(intro);
+
+const items = (await getCollection(collection)).sort((a, b) =>
+  a.data.pubDate < b.data.pubDate ? 1 : -1,
+);
+---
+
+<Base title={intro.data.title} description={intro.data.description}>
+  <div class="shell">
+    <Prose>
+      <div data-page-content>
+        <p class="meta">{intro.data.eyebrow}</p>
+        <Intro />
+      </div>
+      {variants.map((variant) => {
+        const VariantContent = variant.Content;
+        return (
+          <template data-page-i18n={variant.locale} hidden>
+            <p class="meta">{variant.eyebrow}</p>
+            <VariantContent />
+          </template>
+        );
+      })}
+    </Prose>
+
+    <ul class="note-list">
+      {items.map((item) => (
+        <ArticleCard
+          href={`${path}${item.id}/`}
+          title={item.data.title}
+          summary={item.data.description}
+          date={item.data.pubDate}
+          readingMinutes={item.data.readingMinutes}
+        />
+      ))}
+    </ul>
+  </div>
+</Base>

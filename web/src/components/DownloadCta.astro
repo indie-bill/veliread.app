@@ -1,0 +1,27 @@
+---
+import { PLAY_LABEL, playLink } from '../site';
+
+interface Props {
+  /** Where on the page this button sits, e.g. "hero", "download-page", "book-1984". */
+  src: string;
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'sticky' | 'xl';
+  campaign?: string;
+  /** Key in src/i18n/ui.ts so the label follows the language switcher. */
+  i18n?: string;
+}
+
+const { src, label = PLAY_LABEL, variant = 'primary', campaign = 'site', i18n } = Astro.props;
+---
+
+<a
+  class:list={['cta', variant === 'xl' ? 'cta--primary cta--xl' : `cta--${variant}`]}
+  href={playLink(src, campaign)}
+  data-track="download_click"
+  data-src={src}
+  data-i18n={i18n ?? 'cta_play'}
+  rel="nofollow"
+>
+  {label}
+  {variant !== 'secondary' && <span class="cta__arrow" aria-hidden="true">→</span>}
+</a>

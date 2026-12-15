@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompareTable from '../../components/CompareTable.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import StickyDownload from '../../components/StickyDownload.astro';
+import { competitors, byWeight } from '../../data/competitors';
+import { SITE } from '../../site';
+
+export function getStaticPaths() {
+  return competitors.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: (typeof competitors)[number] };
+const others = byWeight.filter((c) => c.slug !== item.slug).slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: item.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE.origin}/compare/` },
+        { '@type': 'ListItem', position: 3, name: item.name, item: `${SITE.origin}/compare/${item.slug}/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={item.title} description={item.description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <nav class="crumbs meta" aria-label="Breadcrumb">
+      <a href="/">Home</a> · <a href="/compare/">Compare</a> · <span>{item.name}</span>
+    </nav>
+
+    <section class="page-head">
+      <p class="meta" data-i18n="cmp_meta">Comparison · updated December 2026</p>
+      <h1 data-i18n={`cmp_${item.slug}_h1`}>{item.h1}</h1>
+      <p class="page-head__lead" data-i18n={`cmp_${item.slug}_lead`}>{item.lead}</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src={`compare-${item.slug}`} />
+        <p class="download__status">Free · no ads · no in-app purchases · AGPL-3.0 · version {SITE.app.version}</p>
+        <p class="meta">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_side_by_side">Side by side</h2>
+      <CompareTable otherName={item.name} rows={item.rows} caption={`Checked against ${item.name}'s own site and store listing in December 2026. Features change — verify before you install.`} captionKey="cmp_caption" rowKeyPrefix={`cmp_${item.slug}_row`} />
+    </section>
+
+    <section>
+      <div class="split">
+        <div class="split__col">
+          <h2 class="section-title" data-i18n="cmp_where_other_better" data-i18n-vars={`{"name":"${item.name}"}`}>Where {item.name} is the better choice</h2>
+          <ul class="check-list">
+            {item.theirEdge.map((line, index) => <li data-i18n={`cmp_${item.slug}_the${index + 1}`}>{line}</li>)}
+          </ul>
+        </div>
+        <div class="split__col">
+          <h2 class="section-title" data-i18n="cmp_where_omni_better">Where OmniShelf is the better choice</h2>
+          <ul class="check-list">
+            {item.ourEdge.map((line, index) => <li data-i18n={`cmp_${item.slug}_our${index + 1}`}>{line}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <TrustStrip />
+
+    {item.sections.map((section, sectionIndex) => (
+      <section class="prose">
+        <h2 data-i18n={`cmp_${item.slug}_sec${sectionIndex + 1}_h`}>{section.h}</h2>
+        {section.p.map((paragraph, paragraphIndex) => <p data-i18n={`cmp_${item.slug}_sec${sectionIndex + 1}_p${paragraphIndex + 1}`}>{paragraph}</p>)}
+      </section>
+    ))}
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_questions">Questions</h2>
+      <dl class="faq">
+        {item.faqs.map((faq, index) => (
+          <>
+            <dt data-i18n={`cmp_${item.slug}_faq${index + 1}_q`}>{faq.q}</dt>
+            <dd data-i18n={`cmp_${item.slug}_faq${index + 1}_a`}>{faq.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_keep_reading">Keep reading</h2>
+      <ul class="plain-list">
+        {others.map((other) => (
+          <li>
+            <a href={`/compare/${other.slug}/`}>OmniShelf vs {other.name}</a>
+            {' — '}
+            <span data-i18n={`cmp_${other.slug}_summary`}>{other.summary}</span>
+          </li>
+        ))}
+        <li><a href="/compare/" data-i18n="nav_compare">All comparisons</a><span data-i18n="cmp_all_link">, including what we are not good at</span></li>
+        <li><a href="/formats/" data-i18n="nav_formats">The 34 formats</a><span data-i18n="cmp_formats_link"> and what each one actually needs</span></li>
+        <li><a href="/apk/" data-i18n="nav_download">Install without Google Play</a><span data-i18n="cmp_apk_link"> — signed APK, checksums</span></li>
+      </ul>
+      <p class="meta">
+        <span data-i18n="cmp_disclaimer" data-i18n-vars={`{"name":"${item.name}","url":"${item.url.replace('https://', '')}"}`}>{item.name} is made by its own team and is not affiliated with OmniShelf. Its site:</span>{' '}
+        <a href={item.url} rel="nofollow noopener" target="_blank">{item.url.replace('https://', '')}</a>
+      </p>
+    </section>
+
+    <StickyDownload src={`compare-${item.slug}-sticky`} />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    margin: var(--space-2) 0 0;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .split__col .section-title {
+    margin-top: 0;
+  }
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    max-width: 64ch;
+  }
+  .plain-list li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 46rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

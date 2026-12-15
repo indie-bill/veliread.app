@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free 500 WPM Speed Reader (RSVP Red-Anchor Focus) — VeliRead</title>
+  <meta name="description" content="Read at 300 to 600 WPM with a red Optimal Recognition Point (ORP) focal anchor. 100% offline in your browser, zero ads, works with English, Spanish, Chinese, and Japanese." />
+  <link rel="canonical" href="https://veliread.com/tools/speed-reader.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VeliRead 500 WPM Speed Reader",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --paper:#FAF8F3; --stage:#161412; --stage2:#1F1C19; --ink:#1C1917; --muted:#57534E; --line:#E6E0D4; --accent:#B33A2B; --orp:#E05A47; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; }
+    .wrap { max-width:760px; margin:0 auto; padding:24px 18px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; gap:12px; }
+    .top a { color:var(--accent); text-decoration:none; font-family:Georgia,serif; font-weight:700; font-size:17px; }
+    .top .back { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
+    h1 { font-family:Georgia,serif; font-size:clamp(24px,4.5vw,34px); margin:0 0 8px; line-height:1.2; }
+    .sub { color:var(--muted); font-size:14px; margin:0 0 20px; }
+    .stage { background:var(--stage); color:#FAF8F3; border-radius:22px; padding:22px 20px; border:1px solid #2E2925; }
+    .stage-head { display:flex; justify-content:space-between; align-items:center; font-family:ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; color:#A8A29E; margin-bottom:14px; }
+    .focus-box { background:var(--stage2); border:1px solid #332D28; border-radius:14px; height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .rail { width:2px; height:16px; background:rgba(224,90,71,0.45); }
+    .word { font-family:Georgia,serif; font-weight:700; font-size:clamp(30px, 7vw, 48px); letter-spacing:0.01em; padding:14px 12px; white-space:nowrap; }
+    .word .orp { color:var(--orp); }
+    .bar-wrap { height:4px; background:#2E2925; border-radius:99px; margin:14px 0 6px; overflow:hidden; }
+    .bar { height:100%; width:0%; background:var(--orp); transition:width .1s linear; }
+    .meta-row { display:flex; justify-content:space-between; font-family:ui-monospace,Menlo,monospace; font-size:11px; color:#A8A29E; margin-bottom:14px; }
+    input[type=range] { width:100%; accent-color:var(--orp); cursor:pointer; }
+    .presets { display:flex; gap:8px; justify-content:center; margin:12px 0 16px; flex-wrap:wrap; }
+    .chip { background:#2B2622; color:#FAF8F3; border:none; border-radius:999px; padding:7px 14px; font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:700; cursor:pointer; }
+    .chip.hot { background:var(--accent); }
+    .ctrls { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:10px; }
+    .btn { border:none; border-radius:999px; padding:12px; font-weight:700; font-size:14px; cursor:pointer; }
+    .btn-dark { background:#2B2622; color:#FAF8F3; }
+    .btn-play { background:#FAF8F3; color:#161412; }
+    .editor { margin-top:22px; background:#FFF; border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .editor-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .samples { display:flex; gap:6px; flex-wrap:wrap; }
+    .sbtn { background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; color:var(--ink); }
+    textarea { width:100%; min-height:130px; border:1px solid var(--line); border-radius:12px; padding:12px; font-family:Georgia,serif; font-size:15px; line-height:1.55; resize:vertical; background:var(--paper); color:var(--ink); }
+    .app-cta { margin-top:24px; background:#FFF; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .app-cta a { background:var(--ink); color:var(--paper); text-decoration:none; padding:10px 18px; border-radius:999px; font-weight:700; font-size:13px; white-space:nowrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./index.html">● VeliRead Tools</a>
+      <a class="back" href="./index.html">All Tools →</a>
+    </div>
+    <h1>500 WPM Speed Reader</h1>
+    <p class="sub">Fix your eyes on the red letter. Your brain reads without moving across the line. Space = Play/Pause.</p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span style="color:var(--orp);font-weight:700;">RSVP FOCAL STAGE</span>
+        <span id="wpmLabel">350 WPM</span>
+      </div>
+      <div class="focus-box">
+        <div class="rail"></div>
+        <div class="word" id="wordDisplay">R<span class="orp">e</span>ady</div>
+        <div class="rail"></div>
+      </div>
+      <div class="bar-wrap"><div class="bar" id="progBar"></div></div>
+      <div class="meta-row">
+        <span id="counter">0 / 0</span>
+        <span id="eta">0s left</span>
+      </div>
+      <input type="range" id="wpmSlider" min="150" max="750" step="10" value="350" aria-label="Words per minute" />
+      <div class="presets">
+        <button class="chip" data-wpm="250">250 WPM</button>
+        <button class="chip" data-wpm="400">400 WPM</button>
+        <button class="chip hot" data-wpm="500">500 WPM</button>
+        <button class="chip" data-wpm="600">600 WPM</button>
+      </div>
+      <div class="ctrls">
+        <button class="btn btn-dark" id="rewindBtn">↺ -10</button>
+        <button class="btn btn-play" id="playBtn">▶ Start</button>
+        <button class="btn btn-dark" id="resetBtn">⟲ Reset</button>
+      </div>
+    </div>
+
+    <div class="editor">
+      <div class="editor-head">
+        <strong style="font-size:13px;">Paste any textbook, article, or book chapter:</strong>
+        <div class="samples">
+          <button class="sbtn" data-sample="en">English (Stoicism)</button>
+          <button class="sbtn" data-sample="study">University Biology</button>
+          <button class="sbtn" data-sample="zh">中文示例</button>
+          <button class="sbtn" data-sample="es">Español</button>
+        </div>
+      </div>
+      <textarea id="sourceText">You have power over your mind — not outside events. Realize this, and you will find strength. Most people read at 220 words per minute because their eyes waste time jumping across lines and re-reading sentences. By anchoring each word on a single red focal point, you can comfortably read essays, research papers, and novels at 400 to 500 words per minute without fatigue.</textarea>
+    </div>
+
+    <div class="app-cta">
+      <div>
+        <strong style="font-family:Georgia,serif;font-size:17px;">Built directly into VeliRead for Android</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px;">Highlight any paragraph inside a PDF, EPUB, or MOBI and launch 500 WPM Speed Read offline. Zero ads, free forever.</div>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=cc.omnishelf.reader&referrer=utm_source%3Dweb_tool%26utm_campaign%3Dspeed_reader" rel="noopener">Get VeliRead Free →</a>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      en: "You have power over your mind — not outside events. Realize this, and you will find strength. Most people read at 220 words per minute because their eyes waste time jumping across lines and re-reading sentences. By anchoring each word on a single red focal point, you can comfortably read essays, research papers, and novels at 400 to 500 words per minute without fatigue.",
+      study: "Mitochondria generate most of the cell's supply of adenosine triphosphate, used as a source of chemical energy. Unlike other organelles, mitochondria possess their own circular DNA and reproduce independently through binary fission, supporting the endosymbiotic theory of eukaryotic evolution.",
+      zh: "你所能掌控的，是自己的心智，而非外界的境遇。意识到这一点，你便拥有了力量。传统阅读时眼球需要频繁扫视换行，而红字锚点闪读让视线始终停留在屏幕中央，大脑无需浪费精力追踪行距，几分钟内就能适应每分钟四百到五百字的专注节奏。",
+      es: "Tienes poder sobre tu mente, no sobre los acontecimientos externos. Date cuenta de esto y encontrarás la fuerza. Al fijar la vista en la letra roja central, tu cerebro absorbe capítulos completos sin fatiga visual ni saltos de línea."
+    };
+
+    const $ = id => document.getElementById(id);
+    let tokens = [], idx = 0, playing = false, timer = null, wpm = 350;
+
+    function isCjk(s) {
+      let c = 0;
+      for (const ch of s) if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(ch)) c++;
+      return c * 2 >= s.length;
+    }
+    function tokenize(txt) {
+      const out = [];
+      for (const w of txt.trim().split(/\s+/)) {
+        if (!w) continue;
+        if (isCjk(w) && w.length > 4) {
+          for (let i = 0; i < w.length; i += 3) out.push(w.slice(i, i + 3));
+        } else out.push(w);
+      }
+      return out;
+    }
+    function esc(s) { return s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+    function formatOrp(w) {
+      if (!w) return "";
+      const n = w.length;
+      const p = n <= 1 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : 4;
+      return esc(w.slice(0, p)) + '<span class="orp">' + esc(w[p] || "") + '</span>' + esc(w.slice(p + 1));
+    }
+    function render() {
+      if (!tokens.length) tokens = tokenize($("sourceText").value);
+      if (idx >= tokens.length) idx = tokens.length - 1;
+      if (idx < 0) idx = 0;
+      $("wordDisplay").innerHTML = formatOrp(tokens[idx] || "Ready");
+      $("counter").textContent = `${idx + 1} / ${tokens.length}`;
+      const pct = tokens.length > 1 ? (idx / (tokens.length - 1)) * 100 : 0;
+      $("progBar").style.width = pct.toFixed(1) + "%";
+      const remSec = Math.max(0, Math.round(((tokens.length - 1 - idx) * 60) / wpm));
+      $("eta").textContent = remSec >= 60 ? `${Math.floor(remSec/60)}m ${remSec%60}s left` : `${remSec}s left`;
+    }
+    function tick() {
+      if (!playing) return;
+      render();
+      const cur = tokens[idx] || "";
+      if (idx >= tokens.length - 1) { stop(); $("playBtn").textContent = "▶ Replay"; return; }
+      idx++;
+      let mult = 1.0;
+      if (/[.!?。！？;]$/.test(cur)) mult = 1.65;
+      else if (/[,，:：、]$/.test(cur)) mult = 1.28;
+      else if (cur.length >= 9) mult = 1.18;
+      timer = setTimeout(tick, Math.max(65, (60000 / wpm) * mult));
+    }
+    function start() {
+      tokens = tokenize($("sourceText").value);
+      if (!tokens.length) return;
+      if (idx >= tokens.length - 1) idx = 0;
+      playing = true;
+      $("playBtn").textContent = "⏸ Pause";
+      tick();
+    }
+    function stop() {
+      playing = false;
+      clearTimeout(timer);
+      $("playBtn").textContent = "▶ Play";
+    }
+    function setWpm(v) { wpm = v; $("wpmSlider").value = v; $("wpmLabel").textContent = v + " WPM"; render(); }
+
+    $("playBtn").onclick = () => playing ? stop() : start();
+    $("rewindBtn").onclick = () => { idx = Math.max(0, idx - 10); render(); };
+    $("resetBtn").onclick = () => { stop(); idx = 0; render(); };
+    $("wpmSlider").oninput = e => setWpm(+e.target.value);
+    document.querySelectorAll("[data-wpm]").forEach(b => b.onclick = () => setWpm(+b.dataset.wpm));
+    document.querySelectorAll("[data-sample]").forEach(b => b.onclick = () => {
+      stop(); $("sourceText").value = SAMPLES[b.dataset.sample]; tokens = tokenize($("sourceText").value); idx = 0; render();
+    });
+    $("sourceText").oninput = () => { stop(); tokens = tokenize($("sourceText").value); idx = 0; render(); };
+    document.addEventListener("keydown", e => {
+      if (document.activeElement === $("sourceText")) return;
+      if (e.code === "Space") { e.preventDefault(); playing ? stop() : start(); }
+      if (e.code === "ArrowLeft") { idx = Math.max(0, idx - 10); render(); }
+    });
+    tokens = tokenize($("sourceText").value);
+    render();
+  </script>
+</body>
+</html>

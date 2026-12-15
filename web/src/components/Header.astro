@@ -1,0 +1,39 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+import { appLanguages } from '../data/appLanguages';
+
+const items = [
+  { href: '/download/', label: 'Download', key: 'download' },
+  { href: '/compare/', label: 'Compare', key: 'compare' },
+  { href: '/formats/', label: 'Formats', key: 'formats' },
+  { href: '/faq/', label: 'FAQ', key: 'faq' },
+  { href: '/books/', label: 'Books', key: 'books' },
+  { href: '/reading-craft/', label: 'Reading Craft', key: 'craft' },
+  { href: '/about/', label: 'About', key: 'about' },
+];
+
+const isCurrent = (href: string) => path.startsWith(href.replace(/\/$/, ''));
+---
+
+<header class="site-header">
+  <div class="shell">
+    <a class="wordmark" href="/">OmniShelf<span>a reader's notebook</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      {items.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} data-i18n={`nav_${item.key}`}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <label class="lang">
+      <span class="lang__label" data-i18n="lang_label">Language</span>
+      <select class="lang__select" data-lang-select aria-label="Language">
+        <option value="en" lang="en">English</option>
+        {appLanguages.map((language) => (
+          <option value={language.code} lang={language.htmlCode}>{language.label}</option>
+        ))}
+      </select>
+    </label>
+  </div>
+</header>

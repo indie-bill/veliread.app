@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import StickyDownload from '../../components/StickyDownload.astro';
+import { useCases, useCasesByWeight } from '../../data/usecases';
+import { SITE } from '../../site';
+
+export function getStaticPaths() {
+  return useCases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: (typeof useCases)[number] };
+const others = useCasesByWeight.filter((u) => u.slug !== item.slug).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: item.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+        { '@type': 'ListItem', position: 2, name: item.nav, item: `${SITE.origin}/for/${item.slug}/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={item.title} description={item.description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <nav class="crumbs meta" aria-label="Breadcrumb">
+      <a href="/" data-i18n="crumb_home">Home</a> · <a href="/download/" data-i18n="nav_download">Download</a> · <span>{item.nav}</span>
+    </nav>
+
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android · {item.nav}</p>
+      <h1 data-i18n={`uc_${item.slug}_h1`}>{item.h1}</h1>
+      <p class="page-head__lead" data-i18n={`uc_${item.slug}_lead`}>{item.lead}</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src={`for-${item.slug}`} />
+        <p class="download__status" data-i18n="status_free">Free · no ads · no in-app purchases · no account · AGPL-3.0</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        {item.points.map((point, index) => <li data-i18n={`uc_${item.slug}_pt${index + 1}`}>{point}</li>)}
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    {item.sections.map((section, sectionIndex) => (
+      <section class="prose">
+        <h2 data-i18n={`uc_${item.slug}_sec${sectionIndex + 1}_h`}>{section.h}</h2>
+        {section.p.map((paragraph, paragraphIndex) => <p data-i18n={`uc_${item.slug}_sec${sectionIndex + 1}_p${paragraphIndex + 1}`}>{paragraph}</p>)}
+      </section>
+    ))}
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_questions">Questions</h2>
+      <dl class="faq">
+        {item.faqs.map((faq, index) => (
+          <>
+            <dt data-i18n={`uc_${item.slug}_faq${index + 1}_q`}>{faq.q}</dt>
+            <dd data-i18n={`uc_${item.slug}_faq${index + 1}_a`}>{faq.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="cmp_keep_reading">Keep reading</h2>
+      <ul class="plain-list">
+        {item.related.map((link, index) => <li><a href={link.href} data-i18n={`uc_${item.slug}_rel${index + 1}`}>{link.label}</a></li>)}
+        {others.map((other) => <li><a href={`/for/${other.slug}/`}><span data-i18n="uc_for" data-i18n-vars={`{"nav":"${other.nav}"}`}>For {other.nav.toLowerCase()}</span></a></li>)}
+        <li><a href="/compare/" data-i18n="uc_compare">How it compares with other readers</a></li>
+      </ul>
+    </section>
+
+    <StickyDownload src={`for-${item.slug}-sticky`} />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    margin: var(--space-2) 0 0;
+  }
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    max-width: 64ch;
+  }
+  .plain-list li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+  }
+</style>

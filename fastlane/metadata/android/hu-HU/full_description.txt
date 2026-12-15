@@ -1,0 +1,17 @@
+Az VeliRead 34 formátumot olvas Androidon, köztük PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ és CBR. A beszéd, a kiemelések, a jegyzetek és az idézetkártyák mind működnek kikapcsolt hálózattal. Nincs reklám, nincs alkalmazáson belüli vásárlás, nincs fiók. A forráskód nyilvános.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• 34 formátumot nyit meg, köztük PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ és CBR.
+• Offline olvas, beleértve a szövegfelolvasást az eszköz hangjával.
+• Kiemelések, jegyzetek, könyvjelzők és megosztókártya idézetekhez.
+• OPDS katalógusok, így egy saját üzemeltetésű könyvtár számítógép nélkül is működik.
+• Felület 55 nyelven, beépített serif CJK szöveghez.
+
+Jelölj ki szöveget olvasás közben, és az VeliRead idézetkártyává teszi: öt elrendezés, a dátum, a részlet és egy kis kredit a sarokban QR-kóddal. Világos, sötét vagy tipográfiai — a kártya azt a témát követi, amelyben olvastál. A kártya a telefonon készül, egy már a telefonon lévő fájlból. Semmi sem töltődik fel, fiók nincs bevonva, és elmentheted vagy elküldheted. Ez az a funkció, amelyet az olvasók megmutatnak egymásnak, ezért kapott a legtöbb munkát.
+
+Igen. A megnyitás, a lapozás, a keresés, a kiemelés és a szövegfelolvasás mind működik kikapcsolt hálózattal.
+Nem. Nincs bejelentkezés, és nincs szerver, amely a könyvtáradat tartaná. A könyvek és a haladás az eszközön maradnak.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

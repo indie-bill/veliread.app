@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reading bar of the page-at-a-time screen: one floating paper card, the chapter
+     named in a paper pill, and ink marks at its head and foot. The older title strip and
+     its tools keep their ids and listeners but wait off the bar; the overflow menu on the
+     card opens them by name. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/linearMenuLayout1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/readerTopCard"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="2dp"
+        android:paddingRight="2dp">
+
+        <ImageView
+            android:id="@+id/onLibrary"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/library"
+            android:padding="9dp"
+            android:src="@drawable/ic_vr_back" />
+
+        <LinearLayout
+            android:id="@+id/titleBlock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/vrChapterPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:maxWidth="200dp"
+                android:singleLine="true"
+                android:textColor="@color/vr_ink"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/bookName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/vr_ink"
+                android:textSize="16sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/topBookmark"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="4dp"
+            android:background="@drawable/bg_vr_bookmark_circle"
+            android:contentDescription="@string/bookmarks"
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_bookmark" />
+
+        <ImageView
+            android:id="@+id/topToc"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/content_of_book"
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_list" />
+
+        <TextView
+            android:id="@+id/topAa"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="Aa"
+            android:textColor="@color/vr_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/topOverflow"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/menu"
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_more" />
+    </LinearLayout>
+
+    <com.foobnix.pdf.info.view.ProgressDraw
+        android:id="@+id/progressDraw"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/progress" />
+
+    <!-- The old title strip: the same ids, wired the same way, off the bar. -->
+    <LinearLayout
+        android:id="@+id/legacyTitleRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/underLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lirbiLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:layout_weight="0"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_search_second_clickable"
+                android:cropToPadding="true"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:paddingLeft="20dip"
+                android:paddingTop="0dip"
+                android:paddingRight="20dip"
+                android:paddingBottom="0dip"
+                android:singleLine="true"
+                android:src="@drawable/lirbi_text"
+                android:textColor="@color/vr_ink"
+                android:textSize="16sp"
+                android:textStyle="normal" />
+
+            <LinearLayout
+                android:id="@+id/titleBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/lirbiLogo"
+                android:gravity="center_vertical"
+                android:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/imageMenuArrow"
+                    android:contentDescription="@string/cd_application_menu"
+                    style="@style/navBGButton"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_margin="1dip"
+                    android:padding="5dip"
+                    android:src="@android:drawable/arrow_up_float"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/currentPageIndex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dip"
+                    android:layout_weight="0"
+                    android:ellipsize="start"
+                    android:gravity="right"
+                    android:minEms="3"
+                    android:singleLine="true"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="@dimen/title_h_adv"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/reverseKeysIndicator"
+                    android:importantForAccessibility="no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="3dip"
+                    android:layout_weight="0"
+                    android:text="R"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="@dimen/title_h_adv" />
+
+                <ImageView
+                    android:id="@+id/clockIcon"
+                    android:importantForAccessibility="no"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginLeft="2dip"
+                    android:layout_marginTop="0.5dip"
+                    android:layout_weight="0"
+                    android:src="@drawable/glyphicons_55_clock"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:id="@+id/currentTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="0dp"
+                    android:layout_weight="0"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:id="@+id/batteryIcon"
+                    android:importantForAccessibility="no"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="1dip"
+                    android:layout_marginTop="1dip"
+                    android:layout_marginRight="0dip"
+                    android:layout_weight="0"
+                    android:rotation="-90"
+                    android:src="@drawable/glyphicons_822_battery_charged"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:id="@+id/currentBattery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="-1dip"
+                    android:layout_weight="0"
+                    android:gravity="center"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:id="@+id/goToPage1Top"
+                    android:contentDescription="@string/go_to_page"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="5dip"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_round_press"
+                    android:gravity="center"
+                    android:src="@drawable/glyphicons_172_skip_to_start"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="@dimen/title_h_adv"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/textToSpeachTop"
+                    android:contentDescription="@string/text_to_speech"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="5dip"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_round_press"
+                    android:src="@drawable/glyphicons_186_volume_up"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/lockUnlockTop"
+                    android:contentDescription="@string/screen_orientation"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginLeft="5dip"
+                    android:layout_weight="0"
+                    android:padding="0dp"
+                    android:src="@drawable/ic_vr_lock_open"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/imageNextScreen"
+                    android:contentDescription="@string/next"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="5dip"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_round_press"
+                    android:src="@drawable/my_glyphicons_full_page"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/imageToolbar"
+                    android:contentDescription="@string/reading_settings"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="4dip"
+                    android:layout_marginRight="15dip"
+                    android:layout_weight="0"
+                    android:src="@drawable/glyphicons_305_no_symbol"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/closeTop"
+                    android:layout_width="@dimen/title_wh_button"
+                    android:layout_height="@dimen/title_wh_button"
+                    android:layout_marginLeft="2dip"
+                    android:layout_marginRight="5dip"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/close"
+                    android:src="@drawable/glyphicons_599_menu_close"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,469 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+import { byWeight } from '../data/competitors';
+import { useCasesByWeight } from '../data/usecases';
+
+const columns = [
+  { collection: 'readingCraft' as const, path: '/reading-craft/' },
+  { collection: 'whereToRead' as const, path: '/where-to-read/' },
+  { collection: 'readingLife' as const, path: '/reading-life/' },
+];
+
+const cards = [];
+for (const column of columns) {
+  for (const item of await getCollection(column.collection)) {
+    cards.push({
+      href: `${column.path}${item.id}/`,
+      title: item.data.title,
+      summary: item.data.description,
+      date: item.data.pubDate,
+      readingMinutes: item.data.readingMinutes,
+    });
+  }
+}
+cards.sort((a, b) => (a.date < b.date ? 1 : -1));
+const recent = cards.slice(0, 3);
+
+const zeros = [
+  { value: '0', label: 'ads', note: 'No advertising SDK in the app. There is no inventory to interrupt a page with.' },
+  { value: '0', label: 'in-app purchases', note: 'No billing permission, no Pro tier, no purchase flow to find.' },
+  { value: '0', label: 'accounts', note: 'Nowhere to sign in. Reading never asks who you are.' },
+  { value: '0', label: 'trackers', note: 'No analytics library. This site loads no counting script either.' },
+  { value: '0', label: 'currency', note: 'Free, with nothing held back and nothing to upgrade to.' },
+];
+
+const kinds = [
+  { name: 'Fixed layout', formats: 'PDF · XPS · DJVU · CBZ · CBR · CBT', href: '/pdf-reader-android/' },
+  { name: 'Reflowable', formats: 'EPUB · MOBI · AZW3 · AZW4 · FB2 · PDB · PRC', href: '/epub-reader-offline/' },
+  { name: 'Office', formats: 'DOCX · DOC · ODT · RTF', href: '/formats/' },
+  { name: 'Text and archives', formats: 'TXT · HTML · Markdown · ZIP · RAR', href: '/formats/' },
+];
+
+const homeFaqs = [
+  {
+    q: 'Is OmniShelf really free, with no ads and no in-app purchases?',
+    a: 'Yes. There is no advertising SDK, no billing permission, no subscription and no paid tier. The build on Google Play is the complete product.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Opening, paging, searching, highlighting and text-to-speech all work with the network off.',
+  },
+  {
+    q: 'Does it need an account?',
+    a: 'No. There is no sign-in and no server holding your library. Books and progress stay on the device.',
+  },
+  {
+    q: 'What is the share feature?',
+    a: 'Select a passage and OmniShelf turns it into a quote card — five layouts, the date, the text and a small credit with a QR code. Save it or send it; no account required.',
+  },
+];
+
+const title = 'OmniShelf — a free Android ebook reader with no ads, no purchases, no account';
+const description =
+  'OmniShelf reads 34 ebook and document formats on Android — PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ — offline, with speech in 55 languages. Free, no ads, no in-app purchases, no account, open source.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'OmniShelf',
+      url: SITE.origin,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE.origin}/search/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'OmniShelf',
+      applicationCategory: 'BookApplication',
+      operatingSystem: `Android ${SITE.app.minAndroid}+`,
+      url: SITE.origin,
+      downloadUrl: SITE.play.storeUrl,
+      softwareVersion: SITE.app.version,
+      license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      featureList: [
+        `${SITE.app.formats} ebook and document formats including PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ and CBR`,
+        `Offline text-to-speech in ${SITE.app.languages} languages`,
+        'Highlights, notes, bookmarks and shareable quote cards',
+        'OPDS catalogues',
+        'No advertising, no in-app purchases, no account, no tracking',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: homeFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="meta" data-i18n="hero_meta">OmniShelf for Android · AGPL-3.0 · version {SITE.app.version}</p>
+        <h1 class="hero__title" data-i18n="hero_title">A reader with no ads, no purchases and nothing to sell you.</h1>
+        <p class="hero__lead" data-i18n="hero_lead">
+          OmniShelf reads {SITE.app.formats} formats on Android, including PDF, EPUB, MOBI, AZW3, FB2,
+          DJVU, CBZ and CBR. Speech, highlights, notes and quote cards all work with the network off.
+          No ads, no in-app purchases, no account. The source code is public.
+        </p>
+        <div class="hero__actions">
+          <DownloadCta src="home-hero" variant="xl" i18n="hero_cta" />
+          <a class="cta cta--secondary" href="/download/" data-i18n="hero_secondary">What you get</a>
+        </div>
+        <p class="hero__note" data-i18n="hero_note">
+          Available on Google Play, or as a signed APK. Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages.
+        </p>
+        <p class="meta">
+          <a href="/pdf-reader-android/" data-i18n="hero_l_pdf">PDF</a> ·
+          <a href="/epub-reader-offline/" data-i18n="hero_l_epub">EPUB</a> ·
+          <a href="/mobi-reader/" data-i18n="hero_l_mobi">MOBI &amp; AZW3</a> ·
+          <a href="/cbz-comic-reader/" data-i18n="hero_l_cbz">CBZ &amp; CBR comics</a> ·
+          <a href="/offline-tts/" data-i18n="hero_l_tts">Offline text-to-speech</a> ·
+          <a href="/formats/" data-i18n="hero_l_all">all 34 formats</a>
+        </p>
+      </div>
+      <aside class="hero__aside">
+        <figure class="shot">
+          <img src="/shots/card-date.jpg" width="480" height="640" alt="A quote card exported from OmniShelf: the date, a highlighted passage, and a small credit with a QR code" loading="eager" />
+          <figcaption data-i18n="hero_fig_caption">Exported from the app. No account, no upload.</figcaption>
+        </figure>
+      </aside>
+    </section>
+
+    <TrustStrip />
+
+    <a class="library-band" href="/books/free/">
+      <span>
+        <span class="library-band__count" data-i18n="books_title">All 300 free books</span>
+        <span class="library-band__sub" data-i18n="books_sub">Public domain, no account, no paywall. Download the EPUB or read it in the app.</span>
+      </span>
+      <span class="library-band__arrow" aria-hidden="true">→</span>
+    </a>
+
+    <section class="zeros">
+      <h2 class="section-title" data-i18n="zeros_title">Five zeros, and they are the product</h2>
+      <p class="lede" data-i18n="zeros_lede">
+        Plenty of free readers make their money some other way: an unlock, a subscription, a cloud plan.
+        This one does not, so there is nothing standing between you and the page.
+      </p>
+      <ul class="zero-list">
+        {zeros.map((zero, index) => (
+          <li>
+            <span class="zero-list__value">{zero.value}</span>
+            <span class="zero-list__label" data-i18n={`zero${index + 1}_label`}>{zero.label}</span>
+            <span class="zero-list__note" data-i18n={`zero${index + 1}_note`}>{zero.note}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="meta" data-i18n="zeros_meta" data-i18n-html>
+        Verifiable rather than promised: the licence is AGPL-3.0, the manifest declares no billing or
+        advertising permission, and the source is <a href={SITE.github} rel="nofollow">on GitHub</a>.
+      </p>
+    </section>
+
+    <section class="share">
+      <div class="share__text">
+        <h2 class="section-title" data-i18n="share_title">A passage, turned into a card</h2>
+        <p data-i18n="share_p1">
+          Select text while reading and OmniShelf will set it as a quote card: five layouts, the date, the
+          passage, and a small credit in the corner with a QR code. Light, dark or typographic — the card
+          follows the theme you were reading in.
+        </p>
+        <p data-i18n="share_p2">
+          The card is made on the phone, from a file already on the phone. Nothing is uploaded, no account
+          is involved, and you can save it or send it. It is the feature readers show each other, so it
+          got the most work.
+        </p>
+        <p class="meta"><a href="/share/" data-i18n="share_more">How quote cards work →</a></p>
+      </div>
+      <div class="share__shots">
+        <figure class="shot shot--small">
+          <img src="/shots/card-date.jpg" width="480" height="640" alt="Light quote card with the date, a passage and an OmniShelf credit" loading="lazy" />
+          <figcaption data-i18n="fig_light">Light</figcaption>
+        </figure>
+        <figure class="shot shot--small">
+          <img src="/shots/card-quote.jpg" width="480" height="640" alt="Dark quote card with a red spine, a passage and a QR code credit" loading="lazy" />
+          <figcaption data-i18n="fig_dark">Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="kinds_title">Four kinds of document, one shelf</h2>
+      <ul class="kinds">
+        {kinds.map((kind, index) => (
+          <li>
+            <a href={kind.href}>
+              <span class="kinds__name" data-i18n={`kind${index + 1}_name`}>{kind.name}</span>
+              <span class="kinds__formats">{kind.formats}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="meta">
+        <a href="/formats/" data-i18n="kinds_more">Every format, with the caveat attached to each one →</a>
+      </p>
+    </section>
+
+    <section class="cmp-teaser">
+      <h2 class="section-title" data-i18n="compare_title">Where it sits among the other readers</h2>
+      <p class="lede" data-i18n="compare_lede">
+        Six apps people shortlist for Android, and the one thing that separates them: what they need from
+        you. Full comparisons, including where each competitor wins, are linked below.
+      </p>
+      <div class="cmp-mini-wrap">
+        <table class="cmp-mini">
+          <thead>
+            <tr><th scope="col" data-i18n="th_reader">Reader</th><th scope="col" data-i18n="th_ads">Ads</th><th scope="col" data-i18n="th_iap">In-app purchase</th><th scope="col" data-i18n="th_account">Account</th><th scope="col" data-i18n="th_source">Open source</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-us"><th scope="row">OmniShelf</th><td data-i18n="c_none">None</td><td data-i18n="c_none">None</td><td data-i18n="c_no">No</td><td>AGPL-3.0</td></tr>
+            {byWeight.map((c) => (
+              <tr>
+                <th scope="row"><a href={`/compare/${c.slug}/`}>{c.name}</a></th>
+                <td data-i18n={c.slug === 'readera' || c.slug === 'koreader' || c.slug === 'koodo-reader' || c.slug === 'readest' ? 'c_none' : 'c_yes'}>{c.slug === 'readera' || c.slug === 'koreader' || c.slug === 'koodo-reader' || c.slug === 'readest' ? 'None' : 'Yes'}</td>
+                <td data-i18n={c.slug === 'koreader' || c.slug === 'koodo-reader' || c.slug === 'readest' ? 'c_none' : 'c_oneoff'}>{c.slug === 'koreader' || c.slug === 'koodo-reader' || c.slug === 'readest' ? 'None' : 'One-off'}</td>
+                <td data-i18n={c.slug === 'readera' || c.slug === 'librera' || c.slug === 'koreader' ? 'c_no' : 'c_optional'}>{c.slug === 'readera' || c.slug === 'librera' || c.slug === 'koreader' ? 'No' : 'Optional'}</td>
+                <td data-i18n={c.slug === 'moon-reader' || c.slug === 'readera' ? 'c_closed' : 'c_yes'}>{c.slug === 'moon-reader' || c.slug === 'readera' ? 'Closed' : 'Yes'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="meta"><a href="/compare/" data-i18n="compare_more">All six comparisons →</a></p>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="usecases_title">Read the way you actually read</h2>
+      <ul class="usecases">
+        {useCasesByWeight.map((useCase) => (
+          <li><a href={`/for/${useCase.slug}/`} data-i18n={`uc_${useCase.slug}_nav`}>{useCase.nav}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {homeFaqs.map((faq, index) => (
+          <>
+            <dt data-i18n={`home_faq${index + 1}_q`}>{faq.q}</dt>
+            <dd data-i18n={`home_faq${index + 1}_a`}>{faq.a}</dd>
+          </>
+        ))}
+      </dl>
+      <p class="meta"><a href="/faq/" data-i18n="faq_more">All the questions, including what it does not do →</a></p>
+    </section>
+
+    <h2 class="section-title" data-i18n="latest_title">Latest</h2>
+    <ul class="note-list">
+      {recent.map((card) => (
+        <ArticleCard
+          href={card.href}
+          title={card.title}
+          summary={card.summary}
+          date={card.date}
+          readingMinutes={card.readingMinutes}
+        />
+      ))}
+    </ul>
+    <p class="meta">
+      <a href="/reading-craft/" data-i18n="latest_craft">Reading Craft</a> · <a href="/where-to-read/" data-i18n="latest_where">Where to Read</a> ·
+      <a href="/reading-life/" data-i18n="latest_life">Reading Life</a> · <a href="/notes/" data-i18n="latest_notes">Engineering notes</a> ·
+      <a href="/books/" data-i18n="latest_books">Free books</a>
+    </p>
+
+    <StickyDownload src="home-sticky" />
+  </div>
+</Base>
+
+<style>
+  .hero__aside {
+    display: block;
+  }
+  .shot {
+    margin: 0;
+    max-width: 15rem;
+    border: 1px solid var(--rule);
+    padding: 0.4rem;
+    background: var(--paper);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot figcaption {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding-top: 0.3rem;
+    text-align: center;
+  }
+  .zeros {
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .zero-list {
+    list-style: none;
+    margin: var(--space-2) 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3);
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    padding: var(--space-2) 0;
+  }
+  .zero-list li {
+    margin: 0;
+    padding: 0;
+  }
+  .zero-list__value {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+  .zero-list__label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .zero-list__note {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+  .share {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-4);
+    align-items: start;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .share__text .section-title {
+    margin-top: 0;
+  }
+  .share__shots {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: flex-end;
+  }
+  .shot--small {
+    max-width: 9.5rem;
+  }
+  .kinds {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .kinds a {
+    display: block;
+    border: 1px solid var(--rule);
+    padding: var(--space-2);
+    text-decoration: none;
+    height: 100%;
+  }
+  .kinds a:hover {
+    border-color: var(--accent);
+  }
+  .kinds__name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+  }
+  .kinds__formats {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+  .cmp-mini-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-2);
+  }
+  .cmp-mini {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .cmp-mini th,
+  .cmp-mini td {
+    padding: 0.5rem 0.65rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule-soft);
+    white-space: nowrap;
+  }
+  .cmp-mini thead th {
+    color: var(--ink-muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cmp-mini tr.is-us th,
+  .cmp-mini tr.is-us td {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    font-weight: 600;
+  }
+  .usecases {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+  .usecases a {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    padding: 0.35rem 0.7rem;
+  }
+  @media (max-width: 52rem) {
+    .zero-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kinds {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 46rem) {
+    .share {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .share__shots {
+      justify-content: flex-start;
+    }
+    .hero__aside {
+      display: none;
+    }
+  }
+</style>

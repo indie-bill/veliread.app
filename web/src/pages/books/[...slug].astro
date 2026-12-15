@@ -1,0 +1,203 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import BookCard from '../../components/BookCard.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import { playLink } from '../../site';
+import { authorBios, authorAlias } from '../../data/authorBios';
+import { getBookBodyVariants } from '../../i18n/bookBody';
+
+const SITE_ORIGIN = 'https://omnishelf.cc';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+const bodyVariants = await getBookBodyVariants(book.id);
+const data = book.data;
+
+const all = await getCollection('books');
+const related = all
+  .filter((other) => other.id !== book.id && other.data.genres.some((g) => data.genres.includes(g)))
+  .slice(0, 3);
+
+const isPaid = data.status === 'paid-affiliate';
+const bioKey = authorBios[data.author] ? data.author : authorAlias[data.author];
+const bio = bioKey ? authorBios[bioKey] : undefined;
+// A download URL that starts with "/" is a file this site hosts itself.
+const isHosted = data.download.url.startsWith('/');
+const title = `${data.title} by ${data.author} — free EPUB`;
+const description = data.summary;
+
+const bookJsonLd: Record<string, unknown> = {
+  '@type': 'Book',
+  name: data.title,
+  author: { '@type': 'Person', name: data.author },
+  inLanguage: data.language,
+  genre: data.genres,
+  description: data.summary,
+  ...(data.translator ? { translator: { '@type': 'Person', name: data.translator } } : {}),
+  ...(isPaid
+    ? {}
+    : {
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: data.source.url,
+        },
+      }),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    bookJsonLd,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Books', item: `${SITE_ORIGIN}/books/` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Free library',
+          item: `${SITE_ORIGIN}/books/free/`,
+        },
+        { '@type': 'ListItem', position: 4, name: data.title, item: `${SITE_ORIGIN}/books/${book.id}/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${title} — OmniShelf`} description={description} jsonLd={jsonLd} ogType="article">
+  <div class="shell shell--wide">
+    <p class="meta">
+      <a href="/books/">Books</a> / <a href="/books/free/">Free library</a> / {data.genres[0]}
+    </p>
+
+    <article class="book-page">
+      <div class="book-page__cover">
+        <BookCover title={data.title} author={data.author} />
+      </div>
+      <div class="book-page__body">
+        <h1 class="book-page__title">{data.title}</h1>
+        <p class="book-page__author">
+          {data.author}
+          {data.translator && <span> · translated by {data.translator}</span>}
+        </p>
+        <p class="book-page__summary" data-i18n={`bs_${book.id}`}>{data.summary}</p>
+
+        <p class="book-page__meta">
+          <span class="badge" data-i18n={isPaid ? 'badge_licensed' : 'badge_free_pd'}>{isPaid ? 'Licensed store' : 'Free · public domain'}</span>
+          <span class="badge">{data.download.format}</span>
+          {data.genres.map((genre) => <span class="badge">{genre}</span>)}
+        </p>
+
+        <p class="book-page__actions">
+          <a
+            class="cta cta--primary"
+            href={data.download.url}
+            rel="nofollow noopener"
+            data-track="book_download"
+            data-src={book.id}
+            data-i18n={isPaid ? 'book_tr_store' : isHosted ? 'book_dl_hosted' : 'book_dl_source'}
+            data-i18n-vars={isPaid || isHosted ? undefined : JSON.stringify({ source: data.source.name })}
+          >
+            {isPaid
+              ? 'Search a licensed store →'
+              : isHosted
+                ? 'Download the EPUB →'
+                : `Get the EPUB at ${data.source.name} →`}
+          </a>
+          <a class="cta cta--secondary" href={playLink(`book-${book.id}`, 'library')} data-i18n="book_read">Read it in OmniShelf</a>
+        </p>
+
+        <p class="meta">
+          <a href="/formats/" data-i18n="book_meta_format">What this format needs</a> ·
+          <a href="/compare/" data-i18n="book_meta_compare">How OmniShelf compares</a> ·
+          <a href="/apk/" data-i18n="book_meta_apk">Install without Google Play</a>
+        </p>
+
+        <p class="meta" data-i18n={isPaid ? 'book_note_paid' : isHosted ? 'book_note_hosted' : 'book_note_source'} data-i18n-vars={isPaid || isHosted ? undefined : JSON.stringify({ source: data.source.name })}>
+          {isPaid
+            ? 'No file is hosted here: the store sells the book and keeps its own copy.'
+            : isHosted
+              ? 'This EPUB is published by OmniShelf for this site. The text is public domain; the source of the transcription is credited in the book.'
+              : `The file is produced and hosted by ${data.source.name}, so it is the edition's own download, not a copy of a copy.`}
+        </p>
+
+        <div class="prose book-page__prose">
+          <div data-page-content>
+            <Content />
+          </div>
+          {bodyVariants.map((variant) => {
+            const VariantContent = variant.Content;
+            return (
+              <template data-page-i18n={variant.locale} hidden>
+                <VariantContent />
+              </template>
+            );
+          })}
+        </div>
+
+        {bio && (
+          <section class="book-author">
+            <h2 class="section-title" data-i18n="book_about" data-i18n-vars={`{"author":"${data.author}"}`}>About {data.author}</h2>
+            <p class="meta">{bio.years}</p>
+            <p>{bio.bio}</p>
+          </section>
+        )}
+      </div>
+    </article>
+
+    {related.length > 0 && (
+      <section>
+        <h2 class="section-title" data-i18n="book_related">If you liked this</h2>
+        <div class="book-grid">
+          {related.map((other) => (
+            <BookCard
+              slug={other.id}
+              title={other.data.title}
+              author={other.data.author}
+              translator={other.data.translator}
+              summary={other.data.summary}
+              status={other.data.status}
+              format={other.data.download.format}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="book-cta">
+      <h2 class="section-title" data-i18n="book_cta_title">More than a download link</h2>
+      <p data-i18n="book_cta_p">
+        OmniShelf reads the file offline, keeps your highlights and notes, and can read it aloud
+        with the device voice. Free, no account, no advertising.
+      </p>
+      <DownloadCta src={`book-${book.id}`} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .book-author {
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-3);
+  }
+  .book-author .section-title {
+    margin-top: 0;
+  }
+  .book-author p {
+    max-width: 58ch;
+  }
+</style>

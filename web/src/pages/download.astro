@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import QrCode from '../components/QrCode.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'Download OmniShelf for Android';
+const description = `Install OmniShelf on Android ${SITE.app.minAndroid} or newer. ${SITE.app.formats} formats, offline text-to-speech, no ads, no account, no tracking.`;
+
+const faqs = [
+  {
+    q: 'Is OmniShelf really free?',
+    a: 'Yes. There is no price, no subscription, no in-app purchase, and no advertising. The app is open source under the AGPLv3.',
+  },
+  {
+    q: 'Where can I install OmniShelf?',
+    a: 'OmniShelf is now published on Google Play after passing closed testing and Google review. The button on this page opens the public store listing. Version 1.3.3 adds quote share cards and saving cards straight to your gallery.',
+  },
+  {
+    q: 'How big is the app, and what does it need?',
+    a: `About 50 MB for the 64-bit build, Android ${SITE.app.minAndroid} or newer. It reads files from local storage, SD cards and cloud folders you have already synced; it does not need a network connection.`,
+  },
+  {
+    q: 'Which formats does it open?',
+    a: 'PDF, EPUB, MOBI, AZW3, AZW, FB2, DJVU, CBZ, CBR, TXT, RTF, DOCX, ODT, HTML, XPS and more — 34 in total, including a 3.5 MB bundled serif for Chinese, Japanese and Korean text.',
+  },
+  {
+    q: 'Does it collect anything?',
+    a: 'No. There is no analytics SDK, no advertising ID, no account and no telemetry. The only network use is the OPDS catalogue you choose to open, and cloud folders you configure yourself.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta" data-i18n="nav_download">Download</p>
+      <h1 data-i18n="dl_h1">Download OmniShelf</h1>
+      <p class="page-head__lead" data-i18n="dl_lead">
+        One install, {SITE.app.formats} formats, {SITE.app.languages} languages, no account. The
+        reader is free and open source; this page is the only place that asks you to do anything.
+      </p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="download-primary" />
+        <p class="download__status" data-i18n={SITE.play.published ? 'dl_status_play' : 'dl_status_testing'}>
+          {
+            SITE.play.published
+              ? 'Available on Google Play.'
+              : 'In closed testing. Joining takes a Google account; the next screen explains the steps.'
+          }
+        </p>
+        <p class="meta" data-i18n="dl_meta_specs">
+          Android {SITE.app.minAndroid}+ · arm64 · ~50 MB · version {SITE.app.version}
+        </p>
+        <p class="meta">
+          <a href={SITE.play.storeUrl} rel="nofollow" data-i18n="dl_view_listing">View the Google Play listing →</a>
+        </p>
+      </div>
+      <QrCode caption="Scan to open this page on your phone" />
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="dl_steps_title">Three steps, then reading</h2>
+      <ol class="steps">
+        <li>
+          <strong data-i18n="dl_step1_b">Install.</strong> <span data-i18n="dl_step1_t">Tap the button, let Play install the app, open it once.</span>
+        </li>
+        <li>
+          <strong data-i18n="dl_step2_b">Point it at a folder.</strong> <span data-i18n="dl_step2_t">OmniShelf scans the folder you choose — Download,
+          an SD card, a cloud folder already synced to the phone. Nothing is uploaded.</span>
+        </li>
+        <li>
+          <strong data-i18n="dl_step3_b">Read.</strong> <span data-i18n="dl_step3_t">Tap a book. Long-press text for highlights, notes and quote cards;
+          press the audio button to listen offline with the device voice.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="dl_does_title">What it does</h2>
+      <ul class="check-list">
+        <li data-i18n="dl_does1">Opens {SITE.app.formats} formats, including PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ and CBR.</li>        <li data-i18n="dl_does2">Reads offline, including text-to-speech with the device voice.</li>
+        <li data-i18n="dl_does3">Highlights, notes, bookmarks, and a share card for quotes.</li>
+        <li data-i18n="dl_does4">OPDS catalogues, so a self-hosted library works without a desktop.</li>
+        <li data-i18n="dl_does5">Interface in {SITE.app.languages} languages, with a bundled serif for CJK text.</li>
+        <li data-i18n="dl_does6">Open source (AGPLv3) — the code can be read, built and audited.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="dl_doesnot_title">What it does not do</h2>
+      <ul class="cross-list">
+        <li data-i18n="dl_doesnot1">No advertising, no in-app purchases, no subscription.</li>
+        <li data-i18n="dl_doesnot2">No account: nothing to sign in to, nothing to lose.</li>
+        <li data-i18n="dl_doesnot3">No analytics SDK, no advertising ID, no telemetry.</li>
+        <li data-i18n="dl_doesnot4">No remote reading of your library: files stay where you put them.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="dl_byformat_title">By format</h2>
+      <ul class="check-list">
+        <li data-i18n="dl_by1" data-i18n-html><a href="/pdf-reader-android/">PDF reader for Android</a> — page modes, text selection, highlights, offline text-to-speech.</li>
+        <li data-i18n="dl_by2" data-i18n-html><a href="/epub-reader-offline/">EPUB reader</a> — reflowable text, custom fonts and themes, offline reading.</li>
+        <li data-i18n="dl_by3" data-i18n-html><a href="/mobi-reader/">MOBI and AZW3</a> — open older ebook formats without converting.</li>
+        <li data-i18n="dl_by4" data-i18n-html><a href="/cbz-comic-reader/">CBZ and CBR comics</a> — single and two-page modes, right-to-left support.</li>
+        <li data-i18n="dl_by5" data-i18n-html><a href="/offline-tts/">Offline text-to-speech</a> — listen with the screen off, no cloud service.</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {
+          faqs.map((item, index) => (
+            <>
+              <dt data-i18n={`dl_faq${index + 1}_q`}>{item.q}</dt>
+              <dd data-i18n={`dl_faq${index + 1}_a`}>{item.a}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="dl_stuck" data-i18n-html>
+      Stuck? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The
+      <a href={SITE.play.storeUrl} rel="nofollow">Google Play listing</a> has the latest release notes.
+    </p>
+
+    <StickyDownload src="download-sticky" />
+  </div>
+</Base>

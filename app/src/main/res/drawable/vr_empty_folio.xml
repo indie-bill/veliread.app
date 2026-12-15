@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The empty shelf drawn as an open folio: one cinnabar hairline, no fill, no paper.
+     Sized in dp as the line is a hairline: the viewport is the size it is drawn at, so a
+     strokeWidth of 1 is one dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="72dp"
+    android:viewportWidth="96"
+    android:viewportHeight="72">
+
+    <!-- The two pages of the open book, meeting at the spine. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47,18 C39,12 28,11 18,14 L18,60 C28,57 39,58 47,64"
+        android:strokeColor="@color/vr_cinnabar"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,18 C57,12 68,11 78,14 L78,60 C68,57 57,58 49,64"
+        android:strokeColor="@color/vr_cinnabar"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1" />
+
+    <!-- The gutter between them. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48,17 L48,65"
+        android:strokeColor="@color/vr_cinnabar"
+        android:strokeLineCap="round"
+        android:strokeWidth="1" />
+
+    <!-- A few lines of type on each page. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M26,27 L43,24 M26,35 L43,32 M26,43 L43,40 M26,51 L43,48"
+        android:strokeColor="@color/vr_cinnabar"
+        android:strokeLineCap="round"
+        android:strokeWidth="1" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M53,24 L70,27 M53,32 L70,35 M53,40 L70,43 M53,48 L70,51"
+        android:strokeColor="@color/vr_cinnabar"
+        android:strokeLineCap="round"
+        android:strokeWidth="1" />
+</vector>

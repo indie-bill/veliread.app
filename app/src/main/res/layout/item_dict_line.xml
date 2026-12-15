@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="6dp"
+    android:paddingRight="10dp">
+
+    <ImageView
+        android:id="@+id/image1"
+        android:importantForAccessibility="no"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:src="@drawable/ic_vr_book" />
+
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/profileLetter"
+        style="@style/textCircle"
+        android:layout_width="32dip"
+        android:layout_height="32dip" />
+
+    <CheckBox
+        android:visibility="gone"
+        android:id="@+id/checkbox1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dip"
+        android:minWidth="80dip"
+        android:singleLine="true"
+        android:text="Item"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/text1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:text="Item"
+        android:textColor="@color/vr_ink"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/imageEnd"
+        android:importantForAccessibility="no"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginLeft="8dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/type1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="6dp"
+        android:text="type"
+        android:textColor="@color/vr_ink_tertiary"
+        android:textSize="10sp"
+        android:visibility="gone" />
+</LinearLayout>

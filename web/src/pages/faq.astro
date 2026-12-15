@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'OmniShelf FAQ — price, ads, formats, offline reading, privacy | OmniShelf';
+const description =
+  'Answers about OmniShelf for Android: is it really free, are there ads or in-app purchases, which formats open, does text-to-speech work offline, does it sync, does it collect data.';
+
+const groups = [
+  {
+    name: 'Money',
+    items: [
+      {
+        q: 'Is OmniShelf free?',
+        a: 'Yes, and there is no paid tier. The build on Google Play is the complete product: no subscription, no Pro unlock, no feature held back behind a purchase.',
+      },
+      {
+        q: 'Are there ads?',
+        a: 'No. There is no advertising SDK in the app and no inventory to sell. The reading view has nothing to interrupt it with.',
+      },
+      {
+        q: 'Are there in-app purchases?',
+        a: 'No. The app declares no billing permission, so there is no purchase flow to find — not hidden, absent.',
+      },
+      {
+        q: 'How is it funded then?',
+        a: 'It is an open-source project under AGPL-3.0, maintained without a revenue model. There is no company behind it that needs to monetise your reading.',
+      },
+    ],
+  },
+  {
+    name: 'Reading',
+    items: [
+      {
+        q: 'Which formats does it open?',
+        a: '34 extensions: PDF, XPS, DJVU, EPUB, MOBI, AZW, AZW3, AZW4, PDB, PRC, FB2, FB2.ZIP, CBZ, CBR, CBT, DOCX, DOC, ODT, RTF, TXT, HTML, Markdown, ZIP and more. The formats page lists each one with its caveat.',
+      },
+      {
+        q: 'Does it open DRM-protected books?',
+        a: 'No. Adobe DRM, Kindle DRM and LCP are not supported. DRM-free files only.',
+      },
+      {
+        q: 'Does it work offline?',
+        a: 'Yes. Opening, paging, searching, highlighting and text-to-speech all work with the network off. The app only uses a connection when you open a catalogue or download a file you asked for.',
+      },
+      {
+        q: 'Can it read aloud?',
+        a: 'Yes. Text-to-speech uses the voice installed on the device, works offline, covers 55 languages, and keeps reading with the screen off.',
+      },
+      {
+        q: 'Does it remember where I stopped?',
+        a: 'Yes, per book and per document, including after a restart or if the file is moved. Position is stored locally.',
+      },
+      {
+        q: 'Does it handle right-to-left languages?',
+        a: 'Yes — Arabic, Hebrew, Persian and Urdu books are laid out right-to-left, including mixed-direction paragraphs.',
+      },
+      {
+        q: 'Can I highlight and take notes?',
+        a: 'Yes. Select text to highlight in several colours, attach a note, bookmark the page, and find everything again from the bookmarks and highlights list.',
+      },
+      {
+        q: 'What is a quote card?',
+        a: 'A passage turned into an image: five layouts, the date, the text, and a small OmniShelf credit with a QR code. It is the share feature — save it or send it, no account needed.',
+      },
+    ],
+  },
+  {
+    name: 'Devices and sync',
+    items: [
+      {
+        q: 'Which Android versions are supported?',
+        a: `Android ${SITE.app.minAndroid} and newer. DOCX and DOC conversion additionally require Android 8 or newer.`,
+      },
+      {
+        q: 'Is there an iOS version?',
+        a: 'No. Android only.',
+      },
+      {
+        q: 'Does it sync between devices?',
+        a: 'No. Books and progress stay on the device. Syncing needs an account and a server, and OmniShelf has neither.',
+      },
+      {
+        q: 'Can I install it without Google Play?',
+        a: 'Yes. Signed APKs are published on GitHub Releases, with the app working on a device that has no Play Store and no Google account.',
+      },
+      {
+        q: 'Can I use it on a de-Googled phone?',
+        a: 'Yes. Reading, the library, highlights and speech do not depend on Play Services.',
+      },
+    ],
+  },
+  {
+    name: 'Privacy',
+    items: [
+      {
+        q: 'Does OmniShelf collect data?',
+        a: 'The app contains no analytics or advertising SDK and requires no account. Reading works with the radio off, so nothing is uploaded to index your library.',
+      },
+      {
+        q: 'Does it need an account?',
+        a: 'No, and there is nowhere to create one.',
+      },
+      {
+        q: 'Does the website track me?',
+        a: 'No analytics script is loaded. Download links carry a campaign parameter so the app can tell an install came from this site; that is the only measurement, and it is not tied to a person.',
+      },
+      {
+        q: 'How can I verify the privacy claims?',
+        a: 'The source is public under AGPL-3.0. Read the manifest and dependencies, or build it yourself.',
+      },
+    ],
+  },
+  {
+    name: 'The project',
+    items: [
+      {
+        q: 'Is OmniShelf open source?',
+        a: 'Yes, AGPL-3.0. Source, issues and releases are on GitHub.',
+      },
+      {
+        q: 'Who makes it?',
+        a: 'A small independent project. There is no company, no investor and no roadmap driven by a business model.',
+      },
+      {
+        q: 'How does it compare with ReadEra, Moon+ Reader or KOReader?',
+        a: 'Each has a dedicated comparison page stating where the other app is the better choice. The short version: ReadEra is stronger on Office documents and has an iOS build, Moon+ Reader is deeper on customisation, KOReader owns typesetting and scanned-PDF reflow.',
+      },
+    ],
+  },
+];
+
+const allFaqs = groups.flatMap((group) => group.items);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: allFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+        { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${SITE.origin}/faq/` },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="shell shell--wide">
+    <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/" data-i18n="crumb_home">Home</a> · <span data-i18n="nav_faq">FAQ</span></nav>
+
+    <section class="page-head">
+      <p class="meta" data-i18n="faq_meta">Questions · {allFaqs.length} answers</p>
+      <h1 data-i18n="faq_h1">The questions people ask before installing, answered without hedging</h1>
+      <p class="page-head__lead" data-i18n="faq_lead">
+        Price, formats, speech, sync, privacy — and the things OmniShelf does not do. If an answer here
+        is inconvenient for us, it is still the answer.
+      </p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="faq" />
+        <p class="download__status" data-i18n="status_free">Free · no ads · no in-app purchases · no account · AGPL-3.0</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    {groups.map((group, groupIndex) => (
+      <section>
+        <h2 class="section-title" data-i18n={`faq_g${groupIndex + 1}_name`}>{group.name}</h2>
+        <dl class="faq">
+          {group.items.map((faq, itemIndex) => (
+            <>
+              <dt data-i18n={`faq_g${groupIndex + 1}_${itemIndex + 1}_q`}>{faq.q}</dt>
+              <dd data-i18n={`faq_g${groupIndex + 1}_${itemIndex + 1}_a`}>{faq.a}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_still_title">Still unanswered</h2>
+      <p class="meta" data-i18n="faq_still" data-i18n-html>
+        Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — the same address answers DMCA notices,
+        so it is read.
+      </p>
+    </section>
+
+    <StickyDownload src="faq-sticky" />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    margin: var(--space-2) 0 0;
+  }
+</style>

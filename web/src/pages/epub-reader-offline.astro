@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'EPUB reader for Android — offline reading, no account | OmniShelf';
+const description = 'Read EPUB files offline on Android with OmniShelf: reflowable text, custom fonts and themes, highlights, notes and offline text-to-speech. No ads, no tracking.';
+
+const faqs = [
+  {
+    q: 'Where does OmniShelf find my EPUB files?',
+    a: 'It scans the folder you choose. Nothing is uploaded, and the app never reads folders you have not pointed it at.',
+  },
+  {
+    q: 'Does it support DRM?',
+    a: 'No. OmniShelf reads DRM-free files only.',
+  },
+  {
+    q: 'Can I read without an internet connection?',
+    a: 'Yes. Reading, notes and text-to-speech all work offline.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android</p>
+      <h1 data-i18n="land_epub_h1">An EPUB reader that works offline</h1>
+      <p class="page-head__lead" data-i18n="land_epub_lead">OmniShelf reads EPUB files from any folder on your phone — Downloads, an SD card, or a cloud folder you have already synced. No account, no sign-in, no advertising.</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="epub-reader-offline-primary" />
+        <p class="download__status" data-i18n="land_status">Available on Google Play — version {SITE.app.version}.</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        <li data-i18n="land_epub_li1">Reflowable text with full control of font, size, line spacing, margins and alignment</li>
+        <li data-i18n="land_epub_li2">Day, night, sepia and custom themes for long reading sessions</li>
+        <li data-i18n="land_epub_li3">Highlights, notes, bookmarks and a table of contents with quick navigation</li>
+        <li data-i18n="land_epub_li4">Offline text-to-speech using your device's built-in voice</li>
+        <li data-i18n="land_epub_li5">Shelves, tags and instant search across your whole library</li>
+        <li data-i18n="land_epub_li6">A bundled serif for Chinese, Japanese and Korean text</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((item, index) => (
+          <>
+            <dt data-i18n={`land_epub_faq${index + 1}_q`}>{item.q}</dt>
+            <dd data-i18n={`land_epub_faq${index + 1}_a`}>{item.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="land_more" data-i18n-html>
+      More: <a href="/download/">all formats and install steps</a> ·
+      <a href="/books/">free public-domain books to read</a> ·
+      <a href="/reading-craft/">reading notes</a>
+    </p>
+
+    <StickyDownload src="epub-reader-offline-sticky" />
+  </div>
+</Base>

@@ -1,0 +1,3093 @@
+package com.foobnix.pdf.search.activity;
+
+import static com.foobnix.pdf.info.ExtUtils.finishOtherViewer;
+
+import android.app.ActionBar.LayoutParams;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Parcelable;
+import android.text.InputType;
+import android.util.AttributeSet;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.MenuItem;
+import android.view.MenuItem.OnMenuItemClickListener;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.view.View.OnLongClickListener;
+import android.view.ViewTreeObserver.OnGlobalLayoutListener;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.Animation.AnimationListener;
+import android.view.animation.TranslateAnimation;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.graphics.PorterDuffColorFilter;
+
+import androidx.core.graphics.ColorUtils;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener;
+
+import com.foobnix.android.utils.Apps;
+import com.foobnix.android.utils.Dips;
+import com.foobnix.android.utils.Keyboards;
+import com.foobnix.android.utils.LOG;
+import com.foobnix.android.utils.TxtUtils;
+import com.foobnix.android.utils.Vibro;
+import com.foobnix.android.utils.Views;
+import com.foobnix.drive.GFile;
+import com.foobnix.ext.CacheZipUtils;
+import com.foobnix.model.AppProfile;
+import com.foobnix.model.AppSP;
+import com.foobnix.model.AppState;
+import com.foobnix.pdf.CopyAsyncTask;
+import com.foobnix.pdf.info.Android6;
+import com.foobnix.pdf.info.AppsConfig;
+import com.foobnix.pdf.info.BookmarksData;
+import com.foobnix.pdf.info.DictsHelper;
+import com.foobnix.pdf.info.ExtUtils;
+import com.foobnix.pdf.info.IMG;
+import com.foobnix.pdf.info.OutlineHelper;
+import com.foobnix.pdf.info.OutlineHelper.Info;
+import com.foobnix.pdf.info.PasswordDialog;
+import com.foobnix.pdf.info.R;
+import com.foobnix.pdf.info.TintUtil;
+import com.foobnix.pdf.info.UiSystemUtils;
+import com.foobnix.pdf.info.view.AlertDialogs;
+import com.foobnix.pdf.info.view.AnchorHelper;
+import com.foobnix.pdf.info.view.BookmarkPanel;
+import com.foobnix.pdf.info.view.BrightnessHelper;
+import com.foobnix.pdf.info.view.Dialogs;
+import com.foobnix.pdf.info.view.DialogsPlaylist;
+import com.foobnix.pdf.info.view.DragingDialogs;
+import com.foobnix.pdf.info.view.DrawView;
+import com.foobnix.pdf.info.view.HorizontallSeekTouchEventListener;
+import com.foobnix.pdf.info.view.HypenPanelHelper;
+import com.foobnix.pdf.info.view.MyPopupMenu;
+import com.foobnix.pdf.info.view.ProgressDraw;
+import com.foobnix.pdf.info.view.UnderlineImageView;
+import com.foobnix.pdf.info.widget.DraggbleTouchListener;
+import com.foobnix.pdf.info.widget.FileInformationDialog;
+import com.foobnix.pdf.info.widget.ShareDialog;
+import com.foobnix.pdf.info.model.BookCSS;
+import com.foobnix.pdf.info.wrapper.DocumentController;
+import com.foobnix.pdf.info.wrapper.MagicHelper;
+import com.foobnix.pdf.info.wrapper.UITab;
+import com.foobnix.pdf.search.activity.msg.FlippingStart;
+import com.foobnix.pdf.search.activity.msg.FlippingStop;
+import com.foobnix.pdf.search.activity.msg.InvalidateMessage;
+import com.foobnix.pdf.search.activity.msg.MessageAutoFit;
+import com.foobnix.pdf.search.activity.msg.MessageEvent;
+import com.foobnix.pdf.search.activity.msg.MessagePageXY;
+import com.foobnix.pdf.search.activity.msg.MessegeBrightness;
+import com.foobnix.pdf.search.activity.msg.MessageEditMark;
+import com.foobnix.pdf.search.activity.msg.MessageEraseAnnotation;
+import com.foobnix.pdf.search.activity.msg.NotifyAllFragments;
+import com.foobnix.pdf.search.menu.MenuBuilderM;
+import com.foobnix.pdf.search.view.CloseAppDialog;
+import com.foobnix.pdf.search.view.VerticalViewPager;
+import com.foobnix.sys.ClickUtils;
+import com.foobnix.sys.TempHolder;
+import com.foobnix.tts.MessagePageNumber;
+import com.foobnix.tts.TTSControlsView;
+import com.foobnix.tts.TTSEngine;
+import com.foobnix.tts.TTSNotification;
+import com.foobnix.tts.TTSService;
+import com.foobnix.tts.TtsStatus;
+import com.foobnix.ui2.AdsFragmentActivity;
+import com.foobnix.ui2.AppDB;
+import com.foobnix.ui2.MainTabs2;
+import com.foobnix.ui2.MyContextWrapper;
+import com.foobnix.librerax.BookOpenGuard;
+import com.foobnix.librerax.LibreraX;
+
+import org.ebookdroid.common.settings.SettingsManager;
+import org.ebookdroid.common.settings.books.SharedBooks;
+import org.ebookdroid.droids.mupdf.codec.exceptions.MuPdfPasswordException;
+import org.ebookdroid.ui.viewer.VerticalViewActivity;
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.util.concurrent.TimeUnit;
+
+public class HorizontalViewActivity extends AdsFragmentActivity {
+
+    public boolean prev = true;
+    VerticalViewPager viewPager;
+    SeekBar seekBar;
+    TextView toastBrightnessText, floatingBookmarkTextView, maxSeek, currentSeek, pagesCountIndicator,
+            flippingIntervalView, pagesTime, pagesTime1, pagesPower, titleTxt, chapterView, modeName, pannelBookTitle;
+    View bottomBar, bottomIndicators, onClose, overlay, musicButtonPanel, parentParent;
+    ImageView bookCover;
+    LinearLayout actionBar, bottomPanel;
+    TTSControlsView ttsActive;
+    TTSControlsView ttsActivePage;
+    FrameLayout anchor;
+    DrawView drawView;
+    ImageView editTop2;
+    UnderlineImageView onCrop, onBC;
+    Toast fontSizeToast;
+    ImageView moveCenter, lockModelImage, linkHistory, onModeChange, outline, onMove, textToSpeach, onPageFlip1,
+            anchorX, anchorY, pagesBookmark;
+    HorizontalModeController dc;
+    Handler handler = new Handler(Looper.getMainLooper());
+    Handler flippingHandler = new Handler(Looper.getMainLooper());
+    Handler handlerTimer = new Handler(Looper.getMainLooper());
+    CopyAsyncTask loadinAsyncTask;
+    /** The book being opened, as BookOpenGuard knows it, and the mark this open left on it. */
+    private String guardedBook;
+    private String guardMark;
+    Dialog rotatoinDialog;
+    volatile Boolean isInitPosistion = null;
+    volatile int isInitOrientation;
+    ProgressDraw progressDraw;
+    View seekLine;
+    LinearLayout pageshelper;
+    String quickBookmark;
+    ClickUtils clickUtils;
+
+    int flippingTimer = 0;
+    boolean isFlipping = false;
+    Runnable reloadDocBrigntness = new Runnable() {
+
+        @Override
+        public void run() {
+            ViewBinder.updateBrightness(onBC);
+            IMG.clearMemoryCache();
+            int position = viewPager.getCurrentItem();
+            ImagePageFragment
+                    f2 =
+                    (ImagePageFragment) getSupportFragmentManager().findFragmentByTag("f" + (viewPager.getCurrentItem()));
+            LOG.d("reloadDocBrigntness", f2);
+            if (f2 != null) {
+
+                final Bundle b = new Bundle();
+                b.putInt(ImagePageFragment.POS, position);
+                b.putBoolean(ImagePageFragment.IS_TEXTFORMAT, dc.isTextFormat());
+                b.putString(ImagePageFragment.PAGE_PATH, dc.getPageUrl(position).toString());
+
+                f2.setArguments(b);
+
+                f2.loadImageGlide();
+            }
+            return;
+        }
+    };
+    Runnable closeRunnable = new Runnable() {
+
+        @Override
+        public void run() {
+            LOG.d("closeRunnable","Close App");
+            if (dc != null) {
+                dc.saveCurrentPageAsync();
+                dc.onCloseActivityAdnShowInterstial();
+                dc.closeActivity();
+            } else {
+                finish();
+            }
+            MainTabs2.closeApp(HorizontalViewActivity.this);
+        }
+    };
+    long lastClick = 0;
+    long lastClickMaxTime = 300;
+    Runnable onCloseDialog = new Runnable() {
+
+        @Override
+        public void run() {
+            if (AppState.get().selectedText != null) {
+                AppState.get().selectedText = null;
+                EventBus.getDefault().post(new InvalidateMessage());
+            }
+        }
+    };
+    Runnable clearFlags = new Runnable() {
+
+        @Override
+        public void run() {
+            try {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                LOG.d("FLAG clearFlags", "FLAG_KEEP_SCREEN_ON", "clear");
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+        }
+    };
+    UpdatableFragmentPagerAdapter pagerAdapter;
+    Runnable doShowHideWrapperControllsRunnable = new Runnable() {
+
+        @Override
+        public void run() {
+            doShowHideWrapperControlls();
+        }
+    };
+    long keyTimeout = 0;
+    OnLongClickListener onCloseLongClick = new OnLongClickListener() {
+
+        @Override
+        public boolean onLongClick(final View v) {
+            Vibro.vibrate();
+            CloseAppDialog.showOnLongClickDialog(HorizontalViewActivity.this, v, dc);
+            hideAds();
+            return true;
+        }
+    };
+    private int currentScrollState;
+    private volatile boolean isMyKey = false;
+
+    @Override
+    protected void onNewIntent(final Intent intent) {
+        finishOtherViewer(this, VerticalViewActivity.class);
+        if (TTSNotification.ACTION_TTS.equals(intent.getAction())) {
+            return;
+        }
+
+        if (!intent.filterEquals(getIntent())) {
+            finish();
+            startActivity(intent);
+        }
+    }
+
+    protected void onCreateTest(final Bundle savedInstanceState) {
+        DocumentController.doRotation(this);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_horiziontal_view);
+    }
+
+    @Override
+    protected void onCreate(final Bundle savedInstanceState) {
+        finishOtherViewer(this, VerticalViewActivity.class);
+        quickBookmark = getString(R.string.fast_bookmark);
+        LOG.d("getRequestedOrientation", AppState.get().orientation, getRequestedOrientation());
+
+        flippingTimer = 0;
+
+        long crateBegin = System.currentTimeMillis();
+
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        BrightnessHelper.applyBrigtness(this);
+
+        if (AppState.get().isDayNotInvert) {
+            setTheme(R.style.StyledIndicatorsWhite);
+        } else {
+            setTheme(R.style.StyledIndicatorsBlack);
+        }
+
+        DocumentController.doRotation(this);
+        DocumentController.doContextMenu(this);
+
+        clickUtils = new ClickUtils();
+
+        super.onCreate(savedInstanceState);
+
+        //FirebaseAnalytics.getInstance(this);
+
+        if (PasswordDialog.isNeedPasswordDialog(this)) {
+            return;
+        }
+        boolean isTextFomat = ExtUtils.isTextFomat(getIntent());
+
+        // AppSP.get().isCut = false;
+        PageImageState.get().isShowCuttingLine = false;
+
+        PageImageState.get().cleanSelectedWords();
+
+        setContentView(R.layout.activity_horiziontal_view);
+        // The strip kept for the status bar is the paper the top bar is painted in, so the
+        // two read as one surface and the system's icons go dark on it.
+        DocumentController.applyEdgeToEdge(this, false, TintUtil.chromeSurface());
+
+//        if (!Android6.canWrite(this)) {
+//            Android6.checkPermissions(this, true);
+//            return;
+//        }
+
+        findViewById(R.id.showHypenLangPanel).setVisibility(View.GONE);
+
+        viewPager = (VerticalViewPager) findViewById(R.id.pager2);
+        viewPager.setAccessibilityDelegate(new View.AccessibilityDelegate());
+
+        viewPager.setBackgroundColor(MagicHelper.getBgColor());
+
+        parentParent = findViewById(R.id.parentParent);
+        pannelBookTitle = findViewById(R.id.pannelBookTitle);
+
+        overlay = findViewById(R.id.overlay);
+        overlay.setVisibility(View.VISIBLE);
+
+        progressDraw = (ProgressDraw) findViewById(R.id.progressDraw);
+
+        actionBar = (LinearLayout) findViewById(R.id.actionBar);
+        bottomPanel = (LinearLayout) findViewById(R.id.bottomPanel);
+
+        bottomBar = findViewById(R.id.bottomBar);
+        bottomIndicators = findViewById(R.id.bottomIndicators);
+
+        anchor = (FrameLayout) findViewById(R.id.anchor);
+
+        anchorX = (ImageView) findViewById(R.id.anchorX);
+        anchorY = (ImageView) findViewById(R.id.anchorY);
+
+
+        floatingBookmarkTextView = findViewById(R.id.floatingBookmark);
+        floatingBookmarkTextView.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (dc == null) {
+                    return;
+                }
+                dc.floatingBookmark = null;
+                onRefresh.run();
+                onBookmarks.onClick(v);
+            }
+        });
+        floatingBookmarkTextView.setOnLongClickListener(new OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                if (dc == null) {
+                    return true;
+                }
+                dc.floatingBookmark = null;
+                onRefresh.run();
+                return true;
+            }
+        });
+
+        TintUtil.setTintImageWithAlpha(anchorX, AppState.get().isDayNotInvert ? Color.BLUE : Color.YELLOW, 150);
+        TintUtil.setTintImageWithAlpha(anchorY, AppState.get().isDayNotInvert ? Color.BLUE : Color.YELLOW, 150);
+
+        anchorX.setVisibility(View.GONE);
+        anchorY.setVisibility(View.GONE);
+
+        DraggbleTouchListener touch1 = new DraggbleTouchListener(anchorX, (View) anchorX.getParent());
+        DraggbleTouchListener touch2 = new DraggbleTouchListener(anchorY, (View) anchorY.getParent());
+
+        final Runnable onMoveActionOnce = new Runnable() {
+
+            @Override
+            public void run() {
+                float x = anchorX.getX() + anchorX.getWidth();
+                float y = anchorX.getY() + anchorX.getHeight() / 2;
+
+                float x1 = anchorY.getX();
+                float y1 = anchorY.getY();
+                EventBus.getDefault()
+                        .post(new MessagePageXY(MessagePageXY.TYPE_SELECT_TEXT, viewPager.getCurrentItem(), x, y, x1, y1));
+            }
+        };
+
+        final Runnable onMoveAction = new Runnable() {
+
+            @Override
+            public void run() {
+                handler.removeCallbacks(onMoveActionOnce);
+                handler.postDelayed(onMoveActionOnce, 150);
+
+            }
+        };
+
+        Runnable onMoveFinish = new Runnable() {
+
+            @Override
+            public void run() {
+                onMoveAction.run();
+                if (AppState.get().isRememberDictionary) {
+                    DictsHelper.runIntent(dc.getActivity(), anchor, AppState.get().selectedText);
+                } else {
+                    DragingDialogs.dialogSelectText(anchor, dc, true, onRefresh);
+                }
+
+            }
+        };
+
+        touch1.setOnMoveFinish(onMoveFinish);
+        touch2.setOnMoveFinish(onMoveFinish);
+
+        touch1.setOnMove(onMoveAction);
+        touch2.setOnMove(onMoveAction);
+
+        moveCenter = findViewById(R.id.moveCenter);
+
+        currentSeek = (TextView) findViewById(R.id.currentSeek);
+        seekLine = findViewById(R.id.seekLine);
+        maxSeek = (TextView) findViewById(R.id.maxSeek);
+
+        toastBrightnessText = (TextView) findViewById(R.id.toastBrightnessText);
+        toastBrightnessText.setVisibility(View.GONE);
+        TintUtil.setDrawableTint(toastBrightnessText.getCompoundDrawables()[0], Color.WHITE);
+
+        modeName = (TextView) findViewById(R.id.modeName);
+
+        if (AppState.get().isEnableAccessibility) {
+            modeName.setText(AppState.get().nameHorizontalMode + " (" + getString(R.string.accessibility) + ")");
+        } else {
+            modeName.setText(AppState.get().nameHorizontalMode);
+        }
+
+        pagesCountIndicator = (TextView) findViewById(R.id.pagesCountIndicator);
+        flippingIntervalView = (TextView) findViewById(R.id.flippingIntervalView);
+        pagesTime = (TextView) findViewById(R.id.pagesTime);
+        pagesTime1 = (TextView) findViewById(R.id.pagesTime1);
+        //pagesTime1.setVisibility(AppState.get().fullScreenMode == AppState.FULL_SCREEN_NORMAL ? View.GONE : View.VISIBLE);
+
+        pagesPower = (TextView) findViewById(R.id.pagesPower);
+        linkHistory = (ImageView) findViewById(R.id.linkHistory);
+        onMove = (ImageView) findViewById(R.id.onMove);
+        onMove.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                DragingDialogs.dialogOnMove(anchor, dc, onRefresh, reloadDoc);
+            }
+        });
+
+        currentSeek.setOnLongClickListener(new OnLongClickListener() {
+
+            @Override
+            public boolean onLongClick(View v) {
+                Dialogs.showDeltaPage(anchor, dc, dc.getCurentPageFirst1(), onRefresh);
+                return true;
+            }
+        });
+        maxSeek.setOnLongClickListener(new OnLongClickListener() {
+
+            @Override
+            public boolean onLongClick(View v) {
+                Dialogs.showDeltaPage(anchor, dc, dc.getCurentPageFirst1(), onRefresh);
+                return true;
+            }
+        });
+
+        updateSeekBarColorAndSize();
+
+        titleTxt = (TextView) findViewById(R.id.title);
+        chapterView = (TextView) findViewById(R.id.chapter);
+        updateTitleBlockWidth();
+
+        // The cover of the book being read, and the two lines naming it, all open the same
+        // information about it.
+        bookCover = (ImageView) findViewById(R.id.bookCover);
+        OnClickListener onBookInfo = new OnClickListener() {
+
+            @Override public void onClick(View v) {
+                if (dc == null || dc.getCurrentBook() == null) {
+                    return;
+                }
+                FileInformationDialog.showFileInfoDialog(HorizontalViewActivity.this, dc.getCurrentBook(), null);
+            }
+        };
+        if (bookCover != null) {
+            bookCover.setOnClickListener(onBookInfo);
+            TintUtil.roundCover(findViewById(R.id.bookCoverParent));
+        }
+        titleTxt.setOnClickListener(onBookInfo);
+        chapterView.setOnClickListener(onBookInfo);
+
+        View onLibrary = findViewById(R.id.onLibrary);
+        if (onLibrary != null) {
+            TintUtil.setRingColor(onLibrary, TintUtil.chromeInk());
+            onLibrary.setOnClickListener(new OnClickListener() {
+
+                @Override public void onClick(View v) {
+                    // Close the book and come back to the library, landing on the same tab the
+                    // nav bar's Library opens. The page is saved first, as a normal close does.
+                    dc.saveCurrentPageAsync();
+                    MainTabs2.startActivity(HorizontalViewActivity.this, UITab.getCurrentTabIndex(UITab.SearchFragment));
+                    dc.closeActivity();
+                }
+            });
+        }
+
+        linkHistory.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                dc.onLinkHistory();
+                showHideHistory();
+            }
+        });
+        linkHistory.setVisibility(View.GONE);
+
+        seekBar = (SeekBar) findViewById(R.id.seekBar1);
+
+        applyRTL();
+
+        // The dock's slider draws its own 4dp hairline track and cinnabar-ringed thumb
+        // (seekbar_vr_track / seekbar_vr_thumb); a colour filter would paint the hairline too.
+
+        onPageFlip1 = findViewById(R.id.autoScroll);
+        onPageFlip1.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                DragingDialogs.dialogPageFlipping(anchor, dc, onRefresh);
+            }
+        });
+
+        pageshelper = (LinearLayout) findViewById(R.id.pageshelper);
+        musicButtonPanel = findViewById(R.id.musicButtonPanel);
+        musicButtonPanel.setVisibility(View.GONE);
+
+        pagesBookmark = findViewById(R.id.pagesBookmark);
+        pagesBookmark.setOnClickListener(onBookmarks);
+        pagesBookmark.setOnLongClickListener(onBookmarksLong);
+
+        final ImageView onFullScreen = (ImageView) findViewById(R.id.onFullScreen);
+        // A tap moves straight between normal and full screen, with no menu to choose from:
+        // the mode a notch calls for is picked in the settings, not on every press.
+        onFullScreen.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                if (dc == null) {
+                    return;
+                }
+                final int mode = DocumentController.nextFullScreenMode(AppState.get().fullScreenMode);
+                AppState.get().fullScreenMode = mode;
+                DocumentController.chooseFullScreen(HorizontalViewActivity.this, mode);
+                onFullScreen.setImageResource(DocumentController.getFullScreenIcon(HorizontalViewActivity.this, mode));
+                if (dc.isTextFormat()) {
+                    if (onRefresh != null) {
+                        onRefresh.run();
+                    }
+                    nullAdapter();
+                    dc.restartActivity();
+                }
+            }
+        });
+        onFullScreen.setImageResource(DocumentController.getFullScreenIcon(HorizontalViewActivity.this, AppState.get().fullScreenMode));
+
+        final ImageView onTextReplacement = (ImageView) findViewById(R.id.onTextReplacement);
+        onTextReplacement.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DragingDialogs.dialogTextReplaces(anchor, dc);
+            }
+        });
+        Views.visible(onTextReplacement, isTextFomat);
+
+        ImageView dayNightButton = (ImageView) findViewById(R.id.bookNight);
+        dayNightButton.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                if (dc == null) {
+                    return;
+                }
+                v.setEnabled(false);
+                AppState.get().isDayNotInvert = !AppState.get().isDayNotInvert;
+                nullAdapter();
+                dc.restartActivity();
+            }
+        });
+        // if (Dips.isEInk(this)) {
+        // dayNightButton.setVisibility(View.GONE);
+        // AppState.get().isDayNotInvert = true;
+        // }
+
+        onBC = (UnderlineImageView) findViewById(R.id.onBC);
+              onBC.setOnClickListener(
+                v -> DragingDialogs.dialogContrastAndBrigtness(anchor, dc, reloadDocBrigntness, reloadDoc));
+
+        dayNightButton.setImageResource(!AppState.get().isDayNotInvert ? R.drawable.glyphicons_232_sun : R.drawable.glyphicons_231_moon);
+
+        moveCenter.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                authoFit();
+            }
+        });
+
+        ViewBinder.updateBrightness(onBC);
+
+        onMove.setVisibility(DocumentController.isEinkOrMode(this) && !isTextFomat ? View.VISIBLE : View.GONE);
+
+        findViewById(R.id.thumbnail).setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                DragingDialogs.dialogGoToPage(anchor, dc);
+
+            }
+        });
+        findViewById(R.id.onShowSearch).setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                showSearchDialog();
+            }
+
+        });
+
+        outline = (ImageView) findViewById(R.id.onDocDontext);
+        outline.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                if (dc != null) {
+                    DragingDialogs.dialogShowContent(anchor, dc);
+                }
+            }
+        });
+        findViewById(R.id.onBookmarks).setOnClickListener(onBookmarks);
+
+        findViewById(R.id.onBookmarks).setOnLongClickListener(onBookmarksLong);
+
+        findViewById(R.id.onRecent).setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+
+                DragingDialogs.dialogRecentBooks(anchor, dc);
+            }
+        });
+
+        textToSpeach = (ImageView) findViewById(R.id.textToSpeach);
+        findViewById(R.id.fontSizeMinus).setOnClickListener(v -> changeFontSize(-1));
+        findViewById(R.id.fontSizePlus).setOnClickListener(v -> changeFontSize(1));
+        textToSpeach.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                LOG.d("bookTTS", AppSP.get().isDoubleCoverAlone, AppSP.get().isDouble, AppSP.get().isCut);
+                if (AppSP.get().isDouble || AppSP.get().isCut) {
+                    modeOnePage();
+                    return;
+                }
+                DragingDialogs.dialogTextToSpeech(anchor, dc);
+            }
+        });
+        textToSpeach.setOnLongClickListener(v -> {
+            AlertDialogs.showTTSDebug(dc);
+            hideShow();
+            return true;
+        });
+        ttsActive = findViewById(R.id.ttsActive);
+        moveTtsControlsIntoPanel();
+        ttsActivePage = findViewById(R.id.ttsActivePage);
+        ttsActivePage.onPage();
+
+        // ttsActive.setOnClickListener(new View.OnClickListener() {
+        //
+        // @Override
+        // public void onClick(final View v) {
+        // DragingDialogs.textToSpeachDialog(anchor, dc);
+        // }
+        // });
+
+        onModeChange = (ImageView) findViewById(R.id.onModeChange);
+        onModeChange.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                if (dc == null) {
+                    return;
+                }
+
+                MyPopupMenu p = new MyPopupMenu(v.getContext(), v);
+                p.getMenu()
+                 .add(R.string.one_page)
+                 .setIcon(R.drawable.my_glyphicons_two_page_one)
+                 .setOnMenuItemClickListener(new OnMenuItemClickListener() {
+
+                     @Override
+                     public boolean onMenuItemClick(MenuItem item) {
+                         closeDialogs();
+                         onModeChange.setImageResource(R.drawable.my_glyphicons_two_page_one);
+                         AppSP.get().isDouble = false;
+                         AppSP.get().isDoubleCoverAlone = false;
+                         AppSP.get().isCut = false;
+
+                         SettingsManager.getBookSettings().updateFromAppState();
+                         SharedBooks.save(SettingsManager.getBookSettings());
+
+                         if (dc.isTextFormat()) {
+                             nullAdapter();
+                             dc.restartActivity();
+                             dc.cleanImageMatrix();
+                         } else {
+                             TTSEngine.get().stop();
+                             dc.cleanImageMatrix();
+                             reloadDoc.run();
+                             authoFit();
+                         }
+                         return false;
+                     }
+                 });
+                p.getMenu()
+                 .add(R.string.two_pages)
+                 .setIcon(R.drawable.my_glyphicons_two_pages_12)
+                 .setOnMenuItemClickListener(new OnMenuItemClickListener() {
+
+                     @Override
+                     public boolean onMenuItemClick(MenuItem item) {
+
+                         closeDialogs();
+                         onModeChange.setImageResource(R.drawable.my_glyphicons_two_pages_12);
+                         AppSP.get().isDouble = true;
+                         AppSP.get().isCut = false;
+                         AppSP.get().isDoubleCoverAlone = false;
+
+                         SettingsManager.getBookSettings().updateFromAppState();
+                         SharedBooks.save(SettingsManager.getBookSettings());
+
+                         if (dc.isTextFormat()) {
+                             nullAdapter();
+                             dc.restartActivity();
+                             dc.cleanImageMatrix();
+                         } else {
+                             TTSEngine.get().stop();
+                             dc.cleanImageMatrix();
+                             reloadDoc.run();
+                             authoFit();
+                         }
+                         return false;
+                     }
+                 });
+                if (!dc.isTextFormat()) {
+                    p.getMenu()
+                     .add(R.string.two_pages_cover)
+                     .setIcon(R.drawable.my_glyphicons_two_pages_23)
+                     .setOnMenuItemClickListener(new OnMenuItemClickListener() {
+
+                         @Override
+                         public boolean onMenuItemClick(MenuItem item) {
+
+                             closeDialogs();
+                             onModeChange.setImageResource(R.drawable.my_glyphicons_two_pages_23);
+                             AppSP.get().isDouble = true;
+                             AppSP.get().isCut = false;
+                             AppSP.get().isDoubleCoverAlone = true;
+                             SettingsManager.getBookSettings().updateFromAppState();
+                             SharedBooks.save(SettingsManager.getBookSettings());
+
+                             if (dc.isTextFormat()) {
+                                 nullAdapter();
+                                 dc.restartActivity();
+                                 dc.cleanImageMatrix();
+                             } else {
+                                 TTSEngine.get().stop();
+                                 dc.cleanImageMatrix();
+                                 reloadDoc.run();
+                                 authoFit();
+                             }
+                             return false;
+                         }
+                     });
+                }
+                if (!dc.isTextFormat()) {
+                    p.getMenu()
+                     .add(R.string.half_page)
+                     .setIcon(R.drawable.my_glyphicons_page_split)
+                     .setOnMenuItemClickListener(new OnMenuItemClickListener() {
+
+                         @Override
+                         public boolean onMenuItemClick(MenuItem item) {
+
+                             closeDialogs();
+                             onModeChange.setImageResource(R.drawable.my_glyphicons_page_split);
+                             AppSP.get().isDouble = false;
+                             AppSP.get().isCut = true;
+                             // AppSP.get().isCrop = false;
+                             SettingsManager.getBookSettings().updateFromAppState();
+                             SharedBooks.save(SettingsManager.getBookSettings());
+
+                             TTSEngine.get().stop();
+
+                             // onCrop.underline(AppSP.get().isCrop);
+
+                             dc.cleanImageMatrix();
+                             reloadDoc.run();
+                             authoFit();
+                             return false;
+                         }
+                     });
+                }
+                p.getMenu().add(getString(R.string.rotate)).setIcon(R.drawable.glyphicons_basic_86_reload).setOnMenuItemClickListener(new OnMenuItemClickListener() {
+
+                    @Override
+                    public boolean onMenuItemClick(MenuItem item) {
+                        MenuBuilderM.addRotateMenu(v, null, new Runnable() {
+
+                            @Override
+                            public void run() {
+                                dc.cleanImageMatrix();
+                                reloadDoc.run();
+                                authoFit();
+                            }
+                        }).show();
+                        return false;
+                    }
+                });
+                MenuBuilderM.addReadingModes(v, p, dc);
+                p.show();
+                Keyboards.hideNavigation(HorizontalViewActivity.this);
+
+            }
+        });
+
+        onCrop = (UnderlineImageView) findViewById(R.id.onCrop);
+        onCrop.setVisibility(isTextFomat && !AppSP.get().isCrop ? View.GONE : View.VISIBLE);
+
+        onCrop.setOnClickListener(v -> DragingDialogs.dialogCustomCrop(anchor, dc, onCropChange));
+        onCrop.setOnLongClickListener(v -> {
+            AppSP.get().isCrop = !AppSP.get().isCrop;
+            onCropChange.run();
+            return true;
+        });
+
+        final View bookMenu = findViewById(R.id.bookMenu);
+        bookMenu.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                if (dc == null || dc.getCurrentBook() == null) {
+                    return;
+                }
+                ShareDialog.show(HorizontalViewActivity.this, dc.getCurrentBook(), new Runnable() {
+
+                    @Override
+                    public void run() {
+                        if (dc.getCurrentBook().delete()) {
+                            TempHolder.listHash++;
+                            AppDB.get().deleteBy(dc.getCurrentBook().getPath());
+                            dc.getActivity().finish();
+                        }
+                    }
+                }, dc.getCurentPage(), dc, new Runnable() {
+
+                    @Override
+                    public void run() {
+                        hideShow();
+
+                    }
+                });
+                Keyboards.hideNavigation(HorizontalViewActivity.this);
+                hideAds();
+
+            }
+        });
+        modeName.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                ExtUtils.switchReadingMode(HorizontalViewActivity.this, dc);
+            }
+        });
+//        modeName.setOnLongClickListener(new OnLongClickListener() {
+//
+//            @Override
+//            public boolean onLongClick(View v) {
+//                dc.onChangeTextSelection();
+//                AppState.get().isEditMode = false;
+//                hideShow();
+//
+//                return true;
+//            }
+//        });
+        modeName.setOnLongClickListener(onCloseLongClick);
+
+        findViewById(R.id.bookPref).setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                if (dc != null) {
+                    DragingDialogs.dialogPreferences(anchor, dc, onRefresh, reloadDoc);
+                }
+            }
+        });
+
+        onClose = findViewById(R.id.bookClose);
+        // Same ring, same rule: it takes the colour the rest of the marks are drawn in -
+        // ink on the paper bar, not the white of the old coloured one.
+        TintUtil.setRingColor(onClose, TintUtil.chromeInk());
+        Apps.accessibilityButtonSize(onClose);
+        onClose.setVisibility(View.VISIBLE);
+
+        onClose.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(final View v) {
+                // A PDF drawn on is asked about over its page, not over an emptied reader
+                if (dc == null || !dc.hasPDFAnnotations()) {
+                    nullAdapter();
+                }
+                closeDialogs();
+                showInterstitial();
+            }
+
+        });
+
+        onClose.setOnLongClickListener(onCloseLongClick);
+
+        drawView = findViewById(R.id.drawView);
+        editTop2 = findViewById(R.id.editTop2);
+        editTop2.setVisibility(View.GONE);
+        editTop2.setOnClickListener(v -> DragingDialogs.dialogEditColors(anchor, dc, drawView, false, () -> {
+        }));
+        findViewById(R.id.nextTypeBootom).setVisibility(View.GONE);
+
+        lockModelImage = (ImageView) findViewById(R.id.lockUnlock);
+        lockModelImage.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                AppSP.get().isLocked = !AppSP.get().isLocked;
+                updateLockMode();
+            }
+        });
+        updateLockMode();
+        initReadingBar();
+
+        Keyboards.hideNavigationOnCreate(HorizontalViewActivity.this);
+
+        currentSeek.setVisibility(View.GONE);
+        maxSeek.setVisibility(View.GONE);
+        seekBar.setVisibility(View.INVISIBLE);
+        bottomIndicators.setVisibility(View.GONE);
+
+        titleTxt.setText(HorizontalModeController.getTempTitle(this));
+
+        loadinAsyncTask = new CopyAsyncTask() {
+            AlertDialog dialog;
+            long start = 0;
+            private boolean isCancelled = false;
+
+            @Override
+            protected void onPreExecute() {
+
+                start = System.currentTimeMillis();
+                // Nothing to close while the book is still coming up: the panel is what the
+                // reader is waiting on, and a close there would leave them looking at a blank
+                // page. The button comes back once the book is up.
+                showPlaylistClose(false);
+
+                dialog = Dialogs.loadingBook(HorizontalViewActivity.this, new Runnable() {
+
+                    @Override
+                    public void run() {
+                        isCancelled = true;
+                        CacheZipUtils.removeFiles(CacheZipUtils.CACHE_BOOK_DIR.listFiles());
+                        finish();
+                    }
+                });
+            }
+
+            @Override
+            protected Object doInBackground(Object... params) {
+                try {
+                    LOG.d("doRotation(this)", AppState.get().orientation, HorizontalViewActivity.this.getRequestedOrientation());
+                    try {
+                        //Thread.sleep(3000);
+
+                        while (viewPager.getHeight() == 0) {
+                            Thread.sleep(250);
+                        }
+                        int count = 0;
+                        if (AppState.get().orientation == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE || AppState.get().orientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) {
+                            while (viewPager.getHeight() > viewPager.getWidth() && count < 20) {
+                                Thread.sleep(250);
+                                count++;
+                            }
+                        } else if (AppState.get().orientation == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT || AppState.get().orientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT) {
+                            while (viewPager.getWidth() > viewPager.getHeight() && count < 20) {
+                                Thread.sleep(250);
+                                count++;
+                            }
+                        }
+
+                        HorizontalViewActivity.this.runOnUiThread(new Runnable() {
+
+                            @Override
+                            public void run() {
+                                updateBannnerTop();
+                            }
+                        });
+
+                    } catch (InterruptedException e) {
+                    }
+                    LOG.d("viewPager", viewPager.getHeight() + "x" + viewPager.getWidth());
+                    initAsync(viewPager.getWidth(), viewPager.getHeight());
+                } catch (MuPdfPasswordException e) {
+                    return -1;
+                } catch (RuntimeException e) {
+                    LOG.e(e);
+                    return -2;
+                }
+                return 0;
+            }
+
+            @Override
+            protected void onCancelled() {
+                try {
+                    if (dialog != null) {
+                        dialog.dismiss();
+                    }
+                } catch (Exception e) {
+                }
+                isCancelled = true;
+            }
+
+            ;
+
+            @Override
+            protected void onPostExecute(Object result) {
+                if (AppsConfig.IS_LOG) {
+                    long time = System.currentTimeMillis() - start;
+                    float sec = (float) time / 1000;
+                    //modeName.setText(modeName.getText() + " (" + String.format("%.1f", sec) + " sec" + ")");
+                }
+                try {
+                    // onClose.setVisibility(View.VISIBLE);
+                    LOG.d("RESULT", result);
+                    if (dialog != null) {
+                        dialog.dismiss();
+                    }
+                } catch (Exception e) {
+                }
+                if (isCancelled) {
+                    LOG.d("Cancelled");
+                    finish();
+                    return;
+                }
+                if ((Integer) result == 0) {
+                    BookOpenGuard.openedSoon(viewPager, guardedBook, guardMark);
+                } else {
+                    BookOpenGuard.opened(HorizontalViewActivity.this, guardedBook, guardMark);
+                }
+                if ((Integer) result == -2) {
+                    AppState.get().isEditMode = true;
+                    hideShow();
+                    onClose.setVisibility(View.VISIBLE);
+                    LibreraX.showCannotOpen(HorizontalViewActivity.this, getIntent().getData(), false, null);
+                    return;
+                }
+                if ((Integer) result == -1) {
+                    final EditText input = new EditText(HorizontalViewActivity.this);
+                    input.setSingleLine(true);
+                    input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+
+                    AlertDialog.Builder dialog = new AlertDialog.Builder(HorizontalViewActivity.this);
+                    dialog.setTitle(R.string.enter_password);
+                    dialog.setView(input);
+                    dialog.setCancelable(false);
+                    dialog.setNegativeButton(R.string.cancel, (dialog1, which) -> {
+                        dialog1.dismiss();
+                        if (dc != null) {
+                            dc.onCloseActivityFinal(null);
+                        } else {
+                            HorizontalViewActivity.this.finish();
+                        }
+                    });
+                    dialog.setPositiveButton(R.string.open_file, new DialogInterface.OnClickListener() {
+
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            final String txt = input.getText().toString();
+                            if (TxtUtils.isNotEmpty(txt)) {
+                                dialog.dismiss();
+
+                                final Runnable runnable = () -> {
+                                    HorizontalViewActivity.this.finish();
+                                    getIntent().putExtra(HorizontalModeController.EXTRA_PASSWORD, txt);
+                                    startActivity(getIntent());
+                                };
+                                if (dc != null) {
+                                    dc.onCloseActivityFinal(runnable);
+                                } else {
+                                    runnable.run();
+                                }
+
+                            } else {
+                                if (dc == null) {
+                                    HorizontalViewActivity.this.finish();
+                                } else {
+                                    dc.onCloseActivityFinal(null);
+                                }
+                            }
+                        }
+                    });
+                    AlertDialog show = dialog.show();
+
+                } else {
+
+                    currentSeek.setVisibility(View.VISIBLE);
+                    maxSeek.setVisibility(View.VISIBLE);
+                    seekBar.setVisibility(View.VISIBLE);
+                    bottomIndicators.setVisibility(View.VISIBLE);
+                    onModeChange.setVisibility(View.VISIBLE);
+
+                    PageImageState.get().isAutoFit = PageImageState.get().needAutoFit;
+
+                    if (ExtUtils.isTextFomat(getIntent())) {
+                        PageImageState.get().isAutoFit = true;
+                        // moveCenter.setVisibility(View.GONE);
+                    } else if (AppState.get().isLockPDF) {
+                        // moveCenter.setVisibility(View.VISIBLE);
+                        AppSP.get().isLocked = true;
+                    }
+
+                    if (ExtUtils.isNoTextLayerForamt(dc.getCurrentBook().getPath())) {
+                        TintUtil.setTintImageWithAlpha(textToSpeach, Color.LTGRAY);
+                    }
+                    if (dc.isTextFormat()) {
+                        // TintUtil.setTintImage(lockModelImage, Color.LTGRAY);
+                    }
+
+                    loadUI();
+
+                    // AppState.get().isEditMode = false; //remember last
+                    if (AppState.get().isEnableAccessibility) {
+                        AppState.get().isEditMode = true;
+                    }
+                    int pageFromUri = dc.getCurentPage();
+                    updateUI(pageFromUri);
+                    hideShow();
+
+                    Apps.accessibilityText(HorizontalViewActivity.this, getString(R.string.book_is_open), getString(R.string.m_current_page), " " + dc.getCurentPageFirst1());
+
+                    EventBus.getDefault().post(new MessageAutoFit(pageFromUri));
+                    seekBar.setOnSeekBarChangeListener(onSeek);
+                    showHideInfoToolBar();
+
+                    isInitPosistion = Dips.screenHeight() > Dips.screenWidth();
+                    isInitOrientation = AppState.get().orientation;
+
+                    updateIconMode();
+                    dc.syncTtsPlace();
+
+                    onCrop.setVisibility(dc.isTextFormat() && !AppSP.get().isCrop ? View.GONE : View.VISIBLE);
+                    findViewById(R.id.fontSizeMinus).setVisibility(dc.isTextFormat() ? View.VISIBLE : View.GONE);
+                    findViewById(R.id.fontSizePlus).setVisibility(dc.isTextFormat() ? View.VISIBLE : View.GONE);
+                    onMove.setVisibility(DocumentController.isEinkOrMode(HorizontalViewActivity.this) && !dc.isTextFormat() ? View.VISIBLE : View.GONE);
+
+                    onCrop.underline(AppSP.get().isCrop);
+                    onCrop.invalidate();
+
+                    ttsActive.setDC(dc);
+                    ttsActive.hideStop();
+                    ttsActivePage.setDC(dc);
+                    ttsActive.addOnDialogRunnable(new Runnable() {
+
+                        @Override
+                        public void run() {
+                            AppState.get().isEditMode = true;
+                            hideShow();
+                            DragingDialogs.dialogTextToSpeech(anchor, dc);
+                        }
+                    });
+
+                    DialogsPlaylist.dispalyPlaylist(HorizontalViewActivity.this, dc);
+
+                    // RecentUpates.updateAll(HorizontalViewActivity.this);
+                    if (dc.getPageCount() == 0) {
+                        onClose.setVisibility(View.VISIBLE);
+                        LibreraX.showCannotOpen(HorizontalViewActivity.this, getIntent().getData(), false, null);
+                    }
+
+                    HypenPanelHelper.init(parentParent, dc);
+
+                }
+
+            }
+
+            ;
+        };
+        // The app died opening this book last time: offer LibreraX before trying again
+        guardedBook = Apps.getBookPathFromActivity(this);
+        if (BookOpenGuard.crashedLastTime(this, guardedBook)) {
+            BookOpenGuard.forget(this, guardedBook);
+            LibreraX.showCannotOpen(this, getIntent().getData(), true, () -> {
+                if (loadinAsyncTask != null) {
+                    guardMark = BookOpenGuard.opening(this, guardedBook);
+                    loadinAsyncTask.executeOnExecutor(AppsConfig.executorServiceSingle);
+                }
+            });
+        } else {
+            guardMark = BookOpenGuard.opening(this, guardedBook);
+            loadinAsyncTask.executeOnExecutor(AppsConfig.executorServiceSingle);
+        }
+        updateIconMode();
+        BrightnessHelper.updateOverlay(overlay);
+
+        //
+        tinUI();
+        LOG.d("INIT end", (float) (System.currentTimeMillis() - crateBegin) / 1000);
+
+        anchor.getViewTreeObserver().addOnGlobalLayoutListener(new OnGlobalLayoutListener() {
+
+            @Override
+            public void onGlobalLayout() {
+
+                if (anchor.getX() < 0) {
+                    anchor.setX(0);
+                }
+                if (anchor.getY() < 0) {
+                    anchor.setY(0);
+                }
+            }
+
+        });
+
+    }
+
+    Runnable flippingRunnable = new Runnable() {
+
+        @Override
+        public void run() {
+            LOG.d("flippingRunnable");
+            if (flippingTimer >= AppState.get().flippingInterval) {
+                flippingTimer = 0;
+                if (dc.getCurentPage() == dc.getPageCount() - 1) {
+                    if (AppState.get().isLoopAutoplay) {
+                        dc.onGoToPage(1);
+                    } else {
+                        onFlippingStop(null);
+                        return;
+                    }
+                } else {
+                    nextPage();
+                }
+            }
+
+            flippingTimer += 1;
+            flippingIntervalView.setText("{" + (AppState.get().flippingInterval - flippingTimer + 1) + "}");
+            flippingIntervalView.setVisibility(AppState.get().isShowToolBar ? View.VISIBLE : View.GONE);
+            flippingHandler.postDelayed(flippingRunnable, 1000);
+
+        }
+    };
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEraseAnnotation(MessageEraseAnnotation erase) {
+        if (dc != null) {
+            dc.deleteAnnotation(erase.annotation.getPageHandler(), erase.annotation.getPage(), erase.annotation.getIndex());
+        }
+    }
+
+    /**
+     * The pen, as scroll mode has it, for a PDF that can take annotations - except where the
+     * page on screen is not the page as the book has it: split in half, turned, or a cropped
+     * spread, none of which a stroke can be mapped back from.
+     */
+    private void updateEditIcon() {
+        if (editTop2 == null || dc == null) {
+            return;
+        }
+        final boolean mappable = !AppSP.get().isCut && AppState.get().rotate == 0 && !(AppSP.get().isCrop && AppSP.get().isDouble);
+        editTop2.setVisibility(dc.isAnnotationsInsideDocument() && mappable ? View.VISIBLE : View.GONE);
+    }
+
+    /** A PDF drawn on is written, or not, before the book closes - as scroll mode asks. */
+    @Override
+    public void showInterstitial() {
+        if (dc != null && dc.hasPDFAnnotations()) {
+            dc.saveAnnotationsAndClose(dc::saveAnnotations, HorizontalViewActivity.super::showInterstitial);
+            return;
+        }
+        super.showInterstitial();
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEditMark(MessageEditMark edit) {
+        DragingDialogs.dialogEditMark(anchor, dc, onRefresh, edit);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void updates(NotifyAllFragments notify){
+        DialogsPlaylist.dispalyPlaylist(HorizontalViewActivity.this, dc);
+    }
+
+    public void showPagesHelper() {
+        try {
+            BookmarkPanel.showPagesHelper(pageshelper, musicButtonPanel, dc, pagesBookmark, quickBookmark, onRefresh);
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+
+    }
+
+    @Subscribe
+    public void showHideTextSelectors(MessagePageXY event) {
+        if (event.getType() == MessagePageXY.TYPE_HIDE) {
+            anchorX.setVisibility(View.GONE);
+            anchorY.setVisibility(View.GONE);
+
+        }
+        if (event.getType() == MessagePageXY.TYPE_SHOW) {
+            anchorX.setVisibility(View.VISIBLE);
+            anchorY.setVisibility(View.VISIBLE);
+
+            float x = event.getX() - anchorX.getWidth();
+            float y = event.getY() - anchorX.getHeight() / 2;
+
+            AnchorHelper.setXY(anchorX, x, y);
+            AnchorHelper.setXY(anchorY, event.getX1(), event.getY1());
+
+        }
+
+    }
+
+    @Subscribe
+    public void onMessegeBrightness(MessegeBrightness msg) {
+        BrightnessHelper.onMessegeBrightness(handler, msg, toastBrightnessText, overlay);
+    }
+
+    private boolean closeDialogs() {
+        if (dc == null) {
+            return false;
+        }
+        return dc.closeDialogs();
+    }
+
+    public void hideAds() {
+        //adFrame.setTag("");
+        //adFrame.setVisibility(View.GONE);
+    }
+
+    public void updateIconMode() {
+        if (AppSP.get().isDouble) {
+            if (AppSP.get().isDoubleCoverAlone) {
+                onModeChange.setImageResource(R.drawable.my_glyphicons_two_pages_23);
+            } else {
+                onModeChange.setImageResource(R.drawable.my_glyphicons_two_pages_12);
+            }
+        } else if (AppSP.get().isCut) {
+            onModeChange.setImageResource(R.drawable.my_glyphicons_page_split);
+        } else {
+            onModeChange.setImageResource(R.drawable.my_glyphicons_two_page_one);
+        }
+    }
+
+    @Override
+    protected void attachBaseContext(Context context) {
+        super.attachBaseContext(MyContextWrapper.wrap(context));
+    }
+
+    public void modeOnePage() {
+        onModeChange.setImageResource(R.drawable.my_glyphicons_two_page_one);
+        AppSP.get().isDouble = false;
+        AppSP.get().isDoubleCoverAlone = false;
+        AppSP.get().isCut = false;
+        SettingsManager.getBookSettings().updateFromAppState();
+        SharedBooks.save(SettingsManager.getBookSettings());
+
+        nullAdapter();
+        dc.restartActivity();
+    }
+
+    public void updateSeekBarColorAndSize() {
+
+        // The reading chrome is paper: the small type it carries is ink, and the one mark
+        // that stands out - the line that shows how far the book has been read - is cinnabar.
+        TintUtil.setTintText(pagesPower, TintUtil.chromeInk());
+        TintUtil.setTintText(pagesTime, TintUtil.chromeInk());
+        TintUtil.setTintText(pagesCountIndicator, TintUtil.chromeInk());
+        TintUtil.setTintText(pannelBookTitle, TintUtil.chromeInkSecondary());
+        TintUtil.setTintText(flippingIntervalView, TintUtil.chromeInkSecondary());
+
+        if (false) {
+            GradientDrawable bg = (GradientDrawable) pagesPower.getBackground();
+            bg.setStroke(1, TintUtil.getStatusBarTextColor());
+        } else {
+            pagesPower.setBackgroundColor(Color.TRANSPARENT);
+        }
+
+        pagesPower.setTextSize(AppState.get().statusBarTextSizeEasy);
+        pagesTime.setTextSize(AppState.get().statusBarTextSizeEasy);
+        pagesTime1.setTextSize(AppState.get().statusBarTextSizeEasy);
+        pagesCountIndicator.setTextSize(AppState.get().statusBarTextSizeEasy);
+        pannelBookTitle.setTextSize((AppState.get().statusBarTextSizeEasy + 2));
+        flippingIntervalView.setTextSize(AppState.get().statusBarTextSizeEasy);
+
+        progressDraw.updateColor(cinnabar());
+
+        progressDraw.getLayoutParams().height = Dips.dpToPx(AppState.get().progressLineHeight);
+        progressDraw.requestLayout();
+
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onTTSStatus(TtsStatus status) {
+        try {
+            showTtsControls();
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPageNumber(final MessagePageNumber event) {
+        try {
+            showTtsControls();
+            dc.onGoToPage(event.getPage() + 1);
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+    }
+
+    @Subscribe
+    public void onFlippingStart(FlippingStart event) {
+        isFlipping = true;
+        flippingTimer = 0;
+        flippingHandler.removeCallbacks(flippingRunnable);
+        flippingHandler.post(flippingRunnable);
+        flippingIntervalView.setText("");
+        flippingIntervalView.setVisibility(AppState.get().isShowToolBar ? View.VISIBLE : View.GONE);
+
+        if (AppState.get().isEditMode) {
+            AppState.get().isEditMode = false;
+            hideShow();
+        }
+
+        onPageFlip1.setVisibility(View.VISIBLE);
+        onPageFlip1.setImageResource(R.drawable.glyphicons_174_pause);
+    }
+
+    Runnable updateTimePower = new Runnable() {
+
+        @Override
+        public void run() {
+            LOG.d("Update time and updateTimePower");
+            try {
+                if (pagesTime == null || !(pagesTime.isShown() || pagesPower.isShown() || pagesTime1.isShown())) {
+                    LOG.d("updateTimePower stopped: clock and battery are not shown");
+                    return;
+                }
+                final String time = UiSystemUtils.getSystemTime(HorizontalViewActivity.this);
+                if (!time.contentEquals(pagesTime.getText())) {
+                    pagesTime.setText(time);
+                }
+                if (!time.contentEquals(pagesTime1.getText())) {
+                    pagesTime1.setText(time);
+                }
+
+                int myLevel = UiSystemUtils.getPowerLevel(HorizontalViewActivity.this);
+                final String power = myLevel + "%";
+                if (!power.contentEquals(pagesPower.getText())) {
+                    pagesPower.setText(power);
+                }
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+            LOG.d("Update time and power");
+            final long minuteMs = TimeUnit.MINUTES.toMillis(1);
+            handlerTimer.postDelayed(updateTimePower, minuteMs - System.currentTimeMillis() % minuteMs);
+
+        }
+    };
+
+    @Subscribe
+    public void onFlippingStop(FlippingStop event) {
+        isFlipping = false;
+        flippingHandler.removeCallbacks(flippingRunnable);
+        flippingHandler.removeCallbacksAndMessages(null);
+        flippingIntervalView.setVisibility(View.GONE);
+        onPageFlip1.setImageResource(R.drawable.glyphicons_439_video_play_empty);
+
+    }
+
+    public void showHideHistory() {
+        linkHistory.setVisibility(!dc.getLinkHistory().isEmpty() ? View.VISIBLE : View.GONE);
+
+    }
+
+    public void showHideInfoToolBar() {
+
+        int isVisible = AppState.get().isShowToolBar ? View.VISIBLE : View.GONE;
+        pagesTime.setVisibility(isVisible);
+        //pagesTime1.setVisibility(AppState.get().fullScreenMode == AppState.FULL_SCREEN_NORMAL ? View.GONE : View.VISIBLE);
+
+        pagesCountIndicator.setVisibility(isVisible);
+        pagesPower.setVisibility(isVisible);
+        // The dock carries its own scrub meta and its own slider; the old status strip above
+        // it stays off the page.
+        bottomIndicators.setVisibility(View.GONE);
+        if (bottomPanel != null) {
+            bottomPanel.setVisibility(View.GONE);
+        }
+        if (progressDraw != null) {
+            progressDraw.setVisibility(View.GONE);
+        }
+
+        pannelBookTitle.setVisibility(AppState.get().isShowPanelBookNameBookMode ? View.VISIBLE : View.GONE);
+
+        progressDraw.setVisibility(AppState.get().isShowReadingProgress ? View.VISIBLE : View.GONE);
+
+        if (AppState.get().isShowToolBar) {
+            pagesPower.setVisibility(AppState.get().isShowBattery ? View.VISIBLE : View.INVISIBLE);
+            pagesTime.setVisibility(AppState.get().isShowTime ? View.VISIBLE : View.INVISIBLE);
+        }
+
+        handlerTimer.removeCallbacks(updateTimePower);
+        handlerTimer.post(updateTimePower);
+
+        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) bottomPanel.getLayoutParams();
+
+        if (AppState.get().statusBarPosition == AppState.STATUSBAR_POSITION_TOP) {
+
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        } else {
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, 0);
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        }
+
+    }
+
+    private void showSearchDialog() {
+
+        if (AppSP.get().isCrop || AppSP.get().isCut) {
+            onModeChange.setImageResource(R.drawable.my_glyphicons_two_page_one);
+            AppSP.get().isCrop = false;
+            AppSP.get().isCut = false;
+            AppSP.get().isDouble = false;
+
+            onCrop.underline(AppSP.get().isCrop);
+            onCrop.invalidate();
+            reloadDoc.run();
+        }
+        DragingDialogs.dialogSearchText(anchor, dc, "");
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        Android6.onRequestPermissionsResult(this, requestCode, permissions, grantResults);
+    }
+
+    public void updateLockMode() {
+        if (lockModelImage == null) {
+            return;
+        }
+        // The page lock is a line mark in ink, as the design draws it: never the old filled
+        // glyph that the reading hint tinted yellow.
+        lockModelImage.setImageResource(AppSP.get().isLocked ? R.drawable.ic_vr_lock : R.drawable.ic_vr_lock_open);
+        TintUtil.setDrawableTint(lockModelImage.getDrawable(), TintUtil.chromeInk());
+//        if (AppState.get().l) {
+//            TintUtil.setTintImageWithAlpha(moveCenter, Color.LTGRAY);
+//        } else {
+//            TintUtil.setTintImageWithAlpha(moveCenter, Color.WHITE);
+//        }
+
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Analytics.onStart(this);
+        EventBus.getDefault().register(this);
+        for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof ImagePageFragment) {
+                ((ImagePageFragment) fragment).restoreImage();
+            }
+        }
+
+    }
+
+    @Override
+    public void onStop() {
+        EventBus.getDefault().unregister(this);
+        super.onStop();
+        // Analytics.onStop(this);
+        if (flippingHandler != null) {
+            flippingHandler.removeCallbacksAndMessages(null);
+        }
+        releaseHiddenPages();
+
+    }
+
+    /**
+     * Google Play counts the bitmaps of a process in the background, and each page here is a whole
+     * screen at {@link AppState#pageQuality}. The page on screen stays, so coming back from a
+     * dictionary does not show it being drawn again.
+     */
+    private void releaseHiddenPages() {
+        if (viewPager == null) {
+            return;
+        }
+        final int current = viewPager.getCurrentItem();
+        for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof ImagePageFragment && ((ImagePageFragment) fragment).getPage() != current) {
+                ((ImagePageFragment) fragment).releaseImage();
+            }
+        }
+        // Glide takes a page it is given back on the next turn of the main thread, into its memory
+        // cache, and what that cache lets go of reaches its bitmap pool on the turn after
+        handler.post(() -> {
+            IMG.clearMemoryCache();
+            handler.post(IMG::clearMemoryCache);
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Closed, not crashed: whatever happened, it is not a crash to remember
+        BookOpenGuard.opened(this, guardedBook, guardMark);
+
+        if (loadinAsyncTask != null) {
+            try {
+                loadinAsyncTask.cancel(true);
+                loadinAsyncTask = null;
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+        }
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+        }
+        if (flippingHandler != null) {
+            flippingHandler.removeCallbacksAndMessages(null);
+        }
+        nullAdapter();
+
+        // AppSP.get().isCut = false;
+        PageImageState.get().clearResouces();
+
+    }
+
+    public void nullAdapter() {
+        if (viewPager != null) {
+            try {
+
+                //ImageLoader.getInstance().clearAllTasks();
+                //IMG.clearMemoryCache();
+                closeDialogs();
+                viewPager.setAdapter(null);
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        com.foobnix.model.ReviewPrompt.onReaderStart();
+
+        DocumentController.chooseFullScreen(this, AppState.get().fullScreenMode);
+        DocumentController.doRotation(this);
+
+        if (clickUtils != null) {
+            clickUtils.init();
+        }
+
+        if (dc != null) {
+            dc.onResume();
+        }
+
+        if (dc != null) {
+            dc.goToPageByTTS();
+        }
+
+        handler.removeCallbacks(closeRunnable);
+        handlerTimer.removeCallbacks(updateTimePower);
+        handlerTimer.post(updateTimePower);
+
+        if (AppState.get().inactivityTime != -1) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            LOG.d("FLAG addFlags", "FLAG_KEEP_SCREEN_ON", "add", AppState.get().inactivityTime);
+
+        }
+
+        if (ttsActive != null) {
+            showTtsControls();
+        }
+
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        com.foobnix.model.ReviewPrompt.onReaderStop(this);
+        AppProfile.save(this);
+        TempHolder.isSeaching = false;
+        TempHolder.isActiveSpeedRead.set(false);
+        if (dc != null) {
+            dc.saveCurrentPageOnPause();
+        }
+        //handler.postDelayed(closeRunnable, AppState.APP_CLOSE_AUTOMATIC);
+        handlerTimer.removeCallbacks(updateTimePower);
+        GFile.runSyncService(this);
+    }
+
+    public synchronized void nextPage() {
+        flippingTimer = 0;
+
+        boolean isAnimate = AppState.get().isScrollAnimation;
+        long lx = System.currentTimeMillis() - lastClick;
+        LOG.d("lastClick", lx);
+        if (lx < lastClickMaxTime) {
+            isAnimate = false;
+        }
+        lastClick = System.currentTimeMillis();
+        viewPager.setCurrentItem(dc.getCurentPage() + 1, isAnimate);
+    }
+
+    Runnable onRefresh = new Runnable() {
+
+        @Override
+        public void run() {
+            dc.saveCurrentPageAsync();
+            updateUI(viewPager.getCurrentItem());
+            showHideInfoToolBar();
+            updateSeekBarColorAndSize();
+            BrightnessHelper.updateOverlay(overlay);
+            hideShow();
+            TTSEngine.get().stop();
+            showPagesHelper();
+            ViewBinder.updateBrightness(onBC);
+
+        }
+    };
+
+    public synchronized void prevPage() {
+        flippingTimer = 0;
+
+        boolean isAnimate = AppState.get().isScrollAnimation;
+        if (System.currentTimeMillis() - lastClick < lastClickMaxTime) {
+            isAnimate = false;
+        }
+        lastClick = System.currentTimeMillis();
+        viewPager.setCurrentItem(dc.getCurentPage() - 1, isAnimate);
+    }
+
+    @Subscribe
+    public void onEvent(MessageEvent ev) {
+
+        if (currentScrollState != ViewPager.SCROLL_STATE_IDLE) {
+            LOG.d("Skip event");
+            return;
+        }
+
+        clickUtils.init();
+        LOG.d("MessageEvent", ev.getMessage(), ev.getX(), ev.getY());
+        if (ev.getMessage().equals(MessageEvent.MESSAGE_CLOSE_BOOK)) {
+            showInterstitial();
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_CLOSE_BOOK_APP)) {
+            dc.onCloseActivityFinal(new Runnable() {
+
+                @Override
+                public void run() {
+                    MainTabs2.closeApp(dc.getActivity());
+                }
+            });
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_PERFORM_CLICK)) {
+            boolean isOpen = closeDialogs();
+            if (isOpen) {
+                return;
+            }
+
+            int x = (int) ev.getX();
+            int y = (int) ev.getY();
+            if (clickUtils.isClickRight(x, y) && AppState.get().tapZoneRight != AppState.TAP_DO_NOTHING) {
+                if (AppState.get().tapZoneRight == AppState.TAP_NEXT_PAGE) {
+                    nextPage();
+                } else {
+                    prevPage();
+                }
+            } else if (clickUtils.isClickLeft(x, y) && AppState.get().tapZoneLeft != AppState.TAP_DO_NOTHING) {
+                if (AppState.get().tapZoneLeft == AppState.TAP_PREV_PAGE) {
+                    prevPage();
+                } else {
+                    nextPage();
+                }
+            } else if (clickUtils.isClickTop(x, y) && AppState.get().tapZoneTop != AppState.TAP_DO_NOTHING) {
+                if (AppState.get().tapZoneTop == AppState.TAP_PREV_PAGE) {
+                    prevPage();
+                } else {
+                    nextPage();
+                }
+
+            } else if (clickUtils.isClickBottom(x, y) && AppState.get().tapZoneBottom != AppState.TAP_DO_NOTHING) {
+                if (AppState.get().tapZoneBottom == AppState.TAP_NEXT_PAGE) {
+                    nextPage();
+                } else {
+                    prevPage();
+                }
+
+            } else {
+                LOG.d("Click-center!", x, y);
+                handler.removeCallbacks(doShowHideWrapperControllsRunnable);
+                handler.postDelayed(doShowHideWrapperControllsRunnable, 250);
+                // Toast.makeText(this, "Click", Toast.LENGTH_SHORT).show();
+            }
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_DOUBLE_TAP)) {
+            handler.removeCallbacks(doShowHideWrapperControllsRunnable);
+            updateLockMode();
+            // Toast.makeText(this, "DB", Toast.LENGTH_SHORT).show();
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_PLAY_PAUSE)) {
+            TTSService.playPause(HorizontalViewActivity.this, dc);
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_SHARE_PAGE)) {
+
+            ExtUtils.sharePage(dc, dc.getCurentPage());
+
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_SELECTED_TEXT)) {
+            if (dc.isTextFormat() && TxtUtils.isFooterNote(AppState.get().selectedText)) {
+                DragingDialogs.dialogFooterNotes(anchor, dc, new Runnable() {
+
+                    @Override
+                    public void run() {
+                        showHideHistory();
+                    }
+                });
+            } else {
+
+                if (AppState.get().isRememberDictionary) {
+                    final String text = AppState.get().selectedText;
+                    DictsHelper.runIntent(dc.getActivity(), anchor, text);
+                    dc.clearSelectedText();
+                } else {
+                    DragingDialogs.dialogSelectText(anchor, dc, true, onRefresh);
+                }
+            }
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_GOTO_PAGE_BY_LINK)) {
+            if (ev.getPage() == -1 && TxtUtils.isNotEmpty(ev.getBody())) {
+                AlertDialogs.openUrl(this, ev.getBody());
+            } else {
+                dc.getLinkHistory().add(dc.getCurentPage() + 1);
+                dc.onGoToPage(ev.getPage() + 1);
+                showHideHistory();
+            }
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_GOTO_PAGE_SWIPE)) {
+            if (ev.getPage() > 0) {
+                nextPage();
+            } else {
+                prevPage();
+            }
+        } else if (ev.getMessage().equals(MessageEvent.MESSAGE_AUTO_SCROLL)) {
+            if (isFlipping) {
+                onFlippingStop(null);
+            } else {
+                onFlippingStart(null);
+            }
+
+        }
+    }
+
+    private void doShowHideWrapperControlls() {
+        AppState.get().isEditMode = !AppState.get().isEditMode;
+        hideShow();
+    }
+
+    public void initAsync(int w, int h) {
+        dc = new HorizontalModeController(this, w, h) {
+            @Override
+            public void onGoToPageImpl(int page) {
+                updateUI(page);
+                EventBus.getDefault().post(new InvalidateMessage());
+            }
+
+            @Override
+            public void notifyAdapterDataChanged() {
+            }
+
+            @Override
+            public void showInterstialAndClose() {
+                showInterstitial();
+            }
+
+            @Override
+            public PageImaveView getPageView() {
+                final ImagePageFragment page = (ImagePageFragment) getSupportFragmentManager().findFragmentByTag("f" + viewPager.getCurrentItem());
+                return page != null ? page.getImage() : null;
+            }
+
+            @Override
+            public void reloadPage() {
+                // Glide hands back the bitmap still on screen for the same key, memory cache
+                // cleared or not, so the page drawn on is asked for under a new one
+                PageImageState.get().pagesGeneration++;
+                reloadDocBrigntness.run();
+            }
+
+        };
+        // dc.init(this);
+        dc.initAnchor(anchor);
+    }
+
+    public void updateUI(int page) {
+        if (dc == null || viewPager == null || viewPager.getAdapter() == null) {
+            return;
+        }
+
+        if (page <= viewPager.getAdapter().getCount() - 1) {
+            viewPager.setCurrentItem(page, false);
+        }
+
+        Info info = OutlineHelper.getForamtingInfo(dc, false);
+        maxSeek.setText(info.textPage);
+        currentSeek.setText(info.textMax);
+        pagesCountIndicator.setText(info.chText);
+
+        currentSeek.setContentDescription(dc.getString(R.string.m_current_page) + " " + info.textMax);
+        maxSeek.setContentDescription(dc.getString(R.string.m_total_pages) + " " + info.textPage);
+
+        seekBar.setProgress(page);
+        updateDockTime();
+        if (dc != null) {
+            dc.currentPage = page;
+        }
+
+        pagesTime.setText(UiSystemUtils.getSystemTime(this));
+        //pagesTime1.setText(UiSystemUtils.getSystemTime(this));
+
+        int myLevel = UiSystemUtils.getPowerLevel(this);
+        pagesPower.setText(myLevel + "%");
+        if (myLevel == -1) {
+            pagesPower.setVisibility(View.GONE);
+        }
+        if (TxtUtils.isNotEmpty(dc.getCurrentChapter())) {
+            chapterView.setText(dc.getCurrentChapter());
+            chapterView.setVisibility(View.VISIBLE);
+        } else if (TxtUtils.isNotEmpty(dc.getTitle())) {
+            // A book without chapters still names itself in the bar's pill.
+            chapterView.setText(dc.getTitle());
+            chapterView.setVisibility(View.VISIBLE);
+        } else {
+            chapterView.setVisibility(View.GONE);
+        }
+
+        LOG.d("_PAGE", "Update UI", page);
+        dc.saveCurrentPage();
+
+        if (dc.floatingBookmark != null) {
+            dc.floatingBookmark.p = dc.getPercentage();
+            floatingBookmarkTextView.setText("{" + dc.getCurentPageFirst1() + "}");
+            floatingBookmarkTextView.setVisibility(View.VISIBLE);
+
+            BookmarksData.get().add(dc.floatingBookmark);
+            showPagesHelper();
+        } else {
+            floatingBookmarkTextView.setVisibility(View.GONE);
+        }
+
+        applyRTL();
+
+    }
+
+    /**
+     * The button that closes the recent panel. It is kept out of the way while a book loads,
+     * and put back afterwards only if the panel is one the reader has open at all.
+     */
+    private void showPlaylistClose(boolean show) {
+        View closePlaylist = findViewById(R.id.closePlaylist);
+        if (closePlaylist == null) {
+            return;
+        }
+        closePlaylist.setVisibility(show && AppState.get().isPlayListVisible ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    public void loadUI() {
+        showPlaylistClose(true);
+        updateEditIcon();
+        titleTxt.setText(dc.getTitle());
+        pannelBookTitle.setText(dc.getTitle());
+        // The cover of the book now open, drawn into the mark in front of its title.
+        if (bookCover != null && dc.getCurrentBook() != null) {
+            IMG.getCoverPageWithEffect(this, dc.getCurrentBook().getPath(), null).into(bookCover);
+        }
+        createAdapter();
+
+        viewPager.addOnPageChangeListener(onViewPagerChangeListener);
+        viewPager.setCurrentItem(dc.getCurentPage(), false);
+
+        seekBar.setMax(dc.getPageCount() - 1);
+        seekBar.setProgress(dc.getCurentPage());
+
+        bottomIndicators.setOnTouchListener(new HorizontallSeekTouchEventListener(onSeek, dc.getPageCount(), false));
+        progressDraw.setOnTouchListener(new HorizontallSeekTouchEventListener(onSeek, dc.getPageCount(), false));
+        bottomIndicators.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                if (AppState.get().tapZoneBottom == AppState.TAP_DO_NOTHING) {
+                    // do nothing
+                } else if (AppState.get().tapZoneBottom == AppState.TAP_NEXT_PAGE) {
+                    nextPage();
+                } else if (AppState.get().tapZoneBottom == AppState.TAP_PREV_PAGE) {
+                    prevPage();
+                }
+
+            }
+        });
+
+        updateLockMode();
+
+        onViewPagerChangeListener.onPageSelected(dc.getCurentPage());
+
+        progressDraw.updatePageCount(dc.getPageCount());
+
+        dc.getOutline(result -> {
+            onClose.setVisibility(View.VISIBLE);
+            progressDraw.updateDivs(result);
+            updateUI(dc.getCurrentPage());
+            showPagesHelper();
+            return false;
+        }, false);
+
+        showHelp();
+        tinUI();
+
+    }
+
+    public void showHelp() {
+        if (AppSP.get().isFirstTimeHorizontal) {
+            handler.postDelayed(new Runnable() {
+
+                @Override
+                public void run() {
+                    AppSP.get().isFirstTimeHorizontal = false;
+                    AppState.get().isEditMode = true;
+                    hideShow();
+                    Views.showHelpToast(lockModelImage);
+
+                }
+            }, 1000);
+        }
+
+    }
+
+    private void tinUI() {
+        // Links are coloured by their own pass; the chrome is painted after it so the
+        // editorial ink is what is left on screen.
+        TxtUtils.updateAllLinks(parentParent);
+        applyEditorialChrome();
+    }
+
+    /**
+     * The reading chrome in editorial dress, as the design draws it: a floating paper card at
+     * the head of the page, the chapter named in a mono pill, ink marks at either side, and the
+     * dock at the foot a floating paper card whose scrub line is drawn in cinnabar under a mono
+     * line naming the page and the time it leaves. Only paint is changed here - the ids, the
+     * click listeners, the text selection and the page rendering are left exactly as they are.
+     */
+    private void applyEditorialChrome() {
+        if (actionBar != null) {
+            // The card at the head of the page: paper at 92%, a hairline, ink marks.
+            applyFloatingCard(findViewById(R.id.readerTopCard), 14, 235);
+            tintMark(findViewById(R.id.onLibrary), TintUtil.chromeInk());
+            tintMark(findViewById(R.id.topBookmark), cinnabar());
+            tintMark(findViewById(R.id.topToc), TintUtil.chromeInk());
+            tintMark(findViewById(R.id.topOverflow), TintUtil.chromeInk());
+            TextView aa = findViewById(R.id.topAa);
+            if (aa != null) {
+                aa.setTextColor(TintUtil.chromeInk());
+                aa.setTypeface(TintUtil.literata(this, Typeface.BOLD), Typeface.BOLD);
+            }
+            styleChapterPill();
+            TintUtil.setSerif(titleTxt, false);
+            if (bookCover != null) {
+                bookCover.setColorFilter(null);
+            }
+        }
+
+        if (bottomBar != null) {
+            // The dock: paper at 94%, the design's 20dp corner, a light shadow.
+            applyFloatingCard(bottomBar, 20, 240);
+            bottomBar.setElevation(Dips.dpToPx(6));
+            bottomBar.setPadding(0, 0, 0, 0);
+            styleScrubDock();
+        }
+    }
+
+    /** One floating paper card, as the design draws the reading chrome. */
+    private void applyFloatingCard(View card, int radiusDp, int alpha) {
+        if (card == null) {
+            return;
+        }
+        GradientDrawable paper = new GradientDrawable();
+        paper.setColor(ColorUtils.setAlphaComponent(TintUtil.chromeFloating(), alpha));
+        paper.setCornerRadius(Dips.dpToPx(radiusDp));
+        paper.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        card.setBackground(paper);
+    }
+
+    /** The chapter named over the page, in a mono pill outlined with a hairline. */
+    private void styleChapterPill() {
+        if (chapterView == null) {
+            return;
+        }
+        chapterView.setTextSize(11);
+        chapterView.setTypeface(Typeface.MONOSPACE);
+        chapterView.setTextColor(TintUtil.chromeInk());
+        chapterView.setGravity(Gravity.CENTER);
+        chapterView.setPadding(Dips.dpToPx(12), Dips.dpToPx(4), Dips.dpToPx(12), Dips.dpToPx(4));
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(TintUtil.chromeFloating());
+        pill.setCornerRadius(Dips.dpToPx(999));
+        pill.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        chapterView.setBackground(pill);
+    }
+
+    /** The dock's mono meta, the cinnabar slider and the four quick marks. */
+    private void styleScrubDock() {
+        if (currentSeek != null) {
+            currentSeek.setTextColor(TintUtil.chromeInk());
+            currentSeek.setTextSize(10);
+            currentSeek.setTypeface(Typeface.MONOSPACE);
+        }
+        if (maxSeek != null) {
+            maxSeek.setTextColor(TintUtil.chromeInkSecondary());
+            maxSeek.setTextSize(10);
+            maxSeek.setTypeface(Typeface.MONOSPACE);
+        }
+        TextView scrubTime = findViewById(R.id.scrubTime);
+        if (scrubTime != null) {
+            scrubTime.setTextColor(TintUtil.chromeInkSecondary());
+            scrubTime.setTextSize(10);
+            scrubTime.setTypeface(Typeface.MONOSPACE);
+        }
+        // The slider's track and thumb are the design's own drawables; a colour filter would
+        // paint the hairline track cinnabar too, so the marks are left as drawn.
+        tintMark(findViewById(R.id.lockUnlock), TintUtil.chromeInk());
+        TintUtil.setTintText(modeName, TintUtil.chromeInkSecondary());
+        tintQuickMark(findViewById(R.id.dockNight), R.drawable.ic_vr_moon);
+        tintQuickMark(findViewById(R.id.dockSearch), R.drawable.ic_vr_search);
+        tintQuickMark(findViewById(R.id.dockNotes), R.drawable.ic_vr_pen);
+        tintQuickMark(findViewById(R.id.dockFocus), R.drawable.ic_vr_focus);
+        tintSelectedMark(findViewById(R.id.onBC), AppState.get().isEnableBCOptional1);
+        tintSelectedMark(findViewById(R.id.onCrop), AppSP.get().isCrop);
+    }
+
+    /** A quick mark on the dock: a 14dp ink icon beside its 11sp charcoal word. */
+    private void tintQuickMark(View group, int iconRes) {
+        if (!(group instanceof ViewGroup)) {
+            return;
+        }
+        ViewGroup row = (ViewGroup) group;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View child = row.getChildAt(i);
+            if (child instanceof ImageView) {
+                ((ImageView) child).setImageResource(iconRes);
+                TintUtil.setDrawableTint(((ImageView) child).getDrawable(), TintUtil.chromeInk());
+            } else if (child instanceof TextView) {
+                ((TextView) child).setTextColor(TintUtil.chromeInkSecondary());
+            }
+        }
+    }
+
+    /** A mark on the chrome: an ink (or cinnabar) line icon. */
+    private void tintMark(View mark, int color) {
+        if (mark instanceof ImageView) {
+            TintUtil.setDrawableTint(((ImageView) mark).getDrawable(), color);
+        } else if (mark instanceof TextView) {
+            ((TextView) mark).setTextColor(color);
+        }
+    }
+
+    /** A mark that is merely available is ink; one that is switched on is cinnabar. */
+    private void tintSelectedMark(View mark, boolean on) {
+        tintMark(mark, on ? cinnabar() : TintUtil.chromeInk());
+    }
+
+    private int cinnabar() {
+        return getResources().getColor(R.color.vr_cinnabar);
+    }
+
+    /** The time the rest of the book still asks for, in the dock's mono meta. */
+    private void updateDockTime() {
+        TextView scrubTime = findViewById(R.id.scrubTime);
+        if (scrubTime == null) {
+            return;
+        }
+        if (dc == null) {
+            scrubTime.setText("");
+            return;
+        }
+        final int pageCount = dc.getPageCount();
+        final int page = dc.getCurentPage();
+        if (pageCount <= 0) {
+            scrubTime.setText("");
+            return;
+        }
+        if (page >= pageCount - 1) {
+            scrubTime.setText("0\u2032");
+            return;
+        }
+        // A page of the design's prose is a little over half a minute of reading; the note is
+        // a guide, not a stopwatch, so the dock marks it with a prime rather than a clock.
+        final int minutes = Math.max(1, (pageCount - page - 1) * 6 / 10);
+        scrubTime.setText(minutes + "\u2032");
+    }
+
+    /**
+     * The marks of the reading bar: the three at its head, the four quick marks on the dock,
+     * and the overflow that opens the tools the card no longer carries. Each opens the tool it
+     * stands for - the tools themselves keep their ids, listeners and places in the layout.
+     */
+    private void initReadingBar() {
+        bindBarMark(R.id.topBookmark, R.id.onBookmarks);
+        bindBarMark(R.id.topToc, R.id.onDocDontext);
+        bindBarMark(R.id.topAa, R.id.bookPref);
+        bindBarMark(R.id.dockNight, R.id.bookNight);
+        bindBarMark(R.id.dockSearch, R.id.onShowSearch);
+        bindBarMark(R.id.dockNotes, R.id.onBookmarks);
+        bindBarMark(R.id.dockFocus, R.id.onFullScreen);
+
+        final View overflow = findViewById(R.id.topOverflow);
+        if (overflow != null) {
+            overflow.setOnClickListener(v -> Views.showActionMenu(HorizontalViewActivity.this, v,
+                    findViewById(R.id.textToSpeach),
+                    findViewById(R.id.onBookmarks),
+                    findViewById(R.id.onDocDontext),
+                    findViewById(R.id.editTop2),
+                    findViewById(R.id.onShowSearch),
+                    findViewById(R.id.bookMenu),
+                    findViewById(R.id.onModeChange),
+                    findViewById(R.id.autoScroll),
+                    findViewById(R.id.moveCenter),
+                    findViewById(R.id.onMove),
+                    findViewById(R.id.onBC),
+                    findViewById(R.id.onCrop),
+                    findViewById(R.id.onFullScreen),
+                    findViewById(R.id.onTextReplacement),
+                    findViewById(R.id.thumbnail),
+                    findViewById(R.id.linkHistory),
+                    findViewById(R.id.toPage),
+                    findViewById(R.id.fontSizeMinus),
+                    findViewById(R.id.fontSizePlus),
+                    findViewById(R.id.bookNight),
+                    findViewById(R.id.bookPref),
+                    findViewById(R.id.bookClose)));
+        }
+    }
+
+    private void bindBarMark(int markId, int actionId) {
+        final View mark = findViewById(markId);
+        final View action = findViewById(actionId);
+        if (mark == null || action == null) {
+            return;
+        }
+        mark.setOnClickListener(v -> action.performClick());
+    }
+
+    // The bar names the chapter in a pill that takes the middle of the card by weight now;
+    // there is no fixed width to measure against the old corners.
+    private void updateTitleBlockWidth() {
+    }
+
+    // @Override
+    @Override
+    public void onConfigurationChanged(final Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        updateTitleBlockWidth();
+        TempHolder.isActiveSpeedRead.set(false);
+        clickUtils.init();
+        if (isInitPosistion == null) {
+            return;
+        }
+        handler.removeCallbacksAndMessages(null);
+
+        final boolean currentPosistion = Dips.screenHeight() > Dips.screenWidth();
+        if (ExtUtils.isTextFomat(getIntent()) && isInitOrientation == AppState.get().orientation) {
+
+            if (rotatoinDialog != null) {
+                try {
+                    rotatoinDialog.dismiss();
+                } catch (Exception e) {
+                    LOG.e(e);
+                }
+            }
+
+            if (isInitPosistion != currentPosistion) {
+                AlertDialog.Builder dialog = new AlertDialog.Builder(this);
+                dialog.setCancelable(false);
+                dialog.setMessage(R.string.apply_a_new_screen_orientation_);
+                dialog.setPositiveButton(R.string.yes, new AlertDialog.OnClickListener() {
+
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        onRotateScreen();
+                        isInitPosistion = currentPosistion;
+                    }
+                });
+                rotatoinDialog = dialog.show();
+                rotatoinDialog.getWindow().setLayout((int) (Dips.screenMinWH() * 0.8f), LayoutParams.WRAP_CONTENT);
+            }
+        } else {
+            Keyboards.hideNavigationOnCreate(this);
+            dc.udpateImageSize(dc.isTextFormat(), viewPager.getWidth(), viewPager.getHeight());
+            onRotateScreen();
+        }
+
+        isInitOrientation = AppState.get().orientation;
+
+    }
+
+    public void authoFit() {
+        if (handler == null) {
+            return;
+        }
+        handler.postDelayed(new Runnable() {
+
+            @Override
+            public void run() {
+                PageImageState.get().isAutoFit = true;
+                if (dc != null) {
+                    dc.cleanImageMatrix();
+                }
+                EventBus.getDefault().post(new MessageAutoFit(viewPager.getCurrentItem()));
+            }
+        }, 50);
+    }
+
+    @Override
+    public View onCreateView(View parent, String name, Context context, AttributeSet attrs) {
+        return super.onCreateView(parent, name, context, attrs);
+    }
+
+    public View.OnClickListener onBookmarks = new View.OnClickListener() {
+
+        @Override
+        public void onClick(final View v) {
+            DragingDialogs.dialogShowBookmarks(anchor, dc, new Runnable() {
+
+                @Override
+                public void run() {
+                    showHideHistory();
+                    showPagesHelper();
+                    updateUI(dc.getCurrentPage());
+                }
+            });
+        }
+    };
+
+    public void onRotateScreen() {
+        //activateAds();
+
+        AppProfile.save(this);
+        if (ExtUtils.isTextFomat(getIntent())) {
+            nullAdapter();
+            dc.restartActivity();
+        } else {
+            if (viewPager != null) {
+                authoFit();
+            }
+        }
+    }
+
+    public void createAdapter() {
+        LOG.d("createAdapter");
+        nullAdapter();
+        pagerAdapter = null;
+        final int count = dc.getPageCount();
+        pagerAdapter = new UpdatableFragmentPagerAdapter(getSupportFragmentManager()) {
+
+            @Override
+            public int getCount() {
+                return count;
+            }
+
+            @Override
+            public Fragment getItem(final int position) {
+                final ImagePageFragment imageFragment = new ImagePageFragment();
+
+                final Bundle b = new Bundle();
+                b.putInt(ImagePageFragment.POS, position);
+                b.putBoolean(ImagePageFragment.IS_TEXTFORMAT, dc.isTextFormat());
+                b.putString(ImagePageFragment.PAGE_PATH, dc.getPageUrl(position).toString());
+
+                imageFragment.setArguments(b);
+                return imageFragment;
+            }
+
+            @Override
+            public Parcelable saveState() {
+                try {
+                    return super.saveState();
+                } catch (Exception e) {
+                    Toast.makeText(HorizontalViewActivity.this, R.string.msg_unexpected_error, Toast.LENGTH_LONG)
+                         .show();
+                    LOG.e(e);
+                    return null;
+                }
+            }
+
+            @Override
+            public void restoreState(Parcelable arg0, ClassLoader arg1) {
+                try {
+                    super.restoreState(arg0, arg1);
+                } catch (Exception e) {
+                    Toast.makeText(HorizontalViewActivity.this, R.string.msg_unexpected_error, Toast.LENGTH_LONG)
+                         .show();
+                    LOG.e(e);
+                }
+            }
+
+        };
+        int pagesInMemory = AppState.get().pagesInMemory;
+        if (pagesInMemory == 1 || pagesInMemory == 0) {
+            pagesInMemory = 0;
+        } else if (pagesInMemory == 3) {
+            pagesInMemory = 1;
+        } else if (pagesInMemory == 5) {
+            pagesInMemory = 2;
+        } else {
+            pagesInMemory = 1;
+        }
+        viewPager.setOffscreenPageLimit(pagesInMemory);
+        LOG.d("setOffscreenPageLimit", pagesInMemory);
+        viewPager.setAdapter(pagerAdapter);
+        viewPager.setSaveEnabled(false);
+        viewPager.setSaveFromParentEnabled(false);
+
+    }
+
+    @Override
+    public void onRewardLoaded() {
+        super.onRewardLoaded();
+    }
+
+    public void hideShow() {
+        hideShow(true);
+    }
+
+    public void updateBannnerTop() {
+        try {
+            //((RelativeLayout.LayoutParams) adFrame.getLayoutParams()).topMargin = actionBar.getHeight() + Dips.dpToPx(24);
+        } catch (Exception e) {
+            LOG.e(e);
+        }
+    }
+
+    public void hideShow(boolean animated) {
+        showTtsPageControls();
+        if (AppState.get().isEnableAccessibility) {
+            //animated = false;
+            //AppState.get().isEditMode = true;
+            ttsFixPosition();
+        }
+
+        updateBannnerTop();
+        showPagesHelper();
+
+        if (seekLine != null) {
+            seekLine.setVisibility(AppState.get().isEditMode && AppState.get().isShowBottomSeekBar ? View.VISIBLE : View.GONE);
+        }
+
+        if (prev == AppState.get().isEditMode) {
+            return;
+        }
+        prev = AppState.get().isEditMode;
+
+        if (AppsConfig.IS_LOG && animated) {
+            modeName.setText(R.string.mode_horizontally);
+            // the name was just rewritten: the engine is put back after it
+            DocumentController.showEngineInDebug(modeName, dc);
+        }
+
+        if (!animated || AppState.get().appTheme == AppState.THEME_INK) {
+            actionBar.setVisibility(AppState.get().isEditMode ? View.VISIBLE : View.GONE);
+            bottomBar.setVisibility(AppState.get().isEditMode ? View.VISIBLE : View.GONE);
+            if (seekLine != null) {
+                seekLine.setVisibility(AppState.get().isEditMode && AppState.get().isShowBottomSeekBar ? View.VISIBLE : View.GONE);
+            }
+            //adFrame.setVisibility(AppState.get().isEditMode ? View.VISIBLE : View.GONE);
+
+            DocumentController.chooseFullScreen(this, AppState.get().fullScreenMode);
+            ttsFixPosition();
+            return;
+        }
+
+        final TranslateAnimation hideActionBar = new TranslateAnimation(0, 0, 0, -actionBar.getHeight());
+        final TranslateAnimation hideBottomBar = new TranslateAnimation(0, 0, 0, bottomBar.getHeight());
+
+        final TranslateAnimation showActoinBar = new TranslateAnimation(0, 0, -actionBar.getHeight(), 0);
+        final TranslateAnimation showBottomBar = new TranslateAnimation(0, 0, bottomBar.getHeight(), 0);
+
+        updateAnimation(hideActionBar);
+        updateAnimation(hideBottomBar);
+
+        updateAnimation(showActoinBar);
+        updateAnimation(showBottomBar);
+
+        if (AppState.get().isEditMode) {
+
+            DocumentController.turnOnButtons(this);
+
+            actionBar.startAnimation(showActoinBar);
+            bottomBar.startAnimation(showBottomBar);
+
+            showBottomBar.setAnimationListener(new AnimationListener() {
+
+                @Override
+                public void onAnimationStart(final Animation animation) {
+                }
+
+                @Override
+                public void onAnimationRepeat(final Animation animation) {
+                }
+
+                @Override
+                public void onAnimationEnd(final Animation animation) {
+                    try {
+                        actionBar.setVisibility(View.VISIBLE);
+                        bottomBar.setVisibility(View.VISIBLE);
+                        if (seekLine != null) {
+                            seekLine.setVisibility(AppState.get().isShowBottomSeekBar ? View.VISIBLE : View.GONE);
+                        }
+                        //adFrame.setVisibility(View.VISIBLE);
+                        ///adFrame.setTag(null);
+
+                        Keyboards.invalidateEink(parentParent);
+
+                        ttsFixPosition();
+                    } catch (Exception e) {
+                        LOG.e(e);
+                    }
+
+                }
+            });
+
+        } else {
+            DocumentController.turnOffButtons(this);
+
+            actionBar.startAnimation(hideActionBar);
+            bottomBar.startAnimation(hideBottomBar);
+
+            hideBottomBar.setAnimationListener(new AnimationListener() {
+
+                @Override
+                public void onAnimationStart(final Animation animation) {
+                }
+
+                @Override
+                public void onAnimationRepeat(final Animation animation) {
+                }
+
+                @Override
+                public void onAnimationEnd(final Animation animation) {
+                    try {
+                        actionBar.setVisibility(View.GONE);
+                        bottomBar.setVisibility(View.GONE);
+                        //adFrame.setVisibility(View.GONE);
+
+                        Keyboards.invalidateEink(parentParent);
+
+                        ttsFixPosition();
+                    } catch (Exception e) {
+                        LOG.e(e);
+                    }
+                }
+
+            });
+
+        }
+
+        if (pagerAdapter != null) {
+            DocumentController.chooseFullScreen(this, AppState.get().fullScreenMode);
+            pagerAdapter.notifyDataSetChanged();
+        }
+
+        ViewBinder.updateBrightness(onBC);
+
+    }
+
+    public void applyRTL() {
+
+        // updateUI(dc.getCurrentPage());
+
+        LOG.d("isRTL", "AppSP.isRTL", AppSP.get().isRTL);
+        if (AppSP.get().isRTL) {
+            seekBar.setRotation(180);
+            modeName.setText(AppState.get().nameHorizontalMode + " RTL");
+        } else {
+            seekBar.setRotation(0);
+            modeName.setText(AppState.get().nameHorizontalMode);
+        }
+        // the name was just rewritten: the engine is put back after it
+        DocumentController.showEngineInDebug(modeName, dc);
+
+    }
+
+    private void ttsFixPosition() {
+        // Only where the controls still float over the page do they need placing against its
+        // foot; in the panel the row they stand in decides where they are.
+        if (ttsActive.getLayoutParams() instanceof RelativeLayout.LayoutParams) {
+            RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) ttsActive.getLayoutParams();
+            if (AppState.get().isEditMode) {
+                layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
+            } else {
+                layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+            }
+            ttsActive.setLayoutParams(layoutParams);
+        }
+        showTtsControls();
+    }
+
+    /**
+     * Puts the reading controls in the slot the recent panel keeps for them, on the middle of
+     * the row it names itself in. They were a sheet of their own floating over the page; there
+     * is a row of chrome already there to stand in.
+     */
+    private void moveTtsControlsIntoPanel() {
+        final View slot = findViewById(R.id.ttsControlsSlot);
+        if (ttsActive == null || !(slot instanceof ViewGroup) || ttsActive.getParent() == slot) {
+            return;
+        }
+        if (ttsActive.getParent() instanceof ViewGroup) {
+            ((ViewGroup) ttsActive.getParent()).removeView(ttsActive);
+        }
+        final FrameLayout.LayoutParams lp =
+                new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                                             FrameLayout.LayoutParams.WRAP_CONTENT);
+        lp.gravity = Gravity.CENTER;
+        ((ViewGroup) slot).addView(ttsActive, lp);
+    }
+
+    /**
+     * The reading controls stand with the panels while they are open. With the panels closed a
+     * second line of them stands on the page, below the words, unless the TTS dialog's advanced
+     * settings turn it off.
+     */
+    private void showTtsControls() {
+        if (ttsActive == null) {
+            return;
+        }
+        ttsActive.setVisibility(TxtUtils.visibleIf(!TTSEngine.get().isShutdown() && AppState.get().isEditMode));
+        showTtsPageControls();
+    }
+
+    /**
+     * Set at once when the panels start to move, not when their animation ends, so the line on
+     * the page comes and goes with the tap.
+     */
+    private void showTtsPageControls() {
+        if (ttsActivePage == null) {
+            return;
+        }
+        // Above the status line where it is at the foot of the page, else on the foot itself
+        final boolean statusBelow = AppState.get().statusBarPosition != AppState.STATUSBAR_POSITION_TOP;
+        if (ttsActivePage.getLayoutParams() instanceof RelativeLayout.LayoutParams) {
+            RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) ttsActivePage.getLayoutParams();
+            lp.addRule(RelativeLayout.ABOVE, statusBelow ? R.id.bottomPanel : 0);
+            lp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, statusBelow ? 0 : RelativeLayout.TRUE);
+            ttsActivePage.setLayoutParams(lp);
+        }
+        ttsActivePage.setTintColor(TintUtil.getStatusBarTextColor());
+        ttsActivePage.setVisibility(TxtUtils.visibleIf(!TTSEngine.get().isShutdown() && !AppState.get().isEditMode && AppState.get().isShowTtsPageControls));
+    }
+
+    @Override
+    public boolean onKeyUp(final int keyCode, final KeyEvent event) {
+        if (anchor == null) {
+            return false;
+        }
+        LOG.d("getChildCount", anchor.getChildCount(), anchor.getVisibility() == View.VISIBLE, keyCode, isMyKey);
+        if (isMyKey) {
+            return true;
+        }
+
+        if (anchor.getVisibility() == View.VISIBLE && (KeyEvent.KEYCODE_ESCAPE == keyCode || KeyEvent.KEYCODE_BACK == keyCode)) {
+            closeDialog();
+            return true;
+        }
+
+        if (anchor.getVisibility() == View.VISIBLE) {
+            return false;
+        }
+
+        if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9) {
+            dc.onGoToPage(keyCode - KeyEvent.KEYCODE_1 + 1);
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_0) {
+            DragingDialogs.dialogGoToPage(anchor, dc);
+            return true;
+        }
+
+        if (KeyEvent.KEYCODE_MENU == keyCode || KeyEvent.KEYCODE_M == keyCode) {
+            doShowHideWrapperControlls();
+            return true;
+        }
+        if (KeyEvent.KEYCODE_F == keyCode) {
+            dc.alignDocument();
+            return true;
+        }
+        if (KeyEvent.KEYCODE_L == keyCode) {
+            DragingDialogs.dialogRecentBooks(anchor, dc);
+            return true;
+        }
+        if (KeyEvent.KEYCODE_T == keyCode) {
+            DragingDialogs.dialogTextToSpeech(anchor, dc);
+            return true;
+        }
+        if (KeyEvent.KEYCODE_C == keyCode) {
+            DragingDialogs.dialogShowContent(anchor, dc);
+            return true;
+        }
+        if (KeyEvent.KEYCODE_B == keyCode) {
+            DragingDialogs.dialogShowBookmarks(anchor, dc, null);
+            return true;
+        }
+        if (KeyEvent.KEYCODE_R == keyCode) {
+            AppSP.get().isRTL = !AppSP.get().isRTL;
+            nullAdapter();
+            dc.restartActivity();
+            return true;
+        }
+
+        if (KeyEvent.KEYCODE_S == keyCode || KeyEvent.KEYCODE_SEARCH == keyCode) {
+            showSearchDialog();
+            return true;
+        }
+
+        return super.onKeyUp(keyCode, event);
+    }
+
+    @Override
+    public boolean onKeyDown(final int keyCode1, final KeyEvent event) {
+
+        int keyCode = event.getKeyCode();
+        if (keyCode == 0) {
+            keyCode = event.getScanCode();
+        }
+
+        LOG.d("onKeyDown", keyCode, event);
+
+        isMyKey = false;
+
+        if (AppState.get().isUseVolumeKeys) {
+
+            int repeatCount = event.getRepeatCount();
+            if (repeatCount >= 1 && repeatCount < DocumentController.REPEAT_SKIP_AMOUNT) {
+                isMyKey = true;
+                return true;
+            }
+            if (repeatCount == 0 && System.currentTimeMillis() - keyTimeout < 250) {
+                LOG.d("onKeyDown timeout", System.currentTimeMillis() - keyTimeout);
+                isMyKey = true;
+                return true;
+            }
+
+            keyTimeout = System.currentTimeMillis();
+
+            if (keyCode == KeyEvent.KEYCODE_ENTER) {
+
+                closeDialogs();
+                AppState.get().isEditMode = false;
+                hideShow();
+
+                if (TTSEngine.get().isTempPausing()) {
+                    TTSService.playPause(dc.getActivity(), dc);
+                } else {
+                    EventBus.getDefault().post(new MessageEvent(MessageEvent.MESSAGE_AUTO_SCROLL));
+                }
+
+                isMyKey = true;
+                return true;
+            }
+
+            if (AppState.get().isZoomInOutWithVolueKeys) {
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+                    dc.onZoomInc();
+                    isMyKey = true;
+                    return true;
+                }
+
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+                    dc.onZoomDec();
+                    isMyKey = true;
+                    return true;
+                }
+
+            }
+
+            LOG.d("onKeyDown", keyCode, repeatCount, System.currentTimeMillis());
+
+            if (AppState.get().isUseVolumeKeys && KeyEvent.KEYCODE_HEADSETHOOK == keyCode) {
+                if (TTSEngine.get().isPlaying()) {
+                    if (AppState.get().isFastBookmarkByTTS) {
+                        TTSEngine.get().fastTTSBookmakr(dc);
+                    } else {
+                        TTSEngine.get().stop();
+                    }
+                } else {
+                    //FTTSEngine.get().playCurrent();
+                    TTSService.playPause(dc.getActivity(), dc);
+
+                    anchor.setTag("");
+                }
+                //TTSNotification.showLast();
+                //DragingDialogs.textToSpeachDialog(anchor, dc);
+                return true;
+            }
+
+            if (!TTSEngine.get().isPlaying()) {
+                if (AppState.get().getNextKeys().contains(keyCode)) {
+                    if (closeDialogs()) {
+                        isMyKey = true;
+                        return true;
+                    }
+                    if (PageImageState.get().hasSelectedWords()) {
+                        dc.clearSelectedText();
+                        isMyKey = true;
+                        return true;
+                    }
+                    nextPage();
+                    flippingTimer = 0;
+                    isMyKey = true;
+                    return true;
+                } else if (AppState.get().getPrevKeys().contains(keyCode)) {
+                    if (closeDialogs()) {
+                        isMyKey = true;
+                        return true;
+                    }
+                    if (PageImageState.get().hasSelectedWords()) {
+                        dc.clearSelectedText();
+                        isMyKey = true;
+                        return true;
+                    }
+                    prevPage();
+                    flippingTimer = 0;
+                    isMyKey = true;
+                    return true;
+                }
+            }
+
+        }
+
+        return super.onKeyDown(keyCode, event);
+
+    }
+
+    @Override
+    public boolean onKeyLongPress(final int keyCode, final KeyEvent event) {
+        // Toast.makeText(this, "onKeyLongPress", Toast.LENGTH_SHORT).show();
+        if (CloseAppDialog.checkLongPress(this, event)) {
+            CloseAppDialog.showOnLongClickDialog(HorizontalViewActivity.this, null, dc);
+            return true;
+        }
+        return super.onKeyLongPress(keyCode, event);
+    }
+
+    @Override
+    public void onBackPressedFinishImpl() {
+        showInterstitial();
+    }
+
+    public boolean closeDialog() {
+        if (anchor != null && anchor.getChildCount() > 0 && anchor.getVisibility() == View.VISIBLE) {
+            dc.clearSelectedText();
+            try {
+                findViewById(R.id.closePopup).performClick();
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    View.OnLongClickListener onBookmarksLong = new View.OnLongClickListener() {
+
+        @Override
+        public boolean onLongClick(final View arg0) {
+            DragingDialogs.dialogAddBookmarksLong(anchor, dc);
+            showPagesHelper();
+            return true;
+        }
+    };
+
+    @Override
+    public void onBackPressedImpl() {
+        // Toast.makeText(this, "onBackPressed", Toast.LENGTH_SHORT).show();
+
+        if (dc != null && dc.floatingBookmark != null) {
+            dc.floatingBookmark = null;
+            onRefresh.run();
+            return;
+        }
+
+        if (closeDialog()) {
+            return;
+        }
+
+        if (dc != null && !dc.getLinkHistory().isEmpty()) {
+            dc.onLinkHistory();
+            showHideHistory();
+            return;
+        }
+
+        if (AppState.get().isShowLongBackDialog) {
+            CloseAppDialog.showOnLongClickDialog(HorizontalViewActivity.this, null, dc);
+        } else {
+            showInterstitial();
+        }
+    }
+
+    @Override
+    public void onFinishActivity() {
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+        }
+        nullAdapter();
+
+        if (dc != null) {
+            dc.saveCurrentPageAsync();
+            dc.onCloseActivityFinal(null);
+            dc.closeActivity();
+        } else {
+            finish();
+        }
+    }
+
+    private void updateAnimation(final TranslateAnimation a) {
+        a.setDuration(250);
+    }
+
+    SeekBar.OnSeekBarChangeListener onSeek = new SeekBar.OnSeekBarChangeListener() {
+
+        @Override
+        public void onStopTrackingTouch(final SeekBar seekBar) {
+            showHideHistory();
+        }
+
+        @Override
+        public void onStartTrackingTouch(final SeekBar seekBar) {
+            // Dragging the slider is not following a link. It used to leave the page behind in
+            // the link history, which raised the back button as though a reference had been
+            // opened; the button is left to mean what it says - back from a link or a footnote.
+        }
+
+        @Override
+        public void onProgressChanged(final SeekBar seekBar, final int progress, final boolean fromUser) {
+            // updateUI(progress);
+            viewPager.setCurrentItem(progress, false);
+            flippingTimer = 0;
+
+            if (AppState.get().isEditMode && !fromUser) {
+                AppState.get().isEditMode = false;
+                hideShow();
+            }
+            if (fromUser) {
+                //Apps.accessibilityText(HorizontalViewActivity.this, getString(R.string.m_current_page) + " " + dc.getCurentPageFirst1());
+
+            }
+        }
+    };
+
+    final Runnable onCropChange = () -> {
+        SettingsManager.getBookSettings().cp = AppSP.get().isCrop;
+        reloadDocBrigntness.run();
+        onCrop.underline(AppSP.get().isCrop);
+
+        PageImageState.get().isAutoFit = true;
+        EventBus.getDefault().post(new MessageAutoFit(viewPager.getCurrentItem()));
+
+        AppState.get().isEditMode = false;
+        hideShow();
+    };
+
+    OnPageChangeListener onViewPagerChangeListener = new OnPageChangeListener() {
+
+        @Override
+        public void onPageSelected(final int pos) {
+            PageImageState.currentPage = pos;
+            dc.setCurrentPage(viewPager.getCurrentItem());
+            updateUI(pos);
+
+            if (PageImageState.get().isAutoFit) {
+                EventBus.getDefault().post(new MessageAutoFit(pos));
+            }
+
+            if (AppState.get().inactivityTime > 0) {
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                LOG.d("FLAG addFlags", "FLAG_KEEP_SCREEN_ON", "add", AppState.get().inactivityTime);
+                handler.removeCallbacks(clearFlags);
+                handler.postDelayed(clearFlags, TimeUnit.MINUTES.toMillis(AppState.get().inactivityTime));
+            }
+
+            LOG.d("onPageSelected", pos);
+
+            progressDraw.updateProgress(pos);
+
+            EventBus.getDefault().post(new MessagePageXY(MessagePageXY.TYPE_HIDE));
+
+            if (!TTSEngine.get().isPlaying()) {
+                Apps.accessibilityText(HorizontalViewActivity.this, getString(R.string.m_current_page) + " " + dc.getCurentPageFirst1());
+                dc.checkReadingTimer();
+            }
+
+        }
+
+        @Override
+        public void onPageScrolled(int arg0, float arg1, int arg2) {
+            // TODO Auto-generated method stub
+
+        }
+
+        @Override
+        public void onPageScrollStateChanged(int arg0) {
+            currentScrollState = arg0;
+        }
+    };
+
+    Runnable reloadDoc = new Runnable() {
+
+        @Override
+        public void run() {
+
+            ViewBinder.updateBrightness(onBC);
+            // dc.getOutline(null, false);
+            //dc.saveCurrentPageAsync();
+            createAdapter();
+
+            loadUI();
+            dc.onGoToPage(dc.getCurentPage() + 1);
+        }
+    };
+
+
+    /**
+     * One-tap font size from the reading panel: same values the font dialog steers,
+     * same restart it triggers, none of its plumbing.
+     */
+    private void changeFontSize(int delta) {
+        if (dc == null || !dc.isTextFormat()) {
+            return;
+        }
+        int size = Math.max(10, Math.min(70, BookCSS.get().fontSizeSp + delta));
+        if (size == BookCSS.get().fontSizeSp) {
+            return;
+        }
+        BookCSS.get().setFontSize(false, size);
+        SettingsManager.getBookSettings().updateFromAppState();
+        SharedBooks.save(SettingsManager.getBookSettings());
+        // The bare number says what just happened; the reader already knows the word for it.
+        // One reused toast, so rapid taps update it instead of queueing up.
+        if (fontSizeToast != null) {
+            fontSizeToast.cancel();
+        }
+        fontSizeToast = Toast.makeText(this, String.valueOf(size), Toast.LENGTH_SHORT);
+        fontSizeToast.show();
+        nullAdapter();
+        dc.restartActivity();
+        dc.cleanImageMatrix();
+    }
+
+}

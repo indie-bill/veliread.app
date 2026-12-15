@@ -1,0 +1,25 @@
+VeliRead is an open-source, offline-first ebook and document reader for Android designed for deep reading across phones, tablets, and e-ink displays.
+
+34 SUPPORTED FORMATS IN ONE UNIFIED SHELF
+• Ebooks: EPUB, MOBI, AZW3, AZW4, FB2, PDB, PRC
+• Fixed-layout & academic papers: PDF, DJVU, XPS (with two-column reflow that preserves canonical page citations)
+• Comics & manga archives: CBZ, CBR, CBT
+• Documents & plain text: DOCX (Android 8+), DOC, ODT, RTF, Markdown, TXT, HTML, XHTML, MHT, ZIP
+
+BUILT FOR REAL READING
+• Day, sepia, OLED true-black night mode, and high-contrast greyscale palettes calibrated for E-Ink screens
+• Fine typography controls: fonts, margins, line spacing, alignment, optional hyphenation, single/two-page and continuous scroll
+• Offline Text-to-Speech (TTS): listen to any book in 55 languages using your device's built-in voice, even with the screen off or in airplane mode
+• Highlights, margin notes, and bookmarks that jump back to the exact paragraph
+• Print-inspired Quote Cards: long-press any passage to render 6 clean card layouts locally on your phone (1080×1440 PNG) to save or share
+• Self-hosted & public OPDS catalogues: connect Calibre-Web, Kavita, Komga, Nextcloud, Standard Ebooks, or Project Gutenberg directly
+• Ergonomic one-handed tap zones, volume-key page turns, auto-scroll, and instant library search
+
+PRIVATE & OPEN SOURCE BY DESIGN
+• No user accounts or sign-in screens
+• No analytics SDKs, no telemetry, and no advertising ID permissions
+• Your library, reading positions, and notes remain locally on your device — we operate no servers
+• Interface translated into 55 languages
+• Published under the GNU AGPLv3 license: https://github.com/indie-bill/omnishelf
+
+Engineering notes and documentation: https://veliread.com

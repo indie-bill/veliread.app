@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../site';
+
+const title = 'Offline text-to-speech for Android books | OmniShelf';
+const description = 'Listen to PDF and EPUB files offline on Android with OmniShelf. Text-to-speech uses your device voice, works with the screen off, and needs no account.';
+
+const faqs = [
+  {
+    q: 'Does text-to-speech need an internet connection?',
+    a: 'No. It uses the voice installed on your device.',
+  },
+  {
+    q: 'Does my text get sent to a server?',
+    a: 'No. OmniShelf runs no servers, and the only network use is the online catalog or download you choose to open.',
+  },
+  {
+    q: 'Can I listen with the screen off?',
+    a: 'Yes.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title={title} description={description} jsonLd={faqJsonLd}>
+  <div class="shell shell--wide">
+    <section class="page-head">
+      <p class="meta">OmniShelf for Android</p>
+      <h1 data-i18n="land_tts_h1">Listen to your books offline</h1>
+      <p class="page-head__lead" data-i18n="land_tts_lead">OmniShelf reads your PDF and EPUB files aloud with your device's built-in voice. It works with the screen off, needs no internet connection, and never sends your text anywhere.</p>
+    </section>
+
+    <section class="download">
+      <div class="download__action">
+        <DownloadCta src="offline-tts-primary" />
+        <p class="download__status" data-i18n="land_status">Available on Google Play — version {SITE.app.version}.</p>
+        <p class="meta" data-i18n="meta_specs">Android {SITE.app.minAndroid}+ · {SITE.app.formats} formats · {SITE.app.languages} languages</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="uc_what_title">What you get</h2>
+      <ul class="check-list">
+        <li data-i18n="land_tts_li1">Text-to-speech with the device voice — no cloud service, no account</li>
+        <li data-i18n="land_tts_li2">Works with the screen off and while you use other apps</li>
+        <li data-i18n="land_tts_li3">Play, pause, skip by sentence, and continue from where you stopped</li>
+        <li data-i18n="land_tts_li4">Available in 55 interface languages, following the voice your device provides</li>
+        <li data-i18n="land_tts_li5">Combine listening with highlights and notes in the same book</li>
+      </ul>
+    </section>
+
+    <TrustStrip />
+
+    <section>
+      <h2 class="section-title" data-i18n="faq_title">Questions</h2>
+      <dl class="faq">
+        {faqs.map((item, index) => (
+          <>
+            <dt data-i18n={`land_tts_faq${index + 1}_q`}>{item.q}</dt>
+            <dd data-i18n={`land_tts_faq${index + 1}_a`}>{item.a}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <p class="meta" data-i18n="land_more" data-i18n-html>
+      More: <a href="/download/">all formats and install steps</a> ·
+      <a href="/books/">free public-domain books to read</a> ·
+      <a href="/reading-craft/">reading notes</a>
+    </p>
+
+    <StickyDownload src="offline-tts-sticky" />
+  </div>
+</Base>
