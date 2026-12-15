@@ -97,7 +97,7 @@ public final class ReadingStatsDialog {
             LinearLayout titleCol = new LinearLayout(activity);
             titleCol.setOrientation(LinearLayout.VERTICAL);
             TextView eyebrow = new TextView(activity);
-            eyebrow.setText(isZh ? "本地阅读手账 · 零追踪" : "READING JOURNAL · 100% LOCAL");
+            eyebrow.setText(isZh ? "本地阅读手账 · 零广告" : "READING JOURNAL · ZERO ADS");
             eyebrow.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
             eyebrow.setTextSize(9.5f);
             eyebrow.setLetterSpacing(0.14f);

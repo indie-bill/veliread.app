@@ -172,10 +172,10 @@ public final class ReviewPrompt {
             String title = isZh ? "感谢你的安静相伴" : "Thank you for reading quietly";
             String msg = isZh
                     ? String.format(java.util.Locale.US,
-                    "你已经在零广告、零追踪的 VeliRead 中累计阅读了 %d 小时（%d 页）。\n\nVeliRead 永久免费且无商业化，如果它陪伴了你的好时光，欢迎在 Google Play 留下一句真实评价，让更多爱读书的人看到它。",
+                    "你已经在无广告、无内购、无订阅的 VeliRead 中累计阅读了 %d 小时（%d 页）。\n\nVeliRead 免费开源，如果它陪伴了你的好时光，欢迎在 Google Play 留下一句真实评价，让更多爱读书的人看到它。",
                     Math.max(1, hours), pages)
                     : String.format(java.util.Locale.US,
-                    "You have spent %d+ hours (%d pages) reading quietly in VeliRead with zero ads and zero tracking.\n\nVeliRead is 100%% free and open-source. A short honest review on Google Play helps more readers discover it.",
+                    "You have spent %d+ hours (%d pages) reading quietly in VeliRead with no ads, no in-app purchases, and no subscriptions.\n\nVeliRead is free and open-source. A short honest review on Google Play helps more readers discover it.",
                     Math.max(1, hours), pages);
             new android.app.AlertDialog.Builder(activity, com.foobnix.pdf.info.R.style.DialogRoundLight)
                     .setTitle(title)

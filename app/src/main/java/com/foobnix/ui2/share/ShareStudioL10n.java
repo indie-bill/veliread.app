@@ -412,39 +412,39 @@ public final class ShareStudioL10n {
         }
         switch (lang) {
             case "ja":
-                return new Onboarding("100% ローカル · ゼロ追跡", "端末内の本を本棚に追加",
+                return new Onboarding("100% ローカル · 広告なし", "端末内の本を本棚に追加",
                         "Downloads 内の PDF / EPUB を一括スキャン、またはフォルダを1つ選択できます。",
                         "Downloads をスキャン", "フォルダを選択", "端末内の本をスキャン中…");
             case "ko":
-                return new Onboarding("100% 로컬 · 무추적", "내 기기의 전자책 불러오기",
+                return new Onboarding("100% 로컬 · 광고 없음", "내 기기의 전자책 불러오기",
                         "Downloads 폴더의 PDF / EPUB을 3초 만에 스캔하거나 특정 폴더만 선택하세요.",
                         "Downloads 스캔", "폴더 선택", "로컬 도서를 스캔하는 중…");
             case "es":
-                return new Onboarding("100% LOCAL · CERO RASTREO", "Importa tus libros en 3 segundos",
+                return new Onboarding("100% LOCAL · SIN ANUNCIOS", "Importa tus libros en 3 segundos",
                         "Escanea PDF y EPUB en Descargas automáticamente o elige una sola carpeta.",
                         "Escanear Descargas", "Elegir carpeta", "Escaneando libros locales…");
             case "fr":
-                return new Onboarding("100% LOCAL · ZÉRO PISTAGE", "Importez vos PDF et EPUB",
+                return new Onboarding("100% LOCAL · SANS PUB", "Importez vos PDF et EPUB",
                         "Analysez Téléchargements en 3 secondes ou choisissez un seul dossier.",
                         "Analyser Téléchargements", "Choisir un dossier", "Analyse des livres locaux…");
             case "de":
-                return new Onboarding("100% LOKAL · OHNE TRACKING", "Eigene PDFs & EPUBs laden",
+                return new Onboarding("100% LOKAL · WERBEFREI", "Eigene PDFs & EPUBs laden",
                         "Downloads in 3 Sekunden nach Büchern durchsuchen oder einzelnen Ordner wählen.",
                         "Downloads scannen", "Ordner wählen", "Lokale Bücher werden gesucht…");
             case "ru":
-                return new Onboarding("100% ЛОКАЛЬНО · БЕЗ СЛЕЖКИ", "Добавьте свои книги на полку",
+                return new Onboarding("100% ЛОКАЛЬНО · БЕЗ РЕКЛАМЫ", "Добавьте свои книги на полку",
                         "Найдите PDF и EPUB в «Загрузках» за 3 секунды или выберите одну папку.",
                         "Сканировать Загрузки", "Выбрать папку", "Поиск книг на устройстве…");
             case "pt":
-                return new Onboarding("100% LOCAL · ZERO RASTREIO", "Traga seus PDFs e EPUBs",
+                return new Onboarding("100% LOCAL · SEM ANÚNCIOS", "Traga seus PDFs e EPUBs",
                         "Escaneie a pasta Downloads em 3 segundos ou escolha apenas uma pasta.",
                         "Escanear Downloads", "Escolher pasta", "Procurando livros locais…");
             case "it":
-                return new Onboarding("100% LOCALE · ZERO TRACCIAMENTO", "Importa i tuoi PDF ed EPUB",
+                return new Onboarding("100% LOCALE · SENZA PUBBLICITÀ", "Importa i tuoi PDF ed EPUB",
                         "Scansiona Download in 3 secondi oppure scegli una singola cartella.",
                         "Scansiona Download", "Scegli cartella", "Ricerca libri locali…");
             case "ar":
-                return new Onboarding("محلي 100% · بدون تتبع", "أضف كتبك من جهازك فوراً",
+                return new Onboarding("محلي 100% · بدون إعلانات", "أضف كتبك من جهازك فوراً",
                         "افحص مجلد التنزيلات بحثاً عن PDF وEPUB في ثوانٍ أو اختر مجلداً محدداً.",
                         "فحص التنزيلات", "اختيار مجلد", "جارٍ البحث عن الكتب المحلية…");
             default:
