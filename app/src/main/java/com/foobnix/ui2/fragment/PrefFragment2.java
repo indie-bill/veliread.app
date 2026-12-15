@@ -3234,6 +3234,12 @@ public class PrefFragment2 extends UIFragment {
         LinearLayout card = null;
         boolean cardHasContent = false;
         for (View child : children) {
+            if (child.getId() == R.id.rateCard) {
+                column.addView(child);
+                card = null;
+                cardHasContent = false;
+                continue;
+            }
             boolean head = isSectionHead(child);
             if (card == null || (head && cardHasContent)) {
                 card = newCard(column);
