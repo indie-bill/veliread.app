@@ -155,7 +155,7 @@ public final class ReadingStats {
         if (sp.getBoolean(KEY_VETERAN_SHOWN, false)) return false;
         int totalMin = getTotalMinutes(ctx);
         int days = getDaysSinceFirstInstall(ctx);
-        return totalMin >= 300 || (days >= 14 && totalMin >= 60);
+        return totalMin >= 600 || (days >= 21 && totalMin >= 180);
     }
 
     public static void markVeteranMilestoneShown(Context ctx) {
