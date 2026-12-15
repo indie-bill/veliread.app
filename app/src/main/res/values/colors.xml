@@ -64,6 +64,7 @@
          warm paper, ink type, one cinnabar accent, hairline rules. -->
     <color name="vr_paper">#FAF9F6</color>
     <color name="vr_rate_card_text">#1C1917</color>
+    <color name="vr_icon_cinnabar">#B82B16</color>
     <color name="vr_card">#F3EFE8</color>
     <color name="vr_alabaster">#FFFDF9</color>
     <color name="vr_warm_sand">#EFE3C2</color>
