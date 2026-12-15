@@ -15,7 +15,7 @@
    <string name="contact_source_other">Деінде</string>
    <string name="contact_source_thanks">Дякую. Надіслати цю відповідь розробнику? Нічого не надсилається, доки ви не натиснете «Надіслати».</string>
    <string name="contact_source_send">Надіслати</string>
-   <string name="share_card_intro">VeliRead: читач без реклами. 34 формати, озвучення офлайн, 92 мов.</string>
+   <string name="share_card_intro">VeliRead: Без реклами, входу та підписок. Швидкий офлайн PDF/EPUB, 34 формати, озвучка 92 мовами.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Скануйте, щоб читати</string>
    <string name="contact_source_play">Google Play</string>

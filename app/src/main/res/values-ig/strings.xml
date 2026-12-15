@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: onye na-agụ akwụkwọ na-enweghị mgbasa ozi. Ụdị 34, ọgụgụ na-anọghị n\'ịntanetị, asụsụ 92.</string>
+    <string name="share_card_intro">VeliRead: Enweghị mgbasa ozi, nbanye ma ọ bụ ịkwụ ụgwọ. PDF/EPUB dị ngwa n’offline, ụdị 34, ọgụgụ olu n’asụsụ 92.</string>
     <string name="share_card_scan">Nyochaa ka ị gụọ</string>
     <string name="recent_empty_hint">Ọ dịghị ihe a gụrụla. Mepee akwụkwọ.</string>
     <string name="recent">Nso nso a</string>

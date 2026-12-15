@@ -17,7 +17,7 @@
    <string name="contact_source_other">Boshqa joydan</string>
    <string name="contact_source_thanks">Rahmat. Bu javobni ishlab chiquvchiga yuborilsinmi? «Yuborish» bosilmaguncha hech narsa yuborilmaydi.</string>
    <string name="contact_source_send">Yuborish</string>
-   <string name="share_card_intro">VeliRead: reklamasiz o\'quvchi. 34 format, oflayn ovozli o\'qish, 92 til.</string>
+   <string name="share_card_intro">VeliRead: Reklama, kirish va to‘lovlarsiz. Tezkor oflayn PDF/EPUB, 34 format, 92 tilda ovozli o‘qish.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skanerlab o\'qing</string>
    <string name="contact_source_play">Google Play</string>

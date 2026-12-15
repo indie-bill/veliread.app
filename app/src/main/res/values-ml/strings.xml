@@ -15,7 +15,7 @@
    <string name="contact_source_other">മറ്റെവിടെയോ</string>
    <string name="contact_source_thanks">നന്ദി. ഈ ഉത്തരം ഡെവലപ്പർക്ക് അയക്കണോ? അയക്കുക അമർത്താതെ ഒന്നും അയക്കില്ല.</string>
    <string name="contact_source_send">അയക്കുക</string>
-   <string name="share_card_intro">VeliRead: പരസ്യമില്ലാത്ത വായനക്കാരൻ. 34 ഫോർമാറ്റുകൾ, ഓഫ്‌ലൈൻ വായന, 92 ഭാഷകൾ.</string>
+   <string name="share_card_intro">VeliRead: പരസ്യങ്ങളോ ലോഗിനോ പേയ്‌വാളുകളോ ഇല്ല. വേഗത്തിലുള്ള ഓഫ്‌ലൈൻ PDF/EPUB, 34 ഫോർമാറ്റുകൾ, 92 ഭാഷകളിൽ TTS.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">സ്കാൻ ചെയ്ത് വായിക്കുക</string>
    <string name="contact_source_play">Google Play</string>

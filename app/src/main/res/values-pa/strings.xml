@@ -17,7 +17,7 @@
    <string name="contact_source_other">ਕਿਤੇ ਹੋਰ</string>
    <string name="contact_source_thanks">ਧੰਨਵਾਦ। ਇਹ ਜਵਾਬ ਡਿਵੈਲਪਰ ਨੂੰ ਭੇਜਣਾ ਹੈ? ਭੇਜੋ ਦਬਾਏ ਬਿਨਾਂ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
    <string name="contact_source_send">ਭੇਜੋ</string>
-   <string name="share_card_intro">VeliRead: ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਦਾ ਰੀਡਰ। 34 ਫ਼ਾਰਮੈਟ, ਆਫ਼ਲਾਈਨ ਪੜ੍ਹਾਈ, 92 ਭਾਸ਼ਾਵਾਂ।</string>
+   <string name="share_card_intro">VeliRead: ਕੋਈ ਇਸ਼ਤਿਹਾਰ, ਲੌਗਇਨ ਜਾਂ ਪੇਵਾਲ ਨਹੀਂ। ਤੇਜ਼ ਆਫ਼ਲਾਈਨ PDF/EPUB, 34 ਫਾਰਮੈਟ, 92 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ TTS।</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">ਸਕੈਨ ਕਰਕੇ ਪੜ੍ਹੋ</string>
    <string name="contact_source_play">Google Play</string>

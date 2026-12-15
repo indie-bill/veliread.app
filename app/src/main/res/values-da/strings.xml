@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: en læser uden reklamer. 34 formater, offline oplæsning, 92 sprog.</string>
+    <string name="share_card_intro">VeliRead: Ingen reklamer, login eller betalingsmur. Hurtig offline PDF/EPUB, 34 formater, oplæsning på 92 sprog.</string>
     <string name="share_card_scan">Scan for at læse</string>
     <string name="recent_empty_hint">Intet læst endnu. Åbn en bog, så venter den her.</string>
     <string name="recent">Seneste</string>

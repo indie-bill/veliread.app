@@ -15,7 +15,7 @@
    <string name="contact_source_other">Басқа жерден</string>
    <string name="contact_source_thanks">Рақмет. Бұл жауапты әзірлеушіге жіберу керек пе? «Жіберу» түймесін баспасаңыз, ештеңе жіберілмейді.</string>
    <string name="contact_source_send">Жіберу</string>
-   <string name="share_card_intro">VeliRead: жарнамасыз оқырман. 34 формат, офлайн дауыстау, 92 тіл.</string>
+   <string name="share_card_intro">VeliRead: Жарнамасыз, кірусіз және төлемсіз. Жылдам офлайн PDF/EPUB, 34 пішім, 92 тілде дыбыстау.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Сканерлеп оқыңыз</string>
    <string name="contact_source_play">Google Play</string>

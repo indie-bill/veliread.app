@@ -15,7 +15,7 @@
    <string name="contact_source_other">Другаде</string>
    <string name="contact_source_thanks">Благодаря. Да изпратим ли този отговор на разработчика? Нищо не се изпраща, освен ако не натиснете „Изпрати“.</string>
    <string name="contact_source_send">Изпрати</string>
-   <string name="share_card_intro">VeliRead: четец без реклами. 34 формата, офлайн четене на глас, 92 езика.</string>
+   <string name="share_card_intro">VeliRead: Без реклами, вход и абонаменти. Бърз офлайн PDF/EPUB, 34 формата, четене на глас на 92 езика.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Сканирайте и четете</string>
    <string name="contact_source_play">Google Play</string>

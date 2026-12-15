@@ -17,7 +17,7 @@
    <string name="contact_source_other">अन्त कतै</string>
    <string name="contact_source_thanks">धन्यवाद। यो उत्तर विकासकर्तालाई पठाउने हो? पठाउनु नथिचेसम्म केही पठाइँदैन।</string>
    <string name="contact_source_send">पठाउनु</string>
-   <string name="share_card_intro">VeliRead: विज्ञापनरहित रिडर। ३४ ढाँचा, अफलाइन वाचन, ९२ भाषा।</string>
+   <string name="share_card_intro">VeliRead: विज्ञापन, लगइन वा शुल्क छैन। छिटो अफलाइन PDF/EPUB, ३४ फर्म्याट, ९२ भाषामा अडियो पठन।</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">स्क्यान गरेर पढ्नुहोस्</string>
    <string name="contact_source_play">Google Play</string>

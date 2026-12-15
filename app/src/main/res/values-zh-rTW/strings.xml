@@ -15,7 +15,7 @@
    <string name="contact_source_other">其他管道</string>
    <string name="contact_source_thanks">謝謝!要把這個答案發給開發者嗎?你不點「傳送」就不會送出任何東西。</string>
    <string name="contact_source_send">傳送</string>
-   <string name="share_card_intro">VeliRead：一個不給你看廣告的閱讀器，34 種格式、離線朗讀、92 種語言。</string>
+   <string name="share_card_intro">VeliRead：無廣告、免登入、無付費牆。PDF/EPUB 等 34 種格式離線秒開，92 種語言，離線朗讀。</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">掃碼 · 讀同款</string>
    <string name="contact_source_play">Google Play</string>

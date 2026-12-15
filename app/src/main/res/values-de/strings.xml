@@ -15,7 +15,7 @@
    <string name="contact_source_other">Woanders</string>
    <string name="contact_source_thanks">Danke. Diese Antwort an den Entwickler senden? Es wird nichts gesendet, bevor Sie auf Senden tippen.</string>
    <string name="contact_source_send">Senden</string>
-   <string name="share_card_intro">VeliRead: ein Reader ohne Werbung. 34 Formate, Offline-Vorlesen, 92 Sprachen.</string>
+   <string name="share_card_intro">VeliRead: Keine Werbung, kein Login, keine Bezahlschranke. Schnelles Offline-PDF/EPUB, 34 Formate, 92 Sprachen Vorlesen.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Scannen und lesen</string>
    <string name="contact_source_play">Google Play</string>

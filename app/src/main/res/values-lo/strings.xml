@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: ໂປຣແກຣມອ່ານທີ່ບໍ່ມີໂຄສະນາ. 34 ຮູບແບບ, ອ່ານອອກສຽງອອຟໄລນ໌, 92 ພາສາ.</string>
+    <string name="share_card_intro">VeliRead: ບໍ່ມີໂຄສະນາ, ບໍ່ຕ້ອງເຂົ້າລະບົບ, ບໍ່ມີຄ່າໃຊ້ຈ່າຍ. ເປີດ PDF/EPUB ອອບໄລນ໌ໄວ, 34 ຮູບແບບ, ອ່ານອອກສຽງ 92 ພາສາ.</string>
     <string name="share_card_scan">ສະແກນເພື່ອອ່ານ</string>
     <string name="recent_empty_hint">ຍັງບໍ່ທັນມີປຶ້ມທີ່ອ່ານ. ເປີດປຶ້ມແລ້ວມັນຈະລໍຖ້າຢູ່ທີ່ນີ້.</string>
     <string name="recent">ຫຼ້າສຸດ</string>

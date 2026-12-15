@@ -15,7 +15,7 @@
    <string name="contact_source_other">ที่อื่น</string>
    <string name="contact_source_thanks">ขอบคุณ จะส่งคำตอบนี้ให้นักพัฒนาไหม? จะไม่มีการส่งใด ๆ เว้นแต่คุณกดส่ง</string>
    <string name="contact_source_send">ส่ง</string>
-   <string name="share_card_intro">VeliRead: โปรแกรมอ่านที่ไม่มีโฆษณา 34 รูปแบบ อ่านออกเสียงออฟไลน์ 92 ภาษา</string>
+   <string name="share_card_intro">VeliRead: ไม่มีโฆษณา ไม่ต้องล็อกอิน ไม่มีกำแพงค่าใช้จ่าย เปิด PDF/EPUB ออฟไลน์ไว 34 รูปแบบ อ่านออกเสียง 92 ภาษา</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">สแกนเพื่ออ่าน</string>
    <string name="contact_source_play">Google Play</string>

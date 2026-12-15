@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: ያለ ማስታወቂያ አንባቢ። 34 ቅርጸቶች፣ ከመስመር ውጭ ንባብ፣ 92 ቋንቋዎች።</string>
+    <string name="share_card_intro">VeliRead፡ ያለ ማስታወቂያ፣ ያለ መግቢያ እና ያለ ክፍያ። ፈጣን ከመስመር ውጭ PDF/EPUB፣ 34 ቅርጸቶች፣ በ92 ቋንቋ ድምጽ ንባብ።</string>
     <string name="share_card_scan">ለማንበብ ይቃኙ</string>
     <string name="recent_empty_hint">እስካሁን ምንም አልተነበበም። መጽሐፍ ይክፈቱ እና እዚህ ይጠብቅዎታል።</string>
     <string name="recent">የቅርብ</string>

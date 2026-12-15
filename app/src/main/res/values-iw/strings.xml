@@ -15,7 +15,7 @@
    <string name="contact_source_other">במקום אחר</string>
    <string name="contact_source_thanks">תודה. לשלוח את התשובה למפתח? שום דבר לא נשלח אלא אם תלחץ שליחה.</string>
    <string name="contact_source_send">שליחה</string>
-   <string name="share_card_intro">VeliRead: קורא בלי פרסומות. 34 פורמטים, הקראה ללא אינטרנט, 92 שפות.</string>
+   <string name="share_card_intro">VeliRead: ללא פרסומות, התחברות או תשלום. PDF/EPUB מהיר אופליין, 34 פורמטים והקראה ב-92 שפות.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">סרוק כדי לקרוא</string>
    <string name="contact_source_play">Google Play</string>

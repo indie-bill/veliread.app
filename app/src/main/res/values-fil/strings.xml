@@ -17,7 +17,7 @@
    <string name="contact_source_other">Sa ibang lugar</string>
    <string name="contact_source_thanks">Salamat. Ipadala ang sagot na ito sa developer? Walang ipapadala maliban kung pindutin mo ang Ipadala.</string>
    <string name="contact_source_send">Ipadala</string>
-   <string name="share_card_intro">VeliRead: reader na walang ads. 34 na format, offline na pagbasa, 92 wika.</string>
+   <string name="share_card_intro">VeliRead: Walang ads, login, o bayad. Mabilis na offline PDF/EPUB, 34 format, at pagbasa sa 92 wika.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">I-scan para magbasa</string>
    <string name="contact_source_play">Google Play</string>

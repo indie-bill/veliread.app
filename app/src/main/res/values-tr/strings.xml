@@ -15,7 +15,7 @@
    <string name="contact_source_other">Başka bir yer</string>
    <string name="contact_source_thanks">Teşekkürler. Bu yanıt geliştiriciye gönderilsin mi? Gönder\'e basmadan hiçbir şey gönderilmez.</string>
    <string name="contact_source_send">Gönder</string>
-   <string name="share_card_intro">VeliRead: reklamsız bir okuyucu. 34 format, çevrimdışı sesli okuma, 92 dil.</string>
+   <string name="share_card_intro">VeliRead: Reklam, giriş ve ödeme duvarı yok. Çevrimdışı hızlı PDF/EPUB, 34 biçim, 92 dilde sesli okuma.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Tara ve oku</string>
    <string name="contact_source_play">Google Play</string>

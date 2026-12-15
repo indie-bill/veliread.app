@@ -898,7 +898,7 @@ public class ShareQuoteCard {
         String raw = texts.intro;
         if (raw == null || raw.trim().isEmpty()) {
             raw = safeString(R.string.share_card_intro,
-                    "VeliRead: a reader with no ads. 34 formats, offline text-to-speech, 92 languages.");
+                    "VeliRead: No ads, login, or paywalls. Fast offline PDF/EPUB, 34 formats, 92-language TTS.");
         }
         String trimmed = raw.trim();
         // Strip leading "VeliRead:" or "VeliRead：" since "VeliRead" is already set cleanly above

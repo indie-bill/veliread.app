@@ -15,7 +15,7 @@
    <string name="contact_source_other">Et annet sted</string>
    <string name="contact_source_thanks">Takk. Sende dette svaret til utvikleren? Ingenting sendes med mindre du trykker Send.</string>
    <string name="contact_source_send">Send</string>
-   <string name="share_card_intro">VeliRead: en leser uten annonser. 34 formater, opplesing offline, 92 språk.</string>
+   <string name="share_card_intro">VeliRead: Ingen reklame, innlogging eller betalingsmur. Rask offline PDF/EPUB, 34 formater, opplesing på 92 språk.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skann for å lese</string>
    <string name="contact_source_play">Google Play</string>

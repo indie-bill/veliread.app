@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: reklamsız oxuyucu. 34 format, oflayn səsli oxu, 92 dil.</string>
+    <string name="share_card_intro">VeliRead: Reklam, giriş və ödəniş yoxdur. Sürətli oflayn PDF/EPUB, 34 format, 92 dildə səsli oxu.</string>
     <string name="share_card_scan">Oxumaq üçün skan edin</string>
     <string name="recent_empty_hint">Hələ heç nə oxunmayıb. Bir kitab açın, burada sizi gözləyəcək.</string>
     <string name="recent">Son</string>

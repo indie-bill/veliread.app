@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead៖ កម្មវិធីអានគ្មានពាណិជ្ជកម្ម។ 34 ទម្រង់ អានសំឡេងក្រៅបណ្ដាញ 92 ភាសា។</string>
+    <string name="share_card_intro">VeliRead: គ្មានពាណិជ្ជកម្ម គ្មានការចូលគណនី ឬបង់ប្រាក់។ PDF/EPUB ក្រៅបណ្ដាញរហ័ស ៣៤ ទម្រង់ និងអានជាសំឡេង ៩២ ភាសា។</string>
     <string name="share_card_scan">ស្កេនដើម្បីអាន</string>
     <string name="recent_empty_hint">មិនទាន់មានសៀវភៅបានអានទេ។ បើកសៀវភៅមួយ ហើយវានឹងរង់ចាំនៅទីនេះ។</string>
     <string name="recent">ថ្មីៗ</string>

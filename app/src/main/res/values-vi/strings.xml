@@ -15,7 +15,7 @@
    <string name="contact_source_other">Nơi khác</string>
    <string name="contact_source_thanks">Cảm ơn. Gửi câu trả lời này cho nhà phát triển? Không có gì được gửi trừ khi bạn nhấn Gửi.</string>
    <string name="contact_source_send">Gửi</string>
-   <string name="share_card_intro">VeliRead: trình đọc không quảng cáo. 34 định dạng, đọc thành tiếng ngoại tuyến, 92 ngôn ngữ.</string>
+   <string name="share_card_intro">VeliRead: Không quảng cáo, không đăng nhập, không thu phí. Mở nhanh PDF/EPUB ngoại tuyến, 34 định dạng, đọc 92 ngôn ngữ.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Quét để đọc</string>
    <string name="contact_source_play">Google Play</string>

@@ -17,7 +17,7 @@
    <string name="contact_source_other">మరెక్కడో</string>
    <string name="contact_source_thanks">ధన్యవాదాలు. ఈ సమాధానాన్ని డెవలపర్కు పంపాలా? పంపు నొక్కకుండా ఏదీ పంపబడదు.</string>
    <string name="contact_source_send">పంపు</string>
-   <string name="share_card_intro">VeliRead: ప్రకటనలు లేని రీడర్. 34 ఫార్మాట్‌లు, ఆఫ్‌లైన్ పఠనం, 92 భాషలు.</string>
+   <string name="share_card_intro">VeliRead: ప్రకటనలు, లాగిన్, చెల్లింపులు లేవు. వేగవంతమైన ఆఫ్‌లైన్ PDF/EPUB, 34 ఫార్మాట్లు, 92 భాషల TTS.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">స్కాన్ చేసి చదవండి</string>
    <string name="contact_source_play">Google Play</string>

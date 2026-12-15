@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: oluka laisi ipolowo. Fọọmu 34, kika aisinipo, ede 92.</string>
+    <string name="share_card_intro">VeliRead: Ko si ipolowo, iwọle tabi isanwo. PDF/EPUB iyara offline, ọna kika 34, kika ohun ni ede 92.</string>
     <string name="share_card_scan">Ṣayẹwo lati ka</string>
     <string name="recent_empty_hint">Ko si nkankan ti a ka sibẹ. Ṣii iwe kan.</string>
     <string name="recent">Lọwọlọwọ</string>

@@ -57,15 +57,7 @@ public class MyContextWrapper {
 
         LOG.d("ContextWrapper language", language);
 
-        Locale newLocale = new Locale(language);
-
-        if (language.equals("zh")) {
-            newLocale = Locale.getDefault();
-        } else if (language.equals(DialogTranslateFromTo.CHINESE_SIMPLE)) {
-            newLocale = Locale.SIMPLIFIED_CHINESE;
-        } else if (language.equals(DialogTranslateFromTo.CHINESE_TRADITIOANAL)) {
-            newLocale = Locale.TRADITIONAL_CHINESE;
-        }
+        Locale newLocale = resolveLocale(language);
 
         LOG.d("ContextWrapper newLocale", newLocale.getDisplayName(), newLocale.getCountry());
 
@@ -86,6 +78,30 @@ public class MyContextWrapper {
         }
 
         return new ContextWrapper(context);
+    }
+
+    /** Resolves Android res-qualifier codes (e.g. zh-rCN, pt-rBR, b+es+419, fil) to a proper Locale. */
+    public static Locale resolveLocale(String language) {
+        if (language == null || language.isEmpty()) {
+            return Locale.getDefault();
+        }
+        if ("zh".equals(language)) {
+            return Locale.getDefault();
+        }
+        if (DialogTranslateFromTo.CHINESE_SIMPLE.equals(language)) {
+            return Locale.SIMPLIFIED_CHINESE;
+        }
+        if (DialogTranslateFromTo.CHINESE_TRADITIOANAL.equals(language)) {
+            return Locale.TRADITIONAL_CHINESE;
+        }
+        if ("b+es+419".equals(language)) {
+            return Locale.forLanguageTag("es-419");
+        }
+        int rIdx = language.indexOf("-r");
+        if (rIdx > 0 && rIdx + 2 < language.length()) {
+            return new Locale(language.substring(0, rIdx), language.substring(rIdx + 2));
+        }
+        return Locale.forLanguageTag(language);
     }
 
     @SuppressWarnings("deprecation")

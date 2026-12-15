@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: akhriste aan lahayn xayeysiis. 34 qaab, akhris offline ah, 92 luqadood.</string>
+    <string name="share_card_intro">VeliRead: Xayeysiis, galid ama lacag la’aan. PDF/EPUB degdeg ah oo offline ah, 34 qaab, akhris cod oo 92 luqadood ah.</string>
     <string name="share_card_scan">Sawir si aad u akhrido</string>
     <string name="recent_empty_hint">Wali waxba lama akhrin. Fur buug.</string>
     <string name="recent">Dhowaan</string>

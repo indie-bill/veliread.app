@@ -15,7 +15,7 @@
    <string name="contact_source_other">Κάπου αλλού</string>
    <string name="contact_source_thanks">Ευχαριστώ. Να σταλεί αυτή η απάντηση στον δημιουργό; Τίποτα δεν αποστέλλεται αν δεν πατήσετε Αποστολή.</string>
    <string name="contact_source_send">Αποστολή</string>
-   <string name="share_card_intro">VeliRead: αναγνώστης χωρίς διαφημίσεις. 34 μορφές, φωνή εκτός σύνδεσης, 92 γλώσσες.</string>
+   <string name="share_card_intro">VeliRead: Χωρίς διαφημίσεις, σύνδεση ή χρεώσεις. Γρήγορο offline PDF/EPUB, 34 μορφές, φωνή σε 92 γλώσσες.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Σάρωση για ανάγνωση</string>
    <string name="contact_source_play">Google Play</string>

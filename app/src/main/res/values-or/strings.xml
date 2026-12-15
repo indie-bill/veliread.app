@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: ବିଜ୍ଞାପନମୁକ୍ତ ରିଡର। ୩୪ ଫର୍ମାଟ୍, ଅଫଲାଇନ୍ ପଠନ, ୯୨ ଭାଷା।</string>
+    <string name="share_card_intro">VeliRead: ବିଜ୍ଞାପନ, ଲଗଇନ୍ କିମ୍ବା ଦେୟ ବିନା। ଦ୍ରୁତ ଅଫଲାଇନ୍ PDF/EPUB, 34ଟି ଫର୍ମାଟ୍, 92ଟି ଭାଷାରେ ଭଏସ୍ ପଠନ।</string>
     <string name="share_card_scan">ପଢ଼ିବା ପାଇଁ ସ୍କାନ୍ କରନ୍ତୁ</string>
     <string name="recent_empty_hint">ଏପର୍ଯ୍ୟନ୍ତ କିଛି ପଢ଼ାଯାଇନାହିଁ। ଏକ ବହି ଖୋଲନ୍ତୁ।</string>
     <string name="recent">ସାମ୍ପ୍ରତିକ</string>

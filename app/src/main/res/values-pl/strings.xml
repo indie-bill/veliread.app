@@ -15,7 +15,7 @@
    <string name="contact_source_other">Gdzie indziej</string>
    <string name="contact_source_thanks">Dziękuję. Wysłać tę odpowiedź do twórcy? Nic nie zostanie wysłane, dopóki nie naciśniesz Wyślij.</string>
    <string name="contact_source_send">Wyślij</string>
-   <string name="share_card_intro">VeliRead: czytnik bez reklam. 34 formaty, czytanie offline, 92 języków.</string>
+   <string name="share_card_intro">VeliRead: Bez reklam, logowania i opłat. Szybki PDF/EPUB offline, 34 formaty, lektor w 92 językach.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Zeskanuj, aby czytać</string>
    <string name="contact_source_play">Google Play</string>

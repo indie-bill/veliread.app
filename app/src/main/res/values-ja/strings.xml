@@ -15,7 +15,7 @@
    <string name="contact_source_other">その他</string>
    <string name="contact_source_thanks">ありがとうございます。この回答を開発者に送りますか?「送信」を押さない限り何も送信されません。</string>
    <string name="contact_source_send">送信</string>
-   <string name="share_card_intro">VeliRead：広告を表示しないリーダー。34 形式、オフライン読み上げ、92 言語対応。</string>
+   <string name="share_card_intro">VeliRead：広告・ログイン・課金なし。PDF/EPUBなど34形式をオフラインで高速表示、92言語音声読み上げ対応。</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">スキャンして読む</string>
    <string name="contact_source_play">Google Play</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: umusomyi utagira amatangazo. Uburyo 34, gusoma nta murandasi, indimi 92.</string>
+    <string name="share_card_intro">VeliRead: Nta kwamamaza, kwinjira cyangwa kwishyura. PDF/EPUB yihuta nta murandasi, ubwoko 34, gusoma mu majwi mu ndimi 92.</string>
     <string name="share_card_scan">Sikana kugira ngo usome</string>
     <string name="recent_empty_hint">Nta kintu cyarasomwe. Fungura igitabo.</string>
     <string name="recent">Vuba aha</string>

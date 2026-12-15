@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: darllenydd heb hysbysebion. 34 fformat, darllen all-lein, 92 iaith.</string>
+    <string name="share_card_intro">VeliRead: Dim hysbysebion, mewngofnodi na thaliadau. PDF/EPUB cyflym all-lein, 34 fformat, darllen llais mewn 92 iaith.</string>
     <string name="share_card_scan">Sganiwch i ddarllen</string>
     <string name="recent_empty_hint">Dim byd wedi\'i ddarllen eto. Agorwch lyfr.</string>
     <string name="recent">Diweddar</string>

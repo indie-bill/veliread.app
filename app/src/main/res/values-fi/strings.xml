@@ -15,7 +15,7 @@
    <string name="contact_source_other">Jostain muualta</string>
    <string name="contact_source_thanks">Kiitos. Lähetetäänkö tämä vastaus kehittäjälle? Mitään ei lähetetä, ellet paina Lähetä.</string>
    <string name="contact_source_send">Lähetä</string>
-   <string name="share_card_intro">VeliRead: lukija ilman mainoksia. 34 formaattia, offline-lukuääni, 92 kieltä.</string>
+   <string name="share_card_intro">VeliRead: Ei mainoksia, kirjautumista tai maksumuuria. Nopea offline-PDF/EPUB, 34 muotoa, puhe 92 kielellä.</string>
    <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skannaa ja lue</string>
    <string name="contact_source_play">Google Play</string>

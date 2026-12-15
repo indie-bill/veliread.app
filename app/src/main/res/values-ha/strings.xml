@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: mai karatu ba tare da talla ba. Tsari 34, karatu ba intanet, harsuna 92.</string>
+    <string name="share_card_intro">VeliRead: Babu talla, shiga ko biyan kuɗi. PDF/EPUB mai sauri ba tare da intanet ba, nau’i 34, karatu da murya a harsuna 92.</string>
     <string name="share_card_scan">Duba don karantawa</string>
     <string name="recent_empty_hint">Ba a karanta komai ba tukuna. Buɗe littafi.</string>
     <string name="recent">Kwanan nan</string>

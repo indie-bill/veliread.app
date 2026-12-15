@@ -244,10 +244,13 @@ public class AppState {
             //
                                                                         );
     public static final List<String> langCodes =
-            Arrays.asList("ar", "be", "bg", "ca", "cs", "de", "el", "en", "es", "eu", "fa", "fi", "fr", "ga", "he","iw",
-                    "hi", "hu", "id", "it", "ja", "kk", "ko", "la", "lt", "ml", "nl", "no", "pl", "pt", "ro", "ru",
-                    "sc", "sk", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-rCN", "zh-rTW", "gl",
-                    "bn", "gu", "kn", "mr", "ms", "my", "ne", "pa", "fil");
+            Arrays.asList("af", "am", "ar", "as", "az", "b+es+419", "be", "bg", "bn", "bs", "ca", "cs", "cy", "da",
+                    "de", "el", "en", "en-rGB", "en-rIN", "es", "et", "eu", "fa", "fi", "fil", "fr", "fr-rCA", "ga",
+                    "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is", "it", "ja", "ka", "kk", "km",
+                    "kn", "ko", "ky", "la", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl",
+                    "no", "or", "pa", "pl", "pt", "pt-rBR", "ro", "ru", "rw", "sc", "si", "sk", "sl", "so", "sq",
+                    "sr", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-rCN",
+                    "zh-rTW", "zu");
     public static final int BOOKMARK_SORT_PAGE_ASC = 0;
     public static final int BOOKMARK_SORT_PAGE_DESC = 1;
     public static final int BOOKMARK_SORT_DATE_ASC = 2;

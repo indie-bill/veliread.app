@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_card_intro">VeliRead: bralnik brez oglasov. 34 formatov, glasno branje brez povezave, 92 jezikov.</string>
+    <string name="share_card_intro">VeliRead: Brez oglasov, prijave ali plačil. Hiter offline PDF/EPUB, 34 formatov, branje na glas v 92 jezikih.</string>
     <string name="share_card_scan">Skenirajte za branje</string>
     <string name="recent_empty_hint">Nič še ni prebrano. Odprite knjigo in počakala vas bo tukaj.</string>
     <string name="recent">Nedavno</string>
