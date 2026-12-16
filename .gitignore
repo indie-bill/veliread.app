@@ -40,6 +40,7 @@ google-services.*
 *.jks
 *.keystore
 keystore.properties
+delivery/上传密钥口令.txt
 __pycache__/
 out/
 # MuPDF and its friends are large; keep the arm64 build, which is what phones use, and
