@@ -73,6 +73,20 @@ public class Urls {
                 return true;
             }
 
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    if (view != null) {
+                        if (view.getParent() instanceof android.view.ViewGroup) {
+                            ((android.view.ViewGroup) view.getParent()).removeView(view);
+                        }
+                        view.destroy();
+                    }
+                } catch (Throwable ignored) {
+                }
+                return true;
+            }
+
         });
 
         wrapper.setOrientation(LinearLayout.VERTICAL);
@@ -137,7 +151,7 @@ public class Urls {
     public static void rateIT(Context a) {
         try {
             if (AppsConfig.IS_FDROID) {
-                Urls.open(a, "https://github.com/tt7247129-sys/omnishelf");
+                Urls.open(a, "https://github.com/indie-bill/omnishelf");
             } else {
                 Urls.open(a, "market://details?id=" + a.getPackageName());
             }

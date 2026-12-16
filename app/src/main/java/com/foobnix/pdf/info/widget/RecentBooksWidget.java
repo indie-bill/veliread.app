@@ -207,13 +207,13 @@ public class RecentBooksWidget extends AppWidgetProvider {
                                         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_list_image);
                                         v.setImageViewBitmap(R.id.imageView1, resource);
 
-                                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.fromFile(new File(fileMeta.getPath())));
-
                                         Class clazz = LibreraX.readerClass();
+                                        Intent intent = com.foobnix.android.utils.Apps.buildSafeBookViewIntent(
+                                                context, new File(fileMeta.getPath()), clazz);
 
-                                        intent.setClassName(context, clazz.getName());
-
-                                        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+                                        PendingIntent pendingIntent = PendingIntent.getActivity(
+                                                context, fileMeta.getPath().hashCode(), intent,
+                                                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                                         v.setOnClickPendingIntent(R.id.imageView1, pendingIntent);
 
                                         //v.setViewLayoutWidth(R.id.imageView1, IMG.getImageSize(), COMPLEX_UNIT_PX);

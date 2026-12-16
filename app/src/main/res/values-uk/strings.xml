@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Книги із «Завантажень», з SD-картки або із синхронізованої теки з\'являться тут.</string>
    <string name="bookmarks_empty_hint">Закладок поки немає. Натисніть і утримуйте слово під час читання, щоб поставити закладку.</string>
    <string name="share_quote_card">Поділитися цитатою</string>
-   <string name="contact_source_title">Звідки ви дізналися про OmniShelf?</string>
+   <string name="contact_source_title">Звідки ви дізналися про VeliRead?</string>
    <string name="contact_source_friend">Порадив друг</string>
    <string name="contact_source_blog">Блог або стаття</string>
    <string name="contact_source_other">Деінде</string>
    <string name="contact_source_thanks">Дякую. Надіслати цю відповідь розробнику? Нічого не надсилається, доки ви не натиснете «Надіслати».</string>
    <string name="contact_source_send">Надіслати</string>
-   <string name="share_card_intro">OmniShelf: читач без реклами. 34 формати, озвучення офлайн, 55 мов.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Без реклами, входу та підписок. Швидкий офлайн PDF/EPUB, 34 формати, озвучка 92 мовами.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Скануйте, щоб читати</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Сховище</string>
    <string name="add_all_books_with_permission">Будь ласка, дозвольте застосунку переглядати папку «Завантаження», щоб автоматично додавати книги до вашої бібліотеки.</string>
    <string name="allow_access_to_see_files">Дозвольте доступ до всіх файлів, щоб бачити книги в цій папці. Без нього показуються лише її папки.</string>
-   <string name="save_settings_in_omnishelf_folder">Зберігати налаштування та прогрес читання в папці OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Зберігати налаштування та прогрес читання в папці VeliRead.</string>
    <string name="regrant_folder_title">Знову дозволити доступ до папки</string>
    <string name="regrant_folder_msg">Застосунок більше не може читати %1$s: Android забуває доступ до папок під час перевстановлення застосунку. Виберіть папку знову на наступному екрані.</string>
    <string name="remind_msg">Настав час зробити перерву і дати очам трохи відпочити.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Найзручніший "PDF Reader" для читання електронних документів</string>
    <string name="books">Книжки</string>
    <string name="reading_out_loud">Читання вголос</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (без реклами) провідний читач книжок і PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (без реклами) провідний читач книжок і PDF</string>
    <string name="custom_text">Користувацький текст</string>
    <string name="cd_search_books_in_the_library">Пошук книжок у бібліотеці</string>
    <string name="cd_clear_search_reasult">Очистити результати пошуку</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Обрізання меж симетрично</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Показувати авторів та назви книг PDF з метатеґів</string>
    <string name="meta_tags">Метатеґи</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Застосунок без реклами, який прибирає рекламу й у цьому застосунку</string>
+   <string name="librera_pro"><b>VeliRead</b>: Застосунок без реклами, який прибирає рекламу й у цьому застосунку</string>
    <string name="annotation">Анотація</string>
    <string name="book">Книга</string>
    <string name="information">Інформація</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Одинарне натискання</string>
    <string name="long_tap">Довге натискання</string>
    <string name="select_mode">Вибрати режим</string>
-   <string name="msg_migration">Перенесіть каталог [OmniShelf] на інший пристрій, щоб перенести свої дані.</string>
-   <string name="msg_sync">Синхронізуйте папку [OmniShelf] з іншими пристроями через Google Диск або сторонні програми.</string>
+   <string name="msg_migration">Перенесіть каталог [VeliRead] на інший пристрій, щоб перенести свої дані.</string>
+   <string name="msg_sync">Синхронізуйте папку [VeliRead] з іншими пристроями через Google Диск або сторонні програми.</string>
    <string name="display_alert_if_cropping_is_on">Відображати сповіщення, якщо обрізання ввімкнено</string>
    <string name="scan_for_new_books_at_launch">Сканування нових книг на виході</string>
    <string name="show_contrast_and_brightness_button">Кнопка відображення контрастності та яскравості</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Папки бібліотеки</string>
    <string name="folder_no_access">Немає доступу · торкніться, щоб дозволити знову</string>
    <string name="watch">Дивитися</string>
-   <string name="librerax_not_installed">OmniShelf не встановлено. Завантажте та встановіть її, потім відкрийте книгу знову.</string>
+   <string name="librerax_not_installed">VeliRead не встановлено. Завантажте та встановіть її, потім відкрийте книгу знову.</string>
    <string name="remove_library_folder">Прибрати цю теку з бібліотеки? Файли в ній не буде видалено.</string>
    <string name="epub_engine">Рушій EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView недоступний на цьому пристрої.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Ця збірка не містить бібліотек PDFium.</string>
    <string name="book_open_failed">Не вдалося відкрити цю книгу.</string>
    <string name="book_open_crashed">Минулого разу застосунок несподівано закрився під час відкриття цієї книги.</string>
-   <string name="try_librerax">Спробуйте відкрити її в OmniShelf.</string>
-   <string name="get_librerax">Можливо, OmniShelf зможе її відкрити. Завантажте тут:</string>
-   <string name="open_in_librerax">Відкрити в OmniShelf</string>
+   <string name="try_librerax">Спробуйте відкрити її в VeliRead.</string>
+   <string name="get_librerax">Можливо, VeliRead зможе її відкрити. Завантажте тут:</string>
+   <string name="open_in_librerax">Відкрити в VeliRead</string>
    <string name="try_again">Повторити</string>
-   <string name="export_to_librerax">Експорт у OmniShelf</string>
-   <string name="update_librerax">Оновіть OmniShelf до останньої версії, щоб імпортувати з OmniShelf.</string>
-   <string name="librerax_migrate">Цей застосунок більше не підтримуватиметься й незабаром буде вилучений. Будь ласка, перейдіть на OmniShelf, нашу сучасну читалку книжок. Після встановлення ви зможете експортувати прогрес читання й нотатки до нового застосунку.</string>
-   <string name="librerax_migrate_installed">Цей застосунок більше не підтримуватиметься й незабаром буде вилучений. Перенесіть прогрес читання, вибране, закладки й теги до OmniShelf.</string>
+   <string name="export_to_librerax">Експорт у VeliRead</string>
+   <string name="update_librerax">Оновіть VeliRead до останньої версії, щоб імпортувати з VeliRead.</string>
+   <string name="librerax_migrate">Цей застосунок більше не підтримуватиметься й незабаром буде вилучений. Будь ласка, перейдіть на VeliRead, нашу сучасну читалку книжок. Після встановлення ви зможете експортувати прогрес читання й нотатки до нового застосунку.</string>
+   <string name="librerax_migrate_installed">Цей застосунок більше не підтримуватиметься й незабаром буде вилучений. Перенесіть прогрес читання, вибране, закладки й теги до VeliRead.</string>
    <string name="reading_progress">Прогрес читання</string>
    <string name="add_to_home_screen">Додати на головний екран</string>
 </resources>

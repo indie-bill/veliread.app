@@ -9,8 +9,10 @@
     <color name="foobnix_light_blue">#0000ff</color>
     <color name="foobnix_light_blue_alfa">#aa0000ff</color>
     
-    <color name="green_msg">#2E7D57</color>
-    <color name="red_msg">#EF4444</color>
+    <!-- Legacy semantic names, remapped to the one cinnabar accent: success speaks with
+         the seal colour, errors with its darker cut, so no second hue enters the screens. -->
+    <color name="green_msg">#B83B28</color>
+    <color name="red_msg">#8E2B21</color>
     <color name="white">#ffffff</color>
     <color name="black">#000000</color>
    <color name="white_alpha">#ccffffff</color>
@@ -29,12 +31,12 @@
    
     
     <color name="tint_white">#F5F5F5</color>
-    <color name="tint_blue">#03A9F4</color>
-    <color name="tint_blue_alpha">#aa03A9F4</color>
+    <color name="tint_blue">#B83B28</color>
+    <color name="tint_blue_alpha">#33B83B28</color>
     <!-- Was the Material teal, under a name that promised grey: every dialog button,
          folder mark and secondary icon inherited it. -->
     <color name="tint_gray">#6B6660</color>
-    <color name="tint_red">#B71C1C</color>
+    <color name="tint_red">#8E2B21</color>
     <color name="tint_yellow">#ffad25</color>
     
     <color name="tint_divider">#30ffffff</color>
@@ -49,7 +51,7 @@
     <color name="details_text_color">#000000</color>
 
     <color name="link_color">#07c</color>
-    <color name="ic_color">#478c53</color>
+    <color name="ic_color">#B83B28</color>
     
     
     
@@ -58,13 +60,34 @@
   
     
 
-    <!-- OmniShelf semantic tokens. One accent, used for the app bar, links and
-         selected states; nothing else introduces a second hue. -->
-    <color name="omni_primary">#8E2B21</color>
-    <color name="omni_primary_dark">#6E1F17</color>
-    <color name="omni_accent">#C83A2A</color>
-    <color name="omni_bar_night">#4A1410</color>
-    <color name="omni_surface">#FFFDF8</color>
-    <color name="omni_on_surface">#2A1B18</color>
+    <!-- VeliRead editorial tokens (2026-12 UI system, from the Gemini design):
+         warm paper, ink type, one cinnabar accent, hairline rules. -->
+    <color name="vr_paper">#FAF9F6</color>
+    <color name="vr_rate_card_text">#1C1917</color>
+    <color name="vr_icon_cinnabar">#B82B16</color>
+    <color name="vr_card">#F3EFE8</color>
+    <color name="vr_alabaster">#FFFDF9</color>
+    <color name="vr_warm_sand">#EFE3C2</color>
+    <color name="vr_ink">#1C1917</color>
+    <color name="vr_ink_secondary">#57534E</color>
+    <color name="vr_ink_tertiary">#8C857B</color>
+    <color name="vr_hairline">#E6E0D5</color>
+    <color name="vr_shelf_line">#DFD8CA</color>
+    <color name="vr_cinnabar">#B83B28</color>
+    <color name="vr_cinnabar_dark">#9A2E1E</color>
+    <color name="vr_cinnabar_light">#D9533F</color>
+    <color name="vr_night_paper">#141413</color>
+    <color name="vr_night_card">#1E1D1B</color>
+    <color name="vr_night_ink">#F5F5F4</color>
+    <color name="vr_night_secondary">#A8A29E</color>
+    <color name="vr_night_hairline">#392D28</color>
+
+    <!-- OmniShelf semantic tokens, now pointing at the editorial palette. -->
+    <color name="omni_primary">#B83B28</color>
+    <color name="omni_primary_dark">#8E2B21</color>
+    <color name="omni_accent">#B83B28</color>
+    <color name="omni_bar_night">#141413</color>
+    <color name="omni_surface">#FAF9F6</color>
+    <color name="omni_on_surface">#1C1917</color>
 </resources>
 

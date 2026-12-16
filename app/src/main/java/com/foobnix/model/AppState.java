@@ -115,7 +115,7 @@ public class AppState {
 
     public static final List<String> STYLE_COLORS = Arrays.asList(//
             "#1B2A4A", // Oxford navy - the leather-bound blue
-            "#8E2B21", // cinnabar - the OmniShelf accent, one hue for the whole app
+            "#B83B28", // cinnabar - the VeliRead accent, one hue for the whole app
             "#6B2131", // oxblood
             "#7A5230", // bronze
             "#000000" //
@@ -244,10 +244,13 @@ public class AppState {
             //
                                                                         );
     public static final List<String> langCodes =
-            Arrays.asList("ar", "be", "bg", "ca", "cs", "de", "el", "en", "es", "eu", "fa", "fi", "fr", "ga", "he","iw",
-                    "hi", "hu", "id", "it", "ja", "kk", "ko", "la", "lt", "ml", "nl", "no", "pl", "pt", "ro", "ru",
-                    "sc", "sk", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-rCN", "zh-rTW", "gl",
-                    "bn", "gu", "kn", "mr", "ms", "my", "ne", "pa", "fil");
+            Arrays.asList("af", "am", "ar", "as", "az", "b+es+419", "be", "bg", "bn", "bs", "ca", "cs", "cy", "da",
+                    "de", "el", "en", "en-rGB", "en-rIN", "es", "et", "eu", "fa", "fi", "fil", "fr", "fr-rCA", "ga",
+                    "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is", "it", "ja", "ka", "kk", "km",
+                    "kn", "ko", "ky", "la", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl",
+                    "no", "or", "pa", "pl", "pt", "pt-rBR", "ro", "ru", "rw", "sc", "si", "sk", "sl", "so", "sq",
+                    "sr", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-rCN",
+                    "zh-rTW", "zu");
     public static final int BOOKMARK_SORT_PAGE_ASC = 0;
     public static final int BOOKMARK_SORT_PAGE_DESC = 1;
     public static final int BOOKMARK_SORT_DATE_ASC = 2;
@@ -481,6 +484,19 @@ public class AppState {
     /** One attempt per install: the referrer does not change afterwards. */
     public boolean installReferrerChecked = false;
     public boolean isAskedContactSource = false;
+    /** Number of quote cards saved or shared; triggers native Play review once at >= 2. */
+    public int shareCardExportCount = 0;
+    public boolean reviewPromptShown = false;
+    /** Reading sessions that lasted three minutes, one of the hooks the review prompt counts. */
+    public int reviewReadingSessions = 0;
+    /** Cumulative error-free pages turned across reading sessions, paired with reviewReadingSessions. */
+    public int reviewPagesTurned = 0;
+    /** Personalized Ex Libris seal engraved on quote cards & completion certificates (Endowment Effect). */
+    public String exLibrisName = "";
+    /** Characters read aloud so far: a quarter of an hour is about thirteen thousand of them. */
+    public int reviewTtsChars = 0;
+    /** Public-domain book slug passed via Play Install Referrer (`utm_content=book-<slug>`). */
+    public String pendingDeepLinkBookSlug = "";
     @IgnoreHashCode public boolean isRewindEnable = true;
     // The reader's own clock and battery are already up there; a second pair along the foot of
     // the page is the reader's to ask for rather than something to start with.
@@ -576,7 +592,7 @@ public class AppState {
     public int previousLibraryMode = MODE_GRID;
     public int libraryMode = MODE_GRID;
     public int broseMode = MODE_LIST;
-    public int recentMode = MODE_LIST;
+    public int recentMode = MODE_GRID;
     public int cloudMode = MODE_LIST_COMPACT;
     public int bookmarksMode = BOOKMARK_MODE_BY_DATE;
     public int starsMode = MODE_LIST_COMPACT;
@@ -656,7 +672,7 @@ public class AppState {
             (int) (((Dips.screenWidthDP() / (Dips.screenWidthDP() / 110)) - 8) * (Dips.isXLargeScreen() ? 1.5f : 1));
     public int coverSmallSize = 80;
     /** How round book covers are cut, 0 (square) to 4; each step is TintUtil.COVER_RADIUS_STEP_DP. */
-    public int coverRadius = 0;
+    public int coverRadius = 4;
     @IgnoreHashCode public int tapZoneTop = TAP_PREV_PAGE;
     @IgnoreHashCode public int tapZoneBottom = TAP_NEXT_PAGE;
     @IgnoreHashCode public int tapZoneLeft = TAP_PREV_PAGE;

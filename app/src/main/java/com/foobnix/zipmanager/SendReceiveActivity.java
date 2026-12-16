@@ -40,6 +40,13 @@ import androidx.core.content.IntentCompat;
 public class SendReceiveActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
+
+        // Fast-path: Global Android text selection (ACTION_PROCESS_TEXT from Chrome/Kindle/X/Reddit)
+        // or short plain-text quote shared via ACTION_SEND -> launch 10-Edition Quote Card Studio directly!
+        if (tryHandleGlobalQuoteCard(getIntent())) {
+            return;
+        }
 
         try {
             new AsyncProgressTask<Object>() {
@@ -70,6 +77,45 @@ public class SendReceiveActivity extends Activity {
 
     @Override protected void attachBaseContext(Context context) {
         super.attachBaseContext(MyContextWrapper.wrap(context));
+    }
+
+    /**
+     * Turns VeliRead into a system-wide museum Quote Card studio: selecting a passage in ANY app
+     * and tapping "VeliRead" (ACTION_PROCESS_TEXT) or sharing a short non-URL passage opens the
+     * 10-Edition Quote Card Studio in 1 tap.
+     */
+    private boolean tryHandleGlobalQuoteCard(Intent intent) {
+        if (intent == null) return false;
+        String action = intent.getAction();
+        CharSequence raw = null;
+        if (Build.VERSION.SDK_INT >= 23 && Intent.ACTION_PROCESS_TEXT.equals(action)) {
+            raw = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
+        } else if (Intent.ACTION_SEND.equals(action)
+                && "text/plain".equals(intent.getType())
+                && IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri.class) == null) {
+            raw = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        }
+        if (raw == null) return false;
+        String text = raw.toString().trim();
+        if (text.isEmpty()) return false;
+        String lower = text.toLowerCase(java.util.Locale.US);
+        boolean looksLikeUrl = lower.startsWith("http://") || lower.startsWith("https://");
+        if (looksLikeUrl) {
+            return false; // Let Read-Later article extractor handle URLs
+        }
+        if (Intent.ACTION_PROCESS_TEXT.equals(action) || text.length() <= 1000) {
+            String subject = intent.getStringExtra(Intent.EXTRA_SUBJECT);
+            Intent main = new Intent(this, com.foobnix.ui2.MainTabs2.class);
+            main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            main.putExtra("EXTRA_OPEN_QUOTE_TEXT", text);
+            if (TxtUtils.isNotEmpty(subject)) {
+                main.putExtra("EXTRA_OPEN_QUOTE_TITLE", subject.trim());
+            }
+            startActivity(main);
+            finish();
+            return true;
+        }
+        return false;
     }
 
     private void startShareIntent() {
@@ -285,26 +331,48 @@ public class SendReceiveActivity extends Activity {
                     LOG.d("updateIntent save ready", file, file.getAbsolutePath());
                 } else {
                     Document document = Jsoup.parse(httpResponse);
-
-                    String title = (document.title() + text).replaceAll("[^\\w]+", " ");
-                    if (title.length() > 31) {
-                        title = TxtUtils.fixFileName(TxtUtils.substringSmart(title, 30));
+                    // Clean Pocket-style Read Later extraction: strip chrome/ads/navbars, keep article prose
+                    document.select("script, style, nav, header, footer, aside, iframe, form, noscript, [role=navigation], [role=banner], .ad, .ads, .cookie, .newsletter").remove();
+                    org.jsoup.nodes.Element mainEl = document.selectFirst("article, main, [role=main], .post-content, .article-body");
+                    String pageTitle = document.title();
+                    if (TxtUtils.isEmpty(pageTitle)) {
+                        pageTitle = uri.getHost() != null ? uri.getHost() : "Saved Article";
                     }
-                    new File(BookCSS.get().downlodsPath).mkdirs();
-                    File file = new File(BookCSS.get().downlodsPath, title + ".html");
+                    String safeName = TxtUtils.fixFileName(pageTitle);
+                    if (safeName.length() > 48) {
+                        safeName = safeName.substring(0, 48).trim();
+                    }
+                    if (TxtUtils.isEmpty(safeName)) {
+                        safeName = "article-" + Math.abs(text.hashCode());
+                    }
+                    File targetDir = (com.foobnix.model.AppProfile.SYNC_FOLDER_BOOKS != null
+                            && (com.foobnix.model.AppProfile.SYNC_FOLDER_BOOKS.exists()
+                            || com.foobnix.model.AppProfile.SYNC_FOLDER_BOOKS.mkdirs()))
+                            ? com.foobnix.model.AppProfile.SYNC_FOLDER_BOOKS
+                            : new File(BookCSS.get().downlodsPath);
+                    targetDir.mkdirs();
+                    File file = new File(targetDir, safeName + ".html");
                     file.delete();
 
+                    String bodyHtml = mainEl != null ? mainEl.html() : (document.body() != null ? document.body().html() : document.html());
+                    String cleaned = Jsoup.clean(bodyHtml, Safelist.relaxed());
+                    String escapedTitle = org.jsoup.nodes.Entities.escape(pageTitle);
+                    StringBuilder htmlOut = new StringBuilder(cleaned.length() + 512);
+                    htmlOut.append("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>")
+                           .append(escapedTitle)
+                           .append("</title><style>body{font-family:serif;line-height:1.75;padding:1.2em;text-align:justify;}h1{font-size:1.4em;line-height:1.3;margin-bottom:0.8em;}img{max-width:100%;height:auto;}</style></head><body><h1>")
+                           .append(escapedTitle)
+                           .append("</h1>")
+                           .append(cleaned)
+                           .append("</body></html>");
+
                     FileOutputStream fileOutputStream = new FileOutputStream(file);
-                    String outerHtml = Jsoup.clean(document.html(), Safelist.basic());
-                    LOG.d("outerHtml-html", outerHtml);
-                    fileOutputStream.write("<html><head></head><body style='text-align:justify;'>" .getBytes());
-                    fileOutputStream.write(outerHtml.getBytes());
-                    fileOutputStream.write("</body></html>" .getBytes());
+                    fileOutputStream.write(htmlOut.toString().getBytes("UTF-8"));
                     fileOutputStream.flush();
                     fileOutputStream.close();
                     getIntent().setData(Uri.fromFile(file));
 
-                    LOG.d("updateIntent save ready", file, file.getAbsolutePath());
+                    LOG.d("updateIntent ReadLater saved", file, file.getAbsolutePath());
 
                 }
 

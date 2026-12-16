@@ -32,11 +32,13 @@ public class RebrandMigration {
      */
     private static final String KEY_UI = "ui_defaults_v2";
     private static final String KEY_COLOUR = "ui_colour_v3";
-    private static final int NEW_TINT = Color.parseColor("#4A5D4E");
-    private static final int CINNABAR = Color.parseColor("#8E2B21");
+    private static final String KEY_PALETTE = "ui_palette_v4";
+    private static final String KEY_V21 = "ui_v21_secondary";
+    private static final int NEW_TINT = Color.parseColor("#B83B28");
+    private static final int CINNABAR = Color.parseColor("#B83B28");
 
     /** The colours this fork accepts as its own; anything else is a leftover. */
-    private static final String[] OMNI_PALETTE = {"#8E2B21", "#C83A2A", "#6E1F17"};
+    private static final String[] OMNI_PALETTE = {"#B83B28", "#D9533F", "#8E2B21"};
 
     /** What the app shipped with before the redesign. */
     private static final String OLD_TINT = "#3949AB";
@@ -108,6 +110,14 @@ public class RebrandMigration {
             state.tabsOrder9 = AppState.DEFAULTS_TABS_ORDER;
             state.isShowTime = true;
             state.isShowBattery = true;
+            // The editorial shelf cuts covers at 10dp; an install carrying the old square
+            // default would otherwise keep its covers square for ever.
+            state.coverRadius = 4;
+            // The design's Recent page is a shelf of covers, not a file list.
+            state.recentMode = AppState.MODE_GRID;
+            // The editorial Favorites page is the reader's own shelf: the old "Synced books"
+            // block was a second, half-drawn shelf. Sync stays available, off by default.
+            state.isShowSyncBooks = false;
             TintUtil.color = NEW_TINT;
 
             if (AppProfile.syncState == null) {
@@ -146,6 +156,72 @@ public class RebrandMigration {
             IO.writeObjSync(AppProfile.syncState, state);
             flags.edit().putBoolean(KEY_COLOUR, true).apply();
             LOG.d("RebrandMigration", "colour applied");
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+
+    /**
+     * The v2.1 secondary surfaces: the favourites page is the reader's own shelf again, so the
+     * half-drawn "Synced books" block leaves it (sync stays available in the menu, off by default).
+     */
+    public static void applySecondary(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            SharedPreferences flags = context.getApplicationContext()
+                                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            if (flags.getBoolean(KEY_V21, false)) {
+                return;
+            }
+            AppState state = AppState.get();
+            if (state == null) {
+                return;
+            }
+            state.isShowSyncBooks = false;
+            // The favourites are a shelf in the design, shown as covers.
+            state.starsMode = AppState.MODE_GRID;
+            state.save(context);
+            flags.edit().putBoolean(KEY_V21, true).apply();
+            LOG.d("RebrandMigration", "secondary surfaces applied");
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    /**
+     * The editorial palette for the controls, once per install: the tint, the link colour and
+     * the checkbox tick all move to the one cinnabar, so no teal from an older build survives.
+     */
+    public static void applyPalette(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            SharedPreferences flags = context.getApplicationContext()
+                                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            if (flags.getBoolean(KEY_PALETTE, false)) {
+                return;
+            }
+            AppState state = AppState.get();
+            if (state == null) {
+                return;
+            }
+            state.tintThemeColor = CINNABAR;
+            state.uiTextColor = CINNABAR;
+            state.uiTextColorUser = CINNABAR;
+            // A profile carrying its own link colour is what kept the settings drawer teal
+            // after every other surface had moved to cinnabar.
+            state.isUiTextColor = false;
+            TintUtil.color = CINNABAR;
+            // Written through the state's own save: this runs before the profile's sync
+            // object is on disk, which is what made the first attempt of this migration
+            // look applied for one process and then come back teal on the next.
+            state.save(context);
+            flags.edit().putBoolean(KEY_PALETTE, true).apply();
+            LOG.d("RebrandMigration", "palette applied");
         } catch (Throwable e) {
             LOG.e(e);
         }

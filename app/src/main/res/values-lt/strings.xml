@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Knygos iš „Atsisiuntimai“, SD kortelės arba sinchronizuoto aplanko rodomos čia.</string>
    <string name="bookmarks_empty_hint">Žymų dar nėra. Skaitydami ilgai spauskite žodį, kad pažymėtumėte vietą.</string>
    <string name="share_quote_card">Bendrinti citatos kortelę</string>
-   <string name="contact_source_title">Iš kur sužinojote apie OmniShelf?</string>
+   <string name="contact_source_title">Iš kur sužinojote apie VeliRead?</string>
    <string name="contact_source_friend">Draugas pasakė</string>
    <string name="contact_source_blog">Tinklaraštis ar straipsnis</string>
    <string name="contact_source_other">Kažkur kitur</string>
    <string name="contact_source_thanks">Ačiū. Siųsti šį atsakymą kūrėjui? Niekas nesiunčiama, jei nespausite Siųsti.</string>
    <string name="contact_source_send">Siųsti</string>
-   <string name="share_card_intro">OmniShelf: skaitytuvė be reklamų. 34 formatai, neprisijungus skaitymas balsu, 55 kalbos.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Be reklamų, prisijungimo ir mokesčių. Greitas PDF/EPUB neprisijungus, 34 formatai, įgarsinimas 92 kalbomis.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Nuskaitykite ir skaitykite</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Saugykla</string>
    <string name="add_all_books_with_permission">Leiskite programai nuskaityti aplanką „Atsisiuntimai“, kad knygos būtų automatiškai įtrauktos į jūsų biblioteką.</string>
    <string name="allow_access_to_see_files">Leiskite prieigą prie visų failų, kad matytumėte šio aplanko knygas. Be jos rodomi tik jo aplankai.</string>
-   <string name="save_settings_in_omnishelf_folder">Išsaugoti nustatymus ir skaitymo eigą OmniShelf aplanke.</string>
+   <string name="save_settings_in_omnishelf_folder">Išsaugoti nustatymus ir skaitymo eigą VeliRead aplanke.</string>
    <string name="regrant_folder_title">Vėl leisti prieigą prie aplanko</string>
    <string name="regrant_folder_msg">Programa nebegali skaityti %1$s: iš naujo įdiegus programą, Android pašalina prieigą prie aplankų. Kitame ekrane pasirinkite aplanką dar kartą.</string>
    <string name="remind_msg">Padarykite pertraukėlę ir leiskite pailsėti akims</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Patogiausia PDF dokumentų skaityklė</string>
    <string name="books">Knygos</string>
    <string name="reading_out_loud">Skaitoma balsu</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">"OmniShelf" (be skelbimų) "Leader Book Reader" ir PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">"VeliRead" (be skelbimų) "Leader Book Reader" ir PDF</string>
    <string name="custom_text">Tinkintas tekstas</string>
    <string name="cd_search_books_in_the_library">Paieškos knygos bibliotekoje</string>
    <string name="cd_clear_search_reasult">Išvalyti paiešką surasti</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Sumažinti sienas simetriškai</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Rodoma autoriaus ir PDF knygos pavadinimo iš meta žymeles</string>
    <string name="meta_tags">Meta žymeles</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Programa be reklamų, kuri pašalina reklamas ir iš šios programos</string>
+   <string name="librera_pro"><b>VeliRead</b>: Programa be reklamų, kuri pašalina reklamas ir iš šios programos</string>
    <string name="annotation">Anotacija</string>
    <string name="book">Knyga</string>
    <string name="information">Informacija</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Vieno bakstelėjimo</string>
    <string name="long_tap">Ilgas bakstelėjimas</string>
    <string name="select_mode">Pasirinkti režimą</string>
-   <string name="msg_migration">Perkelkite [OmniShelf] katalogą į kitą įrenginį, kad galėtumėte perkelti savo duomenis.</string>
-   <string name="msg_sync">Sinchronizuokite [OmniShelf] aplanką su kitais įrenginiais naudodami „Google“ diską arba trečiųjų šalių programas.</string>
+   <string name="msg_migration">Perkelkite [VeliRead] katalogą į kitą įrenginį, kad galėtumėte perkelti savo duomenis.</string>
+   <string name="msg_sync">Sinchronizuokite [VeliRead] aplanką su kitais įrenginiais naudodami „Google“ diską arba trečiųjų šalių programas.</string>
    <string name="display_alert_if_cropping_is_on">Rodyti įspėjimą, jei įjungtas apkirpimas</string>
    <string name="scan_for_new_books_at_launch">Nuskaityti naujas knygas pristatymo metu</string>
    <string name="show_contrast_and_brightness_button">Rodyti kontrastą ir ryškumą mygtukas</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Bibliotekos aplankai</string>
    <string name="folder_no_access">Nėra prieigos · palieskite, kad leistumėte vėl</string>
    <string name="watch">Žiūrėti</string>
-   <string name="librerax_not_installed">OmniShelf neįdiegta. Atsisiųskite ir įdiekite ją, tada vėl atidarykite knygą.</string>
+   <string name="librerax_not_installed">VeliRead neįdiegta. Atsisiųskite ir įdiekite ją, tada vėl atidarykite knygą.</string>
    <string name="remove_library_folder">Pašalinti šį aplanką iš bibliotekos? Jame esantys failai nebus ištrinti.</string>
    <string name="epub_engine">EPUB variklis</string>
    <string name="msg_epub_engine_unavailable">WebView šiame įrenginyje neprieinama.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Ši versija neturi PDFium bibliotekų.</string>
    <string name="book_open_failed">Šios knygos atidaryti nepavyko.</string>
    <string name="book_open_crashed">Paskutinį kartą atidarant šią knygą programa netikėtai užsidarė.</string>
-   <string name="try_librerax">Pabandykite ją atidaryti su OmniShelf.</string>
-   <string name="get_librerax">OmniShelf gali pavykti ją atidaryti. Atsisiųskite čia:</string>
-   <string name="open_in_librerax">Atidaryti su OmniShelf</string>
+   <string name="try_librerax">Pabandykite ją atidaryti su VeliRead.</string>
+   <string name="get_librerax">VeliRead gali pavykti ją atidaryti. Atsisiųskite čia:</string>
+   <string name="open_in_librerax">Atidaryti su VeliRead</string>
    <string name="try_again">Bandyti dar kartą</string>
-   <string name="export_to_librerax">Eksportuoti į OmniShelf</string>
-   <string name="update_librerax">Atnaujinkite OmniShelf iki naujausios versijos, kad galėtumėte importuoti iš OmniShelf.</string>
-   <string name="librerax_migrate">Ši programa nebebus palaikoma ir netrukus bus pašalinta. Pereikite prie „OmniShelf“, mūsų modernios knygų skaityklės. Įdiegę galėsite eksportuoti skaitymo eigą ir pastabas į naują programą.</string>
-   <string name="librerax_migrate_installed">Ši programa nebebus palaikoma ir netrukus bus pašalinta. Perkelkite skaitymo eigą, mėgstamiausius, žymes ir žymas į „OmniShelf“.</string>
+   <string name="export_to_librerax">Eksportuoti į VeliRead</string>
+   <string name="update_librerax">Atnaujinkite VeliRead iki naujausios versijos, kad galėtumėte importuoti iš VeliRead.</string>
+   <string name="librerax_migrate">Ši programa nebebus palaikoma ir netrukus bus pašalinta. Pereikite prie „VeliRead“, mūsų modernios knygų skaityklės. Įdiegę galėsite eksportuoti skaitymo eigą ir pastabas į naują programą.</string>
+   <string name="librerax_migrate_installed">Ši programa nebebus palaikoma ir netrukus bus pašalinta. Perkelkite skaitymo eigą, mėgstamiausius, žymes ir žymas į „VeliRead“.</string>
    <string name="reading_progress">Skaitymo eiga</string>
    <string name="add_to_home_screen">Pridėti prie pradžios ekrano</string>
 </resources>

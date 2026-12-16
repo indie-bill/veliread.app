@@ -33,9 +33,9 @@
 
 
     <style name="PagerTabStripText">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#a4c639</item>
+        <item name="android:textColor">@color/vr_cinnabar</item>
     </style>
 
 
@@ -227,11 +227,35 @@
          rather than inherited: the large text appearance the platform uses for it, set in
          caps and bold like the section heads. -->
     <style name="DialogRoundTitle">
-        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/vr_ink</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:singleLine">true</item>
         <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="DialogRoundTitleDark" parent="DialogRoundTitle">
+        <item name="android:textColor">#EAE3D6</item>
+    </style>
+
+    <style name="DialogRoundButtonPositive" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/vr_cinnabar</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="DialogRoundButtonNegative" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="DialogRoundButtonNegativeDark" parent="DialogRoundButtonNegative">
+        <item name="android:textColor">#ACA497</item>
     </style>
 
     <!-- The platform dialog theme carries its own default accent, which is why these
@@ -240,12 +264,18 @@
         <item name="android:colorAccent">@color/omni_accent</item>
         <item name="android:windowBackground">@drawable/bg_dialog_round_light</item>
         <item name="android:windowTitleStyle">@style/DialogRoundTitle</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DialogRoundButtonPositive</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DialogRoundButtonNegative</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/DialogRoundButtonNegative</item>
     </style>
 
     <style name="DialogRoundDark" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">@color/omni_accent</item>
         <item name="android:windowBackground">@drawable/bg_dialog_round_dark</item>
-        <item name="android:windowTitleStyle">@style/DialogRoundTitle</item>
+        <item name="android:windowTitleStyle">@style/DialogRoundTitleDark</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DialogRoundButtonPositive</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DialogRoundButtonNegativeDark</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/DialogRoundButtonNegativeDark</item>
     </style>
 
     <!-- OmniShelfActivity: no screen of its own, only the popup when OmniShelf is missing. -->
@@ -265,4 +295,51 @@
         <item name="android:windowDisablePreview">true</item>
     </style>
 
+    <!-- VeliRead editorial type: serif display and reading face, sans caps for labels. -->
+    <style name="VrDisplay" parent="android:Widget.TextView">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/vr_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="VrH1" parent="VrDisplay">
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="VrH2" parent="VrDisplay">
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="VrLabel" parent="android:Widget.TextView">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.10</item>
+        <item name="android:textColor">@color/vr_ink_tertiary</item>
+    </style>
+
+    <style name="VrMeta" parent="android:Widget.TextView">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+    </style>
+
+    <style name="VrBody" parent="android:Widget.TextView">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+        <item name="android:textColor">@color/vr_ink</item>
+    </style>
+    <!-- A print layout chip in the quote card studio. -->
+    <style name="vrShareChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginRight">7dp</item>
+        <item name="android:background">@drawable/bg_vr_chip_off</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">13dp</item>
+        <item name="android:paddingRight">13dp</item>
+        <item name="android:textColor">@color/vr_ink_secondary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:singleLine">true</item>
+    </style>
 </resources>

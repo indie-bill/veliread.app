@@ -2,6 +2,7 @@ package com.foobnix.pdf.info.view;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -16,6 +17,8 @@ import android.util.TypedValue;
 import android.view.ActionProvider;
 import android.view.ContextMenu;
 import android.view.Gravity;
+import android.view.Window;
+import android.view.WindowManager;
 import android.view.MenuItem;
 import android.view.MenuItem.OnMenuItemClickListener;
 import android.view.SubMenu;
@@ -28,6 +31,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListAdapter;
 import android.widget.ListPopupWindow;
 import android.widget.ListView;
@@ -110,7 +114,19 @@ public class MyPopupMenu {
             LOG.e(e);
         }
 
+        if (isTabsActivity) {
+            // On the main pages every menu is a paper bottom sheet, as the design draws
+            // sort, view and book actions; the popup window stays for the reader.
+            showEditorialSheet();
+            return;
+        }
         final ListPopupWindow p1 = new ListPopupWindow(c);
+        // The menu is a paper sheet of the design's width, not a wrap-content box that
+        // stretched around the longest row.
+        p1.setWidth(Math.min(Dips.dpToPx(300),
+                             c.getResources().getDisplayMetrics().widthPixels - Dips.dpToPx(48)));
+        p1.setBackgroundDrawable(androidx.core.content.ContextCompat.getDrawable(c, R.drawable.bg_popup_round));
+        p1.setVerticalOffset(Dips.dpToPx(6));
 
 
         if (AppState.get().isEnableAccessibility) {
@@ -134,16 +150,17 @@ public class MyPopupMenu {
                 final String stringRes = item.stringRes;
                 textView.setVisibility(TxtUtils.visibleIf(TxtUtils.isNotEmpty(stringRes)));
                 textView.setText(stringRes);
-                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, item.isTitle ? 10.5f : 14f);
+                textView.setLetterSpacing(item.isTitle ? 0.14f : 0.01f);
 
                 // A head names what the rows under it choose between: set in caps, underlined,
                 // and out of reach of a tap. Rows come back recycled, so the plain ones undo it.
                 textView.setAllCaps(item.isTitle);
-                textView.setTypeface(null, item.isTitle ? Typeface.BOLD : Typeface.NORMAL);
+                textView.setTypeface(item.isTitle ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                 if (item.isTitle) {
-                    textView.setPaintFlags(textView.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+                    textView.setTextColor(TintUtil.chromeInkSecondary());
                 } else {
-                    textView.setPaintFlags(textView.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG);
+                    textView.setTextColor(TintUtil.chromeInk());
                 }
 
                 if (TxtUtils.isNotEmpty(item.fontPath)) {
@@ -680,6 +697,151 @@ public class MyPopupMenu {
         public MenuItem setOnActionExpandListener(OnActionExpandListener listener) {
             return null;
         }
+    }
+
+    /**
+     * 编辑级底部面板：纸面、22dp 圆角、section kicker、toggle 与行内动作；
+     * 动作仍然走 Menu 里原来的 listener，id/逻辑不变。
+     */
+    private void showEditorialSheet() {
+        try {
+            final Dialog dialog = new Dialog(c, R.style.DialogRoundLight);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setContentView(R.layout.sheet_editorial_menu);
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                window.setGravity(Gravity.BOTTOM);
+                WindowManager.LayoutParams lp = window.getAttributes();
+                lp.width = WindowManager.LayoutParams.MATCH_PARENT;
+                // 面板最多占屏幕 72%：剩下的是被压暗的页面，读者仍看得见自己在哪一页。
+                lp.height = (int) (c.getResources().getDisplayMetrics().heightPixels * 0.72f);
+                window.setAttributes(lp);
+                window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                window.setDimAmount(0.42f);
+            }
+            LinearLayout rows = dialog.findViewById(R.id.sheetRows);
+            if (rows != null) {
+                for (Menu item : list) {
+                    addSheetRow(rows, item, dialog);
+                }
+            }
+            if (onDismissListener != null) {
+                dialog.setOnDismissListener(d -> onDismissListener.onDismiss());
+            }
+            dialog.show();
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private void addSheetRow(LinearLayout rows, final Menu item, final Dialog dialog) {
+        if (item == null) {
+            return;
+        }
+        if (item.isTitle) {
+            if (TxtUtils.isEmpty(item.stringRes)) {
+                addSheetRule(rows);
+                return;
+            }
+            TextView kicker = new TextView(c);
+            kicker.setText(item.stringRes);
+            kicker.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+            kicker.setLetterSpacing(0.14f);
+            kicker.setAllCaps(true);
+            kicker.setTextColor(TintUtil.chromeInkSecondary());
+            kicker.setPadding(Dips.dpToPx(12), Dips.dpToPx(12), Dips.dpToPx(12), Dips.dpToPx(4));
+            rows.addView(kicker);
+            return;
+        }
+        if (item.checkboxString != null) {
+            final LinearLayout row = new LinearLayout(c);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(Dips.dpToPx(12), Dips.dpToPx(8), Dips.dpToPx(12), Dips.dpToPx(8));
+            TextView label = new TextView(c);
+            label.setText(item.checkboxString);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+            label.setTextColor(TintUtil.chromeInk());
+            row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            final CheckBox toggle = new CheckBox(c);
+            toggle.setButtonTintList(ColorStateList.valueOf(TintUtil.color));
+            toggle.setChecked(item.checkboxState);
+            toggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                item.checkboxState = isChecked;
+                if (item.checkedChangeListener != null) {
+                    item.checkedChangeListener.onCheckedChanged(buttonView, isChecked);
+                }
+            });
+            row.addView(toggle);
+            row.setOnClickListener(v -> toggle.performClick());
+            rows.addView(row);
+            return;
+        }
+        if (TxtUtils.isEmpty(item.stringRes) && item.iconRes == 0 && item.drawable == null) {
+            return;
+        }
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dips.dpToPx(50));
+        row.setPadding(Dips.dpToPx(12), Dips.dpToPx(6), Dips.dpToPx(12), Dips.dpToPx(6));
+        row.setBackground(c.getResources().getDrawable(android.R.drawable.list_selector_background));
+        boolean active = Boolean.TRUE.equals(item.active);
+        int tint = active ? TintUtil.color : TintUtil.chromeInk();
+        // A row without a mark of its own stays text-only: a row of identical book glyphs
+        // reads as decoration, not as icons.
+        if (item.iconRes != 0) {
+            ImageView icon = new ImageView(c);
+            icon.setImageResource(item.iconRes);
+            TintUtil.setTintImageNoAlpha(icon, tint);
+            LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(Dips.dpToPx(20), Dips.dpToPx(20));
+            iconLp.rightMargin = Dips.dpToPx(14);
+            row.addView(icon, iconLp);
+        } else {
+            row.setPadding(Dips.dpToPx(24), Dips.dpToPx(6), Dips.dpToPx(12), Dips.dpToPx(6));
+        }
+        TextView label = new TextView(c);
+        label.setText(item.stringRes == null ? "" : item.stringRes);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        label.setTextColor(tint);
+        label.setSingleLine(true);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        row.setOnClickListener(v -> {
+            try {
+                if (item.click != null) {
+                    item.click.onMenuItemClick(new MyMenuItem(item.stringRes));
+                }
+            } catch (Throwable e) {
+                LOG.e(e);
+            }
+            if (!item.keepOpen) {
+                dialog.dismiss();
+            }
+        });
+        row.setOnLongClickListener(v -> {
+            if (item.onLongClick != null) {
+                item.onLongClick.onMenuItemClick(new MyMenuItem(item.stringRes));
+                return true;
+            }
+            return false;
+        });
+        rows.addView(row);
+        if (item.lineBelow) {
+            addSheetRule(rows);
+        }
+    }
+
+    private void addSheetRule(LinearLayout rows) {
+        View rule = new View(c);
+        rule.setBackgroundColor(TintUtil.chromeHairline());
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, Dips.DP_1));
+        rlp.leftMargin = Dips.dpToPx(12);
+        rlp.rightMargin = Dips.dpToPx(12);
+        rlp.topMargin = Dips.dpToPx(4);
+        rows.addView(rule, rlp);
     }
 
     public class Menu {

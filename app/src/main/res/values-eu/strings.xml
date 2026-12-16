@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Deskargak karpetako, SD txarteleko edo sinkronizatutako karpetako liburuak hemen agertzen dira.</string>
    <string name="bookmarks_empty_hint">Oraindik ez dago laster-markarik. Eutsi hitz bati irakurtzen ari zaren bitartean lekua markatzeko.</string>
    <string name="share_quote_card">Partekatu aipamena</string>
-   <string name="contact_source_title">Non entzun zenuen OmniShelf-en berri?</string>
+   <string name="contact_source_title">Non entzun zenuen VeliRead-en berri?</string>
    <string name="contact_source_friend">Lagun batek esan dit</string>
    <string name="contact_source_blog">Bloga edo artikulua</string>
    <string name="contact_source_other">Beste leku batean</string>
    <string name="contact_source_thanks">Eskerrik asko. Erantzun hau garatzaileari bidali? Ez da ezer bidaltzen Bidali sakatzen ez baduzu.</string>
    <string name="contact_source_send">Bidali</string>
-   <string name="share_card_intro">OmniShelf: iragarkirik gabeko irakurgailua. 34 formatu, lineaz kanpoko ahotsa, 55 hizkuntza.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Iragarkirik, saiorik eta ordainketarik gabe. Lineaz kanpoko PDF/EPUB azkarra, 34 formatu, 92 hizkuntzatan ahoz.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Eskaneatu irakurtzeko</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Biltegia</string>
    <string name="add_all_books_with_permission">Mesedez, utzi aplikazioari Deskargak karpeta arakatzen, liburuak zure liburutegira automatikoki gehitzeko.</string>
    <string name="allow_access_to_see_files">Baimendu fitxategi guztietarako sarbidea karpeta honetako liburuak ikusteko. Hori gabe, bere karpetak soilik erakusten dira.</string>
-   <string name="save_settings_in_omnishelf_folder">Gorde ezarpenak eta irakurketaren aurrerapena OmniShelf karpetan.</string>
+   <string name="save_settings_in_omnishelf_folder">Gorde ezarpenak eta irakurketaren aurrerapena VeliRead karpetan.</string>
    <string name="regrant_folder_title">Baimendu berriro karpetarako sarbidea</string>
    <string name="regrant_folder_msg">Aplikazioak ezin du jada %1$s irakurri: Androidek karpetetarako sarbidea kentzen du aplikazioa berriro instalatzean. Aukeratu karpeta berriro hurrengo pantailan.</string>
    <string name="remind_msg">Hartu arnasa eta eman atsedena begiei.</string>
@@ -385,7 +385,7 @@
    <string name="on">Aktibatuta</string>
    <string name="open_in_browser">Irekin nabigatzailean</string>
    <string name="press_color_to_apply">Hautatu kolorea</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf iragarkirik gabe</string>
+   <string name="pro_pdf_description_ads_free">VeliRead iragarkirik gabe</string>
    <string name="rotate">Biratu</string>
    <string name="split_pages_in_two">Zatitu orria</string>
    <string name="save_changes">¿Aldaketak gorde?</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">PDF eta DjVu dokumentuak irakurgailurik erosoena</string>
    <string name="books">Liburuak</string>
    <string name="reading_out_loud">Testutik ahotsera</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (iragarkirik gabe) ePUB eta PDF irakurgailu nagusia</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (iragarkirik gabe) ePUB eta PDF irakurgailu nagusia</string>
    <string name="custom_text">Izenburua</string>
    <string name="cd_search_books_in_the_library">Bilatu liburuak liburutegian</string>
    <string name="cd_clear_search_reasult">Ezabatu bilaketaren emaitzak</string>
@@ -456,7 +456,7 @@
    <string name="number">Zenbakia</string>
    <string name="percent">Ehunekoa</string>
    <string name="awards">Sariak</string>
-   <string name="close_book_and_application">Itxi OmniShelf</string>
+   <string name="close_book_and_application">Itxi VeliRead</string>
    <string name="percent_and_number">Biak</string>
    <string name="current_page">Aurrerapena</string>
    <string name="backup_folder">Babeskopia</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Moztu ertzak simetrikoki</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Erakutsi egilea eta liburuaren izenburua meta-etiketetatik</string>
    <string name="meta_tags">Metaetiketak</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Iragarkirik gabeko aplikazio bat, aplikazio honetako iragarkiak ere kentzen dituena</string>
+   <string name="librera_pro"><b>VeliRead</b>: Iragarkirik gabeko aplikazio bat, aplikazio honetako iragarkiak ere kentzen dituena</string>
    <string name="annotation">Oharra</string>
    <string name="book">Liburua</string>
    <string name="information">Informazioa</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Hodeia ez dago konektatuta</string>
    <string name="cloud_sync_folder">Hodeia sinkronizatzeko karpeta</string>
    <string name="clouds">Hodeiak</string>
-   <string name="librera_cloud">OmniShelfren hodeia</string>
+   <string name="librera_cloud">VeliReadren hodeia</string>
    <string name="hide_search_bar">Ezkutatu bilaketa barra</string>
    <string name="show_search_bar">Erakutsi bilaketa barra</string>
    <string name="never">Inoiz ez</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Ukitu bakarra</string>
    <string name="long_tap">Ukitu luzea</string>
    <string name="select_mode">Hautatu modua</string>
-   <string name="msg_migration">Transferitu [OmniShelf] direktorioa beste gailu batera zure datuak migratzeko.</string>
-   <string name="msg_sync">Sinkronizatu [OmniShelf] karpeta beste gailu batzuekin Google Drive edo hirugarrenen aplikazioen bidez.</string>
+   <string name="msg_migration">Transferitu [VeliRead] direktorioa beste gailu batera zure datuak migratzeko.</string>
+   <string name="msg_sync">Sinkronizatu [VeliRead] karpeta beste gailu batzuekin Google Drive edo hirugarrenen aplikazioen bidez.</string>
    <string name="display_alert_if_cropping_is_on">Erakutsi alerta mozketa aktibatuta badago</string>
    <string name="scan_for_new_books_at_launch">Eskaneatu liburu berriak abiaraztean</string>
    <string name="show_contrast_and_brightness_button">Kontrastea eta distira erakusteko botoia</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Liburutegiko karpetak</string>
    <string name="folder_no_access">Sarbiderik ez · sakatu berriro baimentzeko</string>
    <string name="watch">Ikusi</string>
-   <string name="librerax_not_installed">OmniShelf ez dago instalatuta. Deskargatu eta instalatu, eta ireki liburua berriro.</string>
+   <string name="librerax_not_installed">VeliRead ez dago instalatuta. Deskargatu eta instalatu, eta ireki liburua berriro.</string>
    <string name="remove_library_folder">Karpeta hau liburutegitik kendu? Bertako fitxategiak ez dira ezabatuko.</string>
    <string name="epub_engine">EPUB motorra</string>
    <string name="msg_epub_engine_unavailable">WebView ez dago erabilgarri gailu honetan.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Konpilazio honek ez ditu PDFium liburutegiak.</string>
    <string name="book_open_failed">Ezin izan da liburu hau ireki.</string>
    <string name="book_open_crashed">Aplikazioa ustekabean itxi zen azken aldiz liburu hau irekitzean.</string>
-   <string name="try_librerax">Saiatu OmniShelf-en irekitzen.</string>
-   <string name="get_librerax">Baliteke OmniShelf-ek irekitzea. Deskargatu hemen:</string>
-   <string name="open_in_librerax">Ireki OmniShelf-en</string>
+   <string name="try_librerax">Saiatu VeliRead-en irekitzen.</string>
+   <string name="get_librerax">Baliteke VeliRead-ek irekitzea. Deskargatu hemen:</string>
+   <string name="open_in_librerax">Ireki VeliRead-en</string>
    <string name="try_again">Saiatu berriro</string>
-   <string name="export_to_librerax">Esportatu OmniShelf-era</string>
-   <string name="update_librerax">Eguneratu OmniShelf azken bertsiora OmniShelf-tik inportatzeko.</string>
-   <string name="librerax_migrate">Aplikazio honek ez du euskarririk izango eta laster kenduko da. Aldatu OmniShelf-era, gure liburu-irakurgailu modernora. Instalatu ondoren, irakurketa-aurrerapena eta oharrak aplikazio berrira esporta ditzakezu.</string>
-   <string name="librerax_migrate_installed">Aplikazio honek ez du euskarririk izango eta laster kenduko da. Eraman irakurketa-aurrerapena, gogokoak, laster-markak eta etiketak OmniShelf-era.</string>
+   <string name="export_to_librerax">Esportatu VeliRead-era</string>
+   <string name="update_librerax">Eguneratu VeliRead azken bertsiora VeliRead-tik inportatzeko.</string>
+   <string name="librerax_migrate">Aplikazio honek ez du euskarririk izango eta laster kenduko da. Aldatu VeliRead-era, gure liburu-irakurgailu modernora. Instalatu ondoren, irakurketa-aurrerapena eta oharrak aplikazio berrira esporta ditzakezu.</string>
+   <string name="librerax_migrate_installed">Aplikazio honek ez du euskarririk izango eta laster kenduko da. Eraman irakurketa-aurrerapena, gogokoak, laster-markak eta etiketak VeliRead-era.</string>
    <string name="reading_progress">Irakurketaren aurrerapena</string>
    <string name="add_to_home_screen">Gehitu hasierako pantailara</string>
 </resources>

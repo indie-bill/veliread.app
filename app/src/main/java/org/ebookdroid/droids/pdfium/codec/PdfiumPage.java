@@ -231,7 +231,7 @@ public class PdfiumPage extends AbstractCodecPage {
                 LOG.d("PDFIUM! render skip isRecycled", pageNumber);
                 return null;
             }
-            bitmap = Bitmap.createBitmap(width, height, AppsConfig.CURRENT_BITMAP_ARGB);
+            bitmap = com.foobnix.sys.DeviceRamTier.allocatePageBitmap(width, height, AppsConfig.CURRENT_BITMAP_ARGB);
             page.renderPageBitmap(bitmap, startX, startY, drawSizeX, drawSizeY, //
                     true, /* render the annotations the document already carries */
                     false, /* textMask */

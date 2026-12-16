@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The VR colophon seal: a cinnabar print on paper, with the inner rule of a stamp. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0DB83B28" />
+            <stroke android:width="1.5dp" android:color="@color/vr_cinnabar" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <stroke android:width="1dp" android:color="#66B83B28" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+</layer-list>

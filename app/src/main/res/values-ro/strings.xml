@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Cărțile din Descărcări, de pe un card SD sau dintr-un folder sincronizat apar aici.</string>
    <string name="bookmarks_empty_hint">Încă nu există semne de carte. Țineți apăsat un cuvânt în timp ce citiți pentru a marca un loc.</string>
    <string name="share_quote_card">Partajează cartea de citat</string>
-   <string name="contact_source_title">De unde ai aflat de OmniShelf?</string>
+   <string name="contact_source_title">De unde ai aflat de VeliRead?</string>
    <string name="contact_source_friend">Mi-a spus un prieten</string>
    <string name="contact_source_blog">Blog sau articol</string>
    <string name="contact_source_other">În altă parte</string>
    <string name="contact_source_thanks">Mulțumesc. Trimiți acest răspuns dezvoltatorului? Nimic nu este trimis dacă nu apeși Trimite.</string>
    <string name="contact_source_send">Trimite</string>
-   <string name="share_card_intro">OmniShelf: un cititor fără reclame. 34 de formate, voce offline, 55 de limbi.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Fără reclame, cont sau abonamente. PDF/EPUB rapid offline, 34 formate, citire vocală în 92 de limbi.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Scanează și citește</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Stocare</string>
    <string name="add_all_books_with_permission">Te rugăm să permiți aplicației să scaneze dosarul Descărcări pentru a adăuga automat cărți în biblioteca ta.</string>
    <string name="allow_access_to_see_files">Permiteți accesul la toate fișierele pentru a vedea cărțile din acest dosar. Fără acesta sunt afișate doar dosarele lui.</string>
-   <string name="save_settings_in_omnishelf_folder">Salvează setările și progresul lecturii în dosarul OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Salvează setările și progresul lecturii în dosarul VeliRead.</string>
    <string name="regrant_folder_title">Permite din nou accesul la dosar</string>
    <string name="regrant_folder_msg">Aplicația nu mai poate citi %1$s: Android elimină accesul la dosare când aplicația este reinstalată. Alege din nou dosarul pe ecranul următor.</string>
    <string name="remind_msg">Vă rugăm să luați o pauză pentru ochi și să vă odihniți puțin.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Cel mai convenabil "PDF Reader" pentru citirea documentelor electronice</string>
    <string name="books">Cărți</string>
    <string name="reading_out_loud">Citirea cu voce tare</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (fără anunțuri) Cititor de cărți și PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (fără anunțuri) Cititor de cărți și PDF</string>
    <string name="custom_text">Text personalizat</string>
    <string name="cd_search_books_in_the_library">Căutați cărți în bibliotecă</string>
    <string name="cd_clear_search_reasult">Renunțați la căutare</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Trasați marginile în mod simetric</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Afișarea autorului și a titlului cărții PDF din etichetele meta</string>
    <string name="meta_tags">Meta etichete</string>
-   <string name="librera_pro"><b>OmniShelf</b>: O aplicație fără reclame care elimină reclamele și din această aplicație</string>
+   <string name="librera_pro"><b>VeliRead</b>: O aplicație fără reclame care elimină reclamele și din această aplicație</string>
    <string name="annotation">Adnotare</string>
    <string name="book">Carte</string>
    <string name="information">Informație</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud nu este conectat</string>
    <string name="cloud_sync_folder">Dosar de sincronizare în cloud</string>
    <string name="clouds">Nori</string>
-   <string name="librera_cloud">OmniShelf nor</string>
+   <string name="librera_cloud">VeliRead nor</string>
    <string name="hide_search_bar">Ascundeți bara de căutare</string>
    <string name="show_search_bar">Afișați bara de căutare</string>
    <string name="never">Nu</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">O singură atingere</string>
    <string name="long_tap">Atingere lungă</string>
    <string name="select_mode">Selectați modul</string>
-   <string name="msg_migration">Transferă directorul [OmniShelf] pe un alt dispozitiv pentru a migra datele.</string>
-   <string name="msg_sync">Sincronizați folderul [OmniShelf] cu alte dispozitive prin Google Drive sau aplicații terțe.</string>
+   <string name="msg_migration">Transferă directorul [VeliRead] pe un alt dispozitiv pentru a migra datele.</string>
+   <string name="msg_sync">Sincronizați folderul [VeliRead] cu alte dispozitive prin Google Drive sau aplicații terțe.</string>
    <string name="display_alert_if_cropping_is_on">Afișați o alertă dacă decuparea este activată</string>
    <string name="scan_for_new_books_at_launch">Scanează pentru cărți noi la lansare</string>
    <string name="show_contrast_and_brightness_button">Butonul pentru afișarea contrastului și a luminozității</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Dosarele bibliotecii</string>
    <string name="folder_no_access">Fără acces · atingeți pentru a permite din nou</string>
    <string name="watch">Vizionează</string>
-   <string name="librerax_not_installed">OmniShelf nu este instalat. Descarcă-l și instalează-l, apoi deschide din nou cartea.</string>
+   <string name="librerax_not_installed">VeliRead nu este instalat. Descarcă-l și instalează-l, apoi deschide din nou cartea.</string>
    <string name="remove_library_folder">Elimini acest dosar din bibliotecă? Fișierele din el nu vor fi șterse.</string>
    <string name="epub_engine">Motor EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView nu este disponibil pe acest dispozitiv.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Această versiune nu include bibliotecile PDFium.</string>
    <string name="book_open_failed">Această carte nu a putut fi deschisă.</string>
    <string name="book_open_crashed">Ultima dată aplicația s-a închis neașteptat în timp ce deschidea această carte.</string>
-   <string name="try_librerax">Încercați să o deschideți în OmniShelf.</string>
-   <string name="get_librerax">Este posibil ca OmniShelf să o poată deschide. Descărcați-l de aici:</string>
-   <string name="open_in_librerax">Deschide în OmniShelf</string>
+   <string name="try_librerax">Încercați să o deschideți în VeliRead.</string>
+   <string name="get_librerax">Este posibil ca VeliRead să o poată deschide. Descărcați-l de aici:</string>
+   <string name="open_in_librerax">Deschide în VeliRead</string>
    <string name="try_again">Reîncercați</string>
-   <string name="export_to_librerax">Exportă în OmniShelf</string>
-   <string name="update_librerax">Actualizați OmniShelf la cea mai recentă versiune pentru a importa din OmniShelf.</string>
-   <string name="librerax_migrate">Această aplicație nu va mai fi acceptată și va fi eliminată în curând. Treceți la OmniShelf, cititorul nostru modern de cărți. După instalare, puteți exporta progresul lecturii și notițele în noua aplicație.</string>
-   <string name="librerax_migrate_installed">Această aplicație nu va mai fi acceptată și va fi eliminată în curând. Transferați progresul lecturii, favoritele, marcajele și etichetele în OmniShelf.</string>
+   <string name="export_to_librerax">Exportă în VeliRead</string>
+   <string name="update_librerax">Actualizați VeliRead la cea mai recentă versiune pentru a importa din VeliRead.</string>
+   <string name="librerax_migrate">Această aplicație nu va mai fi acceptată și va fi eliminată în curând. Treceți la VeliRead, cititorul nostru modern de cărți. După instalare, puteți exporta progresul lecturii și notițele în noua aplicație.</string>
+   <string name="librerax_migrate_installed">Această aplicație nu va mai fi acceptată și va fi eliminată în curând. Transferați progresul lecturii, favoritele, marcajele și etichetele în VeliRead.</string>
    <string name="reading_progress">Progresul lecturii</string>
    <string name="add_to_home_screen">Adaugă pe ecranul de pornire</string>
 </resources>

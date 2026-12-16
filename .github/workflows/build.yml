@@ -91,7 +91,7 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p out
-          cp "$(find app/build/outputs/apk -name '*arm64*.apk' | head -1)" out/OmniShelf-arm64-debug.apk
+          cp "$(find app/build/outputs/apk -name '*arm64*.apk' | head -1)" out/VeliRead-arm64-debug.apk
           ls -lh out/
 
       - name: Publish to a fixed download page
@@ -102,7 +102,7 @@ jobs:
           TAG=latest
           if ! gh release view "$TAG" > /dev/null 2>&1; then
             gh release create "$TAG" \
-              --title "OmniShelf 最新构建" \
+              --title "VeliRead 最新构建" \
               --notes "自动构建产物:arm64 调试签名 APK,可直接安装测试。" \
               --prerelease || true
           fi
@@ -152,8 +152,8 @@ jobs:
           IDX=$(grep '^appVersionNumberIndex' app/gradle.properties | cut -d= -f2)
           VERSION="${BASE}.${IDX}"
           echo "version: $VERSION"
-          cp "$AAB" "out/OmniShelf-${VERSION}.aab"
-          cp "$APK" "out/OmniShelf-${VERSION}-arm64-signed.apk"
+          cp "$AAB" "out/VeliRead-${VERSION}.aab"
+          cp "$APK" "out/VeliRead-${VERSION}-arm64-signed.apk"
 
       - name: Publish signed artifacts
         if: env.HAS_KEYSTORE == 'yes'
@@ -163,7 +163,7 @@ jobs:
           set -uo pipefail
           TAG=signed
           if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "OmniShelf 签名构建" \
+            gh release create "$TAG" --title "VeliRead 签名构建" \
               --notes "已用 Play 上传密钥签名,可直接上架或安装。" --prerelease || true
           fi
           gh release upload "$TAG" out/*.aab out/*.apk --clobber || true

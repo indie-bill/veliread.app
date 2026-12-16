@@ -78,7 +78,18 @@ public class PdfiumContext extends AbstractCodecContext {
 
     @Override
     public CodecDocument openDocumentInner(String fileName, final String password) {
-        return PdfiumDocument.open(this, fileName, password);
+        CodecDocument doc = PdfiumDocument.open(this, fileName, password);
+        if (doc == null && com.foobnix.pdf.info.Engines.IS_MUPDF) {
+            com.foobnix.android.utils.LOG.d("PDFIUM! open failed, hot-falling back to MuPDF", fileName);
+            try {
+                return new org.ebookdroid.droids.mupdf.codec.PdfContext().openDocumentInner(fileName, password);
+            } catch (org.ebookdroid.droids.mupdf.codec.exceptions.MuPdfPasswordException e) {
+                throw e;
+            } catch (Throwable e) {
+                com.foobnix.android.utils.LOG.e(e);
+            }
+        }
+        return doc;
     }
 
     @Override

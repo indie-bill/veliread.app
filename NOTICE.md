@@ -1,6 +1,6 @@
 # NOTICE
 
-OmniShelf is a modified version of **Librera Reader**.
+VeliRead is a modified version of **Librera Reader**.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ OmniShelf is a modified version of **Librera Reader**.
 | Base revision | master snapshot, 2026-11-07 (`f043c00`) |
 | First modified | 2026-11-07 |
 
-**OmniShelf is not the official Librera app.** It is not affiliated with, endorsed by,
+**VeliRead is not the official Librera app.** It is not affiliated with, endorsed by,
 sponsored by, or approved by Librera's author. "Librera" is the trademark of its
 respective owner; this project does not use that name, icon, or visual identity.
 
@@ -23,7 +23,7 @@ Each release appends to this list — see [CHANGES.md](CHANGES.md) for the dated
 
 | # | Change | Scope |
 |---|---|---|
-| 1 | Renamed the application to OmniShelf; new launcher icon and adaptive icon | `res/values*/`, `res/mipmap-*`, `res/drawable/` |
+| 1 | Renamed the application to OmniShelf (1.x releases); new launcher icon and adaptive icon | `res/values*/`, `res/mipmap-*`, `res/drawable/` |
 | 2 | Changed `applicationId` to `cc.omnishelf.reader`; new URL scheme `omnishelf` | `app/build.gradle`, `AndroidManifest.xml` |
 | 3 | Removed the google-services Gradle plugin (no Firebase or Google OAuth in this build) | `app/build.gradle` |
 | 4 | Replaced the undefined `pro_appGdriveKey` placeholder with an empty value | `app/build.gradle` |
@@ -32,6 +32,7 @@ Each release appends to this list — see [CHANGES.md](CHANGES.md) for the dated
 | 7 | Replaced the notification icon and removed `LibreraX` cross-promotion links | `res/drawable/`, `res/values*/` |
 | 8 | Replaced all upstream website, store, and contact links with own equivalents | `res/values*/`, `res/layout*/`, `*.java` |
 | 9 | Replaced the privacy policy, README, and project documentation | repository root |
+| 10 | Renamed the application to VeliRead for the 2.0 release (package id unchanged: `cc.omnishelf.reader`) | `res/values*/`, store listings |
 
 This list is a summary of the **first** release. Later releases add rows.
 
@@ -39,7 +40,7 @@ This list is a summary of the **first** release. Later releases add rows.
 
 ## Third-party components
 
-OmniShelf includes third-party software, most notably:
+VeliRead includes third-party software, most notably:
 
 - **MuPDF** — Copyright © Artifex Software, Inc. Dual-licensed under the
   [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) or a commercial license.
@@ -58,7 +59,7 @@ the AGPLv3**, and the complete corresponding source is published with every rele
 
 Complete corresponding source for every published build:
 
-**https://github.com/tt7247129-sys/omnishelf**
+**https://github.com/indie-bill/omnishelf**
 
 Under GPLv3 §6(d), anyone who receives a binary of this application is entitled to
 obtain the corresponding source from the same place, at no further charge.

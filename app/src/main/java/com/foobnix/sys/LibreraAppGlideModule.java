@@ -114,7 +114,10 @@ public class LibreraAppGlideModule extends AppGlideModule {
                         }
                         LOG.d("LibreraAppGlideModule onDataReady", stream);
 
-                    } catch (Exception e) {
+                    } catch (Throwable e) {
+                        if (e instanceof OutOfMemoryError) {
+                            DeviceRamTier.purgeTransientMemory();
+                        }
                         callback.onDataReady(ImageExtractor.messageFileBitmap("#error", ""));
 
                         LOG.e(e);
@@ -187,9 +190,21 @@ public class LibreraAppGlideModule extends AppGlideModule {
     @Override
     public void applyOptions(@NonNull Context context, @NonNull GlideBuilder builder) {
         super.applyOptions(context, builder);
+        final boolean lowRam = DeviceRamTier.isLowRamDevice(context);
         builder.setDefaultRequestOptions(new RequestOptions()
-                                                            .transform(new WhiteBackgroundTransformation())
-                                                             .format(CURRENT_BITMAP));
+                .transform(new WhiteBackgroundTransformation())
+                .format(lowRam ? DecodeFormat.PREFER_RGB_565 : CURRENT_BITMAP));
+        if (lowRam) {
+            com.bumptech.glide.load.engine.cache.MemorySizeCalculator calculator =
+                    new com.bumptech.glide.load.engine.cache.MemorySizeCalculator.Builder(context)
+                            .setMemoryCacheScreens(1.0f)
+                            .setBitmapPoolScreens(1.0f)
+                            .build();
+            builder.setMemoryCache(new com.bumptech.glide.load.engine.cache.LruResourceCache(
+                    calculator.getMemoryCacheSize()));
+            builder.setBitmapPool(new com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool(
+                    calculator.getBitmapPoolSize()));
+        }
 
 
 //        int diskCacheSizeBytes = 1024 * 1024 * 1500; // 500 MB

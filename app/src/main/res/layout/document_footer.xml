@@ -1,344 +1,508 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The reading dock. The design draws it as one floating paper card: a mono line naming
+     where the book is and how much of it is left, a cinnabar page slider, and four quick
+     marks (Night / Search / Notes / Focus). The controls the old dock carried keep their
+     ids and their listeners: the screens still wire them, the design simply keeps them off
+     the dock, and the overflow menu on the reading bar opens them by name. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <LinearLayout
-
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
         android:orientation="vertical">
 
-        <!-- The row is held off the head of the panel by as much as the strip below it holds
-             the covers off, so the button has the same air above it as beneath. The name and
-             the close button are given the same weight either side of the slot the reading
-             controls stand in, so those controls keep the middle of the panel however long
-             the name beside them runs. -->
+        <!-- ================= the scrub meta: page / total, time left ================= -->
         <LinearLayout
-            android:id="@+id/playListParent"
+            android:id="@+id/scrubMeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingTop="5dip">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="left|center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/playListName"
-                    style="@style/textLinkWhite"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:maxWidth="140dp"
-                    android:text=""
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/playListNameEdit"
-                    style="@style/textLinkWhite"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:tag="textLink"
-                    android:text="@string/edit"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-            <!-- The controls that play the book are put in here by the reading screen; the
-                 slot fills the row between its neighbours, so they stand in the middle of that gap. -->
-            <FrameLayout
-                android:id="@+id/ttsControlsSlot"
-                android:layout_width="0dip"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="right|center_vertical"
-                android:orientation="horizontal">
-
-                <!-- Ringed like the close on the reading bar; the panel draws the ring in its
-                     own colour. -->
-                <ImageView
-                    android:id="@+id/closePlaylist"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_margin="4dip"
-                    android:layout_weight="0"
-                    android:background="@drawable/bg_round_button"
-                    android:contentDescription="@string/close"
-                    android:padding="5dip"
-                    android:src="@drawable/glyphicons_599_menu_close"
-                    android:tint="@color/tint_white" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/playlistRecycleView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:tag="no_tint"
-            android:padding="5dip"
-            android:visibility="gone"></androidx.recyclerview.widget.RecyclerView>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:gravity="center"
-            android:paddingLeft="2dip"
-            android:paddingTop="2dip"
-            android:paddingRight="2dip"
-            android:visibility="visible">
-
-            <ImageView
-                android:id="@+id/onShowSearch"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/search"
-                android:src="@drawable/glyphicons_28_search"
-                android:textColor="#ffffff" />
-
-            <!-- The library is in the drawer and the page is on the slider under this
-                 row; both controls were one more thing to read on every page. -->
-            <ImageView
-                android:id="@+id/onRecent"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/recent"
-                android:src="@drawable/glyphicons_422_book_library"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/editTop2"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/annotations_draw"
-                android:src="@drawable/glyphicons_151_square_edit" />
-
-            <ImageView
-                android:id="@+id/thumbnail"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/go_to_page_dialog"
-                android:src="@drawable/glyphicons_37_file"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/onBookmarks"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/bookmarks"
-                android:src="@drawable/glyphicons_73_bookmark" />
-
-            <ImageView
-                android:id="@+id/onDocDontext"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/content_of_book"
-                android:src="@drawable/glyphicons_115_list" />
-
-            <com.foobnix.pdf.search.view.HeightImageView
-                android:id="@+id/onModeChange"
-                style="@style/buttonWhite"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/one_page"
-                android:src="@drawable/my_glyphicons_two_page_one"
-                android:visibility="visible" />
-
-            <TextView
-                android:id="@+id/nextTypeBootom"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/wh_button_small"
-                android:layout_marginLeft="4dip"
-                android:layout_weight="0"
-                android:background="@drawable/bg_border_white"
-                android:contentDescription="Scroll by pages or by screen"
-                android:gravity="center"
-                android:minWidth="120dip"
-                android:singleLine="true"
-                android:text="@string/by_screans"
-                android:textAllCaps="true"
-                android:textColor="#ffffff"
-                android:textSize="14sp" />
-
-            <ImageView
-                android:id="@+id/linkHistory"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_marginLeft="4dip"
-                android:layout_weight="0"
-                android:contentDescription="@string/back"
-                android:src="@drawable/glyphicons_885_step_back"
-                android:visibility="visible" />
-        </LinearLayout>
-
-        <LinearLayout
-			android:id="@+id/seekLine"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingLeft="2dip"
-            android:paddingRight="2dip">
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="13dp">
 
             <TextView
                 android:id="@+id/currentSeek"
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="4dip"
-                android:layout_weight="0"
+                android:layout_height="wrap_content"
                 android:clickable="true"
-                android:gravity="center"
-                android:minEms="2"
+                android:fontFamily="monospace"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
                 android:text="--"
-                android:textColor="#ffffff"
-                android:textSize="14sp"
-                android:textStyle="normal" />
+                android:textColor="@color/vr_ink_secondary"
+                android:textSize="10sp" />
 
-            <SeekBar
-                android:id="@+id/seekBar1"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginTop="2dip"
-                android:layout_marginBottom="2dip"
-                android:layout_weight="1"
-                android:paddingTop="3dip"
-                android:paddingBottom="3dip"
-                android:progressTint="@android:color/white"
-                android:thumbTint="@android:color/white" />
+                android:fontFamily="monospace"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
+                android:text="/"
+                android:textColor="@color/vr_ink_tertiary"
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/maxSeek"
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginRight="4dip"
-                android:layout_weight="0"
+                android:layout_height="wrap_content"
                 android:clickable="true"
-                android:gravity="center"
-                android:minEms="2"
+                android:fontFamily="monospace"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
                 android:text="--"
-                android:textColor="#ffffff"
-                android:textSize="14sp"
-                android:textStyle="normal" />
+                android:textColor="@color/vr_ink_tertiary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/scrubTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:gravity="right|center_vertical"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/vr_ink_tertiary"
+                android:textSize="10sp" />
+
+            <!-- The page lock: a 24dp line mark in ink, beside the page it locks. -->
+            <ImageView
+                android:id="@+id/lockUnlock"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/block_page_movement_horizontally"
+                android:padding="3dp"
+                android:src="@drawable/ic_vr_lock" />
         </LinearLayout>
 
+        <!-- ================= the page slider: 4dp track, cinnabar ring ================= -->
         <LinearLayout
+            android:id="@+id/seekLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clickable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingLeft="2dip"
-            android:paddingRight="2dip"
-            android:paddingBottom="2dip">
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="5dp">
 
-            <ImageView
-                android:id="@+id/autoScroll"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/automatic"
-                android:src="@drawable/glyphicons_439_video_play_empty" />
-
-            <ImageView
-                android:id="@+id/textToSpeach"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/text_to_speech"
-                android:src="@drawable/glyphicons_smileys_100_headphones" />
-
-            <!-- One-tap font size: the two things a reader reaches for most, kept in
-                 the reading panel instead of a settings sheet. -->
-            <ImageView
-                android:id="@+id/fontSizeMinus"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/minus"
-                android:src="@drawable/glyphicons_211_arrow_down"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/fontSizePlus"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/plus"
-                android:src="@drawable/glyphicons_212_arrow_up"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/toPage"
-                android:contentDescription="@string/go_to_page"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:src="@drawable/glyphicons_37_file"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/modeName"
+            <SeekBar
+                android:id="@+id/seekBar1"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="4dip"
+                android:layout_height="22dp"
+                android:maxHeight="4dp"
+                android:minHeight="4dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:progressDrawable="@drawable/seekbar_vr_track"
+                android:splitTrack="false"
+                android:thumb="@drawable/seekbar_vr_thumb" />
+        </LinearLayout>
+
+        <!-- ================= four quick marks: Night / Search / Notes / Focus ================= -->
+        <LinearLayout
+            android:id="@+id/scrubQuick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="13dp"
+            android:paddingRight="13dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:id="@+id/dockNight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginRight="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_vr_moon"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/nigth"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dockSearch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginRight="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_vr_search"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/search"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dockNotes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginRight="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_vr_pen"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/bookmark_with_text"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dockFocus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginRight="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_vr_focus"
+                    android:tint="@color/vr_ink" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/full_screen"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- The reading controls stand here, on the middle of the dock, while speech runs. -->
+        <FrameLayout
+            android:id="@+id/ttsControlsSlot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- The playlist and the old dock rows: their ids and listeners stay because the
+             screens still wire them, but the design keeps them off the reading dock. The
+             overflow menu on the bar opens them by name. -->
+        <LinearLayout
+            android:id="@+id/legacyDock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/playListParent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="5dip">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="left|center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/playListName"
+                        style="@style/textLinkWhite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0"
+                        android:maxWidth="140dp"
+                        android:text=""
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/playListNameEdit"
+                        style="@style/textLinkWhite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="textLink"
+                        android:text="@string/edit"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="right|center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/closePlaylist"
+                        android:layout_width="@dimen/wh_button_small"
+                        android:layout_height="@dimen/wh_button_small"
+                        android:layout_margin="4dip"
+                        android:layout_weight="0"
+                        android:background="@drawable/bg_round_button"
+                        android:contentDescription="@string/close"
+                        android:padding="5dip"
+                        android:src="@drawable/glyphicons_599_menu_close"
+                        android:tint="@color/tint_white" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/playlistRecycleView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:tag="no_tint"
+                android:padding="5dip"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
                 android:gravity="center"
-                android:text="@string/mode_vertical"
-                android:textColor="#ffffff"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:paddingLeft="2dip"
+                android:paddingTop="2dip"
+                android:paddingRight="2dip"
+                android:visibility="visible">
 
-            <ImageView
-                android:id="@+id/bookMenu"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/menu"
-                android:src="@drawable/glyphicons_498_more_vertical" />
+                <ImageView
+                    android:id="@+id/onShowSearch"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/search"
+                    android:src="@drawable/glyphicons_28_search"
+                    android:textColor="#ffffff" />
 
-            <ImageView
-                android:id="@+id/lockUnlock"
-                style="@style/buttonWhite"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:layout_weight="0"
-                android:contentDescription="@string/block_page_movement_horizontally"
-                android:src="@drawable/glyphicons_217_lock" />
+                <ImageView
+                    android:id="@+id/onRecent"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/recent"
+                    android:src="@drawable/glyphicons_422_book_library"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/editTop2"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/annotations_draw"
+                    android:src="@drawable/glyphicons_151_square_edit" />
+
+                <ImageView
+                    android:id="@+id/thumbnail"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/go_to_page_dialog"
+                    android:src="@drawable/glyphicons_37_file"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/onBookmarks"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/bookmarks"
+                    android:src="@drawable/glyphicons_73_bookmark" />
+
+                <ImageView
+                    android:id="@+id/onDocDontext"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/content_of_book"
+                    android:src="@drawable/glyphicons_115_list" />
+
+                <com.foobnix.pdf.search.view.HeightImageView
+                    android:id="@+id/onModeChange"
+                    style="@style/buttonWhite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/one_page"
+                    android:src="@drawable/my_glyphicons_two_page_one"
+                    android:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/nextTypeBootom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/wh_button_small"
+                    android:layout_marginLeft="4dip"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_border_white"
+                    android:gravity="center"
+                    android:minWidth="120dip"
+                    android:singleLine="true"
+                    android:text="@string/by_screans"
+                    android:textAllCaps="true"
+                    android:textColor="#ffffff"
+                    android:textSize="14sp" />
+
+                <ImageView
+                    android:id="@+id/linkHistory"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_marginLeft="4dip"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/back"
+                    android:src="@drawable/glyphicons_885_step_back"
+                    android:visibility="visible" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="2dip"
+                android:paddingRight="2dip"
+                android:paddingBottom="2dip">
+
+                <ImageView
+                    android:id="@+id/autoScroll"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/automatic"
+                    android:src="@drawable/glyphicons_439_video_play_empty" />
+
+                <ImageView
+                    android:id="@+id/textToSpeach"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/text_to_speech"
+                    android:src="@drawable/glyphicons_smileys_100_headphones" />
+
+                <ImageView
+                    android:id="@+id/fontSizeMinus"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/minus"
+                    android:src="@drawable/glyphicons_211_arrow_down"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/fontSizePlus"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/plus"
+                    android:src="@drawable/glyphicons_212_arrow_up"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/toPage"
+                    android:contentDescription="@string/go_to_page"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:src="@drawable/glyphicons_37_file"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/modeName"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="4dip"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="@string/mode_vertical"
+                    android:textColor="#ffffff"
+                    android:textSize="13sp"
+                    android:textStyle="normal" />
+
+                <ImageView
+                    android:id="@+id/bookMenu"
+                    style="@style/buttonWhite"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/menu"
+                    android:src="@drawable/glyphicons_498_more_vertical" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-
 </merge>

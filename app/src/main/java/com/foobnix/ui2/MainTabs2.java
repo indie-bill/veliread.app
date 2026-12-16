@@ -336,6 +336,7 @@ public class MainTabs2 extends AdsFragmentActivity {
             AppProfile.init(this);
             RebrandMigration.apply(this);
             RebrandMigration.applyLook(this);
+            com.foobnix.model.StarterBook.seedIfEmpty(this);
             onStoragePermissionGranted();
             SearchAllBooksWorker.run(this);
         }
@@ -576,12 +577,12 @@ public class MainTabs2 extends AdsFragmentActivity {
     }
 
     /** The system's folder picker, opened in Download, where books usually land. */
-    private static void openLibraryStoragePicker(Activity activity) {
+    public static void openLibraryStoragePicker(Activity activity) {
         openLibraryStoragePicker(activity, null);
     }
 
     /** @param at the tree uri of the folder to open on, or null for Download */
-    private static void openLibraryStoragePicker(Activity activity, Uri at) {
+    public static void openLibraryStoragePicker(Activity activity, Uri at) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION //
                         | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION //
@@ -720,8 +721,8 @@ public class MainTabs2 extends AdsFragmentActivity {
         // A new start of the app rather than the screen turning: the notice comes back.
         if (savedInstanceState == null) {
             LibreraX.migrateNoticeClosed = false;
-            // One read per install; a sideload simply has no referrer to read.
-            com.foobnix.model.InstallAttribution.captureOnce(this);
+            // One read per install; offers 1-tap public-domain book download if utm_content=book-<slug>.
+            com.foobnix.model.InstallAttribution.captureAndOfferBook(this);
         }
 
         if (!isTaskRoot() && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER) && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
@@ -738,7 +739,11 @@ public class MainTabs2 extends AdsFragmentActivity {
         RebrandMigration.apply(this);
         RebrandMigration.applyLook(this);
         RebrandMigration.applyColour(this);
+        RebrandMigration.applyPalette(this);
+        RebrandMigration.applySecondary(this);
         RebrandMigration.enforcePalette(this);
+        com.foobnix.model.StarterBook.seedIfEmpty(this);
+        com.foobnix.model.ReviewPrompt.maybeShow(this);
 
         //import settings
 
@@ -768,9 +773,8 @@ public class MainTabs2 extends AdsFragmentActivity {
         DocumentController.applyEdgeToEdge(this, true,
                                            SlidingTabLayout.floatingTint(TintUtil.color));
 
-        // One question, once, so we know which channel actually works. The answer is kept
-        // on the device; the reader can choose to send it, and nothing is sent otherwise.
-        askContactSourceOnce();
+        // First launch stays 100% silent and uninterrupted; Play Install Referrer handles attribution on-device.
+        // askContactSourceOnce() disabled on cold boot to protect Day-1 retention and zero-nag UX.
 
         imageMenu = findViewById(R.id.imageMenu1);
         imageMenuParent = findViewById(R.id.imageParent1);
@@ -928,14 +932,13 @@ public class MainTabs2 extends AdsFragmentActivity {
 
         indicator.setViewPager(pager);
 
-        indicator.setDividerColors(ContextCompat.getColor(this, R.color.tint_divider));
-        indicator.setSelectedIndicatorColors(Color.WHITE);
-        indicator.setTabsBackground(TintUtil.color);
-
-        // The chosen tab is marked by the patch behind it, wherever the tabs sit, and the
-        // rules that used to stand between them are gone with the rest of them.
         indicator.setDividerColors(Color.TRANSPARENT);
-        indicator.setSelectedIndicatorColors(Color.TRANSPARENT);
+        indicator.setTabsBackground(SlidingTabLayout.floatingTint(TintUtil.color));
+
+        // The chosen tab is marked by its ink turning cinnabar and a short rule beneath it;
+        // no patch, no divider, nothing else coloured.
+        indicator.setSelectedIndicatorColors(SlidingTabLayout.selectedTabColor());
+        indicator.setDividerColors(Color.TRANSPARENT);
 
         if (!AppState.get().tapPositionTop || !AppState.get().tabWithNames) {
             for (int i = 0; i < indicator.getmTabStrip().getChildCount(); i++) {
@@ -1033,6 +1036,11 @@ public class MainTabs2 extends AdsFragmentActivity {
 
             if (AppSP.get().lastBookPath == null || !new File(AppSP.get().lastBookPath).isFile()) {
                 LOG.d("Open Last book not found");
+                return;
+            }
+            if (com.foobnix.librerax.BookOpenGuard.crashedLastTime(this, AppSP.get().lastBookPath)
+                    || com.foobnix.sys.ScanCrashGuard.isPoisoned(this, AppSP.get().lastBookPath)) {
+                LOG.d("Open Last book skipped due to prior crash guard", AppSP.get().lastBookPath);
                 return;
             }
 
@@ -1199,6 +1207,49 @@ public class MainTabs2 extends AdsFragmentActivity {
 
     public void checkGoToPage(Intent intent) {
         try {
+            if (intent != null && intent.getBooleanExtra("EXPORT_10_SAMPLES", false)) {
+                intent.removeExtra("EXPORT_10_SAMPLES");
+                new Thread(() -> com.foobnix.ui2.share.ShareQuoteCard.exportTimelessSamples(MainTabs2.this)).start();
+            }
+            if (intent != null && intent.hasExtra("EXTRA_OPEN_QUOTE_TEXT")) {
+                String q = intent.getStringExtra("EXTRA_OPEN_QUOTE_TEXT");
+                String t = intent.getStringExtra("EXTRA_OPEN_QUOTE_TITLE");
+                intent.removeExtra("EXTRA_OPEN_QUOTE_TEXT");
+                intent.removeExtra("EXTRA_OPEN_QUOTE_TITLE");
+                if (TxtUtils.isNotEmpty(q)) {
+                    new Handler(Looper.getMainLooper()).postDelayed(() ->
+                            com.foobnix.ui2.share.ShareCardDialog.show(MainTabs2.this, q, t == null ? "" : t, "", null), 220);
+                }
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_PASTE_QUOTE_CARD", false)) {
+                intent.removeExtra("EXTRA_PASTE_QUOTE_CARD");
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    String clip = "";
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip() != null && cm.getPrimaryClip().getItemCount() > 0) {
+                            CharSequence cs = cm.getPrimaryClip().getItemAt(0).coerceToText(MainTabs2.this);
+                            if (cs != null) clip = cs.toString().trim();
+                        }
+                    } catch (Throwable ignored) {}
+                    if (TxtUtils.isEmpty(clip)) {
+                        clip = "Quiet reading, zero ads — tap to edit this passage.";
+                    }
+                    com.foobnix.ui2.share.ShareCardDialog.show(MainTabs2.this, clip, "", "", null);
+                }, 250);
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_OPEN_STATS", false)) {
+                intent.removeExtra("EXTRA_OPEN_STATS");
+                new Handler(Looper.getMainLooper()).postDelayed(() ->
+                        com.foobnix.ui2.share.ReadingStatsDialog.show(MainTabs2.this), 220);
+            }
+            if (intent != null && intent.getBooleanExtra("EXTRA_OPEN_SPEED_READ", false)) {
+                intent.removeExtra("EXTRA_OPEN_SPEED_READ");
+                String txt = intent.getStringExtra("EXTRA_SPEED_READ_TEXT");
+                intent.removeExtra("EXTRA_SPEED_READ_TEXT");
+                new Handler(Looper.getMainLooper()).postDelayed(() ->
+                        com.foobnix.ui2.share.SpeedReadDialog.show(MainTabs2.this, txt), 220);
+            }
             int pos = intent.getIntExtra(EXTRA_PAGE_NUMBER, -1);
             if (pos != -1) {
                 pager.setCurrentItem(pos);
@@ -1261,6 +1312,23 @@ public class MainTabs2 extends AdsFragmentActivity {
         }
 
         IMG.resumeRequests(this);
+        // Trigger Play In-App Review smoothly upon returning from a completed reading session,
+        // and auto-start book scan if user just returned from granting All-Files storage access.
+        com.foobnix.model.ReviewPrompt.maybeShow(this);
+        try {
+            android.content.SharedPreferences ob = getApplicationContext()
+                    .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE);
+            if (ob.getBoolean("pending_auto_scan", false) && Android6.canWrite(this)) {
+                ob.edit()
+                        .putBoolean("pending_auto_scan", false)
+                        .putBoolean("scan_banner_dismissed", true)
+                        .apply();
+                com.foobnix.work.SearchAllBooksWorker.run(this);
+                EventBus.getDefault().post(new SearchMetaMsg());
+            }
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
         //AppSP.get().lastClosedActivity = MainTabs2.class.getSimpleName();
         //LOG.d("lasta save", AppSP.get().lastClosedActivity);
 

@@ -11,6 +11,7 @@ public class TTSActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
         TTSService.playLastBook();
         finish();
 

@@ -61,6 +61,19 @@ public class WebViewHepler {
                 view.loadUrl(url);
                 return true;
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                LOG.d("WebViewHepler onRenderProcessGone");
+                try {
+                    if (view != null) {
+                        view.destroy();
+                    }
+                } catch (Throwable ignored) {
+                }
+                webView = null;
+                return true;
+            }
         });
         webView.loadUrl("file://" + path);
         // webView.loadUrl("file:///android_asset/reader/index.html");

@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Жүктеулер, SD карта немесе синхрондалған қалтадағы кітаптар осында көрінеді.</string>
    <string name="bookmarks_empty_hint">Әзірге бетбелгі жоқ. Оқып жатқанда сөзді ұзақ басып, орынды белгілеңіз.</string>
    <string name="share_quote_card">Дәйексөз картасымен бөлісу</string>
-   <string name="contact_source_title">OmniShelf туралы қайдан білдіңіз?</string>
+   <string name="contact_source_title">VeliRead туралы қайдан білдіңіз?</string>
    <string name="contact_source_friend">Досым айтты</string>
    <string name="contact_source_blog">Блог немесе мақала</string>
    <string name="contact_source_other">Басқа жерден</string>
    <string name="contact_source_thanks">Рақмет. Бұл жауапты әзірлеушіге жіберу керек пе? «Жіберу» түймесін баспасаңыз, ештеңе жіберілмейді.</string>
    <string name="contact_source_send">Жіберу</string>
-   <string name="share_card_intro">OmniShelf: жарнамасыз оқырман. 34 формат, офлайн дауыстау, 55 тіл.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Жарнамасыз, кірусіз және төлемсіз. Жылдам офлайн PDF/EPUB, 34 пішім, 92 тілде дыбыстау.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Сканерлеп оқыңыз</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Жад</string>
    <string name="add_all_books_with_permission">Кітаптарды кітапханаңызға автоматты түрде қосу үшін қолданбаға «Жүктеулер» қалтасын қарап шығуға рұқсат беріңіз.</string>
    <string name="allow_access_to_see_files">Осы қалтадағы кітаптарды көру үшін барлық файлдарға қол жеткізуге рұқсат беріңіз. Онсыз тек оның қалталары көрсетіледі.</string>
-   <string name="save_settings_in_omnishelf_folder">Баптаулар мен оқу барысын OmniShelf қалтасында сақтау.</string>
+   <string name="save_settings_in_omnishelf_folder">Баптаулар мен оқу барысын VeliRead қалтасында сақтау.</string>
    <string name="regrant_folder_title">Қалтаға қолжетімділікке қайта рұқсат беру</string>
    <string name="regrant_folder_msg">Қолданба енді %1$s оқи алмайды: қолданба қайта орнатылғанда Android қалталарға қолжетімділікті жояды. Келесі экранда қалтаны қайта таңдаңыз.</string>
    <string name="remind_msg">Үзіліс жасау уақыты!</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">PDF және DjVu құжаттары үшін ең қолайлы оқырман</string>
    <string name="books">Кітаптар</string>
    <string name="reading_out_loud">TTS оқу</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (жарнамасыз): жетекші ePUB және PDF Reader</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (жарнамасыз): жетекші ePUB және PDF Reader</string>
    <string name="custom_text">Таңдамалы мәтін</string>
    <string name="cd_search_books_in_the_library">Кітапханадағы кітаптарды іздеу</string>
    <string name="cd_clear_search_reasult">Іздеу нәтижелерін тазалау</string>
@@ -456,7 +456,7 @@
    <string name="number">Беттер</string>
    <string name="percent">Пайыз</string>
    <string name="awards">Марапаттар</string>
-   <string name="close_book_and_application">Шығу OmniShelf</string>
+   <string name="close_book_and_application">Шығу VeliRead</string>
    <string name="percent_and_number">Екі</string>
    <string name="current_page">Прогресс көрсеткіші</string>
    <string name="backup_folder">Сақтық көшірме қалтасы</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Айналдырылған дақыл</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Авторлардың атауын және метадеректерден кітаптың атауын шығарып алу (PDF)</string>
    <string name="meta_tags">Мета тегтері</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Осы қолданбадағы жарнаманы да алып тастайтын жарнамасыз қолданба</string>
+   <string name="librera_pro"><b>VeliRead</b>: Осы қолданбадағы жарнаманы да алып тастайтын жарнамасыз қолданба</string>
    <string name="annotation">Аннотация</string>
    <string name="book">Кітап</string>
    <string name="information">Файл туралы ақпарат</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Бір рет түрту</string>
    <string name="long_tap">Ұзақ түрту</string>
    <string name="select_mode">Режимді таңдау</string>
-   <string name="msg_migration">Деректеріңізді көшіру үшін [OmniShelf] каталогын басқа құрылғыға тасымалдаңыз.</string>
-   <string name="msg_sync">[OmniShelf] қалтасын Google Drive немесе үшінші тарап қолданбалары арқылы басқа құрылғылармен синхрондаңыз.</string>
+   <string name="msg_migration">Деректеріңізді көшіру үшін [VeliRead] каталогын басқа құрылғыға тасымалдаңыз.</string>
+   <string name="msg_sync">[VeliRead] қалтасын Google Drive немесе үшінші тарап қолданбалары арқылы басқа құрылғылармен синхрондаңыз.</string>
    <string name="display_alert_if_cropping_is_on">Қию қосулы болса, ескерту көрсету</string>
    <string name="scan_for_new_books_at_launch">Тұсаукесер кезінде жаңа кітаптарды сканерлеу</string>
    <string name="show_contrast_and_brightness_button">Контраст пен жарықтық түймесін көрсету</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Кітапхана қалталары</string>
    <string name="folder_no_access">Қол жеткізу жоқ · қайта рұқсат беру үшін түртіңіз</string>
    <string name="watch">Көру</string>
-   <string name="librerax_not_installed">OmniShelf орнатылмаған. Оны жүктеп алып орнатыңыз, содан кейін кітапты қайта ашыңыз.</string>
+   <string name="librerax_not_installed">VeliRead орнатылмаған. Оны жүктеп алып орнатыңыз, содан кейін кітапты қайта ашыңыз.</string>
    <string name="remove_library_folder">Бұл қалтаны кітапханадан алып тастау керек пе? Ондағы файлдар жойылмайды.</string>
    <string name="epub_engine">EPUB қозғалтқышы</string>
    <string name="msg_epub_engine_unavailable">Бұл құрылғыда WebView қолжетімді емес.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Бұл құрастырмада PDFium кітапханалары жоқ.</string>
    <string name="book_open_failed">Бұл кітапты ашу мүмкін болмады.</string>
    <string name="book_open_crashed">Өткен жолы бұл кітапты ашу кезінде қолданба күтпеген жерден жабылды.</string>
-   <string name="try_librerax">Оны OmniShelf-те ашып көріңіз.</string>
-   <string name="get_librerax">OmniShelf оны аша алуы мүмкін. Осы жерден жүктеп алыңыз:</string>
-   <string name="open_in_librerax">OmniShelf-те ашу</string>
+   <string name="try_librerax">Оны VeliRead-те ашып көріңіз.</string>
+   <string name="get_librerax">VeliRead оны аша алуы мүмкін. Осы жерден жүктеп алыңыз:</string>
+   <string name="open_in_librerax">VeliRead-те ашу</string>
    <string name="try_again">Қайталау</string>
-   <string name="export_to_librerax">OmniShelf-ке экспорттау</string>
-   <string name="update_librerax">OmniShelf-дан импорттау үшін OmniShelf-ті соңғы нұсқаға жаңартыңыз.</string>
-   <string name="librerax_migrate">Бұл қолданбаға енді қолдау көрсетілмейді және ол жақында жойылады. Біздің заманауи кітап оқу құралымыз OmniShelf-ке өтіңіз. Орнатқаннан кейін оқу барысы мен жазбаларды жаңа қолданбаға экспорттай аласыз.</string>
-   <string name="librerax_migrate_installed">Бұл қолданбаға енді қолдау көрсетілмейді және ол жақында жойылады. Оқу барысын, таңдаулыларды, бетбелгілерді және тегтерді OmniShelf-ке көшіріңіз.</string>
+   <string name="export_to_librerax">VeliRead-ке экспорттау</string>
+   <string name="update_librerax">VeliRead-дан импорттау үшін VeliRead-ті соңғы нұсқаға жаңартыңыз.</string>
+   <string name="librerax_migrate">Бұл қолданбаға енді қолдау көрсетілмейді және ол жақында жойылады. Біздің заманауи кітап оқу құралымыз VeliRead-ке өтіңіз. Орнатқаннан кейін оқу барысы мен жазбаларды жаңа қолданбаға экспорттай аласыз.</string>
+   <string name="librerax_migrate_installed">Бұл қолданбаға енді қолдау көрсетілмейді және ол жақында жойылады. Оқу барысын, таңдаулыларды, бетбелгілерді және тегтерді VeliRead-ке көшіріңіз.</string>
    <string name="reading_progress">Оқу барысы</string>
    <string name="add_to_home_screen">Басты экранға қосу</string>
 </resources>

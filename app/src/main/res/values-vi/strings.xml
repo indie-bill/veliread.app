@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Sách trong Tải xuống, thẻ SD hoặc thư mục đồng bộ sẽ xuất hiện ở đây.</string>
    <string name="bookmarks_empty_hint">Chưa có dấu trang. Nhấn giữ một từ khi đọc để đánh dấu vị trí.</string>
    <string name="share_quote_card">Chia sẻ thẻ trích dẫn</string>
-   <string name="contact_source_title">Bạn biết đến OmniShelf từ đâu?</string>
+   <string name="contact_source_title">Bạn biết đến VeliRead từ đâu?</string>
    <string name="contact_source_friend">Một người bạn giới thiệu</string>
    <string name="contact_source_blog">Blog hoặc bài viết</string>
    <string name="contact_source_other">Nơi khác</string>
    <string name="contact_source_thanks">Cảm ơn. Gửi câu trả lời này cho nhà phát triển? Không có gì được gửi trừ khi bạn nhấn Gửi.</string>
    <string name="contact_source_send">Gửi</string>
-   <string name="share_card_intro">OmniShelf: trình đọc không quảng cáo. 34 định dạng, đọc thành tiếng ngoại tuyến, 55 ngôn ngữ.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Không quảng cáo, không đăng nhập, không thu phí. Mở nhanh PDF/EPUB ngoại tuyến, 34 định dạng, đọc 92 ngôn ngữ.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Quét để đọc</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Bộ nhớ</string>
    <string name="add_all_books_with_permission">Vui lòng cho phép ứng dụng quét thư mục Tải xuống để tự động thêm sách vào thư viện của bạn.</string>
    <string name="allow_access_to_see_files">Cho phép truy cập tất cả tệp để xem sách trong thư mục này. Nếu không, chỉ các thư mục con được hiển thị.</string>
-   <string name="save_settings_in_omnishelf_folder">Lưu cài đặt và tiến độ đọc trong thư mục OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Lưu cài đặt và tiến độ đọc trong thư mục VeliRead.</string>
    <string name="regrant_folder_title">Cho phép truy cập thư mục lần nữa</string>
    <string name="regrant_folder_msg">Ứng dụng không thể đọc %1$s nữa: Android xóa quyền truy cập thư mục khi ứng dụng được cài đặt lại. Hãy chọn lại thư mục ở màn hình tiếp theo.</string>
    <string name="remind_msg">Hãy nghỉ ngơi và đôi mắt của bạn nghỉ ngơi.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Thuận tiện nhất "PDF Reader" để đọc tài liệu điện tử</string>
    <string name="books">Sách</string>
    <string name="reading_out_loud">Đọc to</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (không có quảng cáo) Trình đọc sách hàng đầu và PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (không có quảng cáo) Trình đọc sách hàng đầu và PDF</string>
    <string name="custom_text">Văn bản tùy chỉnh</string>
    <string name="cd_search_books_in_the_library">Tìm sách trong thư viện</string>
    <string name="cd_clear_search_reasult">Xóa tìm kiếm reasult</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Cắt biên giới đối xứng</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Hiển thị tác giả và tựa đề của cuốn sách PDF từ các thẻ meta</string>
    <string name="meta_tags">Thẻ meta</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Ứng dụng không quảng cáo, cũng gỡ quảng cáo khỏi ứng dụng này</string>
+   <string name="librera_pro"><b>VeliRead</b>: Ứng dụng không quảng cáo, cũng gỡ quảng cáo khỏi ứng dụng này</string>
    <string name="annotation">Chú thích</string>
    <string name="book">Sách</string>
    <string name="information">Thông tin</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Đám mây không được kết nối</string>
    <string name="cloud_sync_folder">Thư mục đồng bộ hóa trên đám mây</string>
    <string name="clouds">Mây</string>
-   <string name="librera_cloud">OmniShelf cloud</string>
+   <string name="librera_cloud">VeliRead cloud</string>
    <string name="hide_search_bar">Ẩn thanh tìm kiếm</string>
    <string name="show_search_bar">Hiển thị thanh tìm kiếm</string>
    <string name="never">Không bao giờ</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Chạm một lần</string>
    <string name="long_tap">Chạm dài</string>
    <string name="select_mode">Chọn chế độ</string>
-   <string name="msg_migration">Hãy chuyển thư mục [OmniShelf] sang thiết bị khác để di chuyển dữ liệu của bạn.</string>
-   <string name="msg_sync">Đồng bộ hóa thư mục [OmniShelf] với các thiết bị khác thông qua Google Drive hoặc các ứng dụng của bên thứ ba.</string>
+   <string name="msg_migration">Hãy chuyển thư mục [VeliRead] sang thiết bị khác để di chuyển dữ liệu của bạn.</string>
+   <string name="msg_sync">Đồng bộ hóa thư mục [VeliRead] với các thiết bị khác thông qua Google Drive hoặc các ứng dụng của bên thứ ba.</string>
    <string name="display_alert_if_cropping_is_on">Hiển thị cảnh báo nếu chế độ cắt ảnh đang bật.</string>
    <string name="scan_for_new_books_at_launch">Tìm kiếm sách mới khi ra mắt</string>
    <string name="show_contrast_and_brightness_button">Nút hiển thị độ tương phản và độ sáng</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Thư mục thư viện</string>
    <string name="folder_no_access">Không có quyền truy cập · chạm để cho phép lại</string>
    <string name="watch">Xem</string>
-   <string name="librerax_not_installed">OmniShelf chưa được cài đặt. Hãy tải xuống và cài đặt, sau đó mở lại sách.</string>
+   <string name="librerax_not_installed">VeliRead chưa được cài đặt. Hãy tải xuống và cài đặt, sau đó mở lại sách.</string>
    <string name="remove_library_folder">Xóa thư mục này khỏi thư viện? Các tệp bên trong sẽ không bị xóa.</string>
    <string name="epub_engine">Công cụ EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView không khả dụng trên thiết bị này.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Bản dựng này không bao gồm thư viện PDFium.</string>
    <string name="book_open_failed">Không thể mở cuốn sách này.</string>
    <string name="book_open_crashed">Lần trước ứng dụng đã đóng đột ngột khi mở cuốn sách này.</string>
-   <string name="try_librerax">Hãy thử mở bằng OmniShelf.</string>
-   <string name="get_librerax">OmniShelf có thể mở được. Tải xuống tại đây:</string>
-   <string name="open_in_librerax">Mở bằng OmniShelf</string>
+   <string name="try_librerax">Hãy thử mở bằng VeliRead.</string>
+   <string name="get_librerax">VeliRead có thể mở được. Tải xuống tại đây:</string>
+   <string name="open_in_librerax">Mở bằng VeliRead</string>
    <string name="try_again">Thử lại</string>
-   <string name="export_to_librerax">Xuất sang OmniShelf</string>
-   <string name="update_librerax">Cập nhật OmniShelf lên phiên bản mới nhất để nhập từ OmniShelf.</string>
-   <string name="librerax_migrate">Ứng dụng này sẽ không còn được hỗ trợ và sẽ sớm bị gỡ bỏ. Vui lòng chuyển sang OmniShelf, trình đọc sách hiện đại của chúng tôi. Sau khi cài đặt, bạn có thể xuất tiến độ đọc và ghi chú sang ứng dụng mới.</string>
-   <string name="librerax_migrate_installed">Ứng dụng này sẽ không còn được hỗ trợ và sẽ sớm bị gỡ bỏ. Hãy chuyển tiến độ đọc, mục yêu thích, dấu trang và thẻ sang OmniShelf.</string>
+   <string name="export_to_librerax">Xuất sang VeliRead</string>
+   <string name="update_librerax">Cập nhật VeliRead lên phiên bản mới nhất để nhập từ VeliRead.</string>
+   <string name="librerax_migrate">Ứng dụng này sẽ không còn được hỗ trợ và sẽ sớm bị gỡ bỏ. Vui lòng chuyển sang VeliRead, trình đọc sách hiện đại của chúng tôi. Sau khi cài đặt, bạn có thể xuất tiến độ đọc và ghi chú sang ứng dụng mới.</string>
+   <string name="librerax_migrate_installed">Ứng dụng này sẽ không còn được hỗ trợ và sẽ sớm bị gỡ bỏ. Hãy chuyển tiến độ đọc, mục yêu thích, dấu trang và thẻ sang VeliRead.</string>
    <string name="reading_progress">Tiến độ đọc</string>
    <string name="add_to_home_screen">Thêm vào màn hình chính</string>
 </resources>

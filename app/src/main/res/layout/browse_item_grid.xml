@@ -6,8 +6,9 @@
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/dv"
     android:background="?android:attr/selectableItemBackground"
-    card_view:cardCornerRadius="@dimen/radius"
-    card_view:cardElevation="@dimen/dv" >
+    card_view:cardBackgroundColor="@color/vr_paper"
+    card_view:cardCornerRadius="14dp"
+    card_view:cardElevation="0dp" >
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,11 +19,11 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/imageParent"
             android:layout_width="match_parent"
-            android:layout_height="150dip"
+            android:layout_height="142dip"
             android:layout_gravity="center"
             android:padding="0dip"
             card_view:cardBackgroundColor="@color/transparent"
-            card_view:cardCornerRadius="0dp"
+            card_view:cardCornerRadius="10dp"
             card_view:cardElevation="0dp"
             card_view:cardPreventCornerOverlap="true" >
 
@@ -39,6 +40,24 @@
                 android:cropToPadding="true"
                 android:padding="0dip" />
 
+            <!-- The spine fold and the printed rule: what turns a flat cover into a book. -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_vr_book_spine"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_vr_book_frame"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+
             <!-- Pinned to the top of the shelf: the mark says why this book leads. -->
             <ImageView
                 android:id="@+id/pinBadge"
@@ -49,28 +68,48 @@
                 android:layout_margin="5dip"
                 android:background="@drawable/bg_progress_badge"
                 android:padding="3dip"
-                android:src="@drawable/glyphicons_415_push_pin"
-                android:tint="@color/white"
+                android:src="@drawable/ic_vr_bookmark"
+                android:tint="@color/vr_cinnabar"
                 android:visibility="gone" />
 
-            <!-- The reading position, on the cover itself: a corner label reads at a glance
-                 where a line of text under the title does not. -->
+            <!-- Starred / active book cinnabar ribbon tucked cleanly at top-right -->
+            <ImageView
+                android:id="@+id/starRibbon"
+                android:layout_width="11dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top|end"
+                android:layout_marginRight="9dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_vr_ribbon_solid"
+                android:visibility="gone" />
+
+            <!-- Kept for compatibility; hidden on editorial grid shelf -->
             <TextView
                 android:id="@+id/coverProgress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|end"
                 android:layout_margin="6dip"
-                android:background="@drawable/bg_progress_badge"
-                android:paddingLeft="7dip"
-                android:paddingRight="7dip"
-                android:paddingTop="2dip"
-                android:paddingBottom="2dip"
-                android:textColor="@color/white"
-                android:textSize="10sp"
-                android:textStyle="bold"
                 android:visibility="gone" />
         </androidx.cardview.widget.CardView>
+
+        <!-- Razor-thin cinnabar-on-hairline shelf progress rail (matches design-v2 Screen 02) -->
+        <ProgressBar
+            android:id="@+id/gridProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2.5dp"
+            android:layout_marginLeft="2dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginRight="2dp"
+            android:max="100"
+            android:progress="0" />
+
+        <View
+            android:id="@+id/shelfLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:visibility="gone" />
 
         <FrameLayout
             android:id="@+id/title2Parent"
@@ -82,10 +121,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="8dip"
-            android:paddingRight="8dip"
-            android:paddingTop="6dip"
-            android:paddingBottom="4dip" >
+            android:paddingLeft="2dip"
+            android:paddingRight="2dip"
+            android:paddingTop="5dip"
+            android:paddingBottom="8dip" >
 
             <TextView
                 android:id="@+id/title1"
@@ -93,6 +132,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
+                android:fontFamily="serif"
                 android:gravity="top"
                 android:lineSpacingExtra="2dip"
                 android:maxLines="2"
@@ -117,9 +157,10 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
                 android:gravity="bottom"
-                android:weightSum="2"
                 android:orientation="horizontal" >
 
+                <!-- The format and the file size, joined by the dot in the adapter: the one
+                     line under a cover that says what the book is, not how far in it is. -->
                 <TextView
                     android:id="@+id/browserExt"
                     android:layout_width="wrap_content"
@@ -127,57 +168,56 @@
                     android:layout_marginBottom="2dip"
                     android:layout_marginLeft="1dip"
                     android:layout_marginRight="2dip"
-                    android:layout_weight="1"
                     android:singleLine="true"
                     android:text="PDF"
                     android:textAllCaps="true"
-                    android:textSize="@dimen/text_subtitle"
+                    android:textSize="11sp"
                     android:textStyle="normal" />
 
                 <TextView
-                    android:id="@+id/idPercentText"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/browserSize"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="2dip"
-                    android:layout_marginLeft="2dip"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:singleLine="true"
-                    android:text="20%"
-                    android:textSize="@dimen/text_subtitle"
-                    android:textStyle="italic" />
+                    android:text="24.8 MB"
+                    android:textSize="10sp" />
 
+                <!-- The size takes the room the format and the marks leave, and is cut with an
+                     ellipsis rather than running under the heart or the menu. -->
                 <ImageView
                     android:id="@+id/cloudImage"
-                android:contentDescription="@string/clouds"
+                    android:contentDescription="@string/clouds"
                     android:layout_width="@dimen/wh_button_small"
                     android:layout_height="@dimen/wh_button_small"
                     android:padding="3dip"
-                    android:layout_weight="0"
                     android:src="@drawable/dropbox" />
 
+                <!-- The heart is cinnabar once the book is starred and quiet ink before;
+                     the mark alone says it can be pressed. Small marks, so the format and the
+                     size keep the width they need on a three-column shelf. -->
                 <ImageView
                     android:id="@+id/starIcon"
                     style="@style/buttonWhite"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_weight="0"
-                    android:background="@drawable/bg_round_press"
-                    android:padding="2dip"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@android:color/transparent"
+                    android:padding="1dip"
                     android:contentDescription="@string/add_to_favorites"
-                    android:src="@drawable/glyphicons_9_heart_empty"
+                    android:src="@drawable/ic_vr_heart"
                     android:tint="@color/tint_gray" />
-
 
                 <ImageView
                     android:id="@+id/itemMenu"
-                    android:layout_width="@dimen/wh_button_small"
-                    android:layout_height="@dimen/wh_button_small"
-                    android:layout_weight="0"
-                    android:background="@drawable/bg_round_press"
-                    android:padding="2dip"
+                    android:importantForAccessibility="no"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@android:color/transparent"
+                    android:padding="1dip"
                     android:contentDescription="@string/book_menu"
-                    android:src="@drawable/glyphicons_498_more_vertical"
+                    android:src="@drawable/ic_vr_more"
                     android:tint="@color/tint_gray" />
             </LinearLayout>
         </LinearLayout>

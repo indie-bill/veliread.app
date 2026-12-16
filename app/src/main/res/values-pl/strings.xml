@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Książki z folderu Pobrane, karty SD lub zsynchronizowanego folderu pojawiają się tutaj.</string>
    <string name="bookmarks_empty_hint">Brak zakładek. Przytrzymaj słowo podczas czytania, aby oznaczyć miejsce.</string>
    <string name="share_quote_card">Udostępnij cytat</string>
-   <string name="contact_source_title">Skąd dowiedziałeś się o OmniShelf?</string>
+   <string name="contact_source_title">Skąd dowiedziałeś się o VeliRead?</string>
    <string name="contact_source_friend">Powiedział mi znajomy</string>
    <string name="contact_source_blog">Blog lub artykuł</string>
    <string name="contact_source_other">Gdzie indziej</string>
    <string name="contact_source_thanks">Dziękuję. Wysłać tę odpowiedź do twórcy? Nic nie zostanie wysłane, dopóki nie naciśniesz Wyślij.</string>
    <string name="contact_source_send">Wyślij</string>
-   <string name="share_card_intro">OmniShelf: czytnik bez reklam. 34 formaty, czytanie offline, 55 języków.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Bez reklam, logowania i opłat. Szybki PDF/EPUB offline, 34 formaty, lektor w 92 językach.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Zeskanuj, aby czytać</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Pamięć</string>
    <string name="add_all_books_with_permission">Zezwól aplikacji na przeszukiwanie folderu Pobrane, aby książki były automatycznie dodawane do biblioteki.</string>
    <string name="allow_access_to_see_files">Zezwól na dostęp do wszystkich plików, aby zobaczyć książki w tym folderze. Bez tego widoczne są tylko jego foldery.</string>
-   <string name="save_settings_in_omnishelf_folder">Zapisuj ustawienia i postęp czytania w folderze OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Zapisuj ustawienia i postęp czytania w folderze VeliRead.</string>
    <string name="regrant_folder_title">Ponownie zezwól na dostęp do folderu</string>
    <string name="regrant_folder_msg">Aplikacja nie może już odczytać %1$s: Android usuwa dostęp do folderów po ponownej instalacji aplikacji. Wybierz folder ponownie na następnym ekranie.</string>
    <string name="remind_msg">Czas na przerwę!</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Najwygodniejszy czytnik dokumentów PDF i DjVu</string>
    <string name="books">Książki</string>
    <string name="reading_out_loud">Czytanie na głos</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (bez reklam): Wiodący czytnik ePUB i PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (bez reklam): Wiodący czytnik ePUB i PDF</string>
    <string name="custom_text">Własny tekst</string>
    <string name="cd_search_books_in_the_library">Szukaj książek w bibliotece</string>
    <string name="cd_clear_search_reasult">Wyczyść wyniki wyszukiwania</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Przytnij marginesy symetrycznie</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Wyodrębnij nazwiska autorów i tytuły książek z metadanych (PDF)</string>
    <string name="meta_tags">Metatagi</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Aplikacja bez reklam, która usuwa reklamy również w tej aplikacji</string>
+   <string name="librera_pro"><b>VeliRead</b>: Aplikacja bez reklam, która usuwa reklamy również w tej aplikacji</string>
    <string name="annotation">Adnotacja</string>
    <string name="book">Książka</string>
    <string name="information">Informacja</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Chmura nie jest podłączona</string>
    <string name="cloud_sync_folder">Katalog synchronizacji w chmurze</string>
    <string name="clouds">Chmury</string>
-   <string name="librera_cloud">Chmura OmniShelf</string>
+   <string name="librera_cloud">Chmura VeliRead</string>
    <string name="hide_search_bar">Ukryj pasek wyszukiwania</string>
    <string name="show_search_bar">Pokaż pasek wyszukiwania</string>
    <string name="never">Nigdy</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Pojedyncze dotknięcie</string>
    <string name="long_tap">Długie dotknięcie</string>
    <string name="select_mode">Wybierz tryb</string>
-   <string name="msg_migration">Przenieś katalog [OmniShelf] na inne urządzenie, aby przenieść swoje dane.</string>
-   <string name="msg_sync">Synchronizuj folder [OmniShelf] z innymi urządzeniami za pomocą Dysku Google lub aplikacji innych firm.</string>
+   <string name="msg_migration">Przenieś katalog [VeliRead] na inne urządzenie, aby przenieść swoje dane.</string>
+   <string name="msg_sync">Synchronizuj folder [VeliRead] z innymi urządzeniami za pomocą Dysku Google lub aplikacji innych firm.</string>
    <string name="display_alert_if_cropping_is_on">Wyświetl alert, jeśli przycinanie jest włączone</string>
    <string name="scan_for_new_books_at_launch">Skanuj nowe książki w momencie premiery</string>
    <string name="show_contrast_and_brightness_button">Pokaż przycisk kontrastu i jasności</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Foldery biblioteki</string>
    <string name="folder_no_access">Brak dostępu · dotknij, aby zezwolić ponownie</string>
    <string name="watch">Obejrzyj</string>
-   <string name="librerax_not_installed">OmniShelf nie jest zainstalowana. Pobierz ją i zainstaluj, a następnie ponownie otwórz książkę.</string>
+   <string name="librerax_not_installed">VeliRead nie jest zainstalowana. Pobierz ją i zainstaluj, a następnie ponownie otwórz książkę.</string>
    <string name="remove_library_folder">Usunąć ten folder z biblioteki? Pliki w nim nie zostaną usunięte.</string>
    <string name="epub_engine">Silnik EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView jest niedostępny na tym urządzeniu.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Ta kompilacja nie zawiera bibliotek PDFium.</string>
    <string name="book_open_failed">Nie udało się otworzyć tej książki.</string>
    <string name="book_open_crashed">Ostatnim razem aplikacja nieoczekiwanie zamknęła się podczas otwierania tej książki.</string>
-   <string name="try_librerax">Spróbuj otworzyć ją w OmniShelf.</string>
-   <string name="get_librerax">OmniShelf może ją otworzyć. Pobierz go tutaj:</string>
-   <string name="open_in_librerax">Otwórz w OmniShelf</string>
+   <string name="try_librerax">Spróbuj otworzyć ją w VeliRead.</string>
+   <string name="get_librerax">VeliRead może ją otworzyć. Pobierz go tutaj:</string>
+   <string name="open_in_librerax">Otwórz w VeliRead</string>
    <string name="try_again">Spróbuj ponownie</string>
-   <string name="export_to_librerax">Eksportuj do OmniShelf</string>
-   <string name="update_librerax">Zaktualizuj OmniShelf do najnowszej wersji, aby importować z OmniShelf.</string>
-   <string name="librerax_migrate">Ta aplikacja nie będzie już wspierana i wkrótce zostanie usunięta. Przejdź na OmniShelf, nasz nowoczesny czytnik książek. Po instalacji możesz wyeksportować postęp czytania i notatki do nowej aplikacji.</string>
-   <string name="librerax_migrate_installed">Ta aplikacja nie będzie już wspierana i wkrótce zostanie usunięta. Przenieś postęp czytania, ulubione, zakładki i tagi do OmniShelf.</string>
+   <string name="export_to_librerax">Eksportuj do VeliRead</string>
+   <string name="update_librerax">Zaktualizuj VeliRead do najnowszej wersji, aby importować z VeliRead.</string>
+   <string name="librerax_migrate">Ta aplikacja nie będzie już wspierana i wkrótce zostanie usunięta. Przejdź na VeliRead, nasz nowoczesny czytnik książek. Po instalacji możesz wyeksportować postęp czytania i notatki do nowej aplikacji.</string>
+   <string name="librerax_migrate_installed">Ta aplikacja nie będzie już wspierana i wkrótce zostanie usunięta. Przenieś postęp czytania, ulubione, zakładki i tagi do VeliRead.</string>
    <string name="reading_progress">Postęp czytania</string>
    <string name="add_to_home_screen">Dodaj do ekranu głównego</string>
 </resources>

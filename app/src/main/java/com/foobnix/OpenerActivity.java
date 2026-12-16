@@ -69,6 +69,7 @@ public class OpenerActivity extends Activity {
         }
 
         super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
 
 
 //        if (!Android6.canWrite(this)) {

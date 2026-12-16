@@ -9,15 +9,19 @@
    <string name="empty_hint_books">下载、SD 卡或已同步文件夹中的书籍会显示在这里。</string>
    <string name="bookmarks_empty_hint">还没有书签。阅读时长按词语即可标记位置。</string>
    <string name="share_quote_card">分享书摘卡</string>
-   <string name="contact_source_title">你从哪里知道 OmniShelf 的?</string>
+   <string name="contact_source_title">你从哪里知道 VeliRead 的?</string>
    <string name="contact_source_friend">朋友推荐</string>
    <string name="contact_source_blog">博客或文章</string>
    <string name="contact_source_other">其他渠道</string>
    <string name="contact_source_thanks">谢谢!要把这个答案发给开发者吗?你不点"发送"就不会发出任何东西。</string>
    <string name="contact_source_send">发送</string>
-   <string name="share_card_intro">OmniShelf：一个不给你看广告的阅读器，34 种格式、离线朗读、55 种语言。</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead：无广告、免登录、无付费墙。PDF/EPUB 等 34 种格式离线秒开，92 种语言，离线朗读。</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">扫码 · 读同款</string>
+   <string name="rate_card_body">别人用弹窗和年费赚钱，VeliRead 只想安静陪你读书。花 5 秒去 Google Play 留个评价，就是给独立开发者最好的打赏。</string>
+   <string name="rate_card_cta">去评价 ›</string>
+   <string name="rate_card_dismiss">已评价</string>
+   <string name="rate_card_toast">感谢你的支持！</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>
@@ -75,7 +79,7 @@
    <string name="automatic_export_backup">退出时自动备份当前状态</string>
    <string name="product">软件说明</string>
    <string name="version">当前版本</string>
-   <string name="licence_gnu_gpl_v3_0">许可:GNU GPL v3.0</string>
+   <string name="licence_gnu_gpl_v3_0">开源项目 · GNU GPL v3.0</string>
    <string name="licenses_for_libraries">第三方库许可</string>
    <string name="autor_ivan_ivanenko">作者:Ivan Ivanenko</string>
    <string name="support">支持邮箱</string>
@@ -265,7 +269,7 @@
    <string name="storage">存储</string>
    <string name="add_all_books_with_permission">请允许应用扫描“下载”文件夹，以便自动将书籍添加到您的书库。</string>
    <string name="allow_access_to_see_files">允许访问所有文件即可查看此文件夹中的图书。否则只显示其中的文件夹。</string>
-   <string name="save_settings_in_omnishelf_folder">将设置和阅读进度保存在 OmniShelf 文件夹中。</string>
+   <string name="save_settings_in_omnishelf_folder">将设置和阅读进度保存在 VeliRead 文件夹中。</string>
    <string name="regrant_folder_title">再次允许访问文件夹</string>
    <string name="regrant_folder_msg">应用无法再读取 %1$s：重新安装应用后，Android 会移除文件夹访问权限。请在下一个屏幕中重新选择该文件夹。</string>
    <string name="remind_msg">该休息一会儿了！</string>
@@ -416,7 +420,7 @@
    <string name="banner_slogan_PDF_READER">最舒适的PDF和DjVu文档阅读器</string>
    <string name="books">书籍</string>
    <string name="reading_out_loud">TTS朗读</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf(无广告):领先的ePUB及PDF阅读器</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead(无广告):领先的ePUB及PDF阅读器</string>
    <string name="custom_text">标题</string>
    <string name="cd_search_books_in_the_library">在书库中搜索</string>
    <string name="cd_clear_search_reasult">清除搜索记录</string>
@@ -493,7 +497,7 @@
    <string name="crop_borders_symmetrically">对称裁剪</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">显示PDF元数据中的作者和书名</string>
    <string name="meta_tags">元标签</string>
-   <string name="librera_pro"><b>OmniShelf</b>：无广告应用，同时移除本应用中的广告</string>
+   <string name="librera_pro"><b>VeliRead</b>：无广告应用，同时移除本应用中的广告</string>
    <string name="annotation">注释</string>
    <string name="book">书名</string>
    <string name="information">信息</string>
@@ -506,7 +510,7 @@
    <string name="cloud_not_connected">未连接网盘</string>
    <string name="cloud_sync_folder">云同步文件夹</string>
    <string name="clouds">网盘</string>
-   <string name="librera_cloud">OmniShelf云</string>
+   <string name="librera_cloud">VeliRead云</string>
    <string name="hide_search_bar">隐藏搜索栏</string>
    <string name="show_search_bar">显示搜索栏</string>
    <string name="never">从不</string>
@@ -713,8 +717,8 @@
    <string name="single_tap">单击</string>
    <string name="long_tap">长按</string>
    <string name="select_mode">选择模式</string>
-   <string name="msg_migration">将 [OmniShelf] 目录传输到另一台设备以迁移您的数据。</string>
-   <string name="msg_sync">通过谷歌云端硬盘或第三方应用程序将[OmniShelf]文件夹与其他设备同步。</string>
+   <string name="msg_migration">将 [VeliRead] 目录传输到另一台设备以迁移您的数据。</string>
+   <string name="msg_sync">通过谷歌云端硬盘或第三方应用程序将[VeliRead]文件夹与其他设备同步。</string>
    <string name="display_alert_if_cropping_is_on">如果裁剪功能已开启，则显示警告。</string>
    <string name="scan_for_new_books_at_launch">发布会上扫描即可查看新书。</string>
    <string name="show_contrast_and_brightness_button">显示对比度和亮度按钮</string>
@@ -722,7 +726,7 @@
    <string name="library_folders">书库文件夹</string>
    <string name="folder_no_access">无访问权限 · 点按以重新允许</string>
    <string name="watch">观看</string>
-   <string name="librerax_not_installed">尚未安装 OmniShelf。请下载并安装，然后重新打开这本书。</string>
+   <string name="librerax_not_installed">尚未安装 VeliRead。请下载并安装，然后重新打开这本书。</string>
    <string name="remove_library_folder">要从书库中移除此文件夹吗？其中的文件不会被删除。</string>
    <string name="epub_engine">EPUB 引擎</string>
    <string name="msg_epub_engine_unavailable">此设备不支持 WebView。</string>
@@ -732,14 +736,14 @@
    <string name="msg_pdf_engine_unavailable">此版本不包含 PDFium 库。</string>
    <string name="book_open_failed">无法打开这本书。</string>
    <string name="book_open_crashed">上次打开这本书时应用意外关闭。</string>
-   <string name="try_librerax">请尝试用 OmniShelf 打开。</string>
-   <string name="get_librerax">OmniShelf 或许能打开它。在此下载：</string>
-   <string name="open_in_librerax">用 OmniShelf 打开</string>
+   <string name="try_librerax">请尝试用 VeliRead 打开。</string>
+   <string name="get_librerax">VeliRead 或许能打开它。在此下载：</string>
+   <string name="open_in_librerax">用 VeliRead 打开</string>
    <string name="try_again">重试</string>
-   <string name="export_to_librerax">导出到 OmniShelf</string>
-   <string name="update_librerax">请将 OmniShelf 更新到最新版本，以便从 OmniShelf 导入。</string>
-   <string name="librerax_migrate">此应用将不再受支持，并将很快被移除。请迁移到我们的现代图书阅读器 OmniShelf。安装后，您可以将阅读进度和笔记导出到新应用。</string>
-   <string name="librerax_migrate_installed">此应用将不再受支持，并将很快被移除。请将阅读进度、收藏、书签和标签迁移到 OmniShelf。</string>
+   <string name="export_to_librerax">导出到 VeliRead</string>
+   <string name="update_librerax">请将 VeliRead 更新到最新版本，以便从 VeliRead 导入。</string>
+   <string name="librerax_migrate">此应用将不再受支持，并将很快被移除。请迁移到我们的现代图书阅读器 VeliRead。安装后，您可以将阅读进度和笔记导出到新应用。</string>
+   <string name="librerax_migrate_installed">此应用将不再受支持，并将很快被移除。请将阅读进度、收藏、书签和标签迁移到 VeliRead。</string>
    <string name="reading_progress">阅读进度</string>
    <string name="add_to_home_screen">添加到主屏幕</string>
 </resources>

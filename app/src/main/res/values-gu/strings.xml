@@ -11,14 +11,14 @@
    <string name="empty_hint_books">ડાઉનલોડ, SD કાર્ડ કે સિંક થયેલ ફોલ્ડરમાંના પુસ્તકો અહીં દેખાશે.</string>
    <string name="bookmarks_empty_hint">હજી કોઈ બુકમાર્ક નથી. વાંચતી વખતે શબ્દ પર લાંબો દબાવો.</string>
    <string name="share_quote_card">અવતરણ કાર્ડ શેર કરો</string>
-   <string name="contact_source_title">OmniShelf વિશે તમે ક્યાંથી જાણ્યું?</string>
+   <string name="contact_source_title">VeliRead વિશે તમે ક્યાંથી જાણ્યું?</string>
    <string name="contact_source_friend">મિત્રએ કહ્યું</string>
    <string name="contact_source_blog">બ્લોગ કે લેખ</string>
    <string name="contact_source_other">બીજે ક્યાંક</string>
    <string name="contact_source_thanks">આભાર. આ જવાબ ડેવલપરને મોકલવો છે? તમે મોકલો દબાવ્યા વિના કંઈ મોકલાતું નથી.</string>
    <string name="contact_source_send">મોકલો</string>
-   <string name="share_card_intro">OmniShelf: જાહેરાત વગરનું રીડર. 34 ફોર્મેટ, ઑફલાઇન વાંચન, 55 ભાષાઓ.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: જાહેરાત, લોગિન કે પેવોલ વિના. ઝડપી ઓફલાઇન PDF/EPUB, 34 ફોર્મેટ, 92 ભાષામાં વોઇસ રીડિંગ.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">સ્કેન કરીને વાંચો</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">સ્ટોરેજ</string>
    <string name="add_all_books_with_permission">પુસ્તકો આપમેળે લાઇબ્રેરીમાં ઉમેરાય તે માટે, એપને તમારા Downloads ફોલ્ડર સ્કેન કરવાની મંજૂરી આપો.</string>
    <string name="allow_access_to_see_files">આ ફોલ્ડરનાં પુસ્તકો જોવા માટે બધી ફાઇલોની ઍક્સેસ આપો. તે વિના ફક્ત તેના ફોલ્ડર્સ જ દેખાશે.</string>
-   <string name="save_settings_in_omnishelf_folder">સેટિંગ્સ અને વાંચન પ્રગતિ OmniShelf ફોલ્ડરમાં રાખો.</string>
+   <string name="save_settings_in_omnishelf_folder">સેટિંગ્સ અને વાંચન પ્રગતિ VeliRead ફોલ્ડરમાં રાખો.</string>
    <string name="regrant_folder_title">ફોલ્ડરની ઍક્સેસ ફરી આપો</string>
    <string name="regrant_folder_msg">એપ હવે %1$s વાંચી શકતી નથી: એપ ફરી ઇન્સ્ટોલ થાય ત્યારે Android તમે આપેલા ફોલ્ડર્સ ભૂલી જાય છે. આગલી સ્ક્રીન પર ફોલ્ડર ફરી પસંદ કરો.</string>
    <string name="remind_msg">આરામ લેવાનો સમય છે!</string>
@@ -387,7 +387,7 @@
    <string name="on">ચાલુ</string>
    <string name="open_in_browser">બ્રાઉઝરમાં ખોલો</string>
    <string name="press_color_to_apply">રંગ પસંદ કરો</string>
-   <string name="pro_pdf_description_ads_free">જાહેરાત-મુક્ત OmniShelf</string>
+   <string name="pro_pdf_description_ads_free">જાહેરાત-મુક્ત VeliRead</string>
    <string name="rotate">ફેરવો</string>
    <string name="split_pages_in_two">પૃષ્ઠ વિભાજિત કરો</string>
    <string name="save_changes">ફેરફારો સેવ કરવા છે?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">PDF અને DjVu દસ્તાવેજો માટેનું સૌથી આરામદાયક રીડર</string>
    <string name="books">પુસ્તકો</string>
    <string name="reading_out_loud">TTS વાંચન</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (જાહેરાત-મુક્ત): અગ્રણી ePUB અને PDF રીડર</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (જાહેરાત-મુક્ત): અગ્રણી ePUB અને PDF રીડર</string>
    <string name="custom_text">શીર્ષક</string>
    <string name="cd_search_books_in_the_library">લાઇબ્રેરીમાં પુસ્તકો શોધો</string>
    <string name="cd_clear_search_reasult">શોધ પરિણામો સાફ કરો</string>
@@ -458,7 +458,7 @@
    <string name="number">પૃષ્ઠો</string>
    <string name="percent">ટકા</string>
    <string name="awards">પુરસ્કારો</string>
-   <string name="close_book_and_application">OmniShelf બંધ કરો</string>
+   <string name="close_book_and_application">VeliRead બંધ કરો</string>
    <string name="percent_and_number">બંને</string>
    <string name="current_page">પ્રગતિ સૂચક</string>
    <string name="backup_folder">બેકઅપ</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">મિરર ક્રોપ</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">મેટા-ડેટામાંથી લેખકોનાં નામ અને પુસ્તક શીર્ષકો કાઢો (PDF)</string>
    <string name="meta_tags">મેટા ટૅગ્સ</string>
-   <string name="librera_pro"><b>OmniShelf</b>: જાહેરાત-મુક્ત એપ જે આ એપની જાહેરાતો પણ દૂર કરે છે</string>
+   <string name="librera_pro"><b>VeliRead</b>: જાહેરાત-મુક્ત એપ જે આ એપની જાહેરાતો પણ દૂર કરે છે</string>
    <string name="annotation">એનોટેશન</string>
    <string name="book">પુસ્તક</string>
    <string name="information">ફાઇલ માહિતી</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">ક્લાઉડ કનેક્ટેડ નથી</string>
    <string name="cloud_sync_folder">ક્લાઉડ સિંક ફોલ્ડર</string>
    <string name="clouds">ક્લાઉડ્સ</string>
-   <string name="librera_cloud">OmniShelf ક્લાઉડ</string>
+   <string name="librera_cloud">VeliRead ક્લાઉડ</string>
    <string name="hide_search_bar">સર્ચ બાર છુપાવો</string>
    <string name="show_search_bar">સર્ચ બાર બતાવો</string>
    <string name="never">ક્યારેય નહીં</string>
@@ -716,13 +716,13 @@
    <string name="single_tap">સિંગલ ટૅપ</string>
    <string name="long_tap">લાંબો ટૅપ</string>
    <string name="select_mode">પસંદગી મોડ</string>
-   <string name="msg_migration">તમારો ડેટા સ્થળાંતર કરવા માટે [OmniShelf] ડિરેક્ટરી બીજા ઉપકરણ પર ટ્રાન્સફર કરો.</string>
-   <string name="msg_sync">[OmniShelf] ફોલ્ડરને Google Drive અથવા અન્ય એપ્સ વડે બીજા ઉપકરણો સાથે સિંક્રનાઇઝ કરો.</string>
+   <string name="msg_migration">તમારો ડેટા સ્થળાંતર કરવા માટે [VeliRead] ડિરેક્ટરી બીજા ઉપકરણ પર ટ્રાન્સફર કરો.</string>
+   <string name="msg_sync">[VeliRead] ફોલ્ડરને Google Drive અથવા અન્ય એપ્સ વડે બીજા ઉપકરણો સાથે સિંક્રનાઇઝ કરો.</string>
    <string name="display_alert_if_cropping_is_on">ક્રોપિંગ ચાલુ હોય તો ચેતવણી બતાવો</string>
    <string name="scan_for_new_books_at_launch">શરૂઆત વખતે નવાં પુસ્તકો સ્કેન કરો</string>
    <string name="show_contrast_and_brightness_button">કોન્ટ્રાસ્ટ અને બ્રાઇટનેસ બટન બતાવો</string>
    <string name="text_and_background_color">ટેક્સ્ટ અને બેકગ્રાઉન્ડ રંગ</string>
-   <string name="librerax_not_installed">OmniShelf ઇન્સ્ટોલ નથી. તેને ડાઉનલોડ કરીને ઇન્સ્ટોલ કરો, પછી પુસ્તક ફરી ખોલો.</string>
+   <string name="librerax_not_installed">VeliRead ઇન્સ્ટોલ નથી. તેને ડાઉનલોડ કરીને ઇન્સ્ટોલ કરો, પછી પુસ્તક ફરી ખોલો.</string>
    <string name="remove_library_folder">આ ફોલ્ડર લાઇબ્રેરીમાંથી દૂર કરવું? તેની અંદરની ફાઇલો કાઢી નાખવામાં આવશે નહીં.</string>
    <string name="epub_engine">EPUB એન્જિન</string>
    <string name="msg_epub_engine_unavailable">આ ઉપકરણ પર WebView ઉપલબ્ધ નથી.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">આ બિલ્ડમાં PDFium લાઇબ્રેરીઓનો સમાવેશ નથી.</string>
    <string name="book_open_failed">આ પુસ્તક ખોલી શકાયું નથી.</string>
    <string name="book_open_crashed">છેલ્લી વખત આ પુસ્તક ખોલતી વખતે એપ અણધારી રીતે બંધ થઈ ગઈ હતી.</string>
-   <string name="try_librerax">તેને OmniShelf માં ખોલી જુઓ.</string>
-   <string name="get_librerax">OmniShelf તેને ખોલી શકે છે. તેને અહીંથી ડાઉનલોડ કરો:</string>
-   <string name="open_in_librerax">OmniShelf માં ખોલો</string>
+   <string name="try_librerax">તેને VeliRead માં ખોલી જુઓ.</string>
+   <string name="get_librerax">VeliRead તેને ખોલી શકે છે. તેને અહીંથી ડાઉનલોડ કરો:</string>
+   <string name="open_in_librerax">VeliRead માં ખોલો</string>
    <string name="try_again">ફરી પ્રયાસ કરો</string>
-   <string name="export_to_librerax">OmniShelf માં નિકાસ કરો</string>
-   <string name="update_librerax">OmniShelf માંથી આયાત કરવા માટે OmniShelf ને નવીનતમ આવૃત્તિ સુધી અપડેટ કરો.</string>
-   <string name="librerax_migrate">આ એપ હવેથી સપોર્ટેડ રહેશે નહીં અને ટૂંક સમયમાં દૂર કરવામાં આવશે. કૃપા કરીને અમારા આધુનિક બુક રીડર OmniShelf પર જાઓ. તે ઇન્સ્ટોલ થયા પછી, તમે તમારી વાંચન પ્રગતિ અને નોંધો નવી એપમાં નિકાસ કરી શકો છો.</string>
-   <string name="librerax_migrate_installed">આ એપ હવેથી સપોર્ટેડ રહેશે નહીં અને ટૂંક સમયમાં દૂર કરવામાં આવશે. તમારી પુસ્તક પ્રગતિ, મનપસંદ, બુકમાર્ક્સ અને ટૅગ્સ OmniShelf પર ખસેડો.</string>
+   <string name="export_to_librerax">VeliRead માં નિકાસ કરો</string>
+   <string name="update_librerax">VeliRead માંથી આયાત કરવા માટે VeliRead ને નવીનતમ આવૃત્તિ સુધી અપડેટ કરો.</string>
+   <string name="librerax_migrate">આ એપ હવેથી સપોર્ટેડ રહેશે નહીં અને ટૂંક સમયમાં દૂર કરવામાં આવશે. કૃપા કરીને અમારા આધુનિક બુક રીડર VeliRead પર જાઓ. તે ઇન્સ્ટોલ થયા પછી, તમે તમારી વાંચન પ્રગતિ અને નોંધો નવી એપમાં નિકાસ કરી શકો છો.</string>
+   <string name="librerax_migrate_installed">આ એપ હવેથી સપોર્ટેડ રહેશે નહીં અને ટૂંક સમયમાં દૂર કરવામાં આવશે. તમારી પુસ્તક પ્રગતિ, મનપસંદ, બુકમાર્ક્સ અને ટૅગ્સ VeliRead પર ખસેડો.</string>
    <string name="reading_progress">પુસ્તક પ્રગતિ</string>
    <string name="add_to_home_screen">હોમ સ્ક્રીન પર ઉમેરો</string>
 </resources>

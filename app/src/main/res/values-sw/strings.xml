@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Vitabu katika Vipakuliwa, kwenye kadi ya SD au folda iliyosawazishwa vinaonekana hapa.</string>
    <string name="bookmarks_empty_hint">Bado hakuna alamisho. Bonyeza kwa muda mrefu neno unaposoma ili kuweka alama.</string>
    <string name="share_quote_card">Shiriki kadi ya nukuu</string>
-   <string name="contact_source_title">Ulijuaje wapi kuhusu OmniShelf?</string>
+   <string name="contact_source_title">Ulijuaje wapi kuhusu VeliRead?</string>
    <string name="contact_source_friend">Rafiki aliniambia</string>
    <string name="contact_source_blog">Blogu au makala</string>
    <string name="contact_source_other">Mahali pengine</string>
    <string name="contact_source_thanks">Asante. Tuma jibu hili kwa msanidi? Hakuna kinachotumwa bila kubonyeza Tuma.</string>
    <string name="contact_source_send">Tuma</string>
-   <string name="share_card_intro">OmniShelf: msomaji bila matangazo. Miundo 34, sauti nje ya mtandao, lugha 55.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Bila matangazo, kuingia au malipo. PDF/EPUB ya haraka nje ya mtandao, miundo 34, usomaji kwa sauti wa lugha 92.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Changanua ili usome</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Hifadhi</string>
    <string name="add_all_books_with_permission">Tafadhali ruhusu programu ichanganue folda yako ya Vipakuliwa ili kuongeza vitabu kwenye maktaba yako kiotomatiki.</string>
    <string name="allow_access_to_see_files">Ruhusu ufikiaji wa faili zote ili kuona vitabu katika folda hii. Bila hivyo, folda zake pekee zinaonyeshwa.</string>
-   <string name="save_settings_in_omnishelf_folder">Hifadhi mipangilio na maendeleo ya kusoma kwenye folda ya OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Hifadhi mipangilio na maendeleo ya kusoma kwenye folda ya VeliRead.</string>
    <string name="regrant_folder_title">Ruhusu tena ufikiaji wa folda</string>
    <string name="regrant_folder_msg">Programu haiwezi tena kusoma %1$s: Android huondoa ufikiaji wa folda programu inaposakinishwa upya. Chagua folda tena kwenye skrini inayofuata.</string>
    <string name="remind_msg">Tafadhali kuchukua mapumziko kwa macho yako na kupumzika kidogo.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Rahisi zaidi "PDF Reader" kwa kusoma hati za elektroniki</string>
    <string name="books">Vitabu</string>
    <string name="reading_out_loud">Kusoma kwa sauti kubwa</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (hakuna matangazo) Msomaji wa kitabu cha kuongoza na PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (hakuna matangazo) Msomaji wa kitabu cha kuongoza na PDF</string>
    <string name="custom_text">Maandishi maalum</string>
    <string name="cd_search_books_in_the_library">Tafuta vitabu kwenye maktaba</string>
    <string name="cd_clear_search_reasult">Futa utafutaji upya</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Mipaka ya mimea ya usawa</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Inaonyesha mwandishi na kichwa cha kitabu cha PDF kutoka kwa meta tags</string>
    <string name="meta_tags">Lebo za meta</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Programu isiyo na matangazo ambayo huondoa matangazo katika programu hii pia</string>
+   <string name="librera_pro"><b>VeliRead</b>: Programu isiyo na matangazo ambayo huondoa matangazo katika programu hii pia</string>
    <string name="annotation">Maelezo</string>
    <string name="book">Kitabu</string>
    <string name="information">Taarifa</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Wingu halijaunganishwa</string>
    <string name="cloud_sync_folder">Faili ya usawazishaji wa wingu</string>
    <string name="clouds">Mawingu</string>
-   <string name="librera_cloud">OmniShelf wingu</string>
+   <string name="librera_cloud">VeliRead wingu</string>
    <string name="hide_search_bar">Ficha bar ya utafutaji</string>
    <string name="show_search_bar">Onyesha bar ya utafutaji</string>
    <string name="never">Kamwe</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Bomba moja</string>
    <string name="long_tap">Bomba refu</string>
    <string name="select_mode">Chagua hali</string>
-   <string name="msg_migration">Hamisha saraka ya [OmniShelf] hadi kwenye kifaa kingine ili kuhamisha data yako.</string>
-   <string name="msg_sync">Sawazisha folda ya [OmniShelf] na vifaa vingine kupitia google drive au programu za wahusika wengine.</string>
+   <string name="msg_migration">Hamisha saraka ya [VeliRead] hadi kwenye kifaa kingine ili kuhamisha data yako.</string>
+   <string name="msg_sync">Sawazisha folda ya [VeliRead] na vifaa vingine kupitia google drive au programu za wahusika wengine.</string>
    <string name="display_alert_if_cropping_is_on">Onyesha arifa ikiwa upunguzaji umewashwa</string>
    <string name="scan_for_new_books_at_launch">Skana vitabu vipya wakati wa uzinduzi</string>
    <string name="show_contrast_and_brightness_button">Onyesha kitufe cha utofautishaji na mwangaza</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Folda za maktaba</string>
    <string name="folder_no_access">Hakuna ufikiaji · gusa ili kuruhusu tena</string>
    <string name="watch">Tazama</string>
-   <string name="librerax_not_installed">OmniShelf haijasakinishwa. Ipakue na uisakinishe, kisha ufungue kitabu tena.</string>
+   <string name="librerax_not_installed">VeliRead haijasakinishwa. Ipakue na uisakinishe, kisha ufungue kitabu tena.</string>
    <string name="remove_library_folder">Ondoa folda hii kwenye maktaba? Faili zilizomo hazitafutwa.</string>
    <string name="epub_engine">Injini ya EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView haipatikani kwenye kifaa hiki.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Toleo hili halina maktaba za PDFium.</string>
    <string name="book_open_failed">Kitabu hiki hakikuweza kufunguliwa.</string>
    <string name="book_open_crashed">Programu ilifungwa ghafla wakati wa kufungua kitabu hiki mara ya mwisho.</string>
-   <string name="try_librerax">Jaribu kukifungua katika OmniShelf.</string>
-   <string name="get_librerax">Huenda OmniShelf ikaweza kukifungua. Ipakue hapa:</string>
-   <string name="open_in_librerax">Fungua katika OmniShelf</string>
+   <string name="try_librerax">Jaribu kukifungua katika VeliRead.</string>
+   <string name="get_librerax">Huenda VeliRead ikaweza kukifungua. Ipakue hapa:</string>
+   <string name="open_in_librerax">Fungua katika VeliRead</string>
    <string name="try_again">Jaribu tena</string>
-   <string name="export_to_librerax">Hamisha kwenda OmniShelf</string>
-   <string name="update_librerax">Sasisha OmniShelf hadi toleo jipya zaidi ili kuleta kutoka OmniShelf.</string>
-   <string name="librerax_migrate">Programu hii haitatumika tena na itaondolewa hivi karibuni. Tafadhali hamia OmniShelf, kisomaji chetu cha kisasa cha vitabu. Baada ya kusakinisha, unaweza kuhamisha maendeleo yako ya kusoma na madokezo kwenda programu mpya.</string>
-   <string name="librerax_migrate_installed">Programu hii haitatumika tena na itaondolewa hivi karibuni. Hamishia OmniShelf maendeleo yako ya kusoma, vipendwa, alamisho na lebo.</string>
+   <string name="export_to_librerax">Hamisha kwenda VeliRead</string>
+   <string name="update_librerax">Sasisha VeliRead hadi toleo jipya zaidi ili kuleta kutoka VeliRead.</string>
+   <string name="librerax_migrate">Programu hii haitatumika tena na itaondolewa hivi karibuni. Tafadhali hamia VeliRead, kisomaji chetu cha kisasa cha vitabu. Baada ya kusakinisha, unaweza kuhamisha maendeleo yako ya kusoma na madokezo kwenda programu mpya.</string>
+   <string name="librerax_migrate_installed">Programu hii haitatumika tena na itaondolewa hivi karibuni. Hamishia VeliRead maendeleo yako ya kusoma, vipendwa, alamisho na lebo.</string>
    <string name="reading_progress">Maendeleo ya kusoma</string>
    <string name="add_to_home_screen">Ongeza kwenye skrini ya mwanzo</string>
 </resources>

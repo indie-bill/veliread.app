@@ -60,8 +60,13 @@ LOCAL_C_INCLUDES := $(MUPDF_PATH)/include
 LOCAL_CFLAGS += -ffunction-sections -fdata-sections
 LOCAL_CFLAGS += -D_FILE_OFFSET_BITS=32
 
+# Strip ~14 MB of compiled-in Noto/Droid/SIL/CJK fallback fonts (resolved at runtime from Android
+# /system/fonts/*.ttf|*.ttc|*.otf via androidfonts.c) while retaining 100% of PDF Base-14 URW fonts.
+ifndef MUPDF_KEEP_BUNDLED_FONTS
+LOCAL_CFLAGS += -DTOFU -DTOFU_CJK -DTOFU_CJK_EXT
+else
 LOCAL_CFLAGS += -DTOFU_CJK_EXT
-#LOCAL_CFLAGS += -DTOFU_NOTO
+endif
 
 LOCAL_CFLAGS += -DAA_BITS=8
 LOCAL_CFLAGS += -DFZ_ENABLE_BARCODE=0
@@ -119,10 +124,13 @@ LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/source/cbz/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/source/html/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/source/helpers/pkcs7/*.c)
 
+ifdef MUPDF_KEEP_BUNDLED_FONTS
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/fonts/droid/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/fonts/han/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/fonts/noto/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/fonts/sil/*.c)
+endif
+# Mandatory PDF ISO 32000 Base-14 URW fonts (0.58 MB) and hyphenation tables are always retained:
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/fonts/urw/*.c)
 LOCAL_SRC_FILES += $(wildcard $(MUPDF_PATH)/generated/resources/hyphen/*.c)
 

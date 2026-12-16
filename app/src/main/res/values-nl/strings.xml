@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Boeken in Downloads, op een SD-kaart of in een gesynchroniseerde map verschijnen hier.</string>
    <string name="bookmarks_empty_hint">Nog geen bladwijzers. Houd tijdens het lezen een woord ingedrukt om een plek te markeren.</string>
    <string name="share_quote_card">Citaat delen</string>
-   <string name="contact_source_title">Waar heb je van OmniShelf gehoord?</string>
+   <string name="contact_source_title">Waar heb je van VeliRead gehoord?</string>
    <string name="contact_source_friend">Een vriend vertelde het me</string>
    <string name="contact_source_blog">Blog of artikel</string>
    <string name="contact_source_other">Ergens anders</string>
    <string name="contact_source_thanks">Bedankt. Dit antwoord naar de ontwikkelaar sturen? Er wordt niets verzonden tenzij je op Verzenden drukt.</string>
    <string name="contact_source_send">Verzenden</string>
-   <string name="share_card_intro">OmniShelf: een lezer zonder advertenties. 34 formaten, offline voorlezen, 55 talen.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Geen advertenties, login of betaalmuur. Snelle offline PDF/EPUB, 34 formaten, voorlezen in 92 talen.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Scan om te lezen</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Opslag</string>
    <string name="add_all_books_with_permission">Sta de app toe je map Downloads te doorzoeken, zodat boeken automatisch aan je bibliotheek worden toegevoegd.</string>
    <string name="allow_access_to_see_files">Sta toegang tot alle bestanden toe om de boeken in deze map te zien. Zonder toegang worden alleen de mappen getoond.</string>
-   <string name="save_settings_in_omnishelf_folder">Instellingen en leesvoortgang opslaan in de map OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Instellingen en leesvoortgang opslaan in de map VeliRead.</string>
    <string name="regrant_folder_title">Toegang tot de map opnieuw toestaan</string>
    <string name="regrant_folder_msg">De app kan %1$s niet meer lezen: Android trekt de maptoegang in als de app opnieuw wordt geïnstalleerd. Kies de map opnieuw in het volgende scherm.</string>
    <string name="remind_msg">Neem een pauze voor je ogen en rust een beetje.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">De meest handige "PDF Reader" voor het lezen van elektronische documenten</string>
    <string name="books">Boeken</string>
    <string name="reading_out_loud">Hardop lezen</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (geen advertenties) Leidende boeklezer en PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (geen advertenties) Leidende boeklezer en PDF</string>
    <string name="custom_text">Aangepaste tekst</string>
    <string name="cd_search_books_in_the_library">Zoek boeken in de bibliotheek</string>
    <string name="cd_clear_search_reasult">Verwijder zoekresultaat</string>
@@ -456,7 +456,7 @@
    <string name="number">Nummer</string>
    <string name="percent">Procent</string>
    <string name="awards">Prijzen</string>
-   <string name="close_book_and_application">OmniShelf sluiten</string>
+   <string name="close_book_and_application">VeliRead sluiten</string>
    <string name="percent_and_number">Percentage en nummer</string>
    <string name="current_page">Huidige pagina</string>
    <string name="backup_folder">Back-upmap</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Snijd de randen symmetrisch bij</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">De auteur en de titel van het PDF-boek van de metatags weergeven</string>
    <string name="meta_tags">Meta-tags</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Een advertentievrije app die ook de advertenties uit deze app verwijdert</string>
+   <string name="librera_pro"><b>VeliRead</b>: Een advertentievrije app die ook de advertenties uit deze app verwijdert</string>
    <string name="annotation">Aantekening</string>
    <string name="book">Boek</string>
    <string name="information">Informatie</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud niet verbonden</string>
    <string name="cloud_sync_folder">Cloud synchronisatie-map</string>
    <string name="clouds">Wolken</string>
-   <string name="librera_cloud">OmniShelf cloud</string>
+   <string name="librera_cloud">VeliRead cloud</string>
    <string name="hide_search_bar">Zoekbalk verbergen</string>
    <string name="show_search_bar">Toon zoekbalk</string>
    <string name="never">Nooit</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Enkele tik</string>
    <string name="long_tap">Lang tikken</string>
    <string name="select_mode">Selecteer modus</string>
-   <string name="msg_migration">Verplaats de [OmniShelf]-directory naar een ander apparaat om uw gegevens te migreren.</string>
-   <string name="msg_sync">Synchroniseer de [OmniShelf]-map met andere apparaten via Google Drive of apps van derden.</string>
+   <string name="msg_migration">Verplaats de [VeliRead]-directory naar een ander apparaat om uw gegevens te migreren.</string>
+   <string name="msg_sync">Synchroniseer de [VeliRead]-map met andere apparaten via Google Drive of apps van derden.</string>
    <string name="display_alert_if_cropping_is_on">Geef een waarschuwing weer als bijsnijden is ingeschakeld.</string>
    <string name="scan_for_new_books_at_launch">Scan bij de lancering voor nieuwe boeken.</string>
    <string name="show_contrast_and_brightness_button">Toon de knop voor contrast en helderheid</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Bibliotheekmappen</string>
    <string name="folder_no_access">Geen toegang · tik om opnieuw toe te staan</string>
    <string name="watch">Bekijken</string>
-   <string name="librerax_not_installed">OmniShelf is niet geïnstalleerd. Download en installeer het en open het boek daarna opnieuw.</string>
+   <string name="librerax_not_installed">VeliRead is niet geïnstalleerd. Download en installeer het en open het boek daarna opnieuw.</string>
    <string name="remove_library_folder">Deze map uit de bibliotheek verwijderen? De bestanden erin worden niet verwijderd.</string>
    <string name="epub_engine">EPUB-engine</string>
    <string name="msg_epub_engine_unavailable">WebView is niet beschikbaar op dit apparaat.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Deze build bevat de PDFium-bibliotheken niet.</string>
    <string name="book_open_failed">Dit boek kon niet worden geopend.</string>
    <string name="book_open_crashed">De app is de vorige keer onverwacht gesloten tijdens het openen van dit boek.</string>
-   <string name="try_librerax">Probeer het te openen in OmniShelf.</string>
-   <string name="get_librerax">OmniShelf kan het mogelijk openen. Download het hier:</string>
-   <string name="open_in_librerax">Openen in OmniShelf</string>
+   <string name="try_librerax">Probeer het te openen in VeliRead.</string>
+   <string name="get_librerax">VeliRead kan het mogelijk openen. Download het hier:</string>
+   <string name="open_in_librerax">Openen in VeliRead</string>
    <string name="try_again">Opnieuw proberen</string>
-   <string name="export_to_librerax">Exporteren naar OmniShelf</string>
-   <string name="update_librerax">Werk OmniShelf bij naar de nieuwste versie om vanuit OmniShelf te importeren.</string>
-   <string name="librerax_migrate">Deze app wordt niet langer ondersteund en wordt binnenkort verwijderd. Stap over op OmniShelf, onze moderne boekenlezer. Na de installatie kun je je leesvoortgang en notities naar de nieuwe app exporteren.</string>
-   <string name="librerax_migrate_installed">Deze app wordt niet langer ondersteund en wordt binnenkort verwijderd. Zet je leesvoortgang, favorieten, bladwijzers en tags over naar OmniShelf.</string>
+   <string name="export_to_librerax">Exporteren naar VeliRead</string>
+   <string name="update_librerax">Werk VeliRead bij naar de nieuwste versie om vanuit VeliRead te importeren.</string>
+   <string name="librerax_migrate">Deze app wordt niet langer ondersteund en wordt binnenkort verwijderd. Stap over op VeliRead, onze moderne boekenlezer. Na de installatie kun je je leesvoortgang en notities naar de nieuwe app exporteren.</string>
+   <string name="librerax_migrate_installed">Deze app wordt niet langer ondersteund en wordt binnenkort verwijderd. Zet je leesvoortgang, favorieten, bladwijzers en tags over naar VeliRead.</string>
    <string name="reading_progress">Leesvoortgang</string>
    <string name="add_to_home_screen">Toevoegen aan startscherm</string>
 </resources>

@@ -36,7 +36,7 @@
     <dimen name="cover_radius_small">6dp</dimen>
     <!-- The round a menu sheet is cut to: smaller than a card, so a popup reads as something
          laid over the screen rather than another card on it. -->
-    <dimen name="popup_radius">8dp</dimen>
+    <dimen name="popup_radius">14dp</dimen>
     
     <dimen name="brigtness">15dip</dimen>
     <dimen name="progress">2dip</dimen>
@@ -71,4 +71,23 @@
     <!-- The width of a value a settings row offers to change: one for every row, so the values
          stand in one column; the name beside it takes what is left and wraps there. -->
     <dimen name="pref_value_width">160dp</dimen>
+    <!-- VeliRead editorial dimensions -->
+    <dimen name="vr_page_margin">16dp</dimen>
+    <dimen name="vr_card_radius">16dp</dimen>
+    <dimen name="vr_cover_radius">10dp</dimen>
+    <dimen name="vr_pill_radius">999dp</dimen>
+    <dimen name="vr_hairline">1dp</dimen>
+    <dimen name="vr_gap_s">8dp</dimen>
+    <dimen name="vr_gap_m">12dp</dimen>
+    <dimen name="vr_gap_l">16dp</dimen>
+    <dimen name="vr_tab_height">58dp</dimen>
+    <dimen name="vr_tab_radius">22dp</dimen>
+    <dimen name="vr_tab_margin">18dp</dimen>
+    <dimen name="vr_bar_height">44dp</dimen>
+    <dimen name="vr_pill_height">32dp</dimen>
+    <dimen name="vr_display_sp">32sp</dimen>
+    <dimen name="vr_h1_sp">26sp</dimen>
+    <dimen name="vr_h2_sp">19sp</dimen>
+    <dimen name="vr_label_sp">11sp</dimen>
+    <dimen name="vr_body_sp">16sp</dimen>
 </resources>

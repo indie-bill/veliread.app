@@ -1,90 +1,270 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_dialog_round_light"
+    android:background="@drawable/bg_vr_sheet"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:paddingLeft="16dp"
+    android:paddingTop="14dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="16dp">
 
-    <ImageView
-        android:id="@+id/cardPreview"
-        android:layout_width="248dp"
-        android:layout_height="331dp"
-        android:layout_gravity="center_horizontal"
-        android:adjustViewBounds="true"
-        android:contentDescription="@string/share_quote_card"
-        android:scaleType="fitCenter" />
-
+    <!-- Studio Head: close tile, inline edit-quote tile, tracked mono title, dark-ink Share pill -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="center"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/cardPrev"
-            android:layout_width="48dp"
-            android:layout_height="40dp"
+            android:id="@+id/cardCancel"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="@string/cancel"
             android:gravity="center"
-            android:text="‹"
-            android:textColor="@color/omni_primary"
-            android:textSize="24sp" />
-
-        <TextView
-            android:id="@+id/cardTemplate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="64dp"
-            android:gravity="center"
-            android:text="1 / 5"
-            android:textColor="@color/omni_primary"
+            android:text="\u2715"
+            android:textColor="@color/vr_ink"
             android:textSize="14sp" />
 
         <TextView
-            android:id="@+id/cardNext"
-            android:layout_width="48dp"
-            android:layout_height="40dp"
+            android:id="@+id/cardEditQuote"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="@string/edit"
             android:gravity="center"
-            android:text="›"
-            android:textColor="@color/omni_primary"
-            android:textSize="24sp" />
+            android:text="\u270E"
+            android:textColor="@color/vr_ink"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/cardExLibris"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="Ex Libris"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:text="\u5370"
+            android:textColor="@color/vr_cinnabar"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cardStudioTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:letterSpacing="0.14"
+            android:singleLine="true"
+            android:text="EDITION 01 / 10"
+            android:textAllCaps="true"
+            android:textColor="@color/vr_ink_tertiary"
+            android:textSize="9.5sp" />
+
+        <TextView
+            android:id="@+id/cardShare"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_vr_pill_ink"
+            android:gravity="center"
+            android:minWidth="80dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/share"
+            android:textColor="@color/vr_paper"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Live framed card preview (tap to quick-edit passage) -->
+    <FrameLayout
+        android:id="@+id/cardPreviewFrame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_vr_card"
+        android:padding="4dp">
+
+        <ImageView
+            android:id="@+id/cardPreview"
+            android:layout_width="match_parent"
+            android:layout_height="288dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/share_quote_card"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <!-- Aspect Ratio selector (4:5 Feed, 9:16 Story, 1:1 Square) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <Button
+        <TextView
+            android:id="@+id/ratioLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.14"
+            android:text="RATIO"
+            android:textAllCaps="true"
+            android:textColor="@color/vr_ink_tertiary"
+            android:textSize="9.5sp" />
+
+        <TextView
+            android:id="@+id/ratio45"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginRight="6dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="4:5"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/ratio916"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginRight="6dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="9:16"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/ratio11"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="1:1"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Tactile Print Options strip: Grain, Date Folio, Trackable Download QR (default ON) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/toggleGrain"
+            android:layout_width="0dp"
+            android:layout_height="31dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="● Paper Grain"
+            android:textSize="10.5sp" />
+
+        <TextView
+            android:id="@+id/toggleSeal"
+            android:layout_width="0dp"
+            android:layout_height="31dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="● Date"
+            android:textSize="10.5sp" />
+
+        <TextView
+            android:id="@+id/toggleQr"
+            android:layout_width="0dp"
+            android:layout_height="31dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="● QR Code"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <!-- Ten Timeless Museum Print Editions -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/cardT0" style="@style/vrShareChip" android:text="Broadsheet" />
+            <TextView android:id="@+id/cardT1" style="@style/vrShareChip" android:text="Penguin" />
+            <TextView android:id="@+id/cardT2" style="@style/vrShareChip" android:text="Margin" />
+            <TextView android:id="@+id/cardT3" style="@style/vrShareChip" android:text="Nocturne" />
+            <TextView android:id="@+id/cardT4" style="@style/vrShareChip" android:text="Cinnabar" />
+            <TextView android:id="@+id/cardT5" style="@style/vrShareChip" android:text="Swiss Grid" />
+            <TextView android:id="@+id/cardT6" style="@style/vrShareChip" android:text="Oxford" />
+            <TextView android:id="@+id/cardT7" style="@style/vrShareChip" android:text="Botanical" />
+            <TextView android:id="@+id/cardT8" style="@style/vrShareChip" android:text="Chapbook" />
+            <TextView android:id="@+id/cardT9" style="@style/vrShareChip" android:text="Gallery" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Dual Action Footer: Save to Gallery + Copy Caption & Download Link (for Instagram/Reddit/X) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
             android:id="@+id/cardSave"
             android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackground"
+            android:layout_height="42dp"
+            android:layout_marginRight="7dp"
+            android:layout_weight="0.85"
+            android:background="@drawable/bg_vr_pill_paper"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:singleLine="true"
             android:text="@string/save"
-            android:textColor="@color/omni_primary"
-            android:textSize="14sp" />
+            android:textColor="@color/vr_ink"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/cardShare"
+        <TextView
+            android:id="@+id/cardCopyCaption"
             android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackground"
-            android:text="@string/share"
-            android:textColor="@color/omni_primary"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/cardCancel"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackground"
-            android:text="@string/cancel"
-            android:textColor="@color/omni_primary"
-            android:textSize="14sp" />
+            android:layout_height="42dp"
+            android:layout_weight="1.35"
+            android:background="@drawable/bg_vr_pill_paper"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:singleLine="true"
+            android:text="Copy Caption + Link"
+            android:textColor="@color/vr_ink"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

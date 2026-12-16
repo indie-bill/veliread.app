@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Is libros in Iscarrigamentos, in una targeta SD o in una cartella sincronizada cumparint inoghe.</string>
    <string name="bookmarks_empty_hint">Ancora non b\'at segnalibros. Tene incarcadu una paràula mentras leghes pro marcai unu logu.</string>
    <string name="share_quote_card">Partzi sa cardu de sa tzita</string>
-   <string name="contact_source_title">Dae ses bidu de OmniShelf?</string>
+   <string name="contact_source_title">Dae ses bidu de VeliRead?</string>
    <string name="contact_source_friend">M\'at contadu unu amigu</string>
    <string name="contact_source_blog">Blog o artìculu</string>
    <string name="contact_source_other">In otru logu</string>
    <string name="contact_source_thanks">Gràtzias. Boles imbiare custa risposta a su isvilupadore? Nudda s\'imbitat si non primis Imbia.</string>
    <string name="contact_source_send">Imbia</string>
-   <string name="share_card_intro">OmniShelf: unu letore chenza publitzidade. 34 formatos, boghe chene rete, 55 limbas.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Chentza publitzidade, intrada o pagos. PDF/EPUB lestru chene lìnia, 34 formatos, letura a boghe in 92 limbas.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Iscana pro leggere</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Archiviatzione</string>
    <string name="add_all_books_with_permission">Pro praghere, permite a s\'aplicatzione de esaminare sa cartella de is Iscarrigamentos pro annànghere sos libros a sa biblioteca tua in manera automàtica.</string>
    <string name="allow_access_to_see_files">Permite s\'atzessu a totu sos archìvios pro bìdere sos libros de custa cartella. Sena, si mustrant isceti sas cartellas suas.</string>
-   <string name="save_settings_in_omnishelf_folder">Sarva sas impostatziones e su progressu de letura in sa cartella OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Sarva sas impostatziones e su progressu de letura in sa cartella VeliRead.</string>
    <string name="regrant_folder_title">Permite torra s\'atzessu a sa cartella</string>
    <string name="regrant_folder_msg">S\'aplicatzione no podet prus lèghere %1$s: Android bogat s\'atzessu a sas cartellas cando s\'aplicatzione benit torrada a installare. Torra a seberare sa cartella in s\'ischermu imbeniente.</string>
    <string name="remind_msg">Tempus de ti pasare!</string>
@@ -385,7 +385,7 @@
    <string name="on">Allutu</string>
    <string name="open_in_browser">Aberi in su navigadore</string>
    <string name="press_color_to_apply">Seletziona su colore</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf chene publitzidade</string>
+   <string name="pro_pdf_description_ads_free">VeliRead chene publitzidade</string>
    <string name="rotate">Gira</string>
    <string name="split_pages_in_two">Partzi in duos sa pàgina</string>
    <string name="save_changes">Sarvare sas modìficas?</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Su leghidore prus discansosu pro sos documentos PDF e DjVu</string>
    <string name="books">Libros</string>
    <string name="reading_out_loud">Leghidura vocale TTS</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (chene publitzidade): unu leghidore de ePUB e PDF innovativu</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (chene publitzidade): unu leghidore de ePUB e PDF innovativu</string>
    <string name="custom_text">Tìtulu</string>
    <string name="cd_search_books_in_the_library">Chirca libros in sa biblioteca</string>
    <string name="cd_clear_search_reasult">Isbòida sos resurtados de chirca</string>
@@ -456,7 +456,7 @@
    <string name="number">Pàginas</string>
    <string name="percent">Pertzentuale</string>
    <string name="awards">Prèmios</string>
-   <string name="close_book_and_application">Essi dae OmniShelf</string>
+   <string name="close_book_and_application">Essi dae VeliRead</string>
    <string name="percent_and_number">Ambos</string>
    <string name="current_page">Indicadore de progressu</string>
    <string name="backup_folder">Còpia de seguresa</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Mutzinadura de oros simmètrica</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Estrai sos nùmenes de sos autores e sos tìtulos de sos libros dae sos metadatos (PDF)</string>
    <string name="meta_tags">Etichetas meta</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Un\'aplicatzione chene publitzidade chi bogat sa publitzidade fintzas dae custa aplicatzione</string>
+   <string name="librera_pro"><b>VeliRead</b>: Un\'aplicatzione chene publitzidade chi bogat sa publitzidade fintzas dae custa aplicatzione</string>
    <string name="annotation">Annotatzione</string>
    <string name="book">Libru</string>
    <string name="information">Informatziones de su documentu</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Sa nue no est connessa</string>
    <string name="cloud_sync_folder">Cartella de sincronizatzione in sa nue</string>
    <string name="clouds">Nues</string>
-   <string name="librera_cloud">Nue de OmniShelf</string>
+   <string name="librera_cloud">Nue de VeliRead</string>
    <string name="hide_search_bar">Cua sa barra de chirca</string>
    <string name="show_search_bar">Ammustra s\'istanga de chirca</string>
    <string name="never">Mai</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Tocu sìngulu</string>
    <string name="long_tap">Tocu longu</string>
    <string name="select_mode">Seletziona sa modalidade</string>
-   <string name="msg_migration">Tràmuda sa cartella [OmniShelf] a un\'àteru dispositivu pro migrare sos datos tuos.</string>
-   <string name="msg_sync">Sincroniza sa cartella [OmniShelf] cun àteros dispositivos pro mèdiu de Google Drive o de aplicatziones de tertzos.</string>
+   <string name="msg_migration">Tràmuda sa cartella [VeliRead] a un\'àteru dispositivu pro migrare sos datos tuos.</string>
+   <string name="msg_sync">Sincroniza sa cartella [VeliRead] cun àteros dispositivos pro mèdiu de Google Drive o de aplicatziones de tertzos.</string>
    <string name="display_alert_if_cropping_is_on">Ammustra un\'avisu si sa mutzinadura est alluta</string>
    <string name="scan_for_new_books_at_launch">Iscansi pro libros noos a s\'aviu</string>
    <string name="show_contrast_and_brightness_button">Ammustra sos butones de cuntrastu e lughentesa</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Cartellas de sa biblioteca</string>
    <string name="folder_no_access">Chene atzessu · toca pro lu permìtere torra</string>
    <string name="watch">Pòmpia</string>
-   <string name="librerax_not_installed">OmniShelf no est installadu. Iscàrriga·lu e installa·lu, e a pustis torra a abèrrere su libru.</string>
+   <string name="librerax_not_installed">VeliRead no est installadu. Iscàrriga·lu e installa·lu, e a pustis torra a abèrrere su libru.</string>
    <string name="remove_library_folder">Bogare custa cartella dae sa biblioteca? Sos archìvios chi bi sunt no ant a èssere cantzellados.</string>   
    <string name="epub_engine">Motore EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView no est a disponimentu in custu dispositivu.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Custa versione no includet is librerias PDFium.</string>
    <string name="book_open_failed">No est istadu possìbile abèrrere custu libru.</string>
    <string name="book_open_crashed">S\'aplicatzione s\'est serrada a s\'improvisu s\'ùrtima borta chi at abertu custu libru.</string>
-   <string name="try_librerax">Proa a ddu abèrrere in OmniShelf.</string>
-   <string name="get_librerax">Podet èssere chi OmniShelf ddu potat abèrrere. Iscàrriga·ddu dae inoghe:</string>
-   <string name="open_in_librerax">Aberi in OmniShelf</string>
+   <string name="try_librerax">Proa a ddu abèrrere in VeliRead.</string>
+   <string name="get_librerax">Podet èssere chi VeliRead ddu potat abèrrere. Iscàrriga·ddu dae inoghe:</string>
+   <string name="open_in_librerax">Aberi in VeliRead</string>
    <string name="try_again">Torra a proare</string>
-   <string name="export_to_librerax">Esporta a OmniShelf</string>
-   <string name="update_librerax">Agiorna OmniShelf a s\'ùrtima versione pro importare dae OmniShelf.</string>
-   <string name="librerax_migrate">Custa aplicatzione no at a èssere prus suportada e at a èssere bogada luego. Passa a OmniShelf, su letore de libros modernu nostru. A pustis de s\'installatzione podes esportare su progressu de letura e sas notas a sa noa aplicatzione.</string>
-   <string name="librerax_migrate_installed">Custa aplicatzione no at a èssere prus suportada e at a èssere bogada luego. Passa a OmniShelf su progressu de letura, sos preferidos, sos sinnalibros e sas etichetas.</string>
+   <string name="export_to_librerax">Esporta a VeliRead</string>
+   <string name="update_librerax">Agiorna VeliRead a s\'ùrtima versione pro importare dae VeliRead.</string>
+   <string name="librerax_migrate">Custa aplicatzione no at a èssere prus suportada e at a èssere bogada luego. Passa a VeliRead, su letore de libros modernu nostru. A pustis de s\'installatzione podes esportare su progressu de letura e sas notas a sa noa aplicatzione.</string>
+   <string name="librerax_migrate_installed">Custa aplicatzione no at a èssere prus suportada e at a èssere bogada luego. Passa a VeliRead su progressu de letura, sos preferidos, sos sinnalibros e sas etichetas.</string>
    <string name="reading_progress">Progressu de letura</string>
    <string name="add_to_home_screen">Agiunghe a s\'ischermu printzipale</string>
 </resources>

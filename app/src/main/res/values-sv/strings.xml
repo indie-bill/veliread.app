@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Böcker i Hämtningar, på ett SD-kort eller i en synkad mapp visas här.</string>
    <string name="bookmarks_empty_hint">Inga bokmärken än. Håll kvar på ett ord när du läser för att markera en plats.</string>
    <string name="share_quote_card">Dela citatkort</string>
-   <string name="contact_source_title">Var hörde du talas om OmniShelf?</string>
+   <string name="contact_source_title">Var hörde du talas om VeliRead?</string>
    <string name="contact_source_friend">En vän berättade</string>
    <string name="contact_source_blog">Blogg eller artikel</string>
    <string name="contact_source_other">Någon annanstans</string>
    <string name="contact_source_thanks">Tack. Skicka det här svaret till utvecklaren? Inget skickas om du inte trycker på Skicka.</string>
    <string name="contact_source_send">Skicka</string>
-   <string name="share_card_intro">OmniShelf: en läsare utan annonser. 34 format, uppläsning offline, 55 språk.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Ingen reklam, inloggning eller betalvägg. Snabb offline-PDF/EPUB, 34 format, uppläsning på 92 språk.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skanna för att läsa</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Lagring</string>
    <string name="add_all_books_with_permission">Låt appen söka igenom mappen Hämtade filer så att böcker läggs till automatiskt i ditt bibliotek.</string>
    <string name="allow_access_to_see_files">Tillåt åtkomst till alla filer för att se böckerna i den här mappen. Utan den visas bara dess mappar.</string>
-   <string name="save_settings_in_omnishelf_folder">Spara inställningar och läsframsteg i mappen OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Spara inställningar och läsframsteg i mappen VeliRead.</string>
    <string name="regrant_folder_title">Tillåt åtkomst till mappen igen</string>
    <string name="regrant_folder_msg">Appen kan inte längre läsa %1$s: Android tar bort mappåtkomsten när appen installeras om. Välj mappen igen på nästa skärm.</string>
    <string name="remind_msg">Ta en paus för dina ögon och vila lite.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Det mest bekväma "PDF Reader" för att läsa elektroniska dokument</string>
    <string name="books">Böcker</string>
    <string name="reading_out_loud">Läser högt</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (inga annonser) Ledande bokläsare och PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (inga annonser) Ledande bokläsare och PDF</string>
    <string name="custom_text">Anpassad text</string>
    <string name="cd_search_books_in_the_library">Sök böcker i biblioteket</string>
    <string name="cd_clear_search_reasult">Rensa sökreparation</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Beskär gränserna symmetriskt</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Visar författaren och titeln på PDF-boken från metataggarna</string>
    <string name="meta_tags">Metataggar</string>
-   <string name="librera_pro"><b>OmniShelf</b>: En reklamfri app som också tar bort annonserna i den här appen</string>
+   <string name="librera_pro"><b>VeliRead</b>: En reklamfri app som också tar bort annonserna i den här appen</string>
    <string name="annotation">Anteckning</string>
    <string name="book">Bok</string>
    <string name="information">Information</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud inte anslutet</string>
    <string name="cloud_sync_folder">Cloud synkroniseringsmapp</string>
    <string name="clouds">Moln</string>
-   <string name="librera_cloud">OmniShelf moln</string>
+   <string name="librera_cloud">VeliRead moln</string>
    <string name="hide_search_bar">Dölj sökfältet</string>
    <string name="show_search_bar">Visa sökfältet</string>
    <string name="never">Aldrig</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Enda tryckning</string>
    <string name="long_tap">Lång tryckning</string>
    <string name="select_mode">Välj läge</string>
-   <string name="msg_migration">Överför [OmniShelf]-katalogen till en annan enhet för att migrera dina data.</string>
-   <string name="msg_sync">Synkronisera mappen [OmniShelf] med andra enheter via Google Drive eller tredjepartsappar.</string>
+   <string name="msg_migration">Överför [VeliRead]-katalogen till en annan enhet för att migrera dina data.</string>
+   <string name="msg_sync">Synkronisera mappen [VeliRead] med andra enheter via Google Drive eller tredjepartsappar.</string>
    <string name="display_alert_if_cropping_is_on">Visa varning om beskärning är på</string>
    <string name="scan_for_new_books_at_launch">Skanna efter nya böcker vid lansering</string>
    <string name="show_contrast_and_brightness_button">Visa kontrast- och ljusstyrkeknappen</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Bibliotekets mappar</string>
    <string name="folder_no_access">Ingen åtkomst · tryck för att tillåta igen</string>
    <string name="watch">Titta</string>
-   <string name="librerax_not_installed">OmniShelf är inte installerat. Ladda ner och installera det och öppna sedan boken igen.</string>
+   <string name="librerax_not_installed">VeliRead är inte installerat. Ladda ner och installera det och öppna sedan boken igen.</string>
    <string name="remove_library_folder">Ta bort den här mappen från biblioteket? Filerna i den raderas inte.</string>
    <string name="epub_engine">EPUB-motor</string>
    <string name="msg_epub_engine_unavailable">WebView är inte tillgängligt på den här enheten.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Den här versionen innehåller inte PDFium-biblioteken.</string>
    <string name="book_open_failed">Den här boken kunde inte öppnas.</string>
    <string name="book_open_crashed">Appen stängdes oväntat förra gången den här boken öppnades.</string>
-   <string name="try_librerax">Försök öppna den i OmniShelf.</string>
-   <string name="get_librerax">OmniShelf kanske kan öppna den. Ladda ner den här:</string>
-   <string name="open_in_librerax">Öppna i OmniShelf</string>
+   <string name="try_librerax">Försök öppna den i VeliRead.</string>
+   <string name="get_librerax">VeliRead kanske kan öppna den. Ladda ner den här:</string>
+   <string name="open_in_librerax">Öppna i VeliRead</string>
    <string name="try_again">Försök igen</string>
-   <string name="export_to_librerax">Exportera till OmniShelf</string>
-   <string name="update_librerax">Uppdatera OmniShelf till den senaste versionen för att importera från OmniShelf.</string>
-   <string name="librerax_migrate">Den här appen kommer inte längre att stödjas och tas snart bort. Byt till OmniShelf, vår moderna bokläsare. När den är installerad kan du exportera läsframsteg och anteckningar till den nya appen.</string>
-   <string name="librerax_migrate_installed">Den här appen kommer inte längre att stödjas och tas snart bort. Flytta läsframsteg, favoriter, bokmärken och taggar till OmniShelf.</string>
+   <string name="export_to_librerax">Exportera till VeliRead</string>
+   <string name="update_librerax">Uppdatera VeliRead till den senaste versionen för att importera från VeliRead.</string>
+   <string name="librerax_migrate">Den här appen kommer inte längre att stödjas och tas snart bort. Byt till VeliRead, vår moderna bokläsare. När den är installerad kan du exportera läsframsteg och anteckningar till den nya appen.</string>
+   <string name="librerax_migrate_installed">Den här appen kommer inte längre att stödjas och tas snart bort. Flytta läsframsteg, favoriter, bokmärken och taggar till VeliRead.</string>
    <string name="reading_progress">Läsförlopp</string>
    <string name="add_to_home_screen">Lägg till på startskärmen</string>
 </resources>

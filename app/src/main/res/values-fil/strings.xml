@@ -11,14 +11,14 @@
    <string name="empty_hint_books">Lalabas dito ang mga aklat sa Downloads, sa SD card, o sa naka-sync na folder.</string>
    <string name="bookmarks_empty_hint">Wala pang bookmark. Pindutin nang matagal ang isang salita habang nagbabasa para markahan ang isang lugar.</string>
    <string name="share_quote_card">Ibahagi ang quote card</string>
-   <string name="contact_source_title">Saan mo narinig ang tungkol sa OmniShelf?</string>
+   <string name="contact_source_title">Saan mo narinig ang tungkol sa VeliRead?</string>
    <string name="contact_source_friend">Sinabi ng kaibigan</string>
    <string name="contact_source_blog">Blog o artikulo</string>
    <string name="contact_source_other">Sa ibang lugar</string>
    <string name="contact_source_thanks">Salamat. Ipadala ang sagot na ito sa developer? Walang ipapadala maliban kung pindutin mo ang Ipadala.</string>
    <string name="contact_source_send">Ipadala</string>
-   <string name="share_card_intro">OmniShelf: reader na walang ads. 34 na format, offline na pagbasa, 55 wika.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Walang ads, login, o bayad. Mabilis na offline PDF/EPUB, 34 format, at pagbasa sa 92 wika.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">I-scan para magbasa</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">Storage</string>
    <string name="add_all_books_with_permission">Mangyaring payagan ang app na i-scan ang iyong Downloads folder para awtomatikong maidagdag ang mga aklat sa iyong library.</string>
    <string name="allow_access_to_see_files">Payagan ang access sa lahat ng file para makita ang mga aklat sa folder na ito. Kung wala ito, mga folder lang nito ang ipapakita.</string>
-   <string name="save_settings_in_omnishelf_folder">Itago ang mga setting at reading progress sa folder na OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Itago ang mga setting at reading progress sa folder na VeliRead.</string>
    <string name="regrant_folder_title">Payagan muli ang access sa folder</string>
    <string name="regrant_folder_msg">Hindi na mabasa ng app ang %1$s: nakakalimutan ng Android ang mga folder na ibinigay mo kapag na-reinstall ang app. Piliin muli ang folder sa susunod na screen.</string>
    <string name="remind_msg">Oras na para magpahinga!</string>
@@ -387,7 +387,7 @@
    <string name="on">Naka-on</string>
    <string name="open_in_browser">Buksan sa browser</string>
    <string name="press_color_to_apply">Pumili ng kulay</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf na walang ads</string>
+   <string name="pro_pdf_description_ads_free">VeliRead na walang ads</string>
    <string name="rotate">I-rotate</string>
    <string name="split_pages_in_two">Hatiin ang pahina</string>
    <string name="save_changes">I-save ang mga pagbabago?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">Ang pinakakomportableng reader para sa mga PDF at DjVu na dokumento</string>
    <string name="books">Mga Aklat</string>
    <string name="reading_out_loud">Pagbabasa gamit ang TTS</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (walang ads): Isang Nangungunang ePUB at PDF Reader</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (walang ads): Isang Nangungunang ePUB at PDF Reader</string>
    <string name="custom_text">Pamagat</string>
    <string name="cd_search_books_in_the_library">Maghanap ng mga aklat sa Library</string>
    <string name="cd_clear_search_reasult">I-clear ang mga resulta ng paghahanap</string>
@@ -458,7 +458,7 @@
    <string name="number">Mga Pahina</string>
    <string name="percent">Porsyento</string>
    <string name="awards">Mga Gantimpala</string>
-   <string name="close_book_and_application">Lumabas sa OmniShelf</string>
+   <string name="close_book_and_application">Lumabas sa VeliRead</string>
    <string name="percent_and_number">Pareho</string>
    <string name="current_page">Progress indicator</string>
    <string name="backup_folder">Backup</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">Symmetrical na crop</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Kunin ang mga pangalan ng may-akda at pamagat ng aklat mula sa meta-data (PDF)</string>
    <string name="meta_tags">Meta tags</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Isang app na walang ads na nag-aalis din ng mga ads sa app na ito</string>
+   <string name="librera_pro"><b>VeliRead</b>: Isang app na walang ads na nag-aalis din ng mga ads sa app na ito</string>
    <string name="annotation">Annotation</string>
    <string name="book">Aklat</string>
    <string name="information">Impormasyon ng File</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">Hindi nakakonekta ang cloud</string>
    <string name="cloud_sync_folder">Cloud sync folder</string>
    <string name="clouds">Mga Cloud</string>
-   <string name="librera_cloud">OmniShelf Cloud</string>
+   <string name="librera_cloud">VeliRead Cloud</string>
    <string name="hide_search_bar">Itago ang search bar</string>
    <string name="show_search_bar">Ipakita ang search bar</string>
    <string name="never">Hindi kailanman</string>
@@ -716,13 +716,13 @@
    <string name="single_tap">Single tap</string>
    <string name="long_tap">Long tap</string>
    <string name="select_mode">Piliin ang mode</string>
-   <string name="msg_migration">Ilipat ang [OmniShelf] directory sa ibang device para ma-migrate ang iyong data.</string>
-   <string name="msg_sync">I-sync ang [OmniShelf] folder sa ibang mga device sa pamamagitan ng Google Drive o third-party na app.</string>
+   <string name="msg_migration">Ilipat ang [VeliRead] directory sa ibang device para ma-migrate ang iyong data.</string>
+   <string name="msg_sync">I-sync ang [VeliRead] folder sa ibang mga device sa pamamagitan ng Google Drive o third-party na app.</string>
    <string name="display_alert_if_cropping_is_on">Magpakita ng alert kung naka-on ang cropping</string>
    <string name="scan_for_new_books_at_launch">Mag-scan ng mga bagong aklat sa paglunsad</string>
    <string name="show_contrast_and_brightness_button">Ipakita ang Contrast and Brightness button</string>
    <string name="text_and_background_color">Kulay ng Text at Background</string>
-   <string name="librerax_not_installed">Hindi naka-install ang OmniShelf. I-download at i-install ito, pagkatapos ay buksan muli ang aklat.</string>
+   <string name="librerax_not_installed">Hindi naka-install ang VeliRead. I-download at i-install ito, pagkatapos ay buksan muli ang aklat.</string>
    <string name="remove_library_folder">Alisin ang folder na ito sa library? Hindi made-delete ang mga file sa loob nito.</string>
    <string name="epub_engine">EPUB engine</string>
    <string name="msg_epub_engine_unavailable">Walang available na WebView sa device na ito.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Hindi kasama sa build na ito ang mga PDFium library.</string>
    <string name="book_open_failed">Hindi mabuksan ang aklat na ito.</string>
    <string name="book_open_crashed">Biglang nagsara ang app habang binubuksan ang aklat na ito noong nakaraan.</string>
-   <string name="try_librerax">Subukang buksan ito sa OmniShelf.</string>
-   <string name="get_librerax">Maaaring mabuksan ito ng OmniShelf. I-download ito dito:</string>
-   <string name="open_in_librerax">Buksan sa OmniShelf</string>
+   <string name="try_librerax">Subukang buksan ito sa VeliRead.</string>
+   <string name="get_librerax">Maaaring mabuksan ito ng VeliRead. I-download ito dito:</string>
+   <string name="open_in_librerax">Buksan sa VeliRead</string>
    <string name="try_again">Subukan muli</string>
-   <string name="export_to_librerax">I-export sa OmniShelf</string>
-   <string name="update_librerax">I-update ang OmniShelf sa pinakabagong bersyon para makapag-import mula sa OmniShelf.</string>
-   <string name="librerax_migrate">Hindi na susuportahan ang app na ito at tatanggalin na ito sa lalong madaling panahon. Mangyaring lumipat sa OmniShelf, ang aming modernong book reader. Kapag na-install na ito, maaari mong i-export ang iyong reading progress at mga tala sa bagong app.</string>
-   <string name="librerax_migrate_installed">Hindi na susuportahan ang app na ito at tatanggalin na ito sa lalong madaling panahon. Ilipat ang iyong book progress, mga paborito, bookmark, at tag sa OmniShelf.</string>
+   <string name="export_to_librerax">I-export sa VeliRead</string>
+   <string name="update_librerax">I-update ang VeliRead sa pinakabagong bersyon para makapag-import mula sa VeliRead.</string>
+   <string name="librerax_migrate">Hindi na susuportahan ang app na ito at tatanggalin na ito sa lalong madaling panahon. Mangyaring lumipat sa VeliRead, ang aming modernong book reader. Kapag na-install na ito, maaari mong i-export ang iyong reading progress at mga tala sa bagong app.</string>
+   <string name="librerax_migrate_installed">Hindi na susuportahan ang app na ito at tatanggalin na ito sa lalong madaling panahon. Ilipat ang iyong book progress, mga paborito, bookmark, at tag sa VeliRead.</string>
    <string name="reading_progress">Progress ng aklat</string>
    <string name="add_to_home_screen">Idagdag sa home screen</string>
 </resources>

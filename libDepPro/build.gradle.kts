@@ -22,13 +22,6 @@ android {
 }
 
 dependencies {
-    api(libs.play.services.auth)
-    api(libs.credentials)
-    api(libs.credentials.play.services.auth)
-    api(libs.googleid)
-    api(libs.google.api.services.drive)
-    api(libs.google.api.client.android)
-    api(libs.google.oauth.client.jetty)
-    api(libs.google.http.client.gson)
-    implementation(libs.review)
+    // Slimmed for 100% local, zero-account VeliRead: keep only Google Play native In-App Review
+    api(libs.review)
 }

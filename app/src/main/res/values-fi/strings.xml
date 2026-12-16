@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Lataukset-kansion, SD-kortin tai synkronoidun kansion kirjat näkyvät täällä.</string>
    <string name="bookmarks_empty_hint">Ei vielä kirjanmerkkejä. Paina sanaa pitkään lukiessasi merkitäksesi kohdan.</string>
    <string name="share_quote_card">Jaa sitaattikortti</string>
-   <string name="contact_source_title">Mistä kuulit OmniShelfistä?</string>
+   <string name="contact_source_title">Mistä kuulit VeliReadistä?</string>
    <string name="contact_source_friend">Ystävä kertoi</string>
    <string name="contact_source_blog">Blogi tai artikkeli</string>
    <string name="contact_source_other">Jostain muualta</string>
    <string name="contact_source_thanks">Kiitos. Lähetetäänkö tämä vastaus kehittäjälle? Mitään ei lähetetä, ellet paina Lähetä.</string>
    <string name="contact_source_send">Lähetä</string>
-   <string name="share_card_intro">OmniShelf: lukija ilman mainoksia. 34 formaattia, offline-lukuääni, 55 kieltä.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Ei mainoksia, kirjautumista tai maksumuuria. Nopea offline-PDF/EPUB, 34 muotoa, puhe 92 kielellä.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skannaa ja lue</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Tallennustila</string>
    <string name="add_all_books_with_permission">Salli sovelluksen tutkia Lataukset-kansiosi, jotta kirjat lisätään automaattisesti kirjastoosi.</string>
    <string name="allow_access_to_see_files">Salli pääsy kaikkiin tiedostoihin nähdäksesi tämän kansion kirjat. Ilman sitä näytetään vain sen kansiot.</string>
-   <string name="save_settings_in_omnishelf_folder">Tallenna asetukset ja lukuedistyminen OmniShelf-kansioon.</string>
+   <string name="save_settings_in_omnishelf_folder">Tallenna asetukset ja lukuedistyminen VeliRead-kansioon.</string>
    <string name="regrant_folder_title">Salli pääsy kansioon uudelleen</string>
    <string name="regrant_folder_msg">Sovellus ei voi enää lukea kohdetta %1$s: Android poistaa kansioiden käyttöoikeudet, kun sovellus asennetaan uudelleen. Valitse kansio uudelleen seuraavassa näkymässä.</string>
    <string name="remind_msg">Pidä tauko ja lepuuta hetki silmiäsi!</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Helppokäyttöisin PDF- ja DjVu-asiakirjojen lukija</string>
    <string name="books">Kirjat</string>
    <string name="reading_out_loud">TTS-lukeminen</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (ei mainoksia): Johtava ePUB- ja PDF-lukija</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (ei mainoksia): Johtava ePUB- ja PDF-lukija</string>
    <string name="custom_text">Otsikko</string>
    <string name="cd_search_books_in_the_library">Hae kirjoja kirjastosta</string>
    <string name="cd_clear_search_reasult">Tyhjennä hakutulokset</string>
@@ -456,7 +456,7 @@
    <string name="number">Sivut</string>
    <string name="percent">Prosentti</string>
    <string name="awards">Palkinnot</string>
-   <string name="close_book_and_application">Sulje OmniShelf</string>
+   <string name="close_book_and_application">Sulje VeliRead</string>
    <string name="percent_and_number">Molemmat</string>
    <string name="current_page">Edistyminen</string>
    <string name="backup_folder">Varmuuskopio</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Rajaa reunukset symmetrisesti</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Hae tekijöiden tiedot ja kirjan otsikot PDF-tiedoston metatiedoista</string>
    <string name="meta_tags">Metatunnisteet</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Mainokseton sovellus, joka poistaa mainokset myös tästä sovelluksesta</string>
+   <string name="librera_pro"><b>VeliRead</b>: Mainokseton sovellus, joka poistaa mainokset myös tästä sovelluksesta</string>
    <string name="annotation">Huomautus</string>
    <string name="book">Kirja</string>
    <string name="information">Tiedoston tiedot</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud ei ole käytössä</string>
    <string name="cloud_sync_folder">Cloud synkronointikansio</string>
    <string name="clouds">Pilvipalvelut</string>
-   <string name="librera_cloud">OmniShelf Cloud</string>
+   <string name="librera_cloud">VeliRead Cloud</string>
    <string name="hide_search_bar">Piilota hakupalkki</string>
    <string name="show_search_bar">Näytä hakupalkki</string>
    <string name="never">Ei koskaan</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Yhdellä napautuksella</string>
    <string name="long_tap">Pitkä napautus</string>
    <string name="select_mode">Valitse tila</string>
-   <string name="msg_migration">Siirrä [OmniShelf]-hakemisto toiselle laitteelle tietojesi siirtämiseksi.</string>
-   <string name="msg_sync">Synkronoi [OmniShelf]-kansio muiden laitteiden kanssa Google Driven tai kolmannen osapuolen sovellusten kautta.</string>
+   <string name="msg_migration">Siirrä [VeliRead]-hakemisto toiselle laitteelle tietojesi siirtämiseksi.</string>
+   <string name="msg_sync">Synkronoi [VeliRead]-kansio muiden laitteiden kanssa Google Driven tai kolmannen osapuolen sovellusten kautta.</string>
    <string name="display_alert_if_cropping_is_on">Näytä hälytys, jos rajaus on käytössä</string>
    <string name="scan_for_new_books_at_launch">Skannaa uudet kirjat julkaisun yhteydessä</string>
    <string name="show_contrast_and_brightness_button">Näytä kontrasti ja kirkkaus -painike</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Kirjaston kansiot</string>
    <string name="folder_no_access">Ei käyttöoikeutta · napauta salliaksesi uudelleen</string>
    <string name="watch">Katso</string>
-   <string name="librerax_not_installed">OmniShelf ei ole asennettu. Lataa ja asenna se ja avaa kirja sitten uudelleen.</string>
+   <string name="librerax_not_installed">VeliRead ei ole asennettu. Lataa ja asenna se ja avaa kirja sitten uudelleen.</string>
    <string name="remove_library_folder">Poistetaanko tämä kansio kirjastosta? Sen tiedostoja ei poisteta.</string>
    <string name="epub_engine">EPUB-moottori</string>
    <string name="msg_epub_engine_unavailable">WebView ei ole käytettävissä tässä laitteessa.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Tämä koontiversio ei sisällä PDFium-kirjastoja.</string>
    <string name="book_open_failed">Tätä kirjaa ei voitu avata.</string>
    <string name="book_open_crashed">Sovellus sulkeutui odottamatta, kun tätä kirjaa avattiin viimeksi.</string>
-   <string name="try_librerax">Kokeile avata se OmniShelf:ssä.</string>
-   <string name="get_librerax">OmniShelf saattaa pystyä avaamaan sen. Lataa se täältä:</string>
-   <string name="open_in_librerax">Avaa OmniShelf:ssä</string>
+   <string name="try_librerax">Kokeile avata se VeliRead:ssä.</string>
+   <string name="get_librerax">VeliRead saattaa pystyä avaamaan sen. Lataa se täältä:</string>
+   <string name="open_in_librerax">Avaa VeliRead:ssä</string>
    <string name="try_again">Yritä uudelleen</string>
-   <string name="export_to_librerax">Vie OmniShelf:ään</string>
-   <string name="update_librerax">Päivitä OmniShelf uusimpaan versioon tuodaksesi tiedot OmniShelfsta.</string>
-   <string name="librerax_migrate">Tätä sovellusta ei enää tueta, ja se poistetaan pian. Siirry käyttämään OmniShelf-sovellusta, modernia kirjanlukijaamme. Asennuksen jälkeen voit viedä lukuedistymisesi ja muistiinpanosi uuteen sovellukseen.</string>
-   <string name="librerax_migrate_installed">Tätä sovellusta ei enää tueta, ja se poistetaan pian. Siirrä lukuedistyminen, suosikit, kirjanmerkit ja tunnisteet OmniShelf-sovellukseen.</string>
+   <string name="export_to_librerax">Vie VeliRead:ään</string>
+   <string name="update_librerax">Päivitä VeliRead uusimpaan versioon tuodaksesi tiedot VeliReadsta.</string>
+   <string name="librerax_migrate">Tätä sovellusta ei enää tueta, ja se poistetaan pian. Siirry käyttämään VeliRead-sovellusta, modernia kirjanlukijaamme. Asennuksen jälkeen voit viedä lukuedistymisesi ja muistiinpanosi uuteen sovellukseen.</string>
+   <string name="librerax_migrate_installed">Tätä sovellusta ei enää tueta, ja se poistetaan pian. Siirrä lukuedistyminen, suosikit, kirjanmerkit ja tunnisteet VeliRead-sovellukseen.</string>
    <string name="reading_progress">Lukuedistyminen</string>
    <string name="add_to_home_screen">Lisää aloitusnäyttöön</string>
 </resources>

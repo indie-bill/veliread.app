@@ -106,7 +106,7 @@ import java.util.Map;
 @TargetApi(Build.VERSION_CODES.LOLLIPOP) public class BrowseFragment2 extends UIFragment<FileMeta> {
 
     public static final Pair<Integer, Integer> PAIR =
-            new Pair<Integer, Integer>(R.string.folders, R.drawable.glyphicons_145_folder_open);
+            new Pair<Integer, Integer>(R.string.folders, R.drawable.ic_vr_folder);
     public static final String EXTRA_INIT_PATH = "EXTRA_PATH";
     public static final String EXTRA_TYPE = "EXTRA_TYPE";
     public static final String EXTRA_TEXT = "EXTRA_TEXT";
@@ -206,10 +206,8 @@ import java.util.Map;
     }
 
     @Override public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(pathContainer, TintUtil.color);
-        TintUtil.setBackgroundFillColor(onClose, TintUtil.color);
-        TintUtil.setBackgroundFillColor(onAction, TintUtil.color);
-        TintUtil.setTintImageWithAlpha(openAsbookImage, openAsBookInk());
+        TintUtil.applyChromeBar(pathContainer);
+        TintUtil.setTintImageWithAlpha(openAsbookImage, TintUtil.chromeInk());
         if (isOpenAsBookInHeader() && openAsBook != null) {
             openAsBook.findViewById(R.id.openAsBookBg).setBackground(openAsBookButton());
         }
@@ -226,24 +224,18 @@ import java.util.Map;
 
     /** The button's own shape: a tinted round, and a tap ripple to match. */
     private static Drawable openAsBookButton() {
+        // A quiet paper row that offers to bind the folder into a book; the cinnabar slab
+        // shouted louder than the folder it belonged to.
         GradientDrawable face = new GradientDrawable();
-        face.setCornerRadius(Dips.DP_50);
-        face.setColor(TintUtil.color);
-        face.setAlpha(AppsConfig.APP_TRANSPARENCY);
+        face.setCornerRadius(Dips.dpToPx(14));
+        face.setColor(TintUtil.chromeSurface());
+        face.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
 
-        GradientDrawable mask = new GradientDrawable();
-        mask.setCornerRadius(Dips.DP_50);
-        mask.setColor(Color.WHITE);
-
-        return new RippleDrawable(ColorStateList.valueOf(Color.argb(60, 255, 255, 255)), face, mask);
+        return new RippleDrawable(ColorStateList.valueOf(Color.argb(40, 28, 25, 23)), face, null);
     }
 
     private int openAsBookInk() {
-        if (isOpenAsBookInHeader()) {
-            return Color.WHITE;
-        }
-        return getActivity() instanceof MainTabs2 ? TintUtil.getColorInDayNighth() :
-                TintUtil.getColorInDayNighthBook();
+        return TintUtil.chromeInk();
     }
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP) @Override
@@ -294,7 +286,10 @@ import java.util.Map;
                 }
             });
             card.setClipToOutline(true);
-            ((TextView) view.findViewById(R.id.text1)).setTextColor(Color.WHITE);
+            TextView bindLabel = view.findViewById(R.id.text1);
+            bindLabel.setTextColor(TintUtil.chromeInk());
+            bindLabel.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
+            TintUtil.setSerif(bindLabel, true);
         }
 
         starIcon = (ImageView) view.findViewById(R.id.starIcon);
@@ -1255,7 +1250,7 @@ import java.util.Map;
 
             TextView slash = new TextView(getActivity());
             slash.setText(id);
-            slash.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            slash.setTextColor(TintUtil.chromeInk());
             paths.addView(slash);
         } else {
 
@@ -1275,7 +1270,7 @@ import java.util.Map;
                 } else {
                     nameView.setText(name + ":");
                 }
-                nameView.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                nameView.setTextColor(TintUtil.chromeInk());
                 nameView.setOnClickListener(new OnClickListener() {
 
                     @Override public void onClick(View v) {
@@ -1288,7 +1283,7 @@ import java.util.Map;
             if (split.length == 0 && Clouds.isCloud(AppState.get().displayPath)) {
                 TextView logout = new TextView(getActivity());
                 logout.setText(TxtUtils.underline(getActivity().getString(R.string.logout)));
-                logout.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                logout.setTextColor(TintUtil.chromeInk());
                 logout.setOnClickListener(new OnClickListener() {
 
                     @Override public void onClick(View v) {
@@ -1335,13 +1330,13 @@ import java.util.Map;
                 slash.setText("/");
                 slash.setPadding(Dips.DP_2, 0, Dips.DP_2, 0);
                 slash.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-                slash.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                slash.setTextColor(TintUtil.chromeInk());
 
                 TextView item = new TextView(getActivity());
                 item.setText(part);
                 item.setGravity(Gravity.CENTER);
                 item.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-                item.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                item.setTextColor(TintUtil.chromeInk());
                 item.setSingleLine();
                 TypedValue outValue = new TypedValue();
                 getContext().getTheme()
@@ -1415,7 +1410,7 @@ import java.util.Map;
                 stub.setText("  " + itemsCount);
             }
             stub.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            stub.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            stub.setTextColor(TintUtil.chromeInk());
             stub.setSingleLine();
             paths.addView(stub);
 

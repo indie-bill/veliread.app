@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="paste_quote_card"
+        android:enabled="true"
+        android:icon="@drawable/ic_vr_share"
+        android:shortcutShortLabel="@string/share_quote_card"
+        android:shortcutLongLabel="@string/share_quote_card">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="cc.omnishelf.reader"
+            android:targetClass="com.foobnix.ui2.MainTabs2">
+            <extra android:name="EXTRA_PASTE_QUOTE_CARD" android:value="true" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="reading_journal"
+        android:enabled="true"
+        android:icon="@drawable/ic_vr_book"
+        android:shortcutShortLabel="@string/recent"
+        android:shortcutLongLabel="@string/recent">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="cc.omnishelf.reader"
+            android:targetClass="com.foobnix.ui2.MainTabs2">
+            <extra android:name="EXTRA_OPEN_STATS" android:value="true" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_library"
+        android:enabled="true"
+        android:icon="@drawable/ic_vr_library"
+        android:shortcutShortLabel="@string/library"
+        android:shortcutLongLabel="@string/library">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="cc.omnishelf.reader"
+            android:targetClass="com.foobnix.ui2.MainTabs2">
+            <extra android:name="EXTRA_PAGE_NUMBER" android:value="1" />
+        </intent>
+    </shortcut>
+</shortcuts>

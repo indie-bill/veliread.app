@@ -6,8 +6,10 @@
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/dv"
     android:background="?android:attr/selectableItemBackground"
-    android:elevation="@dimen/dv"
-    card_view:cardCornerRadius="@dimen/radius">
+    android:elevation="0dp"
+    card_view:cardBackgroundColor="@color/vr_paper"
+    card_view:cardCornerRadius="14dp"
+    card_view:cardElevation="0dp">
 
 
     <LinearLayout
@@ -43,6 +45,14 @@
                 android:background="@color/transparent"
                 android:adjustViewBounds="true"
                 android:cropToPadding="true" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_vr_book_spine"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
         </androidx.cardview.widget.CardView>
 
         <LinearLayout
@@ -112,7 +122,7 @@
                     android:contentDescription="@string/remove"
                     android:background="@drawable/bg_round_press_grey"
                     android:padding="3dip"
-                    android:src="@drawable/glyphicons_599_menu_close"
+                    android:src="@drawable/ic_vr_close"
                     android:tint="@color/lt_grey_dima1"
                     android:visibility="visible" />
             </LinearLayout>
@@ -124,6 +134,7 @@
                 android:layout_marginLeft="3dip"
                 android:layout_marginRight="2dip"
                 android:ellipsize="end"
+                android:fontFamily="serif"
                 android:gravity="center_vertical"
                 android:lines="2"
                 android:text="In the Dark"
@@ -197,8 +208,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="6dip"
+                        android:ellipsize="end"
                         android:singleLine="true"
-                        android:text="123 Kb"
+                        android:text="24.8 MB"
                         android:textSize="@dimen/text_subtitle" />
 
                     <TextView
@@ -209,18 +221,6 @@
                         android:singleLine="true"
                         android:text="12.03.2001"
                         android:textSize="@dimen/text_subtitle" />
-
-                    <TextView
-                        android:id="@+id/idPercentText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="4dip"
-                        android:layout_weight="1"
-                        android:singleLine="true"
-                        android:text="10%"
-                        android:textSize="@dimen/text_subtitle"
-                        android:textStyle="italic"
-                        android:visibility="visible" />
 
                 </LinearLayout>
 
@@ -243,7 +243,7 @@
                     android:layout_marginBottom="0dip"
                     android:layout_weight="0"
                     android:padding="2dip"
-                    android:src="@drawable/glyphicons_415_push_pin"
+                    android:src="@drawable/ic_vr_bookmark"
                     android:tint="@color/omni_primary"
                     android:visibility="gone" />
 
@@ -255,10 +255,8 @@
                     android:layout_gravity="center"
                     android:layout_marginBottom="0dip"
                     android:layout_weight="0"
-
-                    android:background="@drawable/bg_round_press"
                     android:padding="2dip"
-                    android:src="@drawable/glyphicons_9_heart_empty"
+                    android:src="@drawable/ic_vr_heart"
                     android:tint="@color/tint_gray" />
 
                 <ImageView
@@ -268,11 +266,10 @@
                     android:layout_height="@dimen/wh_button_small"
                     android:layout_marginBottom="-1dip"
                     android:layout_weight="0"
-                    android:background="@drawable/bg_round_press"
                     android:padding="2dip"
                     android:contentDescription="@string/book_menu"
                     android:singleLine="true"
-                    android:src="@drawable/glyphicons_498_more_vertical"
+                    android:src="@drawable/ic_vr_more"
                     android:tint="@color/tint_gray"
                     android:visibility="visible" />
             </LinearLayout>

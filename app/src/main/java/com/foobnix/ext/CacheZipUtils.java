@@ -54,9 +54,16 @@ public class CacheZipUtils {
     static String cacheFile;
 
     public static void init(Context c) {
+        initPaths(c);
+        CacheZipUtils.createAllCacheDirs();
+        CacheDir.createCacheDirs();
+    }
+
+    /** Fast non-blocking path setup for cold start; actual mkdirs() can run asynchronously. */
+    public static void initPaths(Context c) {
         File externalCacheDir = c.getExternalCacheDir();
         if (externalCacheDir == null) {
-            externalCacheDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+            externalCacheDir = c.getCacheDir();
         }
         CacheDir.parent = externalCacheDir;
 
@@ -66,9 +73,6 @@ public class CacheZipUtils {
         CACHE_RECENT = new File(externalCacheDir, "Recent");
         CACHE_TEMP = new File(externalCacheDir, "Temp");
         CACHE_SAF_BOOKS = new File(externalCacheDir, "SafBooks");
-
-        CacheZipUtils.createAllCacheDirs();
-        CacheDir.createCacheDirs();
     }
 
     public static void createAllCacheDirs() {

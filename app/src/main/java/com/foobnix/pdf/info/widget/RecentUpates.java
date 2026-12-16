@@ -86,10 +86,8 @@ public class RecentUpates {
                         public void onResourceReady(@NonNull Bitmap image, @Nullable Transition<? super Bitmap> transition) {
 
 
-                            Intent lastBookIntent = new Intent(c, LibreraX.readerClass());
-                            lastBookIntent.setAction(Intent.ACTION_VIEW);
-
-                            lastBookIntent.setData(Uri.fromFile(bookFile));
+                            Intent lastBookIntent = com.foobnix.android.utils.Apps.buildSafeBookViewIntent(
+                                    c, bookFile, LibreraX.readerClass());
 
                             ShortcutInfo shortcut = new ShortcutInfo.Builder(c, "last")//
                                     .setShortLabel(recentLast.getTitle())//
@@ -98,9 +96,8 @@ public class RecentUpates {
                                     .setIntent(lastBookIntent)//
                                     .build();//
 
-                            Intent tTSIntent = new Intent(c, TTSActivity.class);
-                            tTSIntent.setData(Uri.fromFile(bookFile));
-                            tTSIntent.setAction(Intent.ACTION_VIEW);
+                            Intent tTSIntent = com.foobnix.android.utils.Apps.buildSafeBookViewIntent(
+                                    c, bookFile, TTSActivity.class);
 
                             ShortcutInfo tts = new ShortcutInfo.Builder(c, "tts")//
                                     .setShortLabel(c.getString(R.string.reading_out_loud))//

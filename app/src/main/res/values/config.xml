@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_pro" translatable="false">OmniShelf</string>
+    <string name="app_name_pro" translatable="false">VeliRead</string>
 
-	<string name="my_email" translatable="false">hello@omnishelf.cc</string>
-    <string name="my_site" translatable="false"><![CDATA[<u>https://omnishelf.cc</u>]]></string>
+	<string name="my_email" translatable="false">hello@veliread.com</string>
+    <string name="my_site" translatable="false"><![CDATA[<u>https://veliread.com</u>]]></string>
     
     <string name="one_drive" translatable="false">One Drive</string>
     
@@ -12,7 +12,7 @@
     <string name="dropbox" translatable="false">Dropbox</string>
 
 
-    <string name="wiki_url" translatable="false">https://omnishelf.cc</string>
+    <string name="wiki_url" translatable="false">https://veliread.com</string>
 
     <string name="no_tint" translatable="false">no_tint</string>
 	

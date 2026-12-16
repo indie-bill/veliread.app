@@ -91,7 +91,7 @@
             android:layout_marginLeft="10dip"
             android:singleLine="true"
             android:text="--:--"
-            android:textColor="@color/tint_gray"
+            android:textColor="@color/vr_ink_secondary"
             android:textSize="9sp" />
 
         <LinearLayout
@@ -99,7 +99,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:visibility="gone">
 
             <LinearLayout
                 android:id="@+id/bottomIndicators"
@@ -118,7 +119,7 @@
                     android:minWidth="50dip"
                     android:singleLine="true"
                     android:text="--:--"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="9sp" />
 
                 <TextView
@@ -133,7 +134,7 @@
                     android:gravity="center"
                     android:singleLine="true"
                     android:text="-/-"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -146,7 +147,7 @@
                     android:minEms="3"
                     android:singleLine="true"
                     android:text="{10}"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="12sp"
                     android:visibility="gone" />
 
@@ -161,7 +162,7 @@
                     android:minWidth="50dip"
                     android:singleLine="true"
                     android:text="--%"
-                    android:textColor="@color/tint_gray"
+                    android:textColor="@color/vr_ink_secondary"
                     android:textSize="9sp" />
             </LinearLayout>
 
@@ -173,138 +174,139 @@
                 android:layout_marginRight="15dip" />
         </LinearLayout>
 
+        <!-- The reading bar: one floating paper card. The chapter is named in a paper pill
+             in the middle, and the marks at its head and foot are ink. The ids and listeners
+             of the older controls are unchanged - they wait in the row below, off the bar,
+             and the overflow menu on the card opens them by name. -->
         <LinearLayout
             android:id="@+id/actionBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#96aa39"
+            android:background="@android:color/transparent"
             android:clickable="true"
-            android:gravity="center"
             android:orientation="vertical"
             android:visibility="visible">
 
-            <RelativeLayout
+            <LinearLayout
+                android:id="@+id/readerTopCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:gravity="center"
-                android:orientation="horizontal">
+                android:layout_height="44dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="2dp"
+                android:paddingRight="2dp">
+
+                <ImageView
+                    android:id="@+id/onLibrary"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/library"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vr_back" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:id="@+id/titleBlock"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginLeft="50dip"
-                    android:layout_marginRight="50dip"
+                    android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="horizontal">
 
-                    <!-- The cover of the book being read, cut to a small round, standing in
-                         front of its title. It opens the same book information the title and
-                         the chapter beneath it open. -->
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/bookCoverParent"
-                        android:layout_width="34dip"
-                        android:layout_height="34dip"
-                        android:layout_marginRight="8dip"
-                        android:layout_weight="0"
-                        app:cardBackgroundColor="@color/transparent"
-                        app:cardCornerRadius="@dimen/cover_radius_small"
-                        app:cardElevation="0dp"
-                        app:cardPreventCornerOverlap="true" >
-
-                        <ImageView
-                            android:id="@+id/bookCover"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="@string/information"
-                            android:scaleType="centerCrop"
-                            android:tag="no_tint" />
-                    </androidx.cardview.widget.CardView>
-
-                <!-- A fixed width (60% of the screen, set in HorizontalViewActivity), so the cover
-                     beside it stays in place when the chapter changes. Long names are cut short. -->
-                <LinearLayout
-                    android:id="@+id/titleBlock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:orientation="vertical">
-
                     <TextView
                         android:id="@+id/title"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:gravity="center"
                         android:singleLine="true"
                         android:text="@string/msg_loading"
-                        android:textColor="#ffffff"
+                        android:textColor="@color/vr_ink"
                         android:textSize="16sp"
-                        android:textStyle="normal"></TextView>
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/chapter"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
+                        android:fontFamily="monospace"
                         android:gravity="center"
+                        android:maxWidth="200dp"
                         android:singleLine="true"
                         android:text="@string/msg_loading"
-                        android:textColor="#ffffff"
-                        android:textSize="12sp"
-                        android:visibility="gone"></TextView>
+                        android:textColor="@color/vr_ink"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
                 </LinearLayout>
-                </LinearLayout>
+
+                <!-- The cover and the book's name stay wired: the reading bar names the
+                     chapter now, and the book's information opens from the overflow menu. -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/bookCoverParent"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/transparent"
+                    app:cardCornerRadius="@dimen/cover_radius_small"
+                    app:cardElevation="0dp"
+                    app:cardPreventCornerOverlap="true">
+
+                    <ImageView
+                        android:id="@+id/bookCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/information"
+                        android:scaleType="centerCrop"
+                        android:tag="no_tint" />
+                </androidx.cardview.widget.CardView>
+
+                <ImageView
+                    android:id="@+id/topBookmark"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/bookmarks"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_vr_bookmark" />
+
+                <ImageView
+                    android:id="@+id/topToc"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/content_of_book"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_vr_list" />
 
                 <TextView
-                    android:id="@+id/pagesTime1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentLeft="true"
-                    android:layout_alignParentTop="true"
-                    android:layout_marginLeft="20dip"
-                    android:layout_marginTop="2dip"
-                    android:layout_weight="1"
-                    android:minWidth="50dip"
-                    android:singleLine="true"
-                    android:text="--:--"
-                    android:textColor="@color/white"
-                    android:textSize="9sp"
-                    android:visibility="gone" />
-
-                <!-- The way back to the library, ringed like the close in the other corner. -->
-                <ImageView
-                    android:id="@+id/onLibrary"
-                    style="@style/buttonWhiteClose"
-                    android:background="@drawable/bg_round_button"
-                    android:padding="7dip"
-                    android:layout_width="@dimen/wh_button"
-                    android:layout_height="@dimen/wh_button"
-                    android:layout_alignParentLeft="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginLeft="10dip"
-                    android:layout_weight="0"
-                    android:contentDescription="@string/library"
-                    android:src="@drawable/glyphicons_589_book_open" />
+                    android:id="@+id/topAa"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="Aa"
+                    android:textColor="@color/vr_ink"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
                 <ImageView
-                    android:id="@+id/bookClose"
-                    style="@style/buttonWhiteClose"
-                    android:background="@drawable/bg_round_button"
-                    android:padding="7dip"
-                    android:layout_width="@dimen/wh_button"
-                    android:layout_height="@dimen/wh_button"
-                    android:layout_alignParentRight="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="10dip"
-                    android:layout_marginRight="10dip"
-                    android:layout_weight="0"
-                    android:contentDescription="@string/close_book"
-                    android:src="@drawable/glyphicons_599_menu_close" />
-            </RelativeLayout>
+                    android:id="@+id/topOverflow"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/menu"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_vr_more" />
+            </LinearLayout>
 
+            <!-- The tools the bar used to carry. Their ids and listeners are untouched; the
+                 overflow menu on the card opens them by name. -->
             <LinearLayout
+                android:id="@+id/legacyTopRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -312,7 +314,29 @@
                 android:paddingTop="2dip"
                 android:paddingLeft="2dip"
                 android:paddingRight="2dip"
-                android:paddingBottom="6dip">
+                android:paddingBottom="6dip"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/pagesTime1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="50dip"
+                    android:singleLine="true"
+                    android:text="--:--"
+                    android:textColor="@color/vr_ink_secondary"
+                    android:textSize="9sp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/bookClose"
+                    style="@style/buttonWhiteClose"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:contentDescription="@string/close_book"
+                    android:src="@drawable/glyphicons_599_menu_close" />
 
                 <ImageView
                     android:id="@+id/moveCenter"
@@ -380,7 +404,6 @@
                     android:contentDescription="@string/full_screen"
                     android:src="@drawable/my_glyphicons_pen" />
 
-                <!-- Settings are in the drawer, one swipe from any page. -->
                 <ImageView
                     android:id="@+id/bookPref"
                     style="@style/buttonWhite"
@@ -392,21 +415,12 @@
                     android:visibility="gone" />
             </LinearLayout>
 
-
-
-            <!-- The offer to trade a short video for time without ads: what is on offer on the left,
-                 and the thing to press on the right, ringed so it reads as a button rather than as
-                 more of the sentence. The row as a whole is still the clickable target. -->
-
-
-
             <include
                 android:id="@+id/showHypenLangPanel"
                 layout="@layout/layout_hypen_panel"
                 android:visibility="visible" />
 
         </LinearLayout>
-
 
         <ImageView
             android:id="@+id/ttsActive1"
@@ -436,7 +450,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="#96aa39">
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@android:color/transparent">
 
             <include layout="@layout/document_footer" />
         </FrameLayout>

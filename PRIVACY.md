@@ -1,6 +1,6 @@
 # Privacy Policy / 隐私政策
 
-**App:** OmniShelf
+**App:** VeliRead
 **Effective:** 2026-11-07
 **Last updated:** 2026-11-07
 
@@ -10,7 +10,7 @@
 
 ### The short version
 
-**OmniShelf collects nothing.** No account, no analytics, no ads, no trackers,
+**VeliRead collects nothing.** No account, no analytics, no ads, no trackers,
 no crash reporting.
 
 ### 1. What we do not collect
@@ -85,9 +85,9 @@ new effective date and an in-app notice. Until then, the commitment above stands
 
 ### 9. Contact
 
-- Developer: OmniShelf Project
+- Developer: VeliRead Project
 - Email: hello@omnishelf.cc
-- Source: https://github.com/tt7247129-sys/omnishelf
+- Source: https://github.com/indie-bill/omnishelf
 
 ---
 
@@ -95,7 +95,7 @@ new effective date and an in-app notice. Until then, the commitment above stands
 
 ### 一句话
 
-**OmniShelf 不收集你的任何数据。** 没有账号,没有统计,没有广告,没有追踪,没有崩溃上报。
+**VeliRead 不收集你的任何数据。** 没有账号,没有统计,没有广告,没有追踪,没有崩溃上报。
 
 ### 1. 我们不收集什么
 
@@ -164,6 +164,6 @@ new effective date and an in-app notice. Until then, the commitment above stands
 
 ### 9. 联系方式
 
-- 开发者:OmniShelf Project
+- 开发者:VeliRead Project
 - 邮箱:hello@omnishelf.cc
-- 源码:https://github.com/tt7247129-sys/omnishelf
+- 源码:https://github.com/indie-bill/omnishelf

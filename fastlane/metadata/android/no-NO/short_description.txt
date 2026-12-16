@@ -1,0 +1,1 @@
+Offline EPUB-, PDF-, MOBI- og CBZ-leser med opplesning, notater og OPDS-støtte.

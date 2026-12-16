@@ -1,0 +1,17 @@
+VeliRead Android’de 34 biçimi açar: PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ ve CBR. Seslendirme, vurgular, notlar ve alıntı kartları çevrimdışı çalışır. Reklam yok, uygulama içi satın alma yok, hesap yok. Kaynak kod açık.
+
+PDF · EPUB · MOBI · AZW3 · FB2 · DJVU · CBZ · CBR · DOCX · ODT · RTF · Markdown · TXT · HTML · ZIP (34)
+
+• PDF, EPUB, MOBI, AZW3, FB2, DJVU, CBZ ve CBR dâhil 34 biçimi açar.
+• Çevrimdışı okur; cihazın sesiyle metni de seslendirir.
+• Vurgular, notlar, yer imleri ve alıntılar için paylaşılabilir kart.
+• OPDS katalogları; kendi sunucundaki kütüphane bilgisayar olmadan çalışır.
+• 55 dilde arayüz, CJK metin için gömülü serif yazı tipi.
+
+Okurken metni seçin, VeliRead onu alıntı kartı olarak ayarlasın: beş düzen, tarih, pasaj ve köşede QR kodlu küçük bir imza. Açık, koyu ya da tipografik — kart okuduğunuz temayı izler. Kart telefonda, yine telefonda duran bir dosyadan üretilir. Hiçbir şey yüklenmez, hesap işin içine girmez ve kaydedebilir ya da gönderebilirsiniz. Okuyucuların birbirine gösterdiği özellik bu, o yüzden en çok emek buna gitti.
+
+Evet. Açma, arama, vurgulama ve seslendirme bağlantı olmadan çalışır.
+Hayır. Giriş yok ve kütüphanenizi tutan bir sunucu yok. Kitaplar ve okuma konumu cihazda kalır.
+
+AGPL-3.0 Open Source: https://github.com/indie-bill/omnishelf
+https://veliread.com

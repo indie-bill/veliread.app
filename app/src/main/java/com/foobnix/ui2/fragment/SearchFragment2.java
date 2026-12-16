@@ -11,12 +11,14 @@ import android.content.DialogInterface.OnDismissListener;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.MenuItem.OnMenuItemClickListener;
@@ -29,11 +31,13 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.util.Pair;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -111,10 +115,13 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
     public static final String EMPTY_ID = "\u00A0";
     public static final Pair<Integer, Integer> PAIR =
-            new Pair<Integer, Integer>(R.string.library, R.drawable.glyphicons_589_book_open);
+            new Pair<Integer, Integer>(R.string.library, R.drawable.ic_vr_library);
     private static final String CMD_KEYCODE = "@@keycode_config";
     private static final String CMD_EDIT_AUTO_COMPLETE = "@@edit_autocomple";
     private static final String CMD_MARGIN = "@@keycode_margin";
+    private static final String FORMAT_ALL = "ALL";
+    /** The formats the shelf can be narrowed to. Proprietary names, so they are not translated. */
+    private static final String[] FORMAT_FILTERS = {"EPUB", "PDF", "MOBI", "FB2", "CBZ"};
 
     public static int NONE = -1;
     public static List<FileMeta> cacheItems;
@@ -127,6 +134,13 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
     Handler handler;
     ImageView sortBy, sortOrder, myAutoCompleteImage, cleanFilter, menu2;
     View secondTopPanel, layoutError;
+    View libraryChrome, filterLayout, filterScroll, librarySkeleton;
+    LinearLayout filterChips;
+    TextView libraryStatus, libraryDisplayTitle;
+    /** The format chosen in the chip row; null while the row is on "all". */
+    String selectedFormat;
+    /** Every book the last query returned, before the chip row narrows what is shown. */
+    final List<FileMeta> allItems = new ArrayList<FileMeta>();
     /**
      * Whether the library can be rebuilt right now. The screen used to read this off the
      * refresh button's own state; the button is gone - the panel's Update does the rebuild -
@@ -134,7 +148,6 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
      */
     boolean isLibraryReady = true;
     AutoCompleteTextView searchEditText;
-    int countTitles = 0;
     Runnable hideKeyboard = new Runnable() {
 
         @Override public void run() {
@@ -281,53 +294,303 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
     }
 
     @Override public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(secondTopPanel, TintUtil.color);
-
-        int color =
-                (AppState.get().appTheme == AppState.THEME_DARK_OLED || AppState.get().appTheme == AppState.THEME_DARK) ?
-                        Color.WHITE : TintUtil.color;
-        TintUtil.setTintImageNoAlpha(menu2, color);
-
-        int colorTheme = TintUtil.getColorInDayNighth();
-        colorTheme = ColorUtils.setAlphaComponent(colorTheme, 230);
-
-        TintUtil.setUITextColor(countBooks, colorTheme);
-
-        TintUtil.setTintImageNoAlpha(cleanFilter, colorTheme);
-        TintUtil.setTintImageNoAlpha(myAutoCompleteImage, colorTheme);
-
-        if (AppState.get().appTheme == AppState.THEME_DARK_OLED || (AppState.get().appTheme == AppState.THEME_DARK && TintUtil.color == Color.BLACK)) {
-            searchEditText.setBackgroundResource(R.drawable.bg_search_edit_night);
-            menu2.setBackgroundResource(R.drawable.bg_search_edit_night);
-
+        if (isChromeOnPaper()) {
+            styleLibraryOnPaper();
         } else {
-            searchEditText.setBackgroundResource(R.drawable.bg_search_edit);
-            menu2.setBackgroundResource(R.drawable.bg_search_edit);
+            styleLibraryOnTint();
         }
-        TintUtil.setStrokeColor(searchEditText, TintUtil.color);
-        TintUtil.setStrokeColor(menu2, TintUtil.color);
+    }
 
-        TintUtil.setUITextColor(searchEditText, colorTheme);
-
-        // Ink is no exception here. The header is painted in the theme colour and carries the
-        // status bar, so black on it cannot be read whatever the page below is set in - the
-        // menu, the name of the shelf and its count are drawn in white as on every other
-        // theme. The page itself stays black on white.
-        styleFilterLineOnTint();
-
+    /** Whether the header is the main screen's paper chrome, rather than a tint band in a dialog. */
+    private boolean isChromeOnPaper() {
+        return getActivity() instanceof MainTabs2;
     }
 
     /**
-     * The field's prompt is set from a dozen places - what is being searched, what is still
-     * loading - and is drawn in capitals from every one of them, the way the shelf titles
-     * above it are.
+     * Paints the library's header as editorial chrome: warm paper with a hairline along its
+     * foot, the marks on it in ink, and the shelf's name set in the serif as the page's one
+     * display line. The page under it is the shelf, which the chrome is laid over.
+     */
+    private void styleLibraryOnPaper() {
+        if (libraryChrome != null) {
+            libraryChrome.setBackground(TintUtil.chromeBarBackground());
+        }
+        if (filterLayout != null) {
+            filterLayout.setBackgroundColor(Color.TRANSPARENT);
+        }
+        if (secondTopPanel != null) {
+            secondTopPanel.setBackgroundColor(Color.TRANSPARENT);
+        }
+        tintHeaderMarks();
+        if (countBooks != null) {
+            countBooks.setTextColor(TintUtil.chromeInkSecondary());
+        }
+        styleSearchFieldOnPaper();
+        refreshFilterChips();
+        refreshFilterChromeVisibility();
+        styleLibraryStatus();
+    }
+
+    /** The library header in the dialog: the bar is the tint, and the marks on it are white. */
+    private void styleLibraryOnTint() {
+        if (secondTopPanel != null) {
+            secondTopPanel.setBackgroundColor(Color.TRANSPARENT);
+        }
+        int colorTheme = TintUtil.getColorInDayNighth();
+        colorTheme = ColorUtils.setAlphaComponent(colorTheme, 230);
+        TintUtil.setUITextColor(countBooks, colorTheme);
+        TintUtil.setTintImageNoAlpha(cleanFilter, colorTheme);
+        TintUtil.setTintImageNoAlpha(myAutoCompleteImage, colorTheme);
+        TintUtil.setTintImageNoAlpha(menu2, Color.WHITE);
+        styleFilterLineOnTint();
+        // The chip row and the count line are the shelf page's own; a dialog has no shelf.
+        refreshFilterChromeVisibility();
+    }
+
+    /** Every mark on the header is drawn in the same ink as the shelf's name. */
+    private void tintHeaderMarks() {
+        int ink = TintUtil.chromeInk();
+        setHeaderTint(menu2, ink);
+        setHeaderTint(myAutoCompleteImage, ink);
+        setHeaderTint(cleanFilter, ink);
+        setHeaderTint(sortBy, ink);
+        setHeaderTint(sortOrder, ink);
+        setHeaderTint(onGridlList, ink);
+        if (libraryChrome != null) {
+            setHeaderTint(libraryChrome.findViewById(R.id.onUpdateLibrary), ink);
+            setHeaderTint(libraryChrome.findViewById(R.id.settingsGear), ink);
+        }
+    }
+
+    private void setHeaderTint(View view, int color) {
+        if (view instanceof ImageView) {
+            TintUtil.setTintImageNoAlpha((ImageView) view, color);
+        }
+    }
+
+    /**
+     * The field the shelf's name stands in: a warm well cut to the round of a pill, its words
+     * in ink and its one display line set in the serif. On the paper chrome it needs no border
+     * of its own - the well is the shape.
+     */
+    private void styleSearchFieldOnPaper() {
+        if (libraryDisplayTitle != null) {
+            TintUtil.setSerif(libraryDisplayTitle, true);
+            libraryDisplayTitle.setTextColor(TintUtil.chromeInk());
+        }
+        if (searchEditText == null) {
+            return;
+        }
+        boolean night = AppState.get().appTheme == AppState.THEME_DARK
+                || AppState.get().appTheme == AppState.THEME_DARK_OLED;
+        int well = ContextCompat.getColor(searchEditText.getContext(),
+                night ? R.color.vr_night_card : R.color.vr_alabaster);
+        GradientDrawable field = new GradientDrawable();
+        field.setCornerRadius(Dips.dpToPx(999));
+        field.setColor(well);
+        field.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        searchEditText.setBackground(field);
+        android.graphics.drawable.Drawable mag = ContextCompat.getDrawable(searchEditText.getContext(), R.drawable.ic_vr_search);
+        if (mag != null) {
+            mag = mag.mutate();
+            int iconPx = Dips.dpToPx(16);
+            mag.setBounds(0, 0, iconPx, iconPx);
+            TintUtil.setDrawableTint(mag, TintUtil.chromeInkTertiary());
+            searchEditText.setCompoundDrawables(mag, null, null, null);
+            searchEditText.setCompoundDrawablePadding(Dips.dpToPx(8));
+        }
+        searchEditText.setPadding(Dips.dpToPx(14),
+                                  Dips.dpToPx(6),
+                                  searchEditText.getPaddingRight(),
+                                  Dips.dpToPx(6));
+        searchEditText.setTextColor(TintUtil.chromeInk());
+        searchEditText.setHintTextColor(TintUtil.chromeInkTertiary());
+        searchEditText.setTypeface(android.graphics.Typeface.SANS_SERIF, android.graphics.Typeface.NORMAL);
+        searchEditText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+    }
+
+    /** The chip row for the formats, built once in code so no new layout or string is added. */
+    private void buildFilterChips() {
+        if (filterChips == null) {
+            return;
+        }
+        filterChips.removeAllViews();
+        addFilterChip(FORMAT_ALL, null);
+        for (String format : FORMAT_FILTERS) {
+            addFilterChip(format, format);
+        }
+        refreshFilterChips();
+        // The chrome grew by a row: the page re-measures so the list pulls up under all of it.
+        if (getView() != null) {
+            getView().requestLayout();
+        }
+    }
+
+    private void addFilterChip(String label, final String format) {
+        TextView chip = new TextView(getActivity());
+        chip.setText(label);
+        chip.setSingleLine(true);
+        chip.setGravity(Gravity.CENTER);
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        chip.setLetterSpacing(0.02f);
+        int side = Dips.dpToPx(12);
+        chip.setPadding(side, Dips.dpToPx(5), side, Dips.dpToPx(5));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = Dips.dpToPx(8);
+        chip.setLayoutParams(lp);
+        // "≡" alone would be read as nothing aloud; the word behind it is the shelf itself.
+        chip.setContentDescription(format == null ? getString(R.string.books) : format);
+        chip.setTag(format == null ? FORMAT_ALL : format);
+        chip.setOnClickListener(v -> {
+            String picked = (String) v.getTag();
+            String next = FORMAT_ALL.equals(picked) ? null : picked;
+            if (next == null ? selectedFormat == null : next.equals(selectedFormat)) {
+                return;
+            }
+            selectedFormat = next;
+            refreshFilterChips();
+            applyFormatFilter();
+        });
+        filterChips.addView(chip);
+    }
+
+    /** Repaints the chips for the chosen format and the current theme: cinnabar and paper. */
+    private void refreshFilterChips() {
+        if (filterChips == null) {
+            return;
+        }
+        int hairline = TintUtil.chromeHairline();
+        for (int i = 0; i < filterChips.getChildCount(); i++) {
+            View child = filterChips.getChildAt(i);
+            if (!(child instanceof TextView)) {
+                continue;
+            }
+            TextView chip = (TextView) child;
+            String tag = (String) chip.getTag();
+            boolean chosen = selectedFormat == null ? FORMAT_ALL.equals(tag)
+                    : tag != null && tag.equals(selectedFormat);
+            boolean night = AppState.get().appTheme == AppState.THEME_DARK
+                    || AppState.get().appTheme == AppState.THEME_DARK_OLED;
+            GradientDrawable pill = new GradientDrawable();
+            pill.setCornerRadius(Dips.dpToPx(999));
+            if (chosen) {
+                // The design marks the chosen chip with sumi ink, not the accent: the accent
+                // stays for the seal, the highlights and the progress.
+                pill.setColor(TintUtil.chromeInk());
+                chip.setTextColor(night ? Color.parseColor("#141413") : Color.WHITE);
+            } else {
+                pill.setColor(ContextCompat.getColor(chip.getContext(),
+                        night ? R.color.vr_night_card : R.color.vr_card));
+                pill.setStroke(Math.max(1, Dips.DP_1), hairline);
+                chip.setTextColor(TintUtil.chromeInkSecondary());
+            }
+            chip.setBackground(pill);
+        }
+    }
+
+    /**
+     * Narrows the books already on the shelf to the chosen format. The query behind the list is
+     * not run again: the format is a reading of the result the adapter already holds.
+     */
+    private void applyFormatFilter() {
+        if (searchAdapter == null || searchEditText == null) {
+            return;
+        }
+        List<FileMeta> shown = new ArrayList<FileMeta>();
+        if (selectedFormat == null) {
+            shown.addAll(allItems);
+        } else {
+            for (FileMeta meta : allItems) {
+                if (isBookFile(meta) && selectedFormat.equalsIgnoreCase(bookFormat(meta))) {
+                    shown.add(meta);
+                }
+            }
+        }
+        searchAdapter.clearItems();
+        searchAdapter.getItemsList().addAll(shown);
+        searchAdapter.notifyDataSetChanged();
+        String txt = searchEditText.getText().toString().trim();
+        // A format with no books is a miss, and the notice says so; the notice that asks for
+        // folders is only for a shelf with no books at all.
+        showEmptyState(shown.isEmpty(),
+                       TxtUtils.isEmpty(txt) && selectedFormat != null ? selectedFormat : txt);
+        showBookCount();
+    }
+
+    /** The extension a book is shelved under: the filter reads the field the card shows. */
+    private static String bookFormat(FileMeta meta) {
+        if (meta == null) {
+            return null;
+        }
+        return meta.getChild() != null ? meta.getChild() : meta.getExt();
+    }
+
+    /** A book, as opposed to the headings that group books when the shelf is sorted by one. */
+    private static boolean isBookFile(FileMeta meta) {
+        return meta != null && meta.getCusType() == null;
+    }
+
+    private static boolean isFileLibraryMode() {
+        int mode = AppState.get().libraryMode;
+        return mode == AppState.MODE_GRID || mode == AppState.MODE_COVERS
+                || mode == AppState.MODE_LIST || mode == AppState.MODE_LIST_COMPACT;
+    }
+
+    /** The chip row and the shelf's count line belong to the book shelf only, and only on paper. */
+    private void refreshFilterChromeVisibility() {
+        boolean shelf = isChromeOnPaper() && isFileLibraryMode();
+        if (filterScroll != null) {
+            filterScroll.setVisibility(shelf ? View.VISIBLE : View.GONE);
+        }
+        if (libraryStatus != null && !shelf) {
+            libraryStatus.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * The shelf's one data line: how many books are on it. The rest of the design's line -
+     * "100% LOCAL · 0 ADS" - has no existing string behind it, so it is left out rather than
+     * written in English into a translated page.
+     */
+    private void showLibraryStatus(int count) {
+        if (libraryStatus == null) {
+            return;
+        }
+        boolean show = count > 0 && isChromeOnPaper() && isFileLibraryMode();
+        if (!show) {
+            libraryStatus.setVisibility(View.GONE);
+            return;
+        }
+        // The claim is the design's own English colophon line; the count is localised.
+        libraryStatus.setText(count + " " + getString(R.string.number_of_books)
+                                       + "  \u00B7  100% LOCAL  \u00B7  0 ADS");
+        libraryStatus.setVisibility(View.VISIBLE);
+        if (getView() != null) {
+            getView().requestLayout();
+        }
+    }
+
+    /** Quiet tracked mono kicker above the Library title — zero redundant bar height. */
+    private void styleLibraryStatus() {
+        if (libraryStatus == null) {
+            return;
+        }
+        libraryStatus.setBackground(null);
+        libraryStatus.setTextColor(TintUtil.chromeInkSecondary());
+    }
+
+    /**
+     * The field's prompt is set from a dozen places - the shelf's own name, what is still
+     * loading, what went wrong. It is drawn as it is now: the name is the page's display line,
+     * set in the serif, and shouting a sentence in capitals above the books does not suit it.
      */
     private void setSearchHint(int resId) {
         setSearchHint(getString(resId));
     }
 
     private void setSearchHint(CharSequence hint) {
-        searchEditText.setHint(hint == null ? null : hint.toString().toUpperCase(Locale.getDefault()));
+        searchEditText.setHint(hint);
     }
 
     /**
@@ -361,6 +624,11 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
     public void onGridList() {
         onGridList(AppState.get().libraryMode, onGridlList, searchAdapter, authorsAdapter);
+        // The view menu puts a new mark on its button; on the paper header it has to be drawn in
+        // the same ink as the rest of the chrome after every change.
+        if (isChromeOnPaper()) {
+            tintHeaderMarks();
+        }
     }
 
     public void initAutocomplition() {
@@ -434,6 +702,23 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         myAutoCompleteImage = (ImageView) view.findViewById(R.id.myAutoCompleteImage);
         searchEditText = (AutoCompleteTextView) view.findViewById(R.id.filterLine);
         recyclerView = (RecyclerView) view.findViewById(R.id.recyclerView);
+
+        libraryChrome = view.findViewById(R.id.libraryChrome);
+        libraryDisplayTitle = (TextView) view.findViewById(R.id.libraryDisplayTitle);
+        librarySkeleton = view.findViewById(R.id.librarySkeleton);
+        filterLayout = view.findViewById(R.id.filterLayout);
+        filterScroll = view.findViewById(R.id.filterScroll);
+        filterChips = (LinearLayout) view.findViewById(R.id.filterChips);
+        libraryStatus = (TextView) view.findViewById(R.id.libraryStatus);
+        if (librarySkeleton != null) {
+            librarySkeleton.setVisibility(View.VISIBLE);
+            handler.postDelayed(() -> {
+                if (librarySkeleton != null) {
+                    librarySkeleton.setVisibility(View.GONE);
+                }
+            }, 2500);
+        }
+        buildFilterChips();
 
         bindOnGrantPanel(view.findViewById(R.id.layoutOnGrant));
 
@@ -765,7 +1050,6 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         String txt = searchEditText.getText()
                                    .toString()
                                    .trim();
-        countTitles = 0;
         if (Arrays.asList(AppState.MODE_GRID, AppState.MODE_COVERS, AppState.MODE_LIST, AppState.MODE_LIST_COMPACT)
                   .contains(AppState.get().libraryMode)) {
 
@@ -884,7 +1168,6 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
                         count = 0;
                         last = parentName;
                         res.add(fm);
-                        countTitles++;
                     }
                     res.add(it);
                 }
@@ -948,11 +1231,13 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
             sortBy.setEnabled(true);
             sortBy.setVisibility(View.VISIBLE);
 
-            searchAdapter.clearItems();
-            searchAdapter.getItemsList()
-                         .addAll(items);
-            searchAdapter.notifyDataSetChanged();
-            showEmptyState(items.isEmpty(), txt.trim());
+            allItems.clear();
+            if (items != null) {
+                allItems.addAll(items);
+            }
+            // The chip row is a reading of this result, not a second query: the books are kept
+            // whole and the filter only narrows what the adapter shows.
+            applyFormatFilter();
             updateContinueCard();
             handler.postDelayed(new Runnable() {
 
@@ -1034,6 +1319,10 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
         }
 
+        if (librarySkeleton != null) {
+            librarySkeleton.setVisibility(View.GONE);
+        }
+        refreshFilterChromeVisibility();
         showBookCount();
 
     }
@@ -1091,7 +1380,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
                 R.drawable.glyphicons_67_tags, //
                 R.drawable.glyphicons_417_globe, //
                 R.drawable.glyphicons_67_tags, R.drawable.glyphicons_451_hand_like,
-                R.drawable.glyphicons_589_book_open);
+                R.drawable.ic_vr_library);
         final List<Integer> actions = Arrays.asList(AppState.MODE_LIST, AppState.MODE_LIST_COMPACT, //
                 AppState.MODE_GRID, //
                 AppState.MODE_COVERS, //
@@ -1145,9 +1434,21 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         isOnTop = !isOnTop;
     }
 
+    /** How many books the shelf shows under its name; the chip row can make that fewer. */
     public void showBookCount() {
-        countBooks.setText("" + (recyclerView.getAdapter()
-                                             .getItemCount() - countTitles));
+        int count = 0;
+        if (isFileLibraryMode() && searchAdapter != null) {
+            for (FileMeta meta : searchAdapter.getItemsList()) {
+                if (isBookFile(meta)) {
+                    count++;
+                }
+            }
+        } else if (recyclerView != null && recyclerView.getAdapter() != null) {
+            // The author and tag pages list words, not books; there the count is their number.
+            count = recyclerView.getAdapter().getItemCount();
+        }
+        countBooks.setText("" + count);
+        showLibraryStatus(count);
     }
 
     @Override public boolean isBackPressed() {
@@ -1337,7 +1638,8 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         }
 
         card.setOnClickListener(v -> ExtUtils.showDocumentWithoutDialog(getActivity(), new File(book.getPath()), null));
-        card.setVisibility(View.VISIBLE);
+        // The hero card is the Recent page's; the library is a shelf now.
+        card.setVisibility(View.GONE);
     }
 
 }

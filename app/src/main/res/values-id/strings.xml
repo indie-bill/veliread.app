@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Buku di Unduhan, kartu SD, atau folder tersinkron akan muncul di sini.</string>
    <string name="bookmarks_empty_hint">Belum ada penanda. Tekan lama sebuah kata saat membaca untuk menandai tempat.</string>
    <string name="share_quote_card">Bagikan kartu kutipan</string>
-   <string name="contact_source_title">Dari mana Anda tahu tentang OmniShelf?</string>
+   <string name="contact_source_title">Dari mana Anda tahu tentang VeliRead?</string>
    <string name="contact_source_friend">Teman memberi tahu</string>
    <string name="contact_source_blog">Blog atau artikel</string>
    <string name="contact_source_other">Dari tempat lain</string>
    <string name="contact_source_thanks">Terima kasih. Kirim jawaban ini ke pengembang? Tidak ada yang dikirim kecuali Anda menekan Kirim.</string>
    <string name="contact_source_send">Kirim</string>
-   <string name="share_card_intro">OmniShelf: pembaca tanpa iklan. 34 format, suara offline, 55 bahasa.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Tanpa iklan, login, atau paywall. PDF/EPUB offline cepat, 34 format, suara 92 bahasa.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Pindai untuk membaca</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Penyimpanan</string>
    <string name="add_all_books_with_permission">Harap izinkan aplikasi memindai folder Unduhan Anda untuk menambahkan buku ke perpustakaan secara otomatis.</string>
    <string name="allow_access_to_see_files">Izinkan akses ke semua file untuk melihat buku di folder ini. Tanpanya, hanya foldernya yang ditampilkan.</string>
-   <string name="save_settings_in_omnishelf_folder">Simpan pengaturan dan kemajuan membaca di folder OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Simpan pengaturan dan kemajuan membaca di folder VeliRead.</string>
    <string name="regrant_folder_title">Izinkan lagi akses ke folder</string>
    <string name="regrant_folder_msg">Aplikasi tidak bisa lagi membaca %1$s: Android menghapus akses folder saat aplikasi dipasang ulang. Pilih folder itu lagi di layar berikutnya.</string>
    <string name="remind_msg">Silakan istirahat untuk matamu dan istirahat sebentar.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Yang paling mudah "PDF Reader" untuk membaca dokumen elektronik</string>
    <string name="books">Buku</string>
    <string name="reading_out_loud">Membaca dengan suara keras</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (no ads) Memimpin pembaca buku dan PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (no ads) Memimpin pembaca buku dan PDF</string>
    <string name="custom_text">Teks khusus</string>
    <string name="cd_search_books_in_the_library">Cari buku di perpustakaan</string>
    <string name="cd_clear_search_reasult">Hapus pencarian ulang</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Perbatasan tanaman simetris</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Menampilkan penulis dan judul buku PDF dari meta tag</string>
    <string name="meta_tags">Meta tag</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Aplikasi bebas iklan yang juga menghapus iklan dari aplikasi ini</string>
+   <string name="librera_pro"><b>VeliRead</b>: Aplikasi bebas iklan yang juga menghapus iklan dari aplikasi ini</string>
    <string name="annotation">Anotasi</string>
    <string name="book">Buku</string>
    <string name="information">Informasi</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud tidak terhubung</string>
    <string name="cloud_sync_folder">Folder sinkronisasi cloud</string>
    <string name="clouds">Awan</string>
-   <string name="librera_cloud">OmniShelf cloud</string>
+   <string name="librera_cloud">VeliRead cloud</string>
    <string name="hide_search_bar">Sembunyikan bilah pencarian</string>
    <string name="show_search_bar">Tampilkan bilah penelusuran</string>
    <string name="never">Tak pernah</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Satu ketukan</string>
    <string name="long_tap">Tekan lama</string>
    <string name="select_mode">Pilih mode</string>
-   <string name="msg_migration">Pindahkan direktori [OmniShelf] ke perangkat lain untuk memindahkan data Anda.</string>
-   <string name="msg_sync">Sinkronkan folder [OmniShelf] dengan perangkat lain melalui Google Drive atau aplikasi pihak ketiga.</string>
+   <string name="msg_migration">Pindahkan direktori [VeliRead] ke perangkat lain untuk memindahkan data Anda.</string>
+   <string name="msg_sync">Sinkronkan folder [VeliRead] dengan perangkat lain melalui Google Drive atau aplikasi pihak ketiga.</string>
    <string name="display_alert_if_cropping_is_on">Tampilkan peringatan jika pemangkasan sedang berlangsung.</string>
    <string name="scan_for_new_books_at_launch">Cari buku-buku baru saat peluncuran.</string>
    <string name="show_contrast_and_brightness_button">Tampilkan tombol kontras dan kecerahan.</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Folder pustaka</string>
    <string name="folder_no_access">Tanpa akses · ketuk untuk mengizinkan lagi</string>
    <string name="watch">Tonton</string>
-   <string name="librerax_not_installed">OmniShelf belum terpasang. Unduh dan pasang, lalu buka buku lagi.</string>
+   <string name="librerax_not_installed">VeliRead belum terpasang. Unduh dan pasang, lalu buka buku lagi.</string>
    <string name="remove_library_folder">Hapus folder ini dari pustaka? File di dalamnya tidak akan dihapus.</string>
    <string name="epub_engine">Mesin EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView tidak tersedia di perangkat ini.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Build ini tidak menyertakan pustaka PDFium.</string>
    <string name="book_open_failed">Buku ini tidak dapat dibuka.</string>
    <string name="book_open_crashed">Aplikasi tertutup secara tak terduga saat membuka buku ini terakhir kali.</string>
-   <string name="try_librerax">Coba buka di OmniShelf.</string>
-   <string name="get_librerax">OmniShelf mungkin dapat membukanya. Unduh di sini:</string>
-   <string name="open_in_librerax">Buka di OmniShelf</string>
+   <string name="try_librerax">Coba buka di VeliRead.</string>
+   <string name="get_librerax">VeliRead mungkin dapat membukanya. Unduh di sini:</string>
+   <string name="open_in_librerax">Buka di VeliRead</string>
    <string name="try_again">Coba lagi</string>
-   <string name="export_to_librerax">Ekspor ke OmniShelf</string>
-   <string name="update_librerax">Perbarui OmniShelf ke versi terbaru untuk mengimpor dari OmniShelf.</string>
-   <string name="librerax_migrate">Aplikasi ini tidak akan didukung lagi dan akan segera dihapus. Silakan beralih ke OmniShelf, pembaca buku modern kami. Setelah terpasang, Anda dapat mengekspor progres baca dan catatan ke aplikasi baru.</string>
-   <string name="librerax_migrate_installed">Aplikasi ini tidak akan didukung lagi dan akan segera dihapus. Pindahkan progres baca, favorit, penanda, dan tag Anda ke OmniShelf.</string>
+   <string name="export_to_librerax">Ekspor ke VeliRead</string>
+   <string name="update_librerax">Perbarui VeliRead ke versi terbaru untuk mengimpor dari VeliRead.</string>
+   <string name="librerax_migrate">Aplikasi ini tidak akan didukung lagi dan akan segera dihapus. Silakan beralih ke VeliRead, pembaca buku modern kami. Setelah terpasang, Anda dapat mengekspor progres baca dan catatan ke aplikasi baru.</string>
+   <string name="librerax_migrate_installed">Aplikasi ini tidak akan didukung lagi dan akan segera dihapus. Pindahkan progres baca, favorit, penanda, dan tag Anda ke VeliRead.</string>
    <string name="reading_progress">Kemajuan membaca</string>
    <string name="add_to_home_screen">Tambahkan ke layar utama</string>
 </resources>

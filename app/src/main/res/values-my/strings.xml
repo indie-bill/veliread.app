@@ -11,14 +11,14 @@
    <string name="empty_hint_books">ဒေါင်းလုဒ်များ၊ SD ကတ် သို့မဟုတ် စင့်ခ်လုပ်ထားသော ဖိုလ်ဒါရှိ စာအုပ်များကို ဤနေရာတွင် ပြပါမည်။</string>
    <string name="bookmarks_empty_hint">စာမှတ်များ မရှိသေးပါ။ ဖတ်နေစဉ် စကားလုံးတစ်လုံးကို ကြာကြာနှိပ်ပြီး နေရာမှတ်ပါ။</string>
    <string name="share_quote_card">ကိုးကားကတ်ကို မျှဝေပါ</string>
-   <string name="contact_source_title">OmniShelf အကြောင်း ဘယ်ကနေ သိခဲ့ပါသလဲ?</string>
+   <string name="contact_source_title">VeliRead အကြောင်း ဘယ်ကနေ သိခဲ့ပါသလဲ?</string>
    <string name="contact_source_friend">သူငယ်ချင်းက ပြောပြတယ်</string>
    <string name="contact_source_blog">ဘလော့ သို့မဟုတ် ဆောင်းပါး</string>
    <string name="contact_source_other">အခြားနေရာ</string>
    <string name="contact_source_thanks">ကျေးဇူးတင်ပါတယ်။ ဒီအဖြေကို ဆော့ဖ်ဝဲရေးသူဆီ ပို့မလား? ပို့မည် ကို မနှိပ်ဘဲ ဘာမှ မပို့ပါ။</string>
    <string name="contact_source_send">ပို့မည်</string>
-   <string name="share_card_intro">OmniShelf: ကြော်ငြာမပါသော စာဖတ်ကိရိယာ။ ဖော်မတ် 34၊ အော့ဖ်လိုင်း အသံဖတ်၊ ဘာသာ 55။</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: ကြော်ငြာ၊ အကောင့်ဝင်ရန်နှင့် ငွေပေးချေမှုမလို။ အော့ဖ်လိုင်း PDF/EPUB အမြန်ဖွင့်နိုင်ပြီး ဖော်မတ် ၃၄ မျိုးနှင့် ဘာသာစကား ၉၂ မျိုး အသံထွက်ဖတ်ပေးသည်။</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">စကင်ဖတ်ပါ</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">သိုလှောင်မှု</string>
    <string name="add_all_books_with_permission">စာအုပ်များကိုစာကြည့်တိုက်သို့အလိုအလျောက်ထည့်ရန်ဒေါင်းလုဒ်ဖိုင်တွဲကိုစစ်ဆေးခွင့်ပြုပါ။</string>
    <string name="allow_access_to_see_files">ဤဖိုင်တွဲရှိစာအုပ်များမြင်ရန်ဖိုင်အားလုံးဝင်ရောက်ခွင့်ပေးပါ။ မရှိပါကဖိုင်တွဲများသာပြပါမည်။</string>
-   <string name="save_settings_in_omnishelf_folder">ဆက်တင်များနှင့်စာဖတ်တိုးတက်မှုကို OmniShelf ဖိုင်တွဲတွင်သိမ်းပါ။</string>
+   <string name="save_settings_in_omnishelf_folder">ဆက်တင်များနှင့်စာဖတ်တိုးတက်မှုကို VeliRead ဖိုင်တွဲတွင်သိမ်းပါ။</string>
    <string name="regrant_folder_title">ဖိုင်တွဲသို့ဝင်ရောက်ခွင့်ပြန်ပေးပါ</string>
    <string name="regrant_folder_msg">အက်ပ်သည် %1$s ကိုမဖတ်နိုင်တော့ပါ - အက်ပ်ပြန်တပ်ဆင်သောအခါ Android သည်ပေးထားသောဖိုင်တွဲများကိုမေ့သွားပါသည်။ နောက်စခရင်တွင်ဖိုင်တွဲကိုပြန်ရွေးပါ။</string>
    <string name="remind_msg">အနားယူချိန်ရောက်ပြီ။</string>
@@ -387,7 +387,7 @@
    <string name="on">ဖွင့်</string>
    <string name="open_in_browser">ဘရောက်ဆာတွင်ဖွင့်ပါ</string>
    <string name="press_color_to_apply">အရောင်ရွေးပါ</string>
-   <string name="pro_pdf_description_ads_free">ကြော်ငြာမပါ OmniShelf</string>
+   <string name="pro_pdf_description_ads_free">ကြော်ငြာမပါ VeliRead</string>
    <string name="rotate">လှည့်ပါ</string>
    <string name="split_pages_in_two">စာမျက်နှာခွဲပါ</string>
    <string name="save_changes">အပြောင်းအလဲများသိမ်းမလား?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">PDF နှင့် DjVu စာရွက်စာတမ်းများအတွက်အသုံးအဆင်ပြေဆုံးစာဖတ်အက်ပ်</string>
    <string name="books">စာအုပ်များ</string>
    <string name="reading_out_loud">TTS စာဖတ်ခြင်း</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (ကြော်ငြာမပါ) - ထိပ်တန်း ePUB နှင့် PDF စာဖတ်အက်ပ်</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (ကြော်ငြာမပါ) - ထိပ်တန်း ePUB နှင့် PDF စာဖတ်အက်ပ်</string>
    <string name="custom_text">ခေါင်းစဉ်</string>
    <string name="cd_search_books_in_the_library">စာကြည့်တိုက်တွင်စာအုပ်များရှာပါ</string>
    <string name="cd_clear_search_reasult">ရှာဖွေရလဒ်များရှင်းပါ</string>
@@ -458,7 +458,7 @@
    <string name="number">စာမျက်နှာများ</string>
    <string name="percent">ရာခိုင်နှုန်း</string>
    <string name="awards">ဆုများ</string>
-   <string name="close_book_and_application">OmniShelf မှထွက်ပါ</string>
+   <string name="close_book_and_application">VeliRead မှထွက်ပါ</string>
    <string name="percent_and_number">နှစ်ခုလုံး</string>
    <string name="current_page">တိုးတက်မှုညွှန်ပြချက်</string>
    <string name="backup_folder">အရန်ကူး</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">မှန်ပုံစံဖြတ်ညှိခြင်း</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">မက်တာဒေတာမှစာရေးသူအမည်များနှင့်စာအုပ်ခေါင်းစဉ်များထုတ်ယူပါ (PDF)</string>
    <string name="meta_tags">မက်တာတက်ဂ်များ</string>
-   <string name="librera_pro"><b>OmniShelf</b> - ကြော်ငြာမပါဘဲဤအက်ပ်မှကြော်ငြာများကိုပါဖယ်ရှားပေးသောအက်ပ်</string>
+   <string name="librera_pro"><b>VeliRead</b> - ကြော်ငြာမပါဘဲဤအက်ပ်မှကြော်ငြာများကိုပါဖယ်ရှားပေးသောအက်ပ်</string>
    <string name="annotation">မှတ်ချက်</string>
    <string name="book">စာအုပ်</string>
    <string name="information">ဖိုင်အချက်အလက်</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">ကလောက်ချိတ်ဆက်မထားပါ</string>
    <string name="cloud_sync_folder">ကလောက်စင့်ခ်ဖိုင်တွဲ</string>
    <string name="clouds">ကလောက်များ</string>
-   <string name="librera_cloud">OmniShelf ကလောက်</string>
+   <string name="librera_cloud">VeliRead ကလောက်</string>
    <string name="hide_search_bar">ရှာဖွေဘားဝှက်ပါ</string>
    <string name="show_search_bar">ရှာဖွေဘားပြပါ</string>
    <string name="never">ဘယ်တော့မှ</string>
@@ -716,13 +716,13 @@
    <string name="single_tap">တစ်ချက်နှိပ်</string>
    <string name="long_tap">ကြာကြာနှိပ်</string>
    <string name="select_mode">ရွေးသည့်မုဒ်</string>
-   <string name="msg_migration">ဒေတာပြောင်းရွှေ့ရန် [OmniShelf] ဖိုင်တွဲကိုအခြားစက်သို့ကူးပြောင်းပါ။</string>
-   <string name="msg_sync">[OmniShelf] ဖိုင်တွဲကို Google Drive သို့မဟုတ် အခြားအက်ပ်များဖြင့် အခြားစက်များနှင့်ထပ်တူပြုပါ။</string>
+   <string name="msg_migration">ဒေတာပြောင်းရွှေ့ရန် [VeliRead] ဖိုင်တွဲကိုအခြားစက်သို့ကူးပြောင်းပါ။</string>
+   <string name="msg_sync">[VeliRead] ဖိုင်တွဲကို Google Drive သို့မဟုတ် အခြားအက်ပ်များဖြင့် အခြားစက်များနှင့်ထပ်တူပြုပါ။</string>
    <string name="display_alert_if_cropping_is_on">ဖြတ်ညှိမှုဖွင့်ထားပါကသတိပေးချက်ပြပါ</string>
    <string name="scan_for_new_books_at_launch">စတင်ချိန်တွင်စာအုပ်အသစ်များစစ်ဆေးပါ</string>
    <string name="show_contrast_and_brightness_button">အလင်းအနက်အဆနှင့်အလင်းအားခလုတ်ပြပါ</string>
    <string name="text_and_background_color">စာသားနှင့်နောက်ခံအရောင်</string>
-   <string name="librerax_not_installed">OmniShelf မတပ်ဆင်ရသေးပါ။ ဒေါင်းလုဒ်လုပ်၍တပ်ဆင်ပြီးနောက် စာအုပ်ကိုပြန်ဖွင့်ပါ။</string>
+   <string name="librerax_not_installed">VeliRead မတပ်ဆင်ရသေးပါ။ ဒေါင်းလုဒ်လုပ်၍တပ်ဆင်ပြီးနောက် စာအုပ်ကိုပြန်ဖွင့်ပါ။</string>
    <string name="remove_library_folder">ဤဖိုင်တွဲကိုစာကြည့်တိုက်မှဖယ်ရှားမလား? အတွင်းရှိဖိုင်များဖျက်မည်မဟုတ်ပါ။</string>
    <string name="epub_engine">EPUB အင်ဂျင်</string>
    <string name="msg_epub_engine_unavailable">ဤစက်တွင် WebView မရရှိနိုင်ပါ။</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">ဤဗားရှင်းတွင် PDFium စာကြည့်တိုက်များမပါဝင်ပါ။</string>
    <string name="book_open_failed">ဤစာအုပ်ကိုဖွင့်၍မရပါ။</string>
    <string name="book_open_crashed">နောက်ဆုံးအကြိမ်ဤစာအုပ်ဖွင့်စဉ်အက်ပ်မမျှော်လင့်ဘဲပိတ်သွားခဲ့သည်။</string>
-   <string name="try_librerax">OmniShelf တွင်ဖွင့်ကြည့်ပါ။</string>
-   <string name="get_librerax">OmniShelf ဖွင့်နိုင်ပါမည်။ ဤနေရာတွင်ဒေါင်းလုဒ်ပါ:</string>
-   <string name="open_in_librerax">OmniShelf တွင်ဖွင့်ပါ</string>
+   <string name="try_librerax">VeliRead တွင်ဖွင့်ကြည့်ပါ။</string>
+   <string name="get_librerax">VeliRead ဖွင့်နိုင်ပါမည်။ ဤနေရာတွင်ဒေါင်းလုဒ်ပါ:</string>
+   <string name="open_in_librerax">VeliRead တွင်ဖွင့်ပါ</string>
    <string name="try_again">ထပ်ကြိုးစားပါ</string>
-   <string name="export_to_librerax">OmniShelf သို့ထုတ်ယူပါ</string>
-   <string name="update_librerax">OmniShelf မှထည့်သွင်းရန် OmniShelf ကိုနောက်ဆုံးဗားရှင်းသို့မွမ်းမံပါ။</string>
-   <string name="librerax_migrate">ဤအက်ပ်ကိုဆက်လက်ထောက်ပံ့တော့မည်မဟုတ်ဘဲမကြာမီဖယ်ရှားပါမည်။ ကျွန်ုပ်တို့၏ခေတ်မီစာဖတ်အက်ပ် OmniShelf သို့ပြောင်းပါ။ တပ်ဆင်ပြီးပါကစာဖတ်တိုးတက်မှုနှင့်မှတ်စုများကိုအက်ပ်အသစ်သို့ထုတ်ယူနိုင်ပါသည်။</string>
-   <string name="librerax_migrate_installed">ဤအက်ပ်ကိုဆက်လက်ထောက်ပံ့တော့မည်မဟုတ်ဘဲမကြာမီဖယ်ရှားပါမည်။ စာအုပ်တိုးတက်မှု၊ အကြိုက်ဆုံးများ၊ စာညှပ်များနှင့်တက်ဂ်များကို OmniShelf သို့ပြောင်းပါ။</string>
+   <string name="export_to_librerax">VeliRead သို့ထုတ်ယူပါ</string>
+   <string name="update_librerax">VeliRead မှထည့်သွင်းရန် VeliRead ကိုနောက်ဆုံးဗားရှင်းသို့မွမ်းမံပါ။</string>
+   <string name="librerax_migrate">ဤအက်ပ်ကိုဆက်လက်ထောက်ပံ့တော့မည်မဟုတ်ဘဲမကြာမီဖယ်ရှားပါမည်။ ကျွန်ုပ်တို့၏ခေတ်မီစာဖတ်အက်ပ် VeliRead သို့ပြောင်းပါ။ တပ်ဆင်ပြီးပါကစာဖတ်တိုးတက်မှုနှင့်မှတ်စုများကိုအက်ပ်အသစ်သို့ထုတ်ယူနိုင်ပါသည်။</string>
+   <string name="librerax_migrate_installed">ဤအက်ပ်ကိုဆက်လက်ထောက်ပံ့တော့မည်မဟုတ်ဘဲမကြာမီဖယ်ရှားပါမည်။ စာအုပ်တိုးတက်မှု၊ အကြိုက်ဆုံးများ၊ စာညှပ်များနှင့်တက်ဂ်များကို VeliRead သို့ပြောင်းပါ။</string>
    <string name="reading_progress">စာအုပ်တိုးတက်မှု</string>
    <string name="add_to_home_screen">ပင်မစခရင်သို့ထည့်ပါ</string>
 </resources>

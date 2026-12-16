@@ -9,14 +9,14 @@
    <string name="empty_hint_books">A Letöltések mappából, SD-kártyáról vagy szinkronizált mappából származó könyvek itt jelennek meg.</string>
    <string name="bookmarks_empty_hint">Még nincsenek könyvjelzők. Olvasás közben tartsa nyomva egy szót egy hely megjelöléséhez.</string>
    <string name="share_quote_card">Idézetkártya megosztása</string>
-   <string name="contact_source_title">Honnan hallottál az OmniShelfról?</string>
+   <string name="contact_source_title">Honnan hallottál az VeliReadról?</string>
    <string name="contact_source_friend">Egy barátom mondta</string>
    <string name="contact_source_blog">Blog vagy cikk</string>
    <string name="contact_source_other">Máshonnan</string>
    <string name="contact_source_thanks">Köszönöm. Elküldöd ezt a választ a fejlesztőnek? Semmi nem kerül elküldésre, ha nem nyomod meg a Küldés gombot.</string>
    <string name="contact_source_send">Küldés</string>
-   <string name="share_card_intro">OmniShelf: reklámmentes olvasó. 34 formátum, offline felolvasás, 55 nyelv.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Nincs reklám, belépés vagy fizetőfal. Gyors offline PDF/EPUB, 34 formátum, 92 nyelvű felolvasás.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Szkenneld be és olvass</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Tároló</string>
    <string name="add_all_books_with_permission">Kérjük, engedélyezze, hogy az alkalmazás átvizsgálja a Letöltések mappát, és automatikusan hozzáadja a könyveket a könyvtárához.</string>
    <string name="allow_access_to_see_files">Engedélyezze a hozzáférést az összes fájlhoz, hogy lássa a mappában lévő könyveket. Enélkül csak a mappái látszanak.</string>
-   <string name="save_settings_in_omnishelf_folder">Beállítások és olvasási előrehaladás mentése a OmniShelf mappába.</string>
+   <string name="save_settings_in_omnishelf_folder">Beállítások és olvasási előrehaladás mentése a VeliRead mappába.</string>
    <string name="regrant_folder_title">Mappa-hozzáférés ismételt engedélyezése</string>
    <string name="regrant_folder_msg">Az alkalmazás már nem tudja olvasni ezt: %1$s. Az Android az alkalmazás újratelepítésekor visszavonja a mappák elérését. A következő képernyőn válassza ki újra a mappát.</string>
    <string name="remind_msg">Ideje szünetet tartani!</string>
@@ -385,7 +385,7 @@
    <string name="on">Be</string>
    <string name="open_in_browser">Megnyitás a böngészőben</string>
    <string name="press_color_to_apply">Válasszon színt</string>
-   <string name="pro_pdf_description_ads_free">Hirdetésmentes OmniShelf</string>
+   <string name="pro_pdf_description_ads_free">Hirdetésmentes VeliRead</string>
    <string name="rotate">Elforgatás</string>
    <string name="split_pages_in_two">Oldal felosztása</string>
    <string name="save_changes">Menti a módosításokat?</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">A legkényelmesebb PDF olvasó elektronikus dokumentumok olvasására</string>
    <string name="books">Könyvek</string>
    <string name="reading_out_loud">TTS-olvasás</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (hirdetésmentes): A vezető ePUB és PDF-olvasó</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (hirdetésmentes): A vezető ePUB és PDF-olvasó</string>
    <string name="custom_text">Egyéni szöveg</string>
    <string name="cd_search_books_in_the_library">Könyvek keresése a könyvtárban</string>
    <string name="cd_clear_search_reasult">Keresési eredmények törlése</string>
@@ -456,7 +456,7 @@
    <string name="number">Szám</string>
    <string name="percent">Százalék</string>
    <string name="awards">Díjak</string>
-   <string name="close_book_and_application">Könyv bezárása és kilépés a OmniShelf alkalmazásból</string>
+   <string name="close_book_and_application">Könyv bezárása és kilépés a VeliRead alkalmazásból</string>
    <string name="percent_and_number">Mindkettő</string>
    <string name="current_page">Olvasási folyamat</string>
    <string name="backup_folder">Mentési mappa</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Tükrözött körülvágás</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">A könyv szerzőjének és címének kiolvasása a metaadatokból (PDF)</string>
    <string name="meta_tags">Meta-címkék</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Egy hirdetésmentes alkalmazás, amely ebből az alkalmazásból is eltávolítja a hirdetéseket</string>
+   <string name="librera_pro"><b>VeliRead</b>: Egy hirdetésmentes alkalmazás, amely ebből az alkalmazásból is eltávolítja a hirdetéseket</string>
    <string name="annotation">Széljegyzet</string>
    <string name="book">Könyv</string>
    <string name="information">Fájlinformációk</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">A felhőtár nincs csatlakoztatva</string>
    <string name="cloud_sync_folder">Felhő mappa szinkronizálása</string>
    <string name="clouds">Felhőtárak</string>
-   <string name="librera_cloud">OmniShelf felhő</string>
+   <string name="librera_cloud">VeliRead felhő</string>
    <string name="hide_search_bar">Keresősáv elrejtése</string>
    <string name="show_search_bar">Keresősáv megjelenítése</string>
    <string name="never">Soha</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Egyetlen érintéssel</string>
    <string name="long_tap">Hosszú koppintás</string>
    <string name="select_mode">Mód kiválasztása</string>
-   <string name="msg_migration">Vigye át a [OmniShelf] könyvtárat egy másik eszközre az adatok migrálásához.</string>
-   <string name="msg_sync">Szinkronizálja a [OmniShelf] mappát más eszközökkel a Google Drive vagy harmadik féltől származó alkalmazások segítségével.</string>
+   <string name="msg_migration">Vigye át a [VeliRead] könyvtárat egy másik eszközre az adatok migrálásához.</string>
+   <string name="msg_sync">Szinkronizálja a [VeliRead] mappát más eszközökkel a Google Drive vagy harmadik féltől származó alkalmazások segítségével.</string>
    <string name="display_alert_if_cropping_is_on">Riasztás megjelenítése, ha a vágás be van kapcsolva</string>
    <string name="scan_for_new_books_at_launch">Új könyvek keresése a megjelenéskor</string>
    <string name="show_contrast_and_brightness_button">Kontraszt és fényerő megjelenítése gomb</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Könyvtár mappái</string>
    <string name="folder_no_access">Nincs hozzáférés · koppintson az újbóli engedélyezéshez</string>
    <string name="watch">Megnézem</string>
-   <string name="librerax_not_installed">A OmniShelf nincs telepítve. Töltse le és telepítse, majd nyissa meg újra a könyvet.</string>
+   <string name="librerax_not_installed">A VeliRead nincs telepítve. Töltse le és telepítse, majd nyissa meg újra a könyvet.</string>
    <string name="remove_library_folder">Eltávolítja ezt a mappát a könyvtárból? A benne lévő fájlok nem törlődnek.</string>
    <string name="epub_engine">EPUB-motor</string>
    <string name="msg_epub_engine_unavailable">A WebView nem érhető el ezen az eszközön.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Ez a build nem tartalmazza a PDFium könyvtárakat.</string>
    <string name="book_open_failed">Ezt a könyvet nem sikerült megnyitni.</string>
    <string name="book_open_crashed">Az alkalmazás legutóbb váratlanul bezárult a könyv megnyitása közben.</string>
-   <string name="try_librerax">Próbálja megnyitni a OmniShelf-ben.</string>
-   <string name="get_librerax">Lehet, hogy a OmniShelf meg tudja nyitni. Töltse le innen:</string>
-   <string name="open_in_librerax">Megnyitás a OmniShelf-ben</string>
+   <string name="try_librerax">Próbálja megnyitni a VeliRead-ben.</string>
+   <string name="get_librerax">Lehet, hogy a VeliRead meg tudja nyitni. Töltse le innen:</string>
+   <string name="open_in_librerax">Megnyitás a VeliRead-ben</string>
    <string name="try_again">Újra</string>
-   <string name="export_to_librerax">Exportálás a OmniShelf-be</string>
-   <string name="update_librerax">Frissítse a OmniShelf-et a legújabb verzióra a Librerából való importáláshoz.</string>
-   <string name="librerax_migrate">Ez az alkalmazás a továbbiakban nem kap támogatást, és hamarosan eltávolítjuk. Kérjük, váltson a OmniShelf-re, a modern könyvolvasónkra. Telepítés után az olvasási előrehaladást és a jegyzeteket exportálhatja az új alkalmazásba.</string>
-   <string name="librerax_migrate_installed">Ez az alkalmazás a továbbiakban nem kap támogatást, és hamarosan eltávolítjuk. Vigye át az olvasási előrehaladást, a kedvenceket, a könyvjelzőket és a címkéket a OmniShelf-be.</string>
+   <string name="export_to_librerax">Exportálás a VeliRead-be</string>
+   <string name="update_librerax">Frissítse a VeliRead-et a legújabb verzióra a Librerából való importáláshoz.</string>
+   <string name="librerax_migrate">Ez az alkalmazás a továbbiakban nem kap támogatást, és hamarosan eltávolítjuk. Kérjük, váltson a VeliRead-re, a modern könyvolvasónkra. Telepítés után az olvasási előrehaladást és a jegyzeteket exportálhatja az új alkalmazásba.</string>
+   <string name="librerax_migrate_installed">Ez az alkalmazás a továbbiakban nem kap támogatást, és hamarosan eltávolítjuk. Vigye át az olvasási előrehaladást, a kedvenceket, a könyvjelzőket és a címkéket a VeliRead-be.</string>
    <string name="reading_progress">Olvasási előrehaladás</string>
    <string name="add_to_home_screen">Hozzáadás a kezdőképernyőhöz</string>
 </resources>

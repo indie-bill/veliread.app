@@ -8,8 +8,9 @@
     <LinearLayout
         android:id="@+id/topPanel"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/wh_button"
-        android:layout_margin="@dimen/panel_padding"
+        android:layout_height="56dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="4dp"
         android:background="@drawable/bg_search_second"
         android:gravity="center_vertical"
         android:orientation="horizontal">
@@ -23,9 +24,9 @@
             android:background="@drawable/bg_round_button"
             android:contentDescription="@string/back"
             android:padding="6dip"
-            android:src="@drawable/glyphicons_223_chevron_left"
+            android:src="@drawable/ic_vr_chevron_left"
             android:tag="no_tint"
-            android:tint="@color/white" />
+            android:tint="@color/vr_ink" />
 
         <TextView
             android:id="@+id/searchOld"
@@ -71,8 +72,10 @@
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:text="@string/bookmarks"
-            android:textColor="@color/white"
-            android:textStyle="bold" android:textAllCaps="true" />
+            android:textColor="@color/vr_ink"
+            android:textSize="26sp"
+            android:textAllCaps="false"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/importBookmarks"
@@ -94,38 +97,48 @@
 
         <ImageView
             android:id="@+id/onSettings"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
-            android:layout_weight="0"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/settings"
-            android:src="@drawable/glyphicons_137_cogwheel" />
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/search"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/search"
-            android:src="@drawable/glyphicons_28_search" />
+            android:src="@drawable/ic_vr_search"
+            android:tint="@color/vr_ink" />
 
 
         <ImageView
             android:id="@+id/onListGrid"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
             android:contentDescription="@string/menu"
-            android:src="@drawable/my_glyphicons_114_paragraph_justify"
-            android:tint="@color/white" />
-            <ImageView
-                android:id="@+id/settingsGear"
-                style="@style/buttonTop"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:contentDescription="@string/preferences"
-                android:src="@drawable/glyphicons_137_cogwheel"
-                android:tint="@color/white" />
+            android:src="@drawable/ic_vr_grid"
+            android:tint="@color/vr_ink" />
+
+        <ImageView
+            android:id="@+id/settingsGear"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:padding="8dp"
+            android:contentDescription="@string/preferences"
+            android:src="@drawable/ic_vr_settings"
+            android:tint="@color/vr_ink" />
     </LinearLayout>
 
     <RelativeLayout
@@ -174,18 +187,44 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <!-- A blank tab reads as broken; it says what it is and how to fill it. -->
-        <TextView
+        <!-- 空态：发丝线书页 + 衬线标题 + 既有说明，不再是一行孤零零的灰字。 -->
+        <LinearLayout
             android:id="@+id/bookmarksEmpty"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:gravity="center"
-            android:padding="32dip"
-            android:text="@string/bookmarks_empty_hint"
-            android:textSize="14sp"
-            android:visibility="gone"
-            tools:ignore="HardcodedText" />
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="72dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/vr_empty_folio" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="serif"
+                android:text="@string/bookmarks"
+                android:textColor="@color/vr_ink"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:maxWidth="270dp"
+                android:text="@string/bookmarks_empty_hint"
+                android:textColor="@color/vr_ink_secondary"
+                android:textSize="13sp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
     </FrameLayout>
 
 </LinearLayout>

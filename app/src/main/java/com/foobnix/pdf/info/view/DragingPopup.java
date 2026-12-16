@@ -77,7 +77,8 @@ public abstract class DragingPopup {
             width = (int) (width * 1.25);
         }
         this.width = width;
-        this.heigth = Math.min(Dips.dpToPx(heigth), Dips.screenHeight() - Dips.dpToPx(40));
+        int maxSafeH = Math.max(Dips.dpToPx(220), Dips.screenHeight() - Dips.dpToPx(290));
+        this.heigth = Math.min(Dips.dpToPx(heigth), maxSafeH);
 
         inflater = LayoutInflater.from(anchor.getContext());
 
@@ -172,19 +173,28 @@ public abstract class DragingPopup {
     public void initState() {
         try {
             String tag = getTAG() + Dips.screenWidth();
+            int maxSafeH = Math.max(Dips.dpToPx(220), Dips.screenHeight() - Dips.dpToPx(290));
+            int topSafeY = Dips.dpToPx(98);
+            int botSafeY = Dips.screenHeight() - Dips.dpToPx(175);
             if (cache.containsKey(tag)) {
                 Place place = cache.get(tag);
-                AnchorHelper.setXY(anchor, place.x, place.y);
+                int clampedH = Math.min(place.height, maxSafeH);
+                int clampedY = Math.max(topSafeY, Math.min(place.y, botSafeY - clampedH));
+                AnchorHelper.setXY(anchor, place.x, clampedY);
                 popupView.getLayoutParams().width = place.width;
-                popupView.getLayoutParams().height = place.height;
+                popupView.getLayoutParams().height = clampedH;
 
-                LOG.d("Anchor Load", tag, place.x, place.y, place.width, place.height);
+                LOG.d("Anchor Load", tag, place.x, clampedY, place.width, clampedH);
 
                 popupView.requestLayout();
             } else {
-                AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2, (Dips.screenHeight() - heigth) / 2);
+                int centerY = Math.max(topSafeY, (Dips.screenHeight() - heigth) / 2 - Dips.dpToPx(28));
+                if (centerY + heigth > botSafeY) {
+                    centerY = Math.max(topSafeY, botSafeY - heigth);
+                }
+                AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2, centerY);
                 popupView.getLayoutParams().width = Dips.dpToPx(width);
-                popupView.getLayoutParams().height = heigth;// Dips.dpToPx(heigth);
+                popupView.getLayoutParams().height = heigth;
                 popupView.requestLayout();
             }
         } catch (Exception e) {

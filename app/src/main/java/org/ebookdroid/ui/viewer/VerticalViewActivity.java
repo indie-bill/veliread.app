@@ -32,6 +32,7 @@ import com.foobnix.pdf.info.Android6;
 import com.foobnix.pdf.info.ExtUtils;
 import com.foobnix.pdf.info.PasswordDialog;
 import com.foobnix.pdf.info.R;
+import com.foobnix.pdf.info.TintUtil;
 import com.foobnix.pdf.info.model.BookCSS;
 import com.foobnix.pdf.info.view.BrightnessHelper;
 import com.foobnix.pdf.info.wrapper.DocumentController;
@@ -148,7 +149,9 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
             return;
         }
         setContentView(R.layout.activity_vertical_view);
-        DocumentController.applyEdgeToEdge(this);
+        // The strip kept for the status bar is the paper the top bar is painted in, so the
+        // two read as one surface and the system's icons go dark on it.
+        DocumentController.applyEdgeToEdge(this, false, TintUtil.chromeSurface());
 
 //        if (!Android6.canWrite(this)) {
 //            Android6.checkPermissions(this, true);
@@ -199,6 +202,7 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     @Override
     protected void onResume() {
         super.onResume();
+        com.foobnix.model.ReviewPrompt.onReaderStart();
         DocumentController.doRotation(this);
 
         if (AppState.get().fullScreenMode == AppState.FULL_SCREEN_FULLSCREEN) {
@@ -248,6 +252,7 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     @Override
     protected void onPause() {
         super.onPause();
+        com.foobnix.model.ReviewPrompt.onReaderStop(this);
         LOG.d("onPause", this.getClass());
         getController().onPause();
         try {

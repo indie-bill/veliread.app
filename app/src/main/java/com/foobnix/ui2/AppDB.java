@@ -115,6 +115,12 @@ public class AppDB {
 
 
         SQLiteDatabase writableDatabase = helper.getWritableDatabase();
+        try {
+            // Enable concurrent readers during background library scan writes to eliminate UI lock ANRs
+            writableDatabase.enableWriteAheadLogging();
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
         DaoMaster daoMaster = new DaoMaster(writableDatabase);
 
 
@@ -122,13 +128,18 @@ public class AppDB {
 
         fileMetaDao = daoSession.getFileMetaDao();
 
-        // Calibre's "no date" (0101-01-01, or 0100-12-31 after a time zone) used to be kept
-        // as a book published in the year 100 or 101.
+        // Run historical Calibre year cleanup once per database instead of two full-table scans on every cold start
         try {
-            writableDatabase.execSQL("UPDATE " + FileMetaDao.TABLENAME + " SET " + FileMetaDao.Properties.Year.columnName +
-                                     " = NULL WHERE " + FileMetaDao.Properties.Year.columnName + " <= " + PubDate.UNDEFINED_YEAR);
-            writableDatabase.execSQL("UPDATE " + FileMetaDao.TABLENAME + " SET " + FileMetaDao.Properties.PubDate.columnName +
-                                     " = NULL WHERE " + FileMetaDao.Properties.Year.columnName + " IS NULL");
+            android.content.SharedPreferences migPrefs =
+                    c.getApplicationContext().getSharedPreferences("veliread_db_migrations", Context.MODE_PRIVATE);
+            String migKey = "calibre_year_cleaned_" + appDB;
+            if (!migPrefs.getBoolean(migKey, false)) {
+                writableDatabase.execSQL("UPDATE " + FileMetaDao.TABLENAME + " SET " + FileMetaDao.Properties.Year.columnName +
+                                         " = NULL WHERE " + FileMetaDao.Properties.Year.columnName + " <= " + PubDate.UNDEFINED_YEAR);
+                writableDatabase.execSQL("UPDATE " + FileMetaDao.TABLENAME + " SET " + FileMetaDao.Properties.PubDate.columnName +
+                                         " = NULL WHERE " + FileMetaDao.Properties.Year.columnName + " IS NULL");
+                migPrefs.edit().putBoolean(migKey, true).apply();
+            }
         } catch (Exception e) {
             LOG.e(e);
         }

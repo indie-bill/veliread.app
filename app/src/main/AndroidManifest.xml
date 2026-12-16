@@ -5,7 +5,7 @@
     android:versionCode="941"
     android:versionName="7.12.87">
 
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
@@ -17,6 +17,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Play filters devices by the features an app declares. The reader works on a
+         Chromebook and on any device with a pointer, so the touchscreen is declared
+         optional: without this line those devices never see the listing. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
 
 
@@ -49,6 +54,7 @@
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="true"
         android:roundIcon="${appRoundIcon}"
         android:theme="@style/StyledIndicatorsBlack"
         android:usesCleartextTraffic="true"
@@ -58,12 +64,6 @@
             android:name="android.webkit.WebView.MetricsOptOut"
             android:value="true" />
 
-        <meta-data
-            android:name="omnishelf.ADMOB_BANNER_ID"
-            android:value="${admobBannerId}" />
-        <meta-data
-            android:name="omnishelf.ADMOB_FULLSCREEN_ID"
-            android:value="${admobFullId}" />
         <meta-data
             android:name="librera.GOOGLE_DRIVE_KEY"
             android:value="${appGdriveKey}" />
@@ -75,11 +75,6 @@
         <meta-data
             android:name="librera.GOOGLE_WEB_CLIENT_ID"
             android:value="${appWebClientId}" />
-
-        <meta-data
-            android:name="omnishelf.ADMOB_REWARD"
-            android:value="${admobRewardId}" />
-
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -199,7 +194,7 @@
                 <data android:pathPattern=".*\\.log" />
                 <data android:pathPattern=".*\\.epub" />
                 <data android:pathPattern=".*\\.fb2" />
-                <data android:pathPattern=".*\\fb2.zip" />
+                <data android:pathPattern=".*\\.fb2\\.zip" />
                 <data android:pathPattern=".*\\.pdf" />
                 <data android:pathPattern=".*\\.djvu" />
                 <data android:pathPattern=".*\\.rtf" />
@@ -313,19 +308,6 @@
             android:exported="false"
             android:launchMode="singleTask" />
 
-
-        <activity
-            android:name="com.foobnix.test.ActivityA"
-            android:launchMode="singleTop"
-            android:exported="false">
-
-        </activity>
-
-        <activity
-            android:name="com.foobnix.test.ActivityB"
-            android:launchMode="singleTask"
-            android:exported="false" />
-
         <activity
             android:name="com.foobnix.ui2.MainTabs2"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
@@ -339,6 +321,10 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
 
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH1" />
@@ -381,6 +367,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/book_cover_provider" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DailyQuoteWidget"
+            android:exported="false"
+            android:label="${appName} · Quote">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_daily_quote_info" />
         </receiver>
 
         <service

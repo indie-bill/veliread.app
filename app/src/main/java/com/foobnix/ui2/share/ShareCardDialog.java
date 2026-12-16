@@ -15,11 +15,13 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
 import com.foobnix.android.utils.Apps;
@@ -65,9 +67,13 @@ public class ShareCardDialog {
             texts.chapter = "";
             texts.intro = activity.getString(R.string.share_card_intro);
             texts.scan = activity.getString(R.string.share_card_scan);
-            texts.url = activity.getString(R.string.share_card_url);
-            texts.urlLabel = texts.url.replace("https://", "").replace("http://", "").replace("/", "");
-            ShareQuoteCard.fillDates(texts);
+            texts.url = ShareQuoteCard.PLAY_STORE_URL;
+            texts.urlLabel = "Google Play · VeliRead";
+            texts.exLibris = AppState.get() != null && AppState.get().exLibrisName != null
+                    ? AppState.get().exLibrisName : "";
+            ShareQuoteCard.fillDates(texts, activity);
+
+            final ShareStudioL10n.Labels l10n = ShareStudioL10n.of(activity);
 
             dialog = new Dialog(activity, R.style.DialogRoundLight);
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -75,44 +81,210 @@ public class ShareCardDialog {
             dialog.setCanceledOnTouchOutside(true);
             if (dialog.getWindow() != null) {
                 dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                WindowManager.LayoutParams wlp = dialog.getWindow().getAttributes();
+                wlp.width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.92f);
+                wlp.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                dialog.getWindow().setAttributes(wlp);
             }
 
             final ImageView preview = dialog.findViewById(R.id.cardPreview);
-            final TextView label = dialog.findViewById(R.id.cardTemplate);
-            final Button share = dialog.findViewById(R.id.cardShare);
-            final Button saveToGallery = dialog.findViewById(R.id.cardSave);
-            final Button cancel = dialog.findViewById(R.id.cardCancel);
+            final TextView share = dialog.findViewById(R.id.cardShare);
+            final TextView saveToGallery = dialog.findViewById(R.id.cardSave);
+            final TextView copyCaption = dialog.findViewById(R.id.cardCopyCaption);
+            final TextView cancel = dialog.findViewById(R.id.cardCancel);
+            final TextView editQuote = dialog.findViewById(R.id.cardEditQuote);
+            final TextView exLibrisBtn = dialog.findViewById(R.id.cardExLibris);
+            final TextView studioTitle = dialog.findViewById(R.id.cardStudioTitle);
+            final TextView ratioLabel = dialog.findViewById(R.id.ratioLabel);
+            if (ratioLabel != null) {
+                ratioLabel.setText(l10n.ratio);
+            }
+            if (copyCaption != null) {
+                copyCaption.setText(ShareStudioL10n.copyCaptionLabel(activity));
+            }
+            final TextView[] chips = {
+                    dialog.findViewById(R.id.cardT0), dialog.findViewById(R.id.cardT1),
+                    dialog.findViewById(R.id.cardT2), dialog.findViewById(R.id.cardT3),
+                    dialog.findViewById(R.id.cardT4), dialog.findViewById(R.id.cardT5),
+                    dialog.findViewById(R.id.cardT6), dialog.findViewById(R.id.cardT7),
+                    dialog.findViewById(R.id.cardT8), dialog.findViewById(R.id.cardT9)};
+            for (int i = 0; i < chips.length && i < l10n.editions.length; i++) {
+                if (chips[i] != null) {
+                    chips[i].setText(l10n.editions[i]);
+                }
+            }
+            final TextView[] ratios = {
+                    dialog.findViewById(R.id.ratio45),
+                    dialog.findViewById(R.id.ratio916),
+                    dialog.findViewById(R.id.ratio11)};
+            final TextView toggleGrain = dialog.findViewById(R.id.toggleGrain);
+            final TextView toggleSeal = dialog.findViewById(R.id.toggleSeal);
+            final TextView toggleQr = dialog.findViewById(R.id.toggleQr);
 
             int start = AppState.get().shareCardTemplate;
             if (start < 0 || start >= ShareQuoteCard.TEMPLATE_COUNT) {
-                start = ShareQuoteCard.T_DATE_PAPER;
+                start = ShareQuoteCard.T_BROADSHEET;
             }
             final int[] current = {start};
             final Bitmap[] cover = {null};
-            render(preview, texts, current[0], label, cover[0]);
+            final ShareQuoteCard.Options opts = new ShareQuoteCard.Options();
 
-            dialog.findViewById(R.id.cardPrev).setOnClickListener(v -> {
-                current[0] = (current[0] + ShareQuoteCard.TEMPLATE_COUNT - 1) % ShareQuoteCard.TEMPLATE_COUNT;
-                render(preview, texts, current[0], label, cover[0]);
-            });
-            dialog.findViewById(R.id.cardNext).setOnClickListener(v -> {
-                current[0] = (current[0] + 1) % ShareQuoteCard.TEMPLATE_COUNT;
-                render(preview, texts, current[0], label, cover[0]);
-            });
+            final Runnable updateHeader = () -> {
+                if (studioTitle != null) {
+                    studioTitle.setText(String.format(Locale.US, l10n.editionFmt,
+                            current[0] + 1, ShareQuoteCard.TEMPLATE_COUNT));
+                }
+            };
+
+            final View.OnClickListener openEditor = v -> {
+                android.app.AlertDialog.Builder eb = new android.app.AlertDialog.Builder(activity, R.style.DialogRoundLight);
+                eb.setTitle(R.string.edit);
+                final android.widget.EditText input = new android.widget.EditText(activity);
+                input.setText(texts.quote);
+                input.setSelection(texts.quote.length());
+                input.setMinLines(3);
+                input.setMaxLines(8);
+                int pad = com.foobnix.android.utils.Dips.dpToPx(18);
+                android.widget.FrameLayout box = new android.widget.FrameLayout(activity);
+                box.setPadding(pad, com.foobnix.android.utils.Dips.dpToPx(8), pad, com.foobnix.android.utils.Dips.dpToPx(4));
+                box.addView(input);
+                eb.setView(box);
+                eb.setNegativeButton(R.string.cancel, (d, which) -> d.dismiss());
+                eb.setPositiveButton(R.string.ok, (d, which) -> {
+                    String updated = input.getText() == null ? "" : input.getText().toString().trim();
+                    if (!updated.isEmpty()) {
+                        texts.quote = updated;
+                        render(preview, texts, current[0], cover[0], opts);
+                    }
+                });
+                eb.show();
+            };
+            if (editQuote != null) {
+                editQuote.setOnClickListener(openEditor);
+            }
+            if (exLibrisBtn != null) {
+                exLibrisBtn.setOnClickListener(v -> {
+                    boolean isZh = ShareQuoteCard.activeLocale(activity) != null
+                            && "zh".equalsIgnoreCase(ShareQuoteCard.activeLocale(activity).getLanguage());
+                    android.app.AlertDialog.Builder eb = new android.app.AlertDialog.Builder(activity, R.style.DialogRoundLight);
+                    eb.setTitle(isZh ? "定制我的专属藏书印" : "Personal Ex Libris Seal");
+                    final android.widget.EditText input = new android.widget.EditText(activity);
+                    input.setSingleLine(true);
+                    input.setHint(isZh ? "输入署名或笔名（留空隐藏）" : "Your name or pen name (blank to hide)");
+                    input.setText(texts.exLibris == null ? "" : texts.exLibris);
+                    input.setSelection(input.getText().length());
+                    int pad = com.foobnix.android.utils.Dips.dpToPx(18);
+                    android.widget.FrameLayout box = new android.widget.FrameLayout(activity);
+                    box.setPadding(pad, com.foobnix.android.utils.Dips.dpToPx(8), pad, com.foobnix.android.utils.Dips.dpToPx(4));
+                    box.addView(input);
+                    eb.setView(box);
+                    eb.setNegativeButton(R.string.cancel, (d, which) -> d.dismiss());
+                    eb.setPositiveButton(R.string.ok, (d, which) -> {
+                        String val = input.getText() == null ? "" : input.getText().toString().trim();
+                        if (val.length() > 24) val = val.substring(0, 24);
+                        texts.exLibris = val;
+                        if (AppState.get() != null) {
+                            AppState.get().exLibrisName = val;
+                            if (AppProfile.syncState != null) {
+                                try {
+                                    com.foobnix.android.utils.IO.writeObjSync(AppProfile.syncState, AppState.get());
+                                } catch (Throwable ignored) {}
+                            }
+                        }
+                        render(preview, texts, current[0], cover[0], opts);
+                    });
+                    eb.show();
+                });
+            }
+            preview.setOnClickListener(openEditor);
+
+            for (int i = 0; i < chips.length; i++) {
+                if (chips[i] == null) {
+                    continue;
+                }
+                final int template = i;
+                chips[i].setOnClickListener(v -> {
+                    if (template >= ShareQuoteCard.TEMPLATE_COUNT || template == current[0]) {
+                        return;
+                    }
+                    current[0] = template;
+                    updateHeader.run();
+                    render(preview, texts, template, cover[0], opts);
+                    styleChips(chips, template);
+                });
+            }
+            for (int i = 0; i < ratios.length; i++) {
+                if (ratios[i] == null) continue;
+                final int ratio = i;
+                ratios[i].setOnClickListener(v -> {
+                    if (opts.ratio == ratio) return;
+                    opts.ratio = ratio;
+                    styleRatios(ratios, ratio);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleGrain != null) {
+                toggleGrain.setOnClickListener(v -> {
+                    opts.cottonGrain = !opts.cottonGrain;
+                    styleToggle(toggleGrain, l10n.grain, opts.cottonGrain);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleSeal != null) {
+                toggleSeal.setOnClickListener(v -> {
+                    opts.showDate = !opts.showDate;
+                    styleToggle(toggleSeal, l10n.date, opts.showDate);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+            if (toggleQr != null) {
+                toggleQr.setOnClickListener(v -> {
+                    opts.showQr = !opts.showQr;
+                    styleToggle(toggleQr, l10n.qr, opts.showQr);
+                    render(preview, texts, current[0], cover[0], opts);
+                });
+            }
+
+            updateHeader.run();
+            styleChips(chips, current[0]);
+            styleRatios(ratios, opts.ratio);
+            styleToggle(toggleGrain, l10n.grain, opts.cottonGrain);
+            styleToggle(toggleSeal, l10n.date, opts.showDate);
+            styleToggle(toggleQr, l10n.qr, opts.showQr);
+            render(preview, texts, current[0], cover[0], opts);
+
             share.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
-                shareBitmap(activity, texts, current[0], cover[0]);
+                shareBitmap(activity, texts, current[0], cover[0], opts);
                 dismiss();
+                onCardExported(activity);
             });
             saveToGallery.setOnClickListener(v -> {
                 rememberTemplate(current[0]);
-                Bitmap card = ShareQuoteCard.create(activity, texts, current[0], cover[0]).render();
+                Bitmap card = ShareQuoteCard.create(activity, texts, current[0], cover[0], opts).render();
                 if (saveToAlbum(activity, card)) {
                     Toast.makeText(activity, R.string.success, Toast.LENGTH_SHORT).show();
+                    onCardExported(activity);
                 } else {
                     Toast.makeText(activity, R.string.fail, Toast.LENGTH_SHORT).show();
                 }
             });
+            if (copyCaption != null) {
+                copyCaption.setOnClickListener(v -> {
+                    try {
+                        String caption = buildShareCaption(texts, current[0]);
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                activity.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("VeliRead", caption));
+                            Toast.makeText(activity, activity.getString(R.string.success) + " \u2713",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Throwable e) {
+                        LOG.e(e);
+                    }
+                });
+            }
             cancel.setOnClickListener(v -> dismiss());
             dialog.show();
 
@@ -123,7 +295,7 @@ public class ShareCardDialog {
                     }
                     cover[0] = bitmap;
                     if (dialog != null && dialog.isShowing()) {
-                        render(preview, texts, current[0], label, bitmap);
+                        render(preview, texts, current[0], bitmap, opts);
                     }
                 });
             }
@@ -217,11 +389,95 @@ public class ShareCardDialog {
     }
 
     private static void render(ImageView preview, ShareQuoteCard.Texts texts, int template,
-                               TextView label, Bitmap cover) {
-        Bitmap card = ShareQuoteCard.create(preview.getContext(), texts, template, cover).render();
+                               Bitmap cover, ShareQuoteCard.Options opts) {
+        Bitmap card = ShareQuoteCard.create(preview.getContext(), texts, template, cover, opts).render();
         preview.setImageBitmap(card);
-        label.setText((template + 1) + " / " + ShareQuoteCard.TEMPLATE_COUNT);
         exportForVerification(preview.getContext(), card, template);
+    }
+
+    private static void styleRatios(TextView[] ratios, int selected) {
+        for (int i = 0; i < ratios.length; i++) {
+            if (ratios[i] == null) continue;
+            boolean on = i == selected;
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(999));
+            if (on) {
+                bg.setColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_ink));
+                ratios[i].setTextColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_paper));
+            } else {
+                bg.setColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_alabaster));
+                bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                        ContextCompat.getColor(ratios[i].getContext(), R.color.vr_hairline));
+                ratios[i].setTextColor(ContextCompat.getColor(ratios[i].getContext(), R.color.vr_ink_secondary));
+            }
+            ratios[i].setBackground(bg);
+        }
+    }
+
+    private static void styleToggle(TextView view, String label, boolean on) {
+        if (view == null) return;
+        view.setText((on ? "\u25CF " : "\u25CB ") + label);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(10));
+        if (on) {
+            bg.setColor(0x14B83B28);
+            bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                    ContextCompat.getColor(view.getContext(), R.color.vr_cinnabar));
+            view.setTextColor(ContextCompat.getColor(view.getContext(), R.color.vr_cinnabar));
+            view.setTypeface(null, android.graphics.Typeface.BOLD);
+        } else {
+            bg.setColor(ContextCompat.getColor(view.getContext(), R.color.vr_alabaster));
+            bg.setStroke(Math.max(1, com.foobnix.android.utils.Dips.DP_1),
+                    ContextCompat.getColor(view.getContext(), R.color.vr_hairline));
+            view.setTextColor(ContextCompat.getColor(view.getContext(), R.color.vr_ink_secondary));
+            view.setTypeface(null, android.graphics.Typeface.NORMAL);
+        }
+        view.setBackground(bg);
+    }
+
+    /** Tactile material-swatch chips reflecting all 10 timeless museum editions. */
+    private static void styleChips(TextView[] chips, int selected) {
+        int[] fills = {
+                0xFFFAF8F3, // 0 Broadsheet
+                0xFFC0492E, // 1 Penguin Cloth
+                0xFFFFFFFF, // 2 Margin
+                0xFF161412, // 3 Nocturne
+                0xFFA63424, // 4 Cinnabar
+                0xFFF4F2EC, // 5 Swiss Grid
+                0xFF172536, // 6 Oxford Navy
+                0xFF1A2E25, // 7 Botanical Forest
+                0xFFF2E8D2, // 8 Chapbook Vellum
+                0xFFEAE7DF  // 9 Gallery Mat
+        };
+        int[] inks = {
+                0xFF1B1917, // 0 Broadsheet
+                0xFFFAF6EE, // 1 Penguin Cloth
+                0xFF1A1816, // 2 Margin
+                0xFFF0EAE0, // 3 Nocturne
+                0xFFFCF7F0, // 4 Cinnabar
+                0xFF141311, // 5 Swiss Grid
+                0xFFC6A76C, // 6 Oxford Navy (antique brass ink)
+                0xFFF3EFE4, // 7 Botanical Forest
+                0xFF221A13, // 8 Chapbook Vellum
+                0xFF191715  // 9 Gallery Mat
+        };
+        for (int i = 0; i < chips.length; i++) {
+            if (chips[i] == null || i >= fills.length) {
+                continue;
+            }
+            boolean on = i == selected;
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(com.foobnix.android.utils.Dips.dpToPx(10));
+            bg.setColor(fills[i]);
+            int strokeW = com.foobnix.android.utils.Dips.dpToPx(on ? 2 : 1);
+            int strokeColor = on
+                    ? ContextCompat.getColor(chips[i].getContext(), R.color.vr_cinnabar)
+                    : ContextCompat.getColor(chips[i].getContext(), R.color.vr_hairline);
+            bg.setStroke(strokeW, strokeColor);
+            chips[i].setBackground(bg);
+            chips[i].setTextColor(inks[i]);
+            chips[i].setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
     }
 
     /**
@@ -260,19 +516,19 @@ public class ShareCardDialog {
      * Writes the card into the phone's gallery.
      *
      * <p>On Android 10 and later this uses MediaStore with a relative path, which needs no
-     * permission at all and puts the file in Pictures/OmniShelf. Older releases insert through
+     * permission at all and puts the file in Pictures/VeliRead. Older releases insert through
      * MediaStore's data column and then ask the media scanner to index the file; the write
      * permission is already declared for those versions.
      */
     private static boolean saveToAlbum(Activity activity, Bitmap card) {
-        String name = "omnishelf-quote-" + System.currentTimeMillis() + ".png";
+        String name = "veliread-quote-" + System.currentTimeMillis() + ".png";
         ContentResolver resolver = activity.getContentResolver();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentValues values = new ContentValues();
             values.put(MediaStore.Images.Media.DISPLAY_NAME, name);
             values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
             values.put(MediaStore.Images.Media.RELATIVE_PATH,
-                    Environment.DIRECTORY_PICTURES + "/OmniShelf");
+                    Environment.DIRECTORY_PICTURES + "/VeliRead");
             values.put(MediaStore.Images.Media.IS_PENDING, 1);
             Uri uri = null;
             try {
@@ -301,7 +557,7 @@ public class ShareCardDialog {
         // Android 7-9: write into the public Pictures folder, then have it indexed.
         try {
             File dir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_PICTURES), "OmniShelf");
+                    Environment.DIRECTORY_PICTURES), "VeliRead");
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
             File file = new File(dir, name);
@@ -318,9 +574,9 @@ public class ShareCardDialog {
     }
 
     private static void shareBitmap(Activity activity, ShareQuoteCard.Texts texts, int template,
-                                    Bitmap cover) {
+                                    Bitmap cover, ShareQuoteCard.Options opts) {
         try {
-            Bitmap card = ShareQuoteCard.create(activity, texts, template, cover).render();
+            Bitmap card = ShareQuoteCard.create(activity, texts, template, cover, opts).render();
             File dir = new File(activity.getFilesDir(), "share");
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
@@ -335,9 +591,54 @@ public class ShareCardDialog {
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("image/png");
             intent.putExtra(Intent.EXTRA_STREAM, uri);
-            intent.putExtra(Intent.EXTRA_TEXT, texts.quote);
+            intent.putExtra(Intent.EXTRA_TEXT, buildShareCaption(texts, template));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(Intent.createChooser(intent, null));
+        } catch (Throwable e) {
+            LOG.e(e);
+        }
+    }
+
+    private static String buildShareCaption(ShareQuoteCard.Texts texts, int template) {
+        StringBuilder shareCopy = new StringBuilder();
+        shareCopy.append("\u201C").append(texts.quote).append("\u201D");
+        if (texts.title != null && texts.title.length() > 0) {
+            shareCopy.append("\n\u2014 ").append(texts.title);
+            if (texts.author != null && texts.author.length() > 0) {
+                shareCopy.append(" (").append(texts.author).append(")");
+            }
+        }
+        if (texts.intro != null && texts.intro.length() > 0) {
+            shareCopy.append("\n\nVeliRead \u00B7 ").append(texts.intro);
+        } else {
+            shareCopy.append("\n");
+        }
+        String link = String.format(Locale.US,
+                "%s&referrer=utm_source%%3Dcard%%26utm_medium%%3Dcaption%%26utm_campaign%%3De%02d",
+                ShareQuoteCard.PLAY_STORE_URL, Math.max(1, template + 1));
+        shareCopy.append("\n").append(link);
+        return shareCopy.toString();
+    }
+
+    /**
+     * Triggers Google Play's native 1-tap In-App Review sheet once, right after the reader
+     * saves or shares their 2nd quote card (peak reading satisfaction, zero nag).
+     * No-op on F-Droid / FOSS builds.
+     */
+    private static void onCardExported(final Activity activity) {
+        try {
+            AppState state = AppState.get();
+            state.shareCardExportCount += 1;
+            boolean shouldPrompt = state.shareCardExportCount >= 2 && !state.reviewPromptShown;
+            if (shouldPrompt) {
+                state.reviewPromptShown = true;
+            }
+            if (AppProfile.syncState != null) {
+                com.foobnix.android.utils.IO.writeObjSync(AppProfile.syncState, state);
+            }
+            if (shouldPrompt && activity != null && !activity.isFinishing()) {
+                mobi.librera.libgooglepro.RefiewForm.show(activity, () -> {});
+            }
         } catch (Throwable e) {
             LOG.e(e);
         }

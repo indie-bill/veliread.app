@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Taispeántar leabhair ó Íoslódálacha, ó chárta SD nó ó fhillteán sioncronaithe anseo.</string>
    <string name="bookmarks_empty_hint">Níl aon leabharmharc fós. Coinnigh focal brúite agus tú ag léamh chun áit a mharcáil.</string>
    <string name="share_quote_card">Roinn cárta athfhriotail</string>
-   <string name="contact_source_title">Cá bhfuaireas tú eolas faoi OmniShelf?</string>
+   <string name="contact_source_title">Cá bhfuaireas tú eolas faoi VeliRead?</string>
    <string name="contact_source_friend">Dúirt cara liom</string>
    <string name="contact_source_blog">Blag nó alt</string>
    <string name="contact_source_other">Áit éigin eile</string>
    <string name="contact_source_thanks">Go raibh maith agat. An seoladh an freagra seo chuig an bhforbróir? Ní sheoltar rud ar bith mura bpróbáil tú Seol.</string>
    <string name="contact_source_send">Seol</string>
-   <string name="share_card_intro">OmniShelf: léitheoir gan fógraí. 34 formáid, léamh os ard as líne, 55 teanga.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Gan fógraí, logáil isteach ná táillí. PDF/EPUB tapa as líne, 34 fhormáid, léamh os ard i 92 teanga.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Scanáil le léamh</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Stóráil</string>
    <string name="add_all_books_with_permission">Lig don aip, le do thoil, d\'fhillteán Íoslódálacha a scanadh chun leabhair a chur le do leabharlann go huathoibríoch.</string>
    <string name="allow_access_to_see_files">Ceadaigh rochtain ar gach comhad chun na leabhair san fhillteán seo a fheiceáil. Gan é, ní thaispeántar ach a chuid fillteán.</string>
-   <string name="save_settings_in_omnishelf_folder">Sábháil socruithe agus dul chun cinn léitheoireachta san fhillteán OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Sábháil socruithe agus dul chun cinn léitheoireachta san fhillteán VeliRead.</string>
    <string name="regrant_folder_title">Ceadaigh rochtain ar an bhfillteán arís</string>
    <string name="regrant_folder_msg">Ní féidir leis an aip %1$s a léamh a thuilleadh: baineann Android rochtain ar fhillteáin nuair a athshuiteáiltear an aip. Roghnaigh an fillteán arís ar an gcéad scáileán eile.</string>
    <string name="remind_msg">Am chun sos a ghlacadh!</string>
@@ -385,7 +385,7 @@
    <string name="on">Ar</string>
    <string name="open_in_browser">Oscailte sa bhrabhsálaí</string>
    <string name="press_color_to_apply">Roghnaigh dath</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf aon-fógraí</string>
+   <string name="pro_pdf_description_ads_free">VeliRead aon-fógraí</string>
    <string name="rotate">Rothlú</string>
    <string name="split_pages_in_two">Leathanach scoilte</string>
    <string name="save_changes">Sabháil na hathruithe?</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">An léitheoir is compordaí do dhoiciméid pdf agus djvu</string>
    <string name="books">Leabhair</string>
    <string name="reading_out_loud">Tts ag léamh</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf pro (saor ó ad): léitheoir epub agus pdf mór le rá</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead pro (saor ó ad): léitheoir epub agus pdf mór le rá</string>
    <string name="custom_text">Teideal</string>
    <string name="cd_search_books_in_the_library">Leabhair chuardaigh sa leabharlann</string>
    <string name="cd_clear_search_reasult">Torthaí cuardaigh soiléire</string>
@@ -456,7 +456,7 @@
    <string name="number">Leathanaigh</string>
    <string name="percent">Faoin gcéad</string>
    <string name="awards">Dámhachtainí</string>
-   <string name="close_book_and_application">Scoir OmniShelf</string>
+   <string name="close_book_and_application">Scoir VeliRead</string>
    <string name="percent_and_number">Araon</string>
    <string name="current_page">Táscaire dul chun cinn</string>
    <string name="backup_folder">Cúltaca</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Barr scáthánach</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Sleachta ainmneacha údair agus teidil leabhar ó mheiteashonraí (pdf)</string>
    <string name="meta_tags">Meiteachlibeanna</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Aip gan fógraí a bhaineann na fógraí den aip seo freisin</string>
+   <string name="librera_pro"><b>VeliRead</b>: Aip gan fógraí a bhaineann na fógraí den aip seo freisin</string>
    <string name="annotation">Anótáil</string>
    <string name="book">Leabhar</string>
    <string name="information">Eolas comhaid</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Níl scamall ceangailte</string>
    <string name="cloud_sync_folder">Fillteán sync scamall</string>
    <string name="clouds">Scamaill</string>
-   <string name="librera_cloud">Scamall OmniShelf</string>
+   <string name="librera_cloud">Scamall VeliRead</string>
    <string name="hide_search_bar">Barra cuardaigh a cheilt</string>
    <string name="show_search_bar">Taispeáin barra cuardaigh</string>
    <string name="never">Riamh</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Sconna aonair</string>
    <string name="long_tap">Sconna fada</string>
    <string name="select_mode">Mód roghnaithe</string>
-   <string name="msg_migration">Aistrigh an t-eolaire [OmniShelf] chuig gléas eile chun do chuid sonraí a aistriú.</string>
-   <string name="msg_sync">Sioncrónaigh an fillteán [OmniShelf] le gléasanna eile trí Google Drive nó aipeanna tríú páirtí.</string>
+   <string name="msg_migration">Aistrigh an t-eolaire [VeliRead] chuig gléas eile chun do chuid sonraí a aistriú.</string>
+   <string name="msg_sync">Sioncrónaigh an fillteán [VeliRead] le gléasanna eile trí Google Drive nó aipeanna tríú páirtí.</string>
    <string name="display_alert_if_cropping_is_on">Taispeáin foláireamh má tá bearradh ar siúl</string>
    <string name="scan_for_new_books_at_launch">Scanadh le haghaidh leabhar nua ag an seoladh</string>
    <string name="show_contrast_and_brightness_button">Cnaipe codarsnachta agus gile a thaispeáint</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Fillteáin na leabharlainne</string>
    <string name="folder_no_access">Gan rochtain · tapáil chun é a cheadú arís</string>
    <string name="watch">Féach</string>
-   <string name="librerax_not_installed">Níl OmniShelf suiteáilte. Íoslódáil agus suiteáil é, ansin oscail an leabhar arís.</string>
+   <string name="librerax_not_installed">Níl VeliRead suiteáilte. Íoslódáil agus suiteáil é, ansin oscail an leabhar arís.</string>
    <string name="remove_library_folder">An fillteán seo a bhaint den leabharlann? Ní scriosfar na comhaid atá ann.</string>
    <string name="epub_engine">Inneall EPUB</string>
    <string name="msg_epub_engine_unavailable">Níl WebView ar fáil ar an ngléas seo.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Níl leabharlanna PDFium sa leagan seo.</string>
    <string name="book_open_failed">Níorbh fhéidir an leabhar seo a oscailt.</string>
    <string name="book_open_crashed">Dúnadh an aip gan choinne agus an leabhar seo á oscailt an uair dheireanach.</string>
-   <string name="try_librerax">Bain triail as é a oscailt in OmniShelf.</string>
-   <string name="get_librerax">B\'fhéidir go mbeidh OmniShelf in ann é a oscailt. Íoslódáil anseo é:</string>
-   <string name="open_in_librerax">Oscail in OmniShelf</string>
+   <string name="try_librerax">Bain triail as é a oscailt in VeliRead.</string>
+   <string name="get_librerax">B\'fhéidir go mbeidh VeliRead in ann é a oscailt. Íoslódáil anseo é:</string>
+   <string name="open_in_librerax">Oscail in VeliRead</string>
    <string name="try_again">Bain triail eile as</string>
-   <string name="export_to_librerax">Easpórtáil go OmniShelf</string>
-   <string name="update_librerax">Nuashonraigh OmniShelf go dtí an leagan is déanaí chun iompórtáil ó OmniShelf.</string>
-   <string name="librerax_migrate">Ní thacófar leis an aip seo a thuilleadh agus bainfear í go luath. Bog go OmniShelf, ár léitheoir leabhar nua-aimseartha. Nuair a bheidh sí suiteáilte, is féidir leat do dhul chun cinn léitheoireachta agus do nótaí a easpórtáil chuig an aip nua.</string>
-   <string name="librerax_migrate_installed">Ní thacófar leis an aip seo a thuilleadh agus bainfear í go luath. Bog do dhul chun cinn léitheoireachta, do cheanáin, do leabharmharcanna agus do chlibeanna go OmniShelf.</string>
+   <string name="export_to_librerax">Easpórtáil go VeliRead</string>
+   <string name="update_librerax">Nuashonraigh VeliRead go dtí an leagan is déanaí chun iompórtáil ó VeliRead.</string>
+   <string name="librerax_migrate">Ní thacófar leis an aip seo a thuilleadh agus bainfear í go luath. Bog go VeliRead, ár léitheoir leabhar nua-aimseartha. Nuair a bheidh sí suiteáilte, is féidir leat do dhul chun cinn léitheoireachta agus do nótaí a easpórtáil chuig an aip nua.</string>
+   <string name="librerax_migrate_installed">Ní thacófar leis an aip seo a thuilleadh agus bainfear í go luath. Bog do dhul chun cinn léitheoireachta, do cheanáin, do leabharmharcanna agus do chlibeanna go VeliRead.</string>
    <string name="reading_progress">Dul chun cinn léitheoireachta</string>
    <string name="add_to_home_screen">Cuir leis an scáileán baile</string>
 </resources>

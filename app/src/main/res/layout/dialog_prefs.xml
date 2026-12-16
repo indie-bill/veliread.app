@@ -2,12 +2,16 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fadeScrollbars="false"
+    android:paddingBottom="18dp"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,7 +35,7 @@
                 android:gravity="center"
                 android:lines="2"
                 android:singleLine="false"
-                android:text="@string/reading_settings" />
+                android:text="@string/reading_settings" android:tag="no_tint"/>
 
             <View
                 android:tag="with_tint1"
@@ -50,7 +54,7 @@
                 android:gravity="center"
                 android:lines="2"
                 android:singleLine="false"
-                android:text="@string/advanced_settings" />
+                android:text="@string/advanced_settings" android:tag="no_tint"/>
 
             <View
                 android:tag="with_tint1"
@@ -68,7 +72,7 @@
                 android:gravity="center"
                 android:lines="2"
                 android:singleLine="false"
-                android:text="@string/status_bar" />
+                android:text="@string/status_bar" android:tag="no_tint"/>
 
             <View
                 android:tag="with_tint1"
@@ -241,7 +245,7 @@
                 style="@style/textLinkDropdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/orientation" />
+                android:text="@string/orientation" android:tag="no_tint"/>
         </LinearLayout>
 
         <LinearLayout
@@ -274,7 +278,7 @@
                 android:id="@+id/epubEngine"
                 style="@style/textLinkDropdown"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content" android:tag="no_tint"/>
         </LinearLayout>
 
         <LinearLayout
@@ -307,7 +311,7 @@
                 android:id="@+id/pdfEngine"
                 style="@style/textLinkDropdown"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content" android:tag="no_tint"/>
         </LinearLayout>
 
         <View
@@ -323,21 +327,21 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/formatted_text"
-            android:visibility="gone" />
+            android:visibility="gone" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
         <CheckBox
             android:id="@+id/isLineBreaksText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/continuous_text"
-            android:visibility="gone" />
+            android:visibility="gone" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
         <CheckBox
             android:id="@+id/isLineTitleBoldText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/bold_headings"
-            android:visibility="gone" />
+            android:visibility="gone" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
 
         <LinearLayout
@@ -348,7 +352,7 @@
                 android:id="@+id/isCharacterEncoding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/text_encoding" />
+                android:text="@string/text_encoding" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
             <TextView
                 android:id="@+id/characterEncoding"
@@ -358,7 +362,7 @@
                 android:layout_marginLeft="10dip"
                 android:layout_weight="0"
                 android:minWidth="50dip"
-                android:text="UTF-8" />
+                android:text="UTF-8" android:tag="no_tint"/>
 
         </LinearLayout>
 
@@ -433,7 +437,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="TimesNewRoman"
-                android:textSize="16sp" />
+                android:textSize="16sp" android:tag="no_tint"/>
 
             <ImageView
                 android:id="@+id/downloadFonts"
@@ -693,7 +697,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom"
                         android:layout_weight="0"
-                        android:text="@string/system_brightness" />
+                        android:text="@string/system_brightness" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
                 </LinearLayout>
 
                 <com.foobnix.pdf.info.view.CustomSeek
@@ -734,7 +738,7 @@
                 android:layout_width="100dip"
                 android:layout_height="wrap_content"
                 android:layout_weight="0"
-                android:text="@string/yes" />
+                android:text="@string/yes" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
         </LinearLayout>
 
         <LinearLayout
@@ -761,14 +765,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/enable_volume_keys" />
+                    android:text="@string/enable_volume_keys" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
                 <CheckBox
                     android:id="@+id/isReverseKyes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/reverse_keys" />
+                    android:text="@string/reverse_keys" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -794,7 +798,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
-                android:text="@string/open_in_the_dictionary" />
+                android:text="@string/open_in_the_dictionary" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
             <TextView
                 android:id="@+id/selectedDictionaly"
@@ -802,7 +806,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxWidth="180dp"
-                android:text="GoogleTranslate" />
+                android:text="GoogleTranslate" android:tag="no_tint"/>
         </LinearLayout>
 
         <!-- The row takes the dialog's width and the button its words': in a row only as wide as
@@ -819,7 +823,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
                 android:layout_weight="0"
-                android:text="" />
+                android:text="" android:tag="no_tint" android:buttonTint="@color/vr_cinnabar"/>
 
             <TextView
                 android:id="@+id/onBlueFilter"
@@ -827,7 +831,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="4dip"
-                android:text="@string/bluelight_filter" />
+                android:text="@string/bluelight_filter" android:tag="no_tint"/>
 
         </LinearLayout>
 

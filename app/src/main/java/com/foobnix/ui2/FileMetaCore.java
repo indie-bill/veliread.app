@@ -93,16 +93,33 @@ public class FileMetaCore {
 
         try {
             if (FileMetaCore.STATE_FULL != fileMeta.getState()) {
-                if (ExtUtils.isExteralSD(path)) {
-                    // There is no file behind a document uri: what a row shows is asked of the
-                    // provider, and the rest is read from a copy that is thrown away at once.
-                    FileMetaCore.get().upadteBasicMetaSaf(LibreraApp.context, fileMeta);
-                    FileMetaCore.get().udpateFullMetaSaf(LibreraApp.context, fileMeta);
-                } else {
-                    EbookMeta ebookMeta = FileMetaCore.get().getEbookMeta(path, CacheDir.ZipApp, true);
+                if (com.foobnix.sys.ScanCrashGuard.isPoisoned(LibreraApp.context, path)) {
+                    LOG.d("ScanCrashGuard: skipping poisoned metadata parse", path);
+                    if (!ExtUtils.isExteralSD(path)) {
+                        FileMetaCore.get().upadteBasicMeta(fileMeta, new File(path));
+                    }
+                    fileMeta.setState(FileMetaCore.STATE_FULL);
+                    if (isSearhcBook) {
+                        fileMeta.setIsSearchBook(true);
+                    }
+                    AppDB.get().update(fileMeta);
+                    return fileMeta;
+                }
+                final String crashSig = com.foobnix.sys.ScanCrashGuard.entering(LibreraApp.context, path);
+                try {
+                    if (ExtUtils.isExteralSD(path)) {
+                        // There is no file behind a document uri: what a row shows is asked of the
+                        // provider, and the rest is read from a copy that is thrown away at once.
+                        FileMetaCore.get().upadteBasicMetaSaf(LibreraApp.context, fileMeta);
+                        FileMetaCore.get().udpateFullMetaSaf(LibreraApp.context, fileMeta);
+                    } else {
+                        EbookMeta ebookMeta = FileMetaCore.get().getEbookMeta(path, CacheDir.ZipApp, true);
 
-                    FileMetaCore.get().upadteBasicMeta(fileMeta, new File(path));
-                    FileMetaCore.get().udpateFullMeta(fileMeta, ebookMeta);
+                        FileMetaCore.get().upadteBasicMeta(fileMeta, new File(path));
+                        FileMetaCore.get().udpateFullMeta(fileMeta, ebookMeta);
+                    }
+                } finally {
+                    com.foobnix.sys.ScanCrashGuard.exited(LibreraApp.context, crashSig);
                 }
 
 

@@ -149,11 +149,13 @@ public class DialogTranslateFromTo {
                 if (code.equals(CHINESE_TRADITIOANAL)) {
                     return "繁體中文";
                 }
-                if (code.length() > 2) {
-                    code = code.substring(0, 2);
+                Locale l = com.foobnix.ui2.MyContextWrapper.resolveLocale(code);
+                String name = code.contains("-r") || code.startsWith("b+")
+                        ? l.getDisplayName(l)
+                        : l.getDisplayLanguage(l);
+                if (name != null && !name.isEmpty()) {
+                    return TxtUtils.firstUppercase(name);
                 }
-                Locale l = new Locale(code);
-                return TxtUtils.firstUppercase(l.getDisplayLanguage(l));
             } catch (Exception e) {
                 LOG.e(e);
             }

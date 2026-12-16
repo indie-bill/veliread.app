@@ -35,6 +35,14 @@ import com.foobnix.pdf.info.wrapper.PopupHelper;
 import com.foobnix.pdf.search.activity.msg.NotifyAllFragments;
 import com.foobnix.ui2.AppDB;
 import com.foobnix.ui2.adapter.FileMetaAdapter;
+import com.foobnix.android.utils.Dips;
+import com.foobnix.model.AppAnnotation;
+import com.foobnix.pdf.info.AnnotationsData;
+import com.foobnix.ui2.share.ShareCardDialog;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -46,7 +54,7 @@ import java.util.List;
 
 public class FavoritesFragment2 extends UIFragment<FileMeta> {
     public static final Pair<Integer, Integer> PAIR =
-            new Pair<Integer, Integer>(R.string.starred, R.drawable.glyphicons_13_heart);
+            new Pair<Integer, Integer>(R.string.starred, R.drawable.ic_vr_heart);
 
     FileMetaAdapter recentAdapter;
     ImageView onListGrid, sortOrder, onSort;
@@ -93,6 +101,7 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
         recentAdapter.tempValue = FileMetaAdapter.TEMP_VALUE_FOLDER_PATH;
         bindAdapter(recentAdapter);
         bindAuthorsSeriesAdapter(recentAdapter);
+        buildPassages(view);
 
         syncronizedBooksTitle = getString(R.string.synchronized_books);
 
@@ -292,11 +301,16 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
             }
         });
 
+        // 旧版默认是紧凑列表；收藏页按设计改成书架（封面墙）。菜单里仍可切回其他视图。
+        if (AppState.get().starsMode != AppState.MODE_GRID
+                && AppState.get().starsMode != AppState.MODE_COVERS) {
+            AppState.get().starsMode = AppState.MODE_GRID;
+        }
         onGridList();
 
         populate();
 
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
 
         return view;
     }
@@ -356,7 +370,7 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
     }
 
     @Override public void onTintChanged() {
-        TintUtil.setBackgroundFillColor(panelRecent, TintUtil.color);
+        TintUtil.applyChromeBar(panelRecent);
 
     }
 
@@ -511,12 +525,125 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
         return allFavoriteFiles;
     }
 
+    /**
+     * 摘录：读者留下的话以横向纸卡呈现。数据来自标注库，没有摘录时整段隐藏；
+     * 点卡片直接进金句卡工坊，不改变任何既有编辑/删除逻辑。
+     */
+    private void buildPassages(View root) {
+        View section = root.findViewById(R.id.passagesSection);
+        LinearLayout row = root.findViewById(R.id.passagesRow);
+        if (section == null || row == null) {
+            return;
+        }
+        row.removeAllViews();
+        int added = 0;
+        try {
+            List<AppAnnotation> marks = AnnotationsData.get().all();
+            for (AppAnnotation mark : marks) {
+                if (added >= 8) {
+                    break;
+                }
+                if (mark == null || TxtUtils.isEmpty(mark.text)) {
+                    continue;
+                }
+                String quote = mark.text.replace('\n', ' ').replace('\r', ' ').trim();
+                if (quote.length() < 4) {
+                    continue;
+                }
+                String path = mark.getPath();
+                if (TxtUtils.isEmpty(path)) {
+                    continue;
+                }
+                FileMeta book = null;
+                try {
+                    book = AppDB.get().load(path);
+                } catch (Throwable ignored) {
+                }
+                String title = book != null && !TxtUtils.isEmpty(book.getTitle())
+                        ? book.getTitle()
+                        : path.substring(path.lastIndexOf('/') + 1);
+                String author = book == null || book.getAuthor() == null ? "" : book.getAuthor();
+                row.addView(passageCard(title, author, quote, Math.max(0, mark.page) + 1, path));
+                added++;
+            }
+        } catch (Throwable e) {
+            com.foobnix.android.utils.LOG.e(e);
+        }
+        section.setVisibility(added > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private View passageCard(final String title, final String author, final String quote,
+                             int page, final String path) {
+        LinearLayout card = new LinearLayout(getActivity());
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(TintUtil.chromeSurface());
+        bg.setCornerRadius(Dips.dpToPx(16));
+        bg.setStroke(Math.max(1, Dips.DP_1), TintUtil.chromeHairline());
+        card.setBackground(bg);
+        card.setPadding(Dips.dpToPx(14), Dips.dpToPx(12), Dips.dpToPx(14), Dips.dpToPx(12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                Dips.dpToPx(240), LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = Dips.dpToPx(10);
+        card.setLayoutParams(lp);
+        card.setClickable(true);
+        card.setFocusable(true);
+
+        TextView kicker = new TextView(getActivity());
+        kicker.setText(title.toUpperCase());
+        kicker.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 9.5f);
+        kicker.setLetterSpacing(0.10f);
+        kicker.setMaxLines(1);
+        kicker.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        kicker.setTextColor(TintUtil.chromeInkTertiary());
+        card.addView(kicker);
+
+        TextView words = new TextView(getActivity());
+        words.setText("\u201C" + quote + "\u201D");
+        words.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
+        words.setTypeface(TintUtil.literata(getActivity(), Typeface.ITALIC), Typeface.ITALIC);
+        words.setTextColor(TintUtil.chromeInk());
+        words.setMaxLines(6);
+        words.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams wordsLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        wordsLp.topMargin = Dips.dpToPx(7);
+        card.addView(words, wordsLp);
+
+        TextView meta = new TextView(getActivity());
+        meta.setText("PAGE " + page);
+        meta.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 9.5f);
+        meta.setLetterSpacing(0.12f);
+        meta.setTextColor(TintUtil.chromeInkSecondary());
+        LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        metaLp.topMargin = Dips.dpToPx(9);
+        card.addView(meta, metaLp);
+
+        card.setOnClickListener(v -> ShareCardDialog.show(getActivity(), quote, title, author, path));
+        return card;
+    }
+
     @Override public void populateDataInUI(List<FileMeta> items) {
         recentAdapter.getItemsList()
                      .clear();
         recentAdapter.getItemsList()
                      .addAll(items);
         recentAdapter.notifyDataSetChanged();
+        View empty = getView() == null ? null : getView().findViewById(R.id.favoritesEmpty);
+        if (empty != null) {
+            // The list also carries section dividers, so "empty" means no real file in it.
+            boolean isEmpty = true;
+            if (items != null) {
+                for (FileMeta meta : items) {
+                    if (meta != null && meta.getPath() != null && meta.getPath().length() > 0) {
+                        isEmpty = false;
+                        break;
+                    }
+                }
+            }
+            empty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        }
     }
 
     public void onGridList() {

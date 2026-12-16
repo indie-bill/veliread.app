@@ -11,14 +11,14 @@
    <string name="empty_hint_books">Os libros de Descargas, dunha tarxeta SD ou dun cartafol sincronizado aparecen aquí.</string>
    <string name="bookmarks_empty_hint">Aínda non hai marcadores. Manteña premida unha palabra mentres le para marcar un punto.</string>
    <string name="share_quote_card">Compartir a cita</string>
-   <string name="contact_source_title">Onde oíches falar de OmniShelf?</string>
+   <string name="contact_source_title">Onde oíches falar de VeliRead?</string>
    <string name="contact_source_friend">Díxomo un amigo</string>
    <string name="contact_source_blog">Blog ou artigo</string>
    <string name="contact_source_other">Noutro sitio</string>
    <string name="contact_source_thanks">Grazas. Enviar esta resposta ao desenvolvedor? Non se envía nada a non ser que premas Enviar.</string>
    <string name="contact_source_send">Enviar</string>
-   <string name="share_card_intro">OmniShelf: un lector sen anuncios. 34 formatos, voz sen conexión, 55 idiomas.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Sen anuncios, rexistro nin pagos. PDF/EPUB rápido sen conexión, 34 formatos, lectura en 92 idiomas.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Escanea para ler</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">Almacenamento</string>
    <string name="add_all_books_with_permission">Permite que a aplicación examine o teu cartafol de Descargas para engadir libros automaticamente á túa biblioteca.</string>
    <string name="allow_access_to_see_files">Permite o acceso a todos os ficheiros para ver os libros deste cartafol. Sen el só se amosan os seus cartafoles.</string>
-   <string name="save_settings_in_omnishelf_folder">Gardar a configuración e o progreso de lectura no cartafol OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Gardar a configuración e o progreso de lectura no cartafol VeliRead.</string>
    <string name="regrant_folder_title">Permitir de novo o acceso ao cartafol</string>
    <string name="regrant_folder_msg">A aplicación xa non pode ler %1$s: Android retira o acceso aos cartafoles ao reinstalar a aplicación. Escolle de novo o cartafol na seguinte pantalla.</string>
    <string name="remind_msg">É hora de facer unha pausa!</string>
@@ -387,7 +387,7 @@
    <string name="on">Activado</string>
    <string name="open_in_browser">Abrir no navegador</string>
    <string name="press_color_to_apply">Seleccionar cor</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf sen anuncios</string>
+   <string name="pro_pdf_description_ads_free">VeliRead sen anuncios</string>
    <string name="rotate">Xirar</string>
    <string name="split_pages_in_two">Dividir páxina</string>
    <string name="save_changes">Gardar trocos?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">O lector máis cómodo para documentos PDF e DjVu</string>
    <string name="books">Libros</string>
    <string name="reading_out_loud">Lectura en voz alta</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (sen anuncios): lector líder de ePUB e PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (sen anuncios): lector líder de ePUB e PDF</string>
    <string name="custom_text">Título</string>
    <string name="cd_search_books_in_the_library">Procurar libros na biblioteca</string>
    <string name="cd_clear_search_reasult">Limpar resultados da busca</string>
@@ -458,7 +458,7 @@
    <string name="number">Páxinas</string>
    <string name="percent">Porcentaxe</string>
    <string name="awards">Premios</string>
-   <string name="close_book_and_application">Saír de OmniShelf</string>
+   <string name="close_book_and_application">Saír de VeliRead</string>
    <string name="percent_and_number">Ambos</string>
    <string name="current_page">Indicador de progreso</string>
    <string name="backup_folder">Copia de seguridade</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">Recorte simétrico</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Extraer autores e títulos dos metadatos (PDF)</string>
    <string name="meta_tags">Metadatos</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Unha aplicación sen anuncios que tamén quita os anuncios desta aplicación</string>
+   <string name="librera_pro"><b>VeliRead</b>: Unha aplicación sen anuncios que tamén quita os anuncios desta aplicación</string>
    <string name="annotation">Anotación</string>
    <string name="book">Libro</string>
    <string name="information">Información do ficheiro</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">A nube non está conectada</string>
    <string name="cloud_sync_folder">Cartafol de sincronización na nube</string>
    <string name="clouds">Nubes</string>
-   <string name="librera_cloud">OmniShelf Cloud</string>
+   <string name="librera_cloud">VeliRead Cloud</string>
    <string name="hide_search_bar">Ocultar barra de busca</string>
    <string name="show_search_bar">Amosar barra de busca</string>
    <string name="never">Xamais</string>
@@ -715,14 +715,14 @@
    <string name="single_tap">Un só toque</string>
    <string name="long_tap">Toque longo</string>
    <string name="select_mode">Modo selección</string>
-   <string name="msg_migration">Transfire o cartafol [OmniShelf] a outro dispositivo para migrar os teus datos.</string>
-   <string name="msg_sync">Sincroniza o cartafol [OmniShelf] con outros dispositivos mediante Google Drive ou aplicacións de terceiros.</string>
+   <string name="msg_migration">Transfire o cartafol [VeliRead] a outro dispositivo para migrar os teus datos.</string>
+   <string name="msg_sync">Sincroniza o cartafol [VeliRead] con outros dispositivos mediante Google Drive ou aplicacións de terceiros.</string>
    <string name="display_alert_if_cropping_is_on">Amosar aviso se o recorte está activado</string>
    <string name="scan_for_new_books_at_launch">Escanear novos libros ao abrir a aplicación</string>
    <string name="show_contrast_and_brightness_button">Botón para amosar contraste e brillo</string>
    <string name="text_and_background_color">Texto e cor de fondo</string>
    <string name="watch">Ver</string>
-   <string name="librerax_not_installed">OmniShelf non está instalado. Descárgao e instálao e volve abrir o libro.</string>
+   <string name="librerax_not_installed">VeliRead non está instalado. Descárgao e instálao e volve abrir o libro.</string>
    <string name="remove_library_folder">Quitar este cartafol da biblioteca? Os ficheiros que contén non se eliminarán.</string>
    <string name="epub_engine">Motor EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView non está dispoñible neste dispositivo.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Esta compilación non inclúe as bibliotecas PDFium.</string>
    <string name="book_open_failed">Non se puido abrir este libro.</string>
    <string name="book_open_crashed">A aplicación pechouse inesperadamente ao abrir este libro a última vez.</string>
-   <string name="try_librerax">Proba a abrilo en OmniShelf.</string>
-   <string name="get_librerax">É posible que OmniShelf poida abrilo. Descárgao aquí:</string>
-   <string name="open_in_librerax">Abrir en OmniShelf</string>
+   <string name="try_librerax">Proba a abrilo en VeliRead.</string>
+   <string name="get_librerax">É posible que VeliRead poida abrilo. Descárgao aquí:</string>
+   <string name="open_in_librerax">Abrir en VeliRead</string>
    <string name="try_again">Tentar de novo</string>
-   <string name="export_to_librerax">Exportar a OmniShelf</string>
-   <string name="update_librerax">Actualiza OmniShelf á última versión para importar desde OmniShelf.</string>
-   <string name="librerax_migrate">Esta aplicación deixará de ter soporte e eliminarase pronto. Pasa a OmniShelf, o noso lector de libros moderno. Unha vez instalada, poderás exportar o progreso de lectura e as notas á nova aplicación.</string>
-   <string name="librerax_migrate_installed">Esta aplicación deixará de ter soporte e eliminarase pronto. Transfire a OmniShelf o progreso de lectura, os favoritos, os marcadores e as etiquetas.</string>
+   <string name="export_to_librerax">Exportar a VeliRead</string>
+   <string name="update_librerax">Actualiza VeliRead á última versión para importar desde VeliRead.</string>
+   <string name="librerax_migrate">Esta aplicación deixará de ter soporte e eliminarase pronto. Pasa a VeliRead, o noso lector de libros moderno. Unha vez instalada, poderás exportar o progreso de lectura e as notas á nova aplicación.</string>
+   <string name="librerax_migrate_installed">Esta aplicación deixará de ter soporte e eliminarase pronto. Transfire a VeliRead o progreso de lectura, os favoritos, os marcadores e as etiquetas.</string>
    <string name="reading_progress">Progreso de lectura</string>
    <string name="add_to_home_screen">Engadir á pantalla de inicio</string>
 </resources>

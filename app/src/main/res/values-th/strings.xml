@@ -9,14 +9,14 @@
    <string name="empty_hint_books">หนังสือในดาวน์โหลด การ์ด SD หรือโฟลเดอร์ที่ซิงค์จะแสดงที่นี่</string>
    <string name="bookmarks_empty_hint">ยังไม่มีบุ๊กมาร์ก กดค้างที่คำขณะอ่านเพื่อทำเครื่องหมายตำแหน่ง</string>
    <string name="share_quote_card">แชร์การ์ดคำคม</string>
-   <string name="contact_source_title">คุณรู้จัก OmniShelf จากที่ไหน?</string>
+   <string name="contact_source_title">คุณรู้จัก VeliRead จากที่ไหน?</string>
    <string name="contact_source_friend">เพื่อนบอก</string>
    <string name="contact_source_blog">บล็อกหรือบทความ</string>
    <string name="contact_source_other">ที่อื่น</string>
    <string name="contact_source_thanks">ขอบคุณ จะส่งคำตอบนี้ให้นักพัฒนาไหม? จะไม่มีการส่งใด ๆ เว้นแต่คุณกดส่ง</string>
    <string name="contact_source_send">ส่ง</string>
-   <string name="share_card_intro">OmniShelf: โปรแกรมอ่านที่ไม่มีโฆษณา 34 รูปแบบ อ่านออกเสียงออฟไลน์ 55 ภาษา</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: ไม่มีโฆษณา ไม่ต้องล็อกอิน ไม่มีกำแพงค่าใช้จ่าย เปิด PDF/EPUB ออฟไลน์ไว 34 รูปแบบ อ่านออกเสียง 92 ภาษา</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">สแกนเพื่ออ่าน</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">ที่เก็บข้อมูล</string>
    <string name="add_all_books_with_permission">โปรดอนุญาตให้แอปสแกนโฟลเดอร์ดาวน์โหลดของคุณ เพื่อเพิ่มหนังสือลงในคลังของคุณโดยอัตโนมัติ</string>
    <string name="allow_access_to_see_files">อนุญาตให้เข้าถึงไฟล์ทั้งหมดเพื่อดูหนังสือในโฟลเดอร์นี้ หากไม่อนุญาต จะแสดงเฉพาะโฟลเดอร์ย่อย</string>
-   <string name="save_settings_in_omnishelf_folder">บันทึกการตั้งค่าและความคืบหน้าการอ่านไว้ในโฟลเดอร์ OmniShelf</string>
+   <string name="save_settings_in_omnishelf_folder">บันทึกการตั้งค่าและความคืบหน้าการอ่านไว้ในโฟลเดอร์ VeliRead</string>
    <string name="regrant_folder_title">อนุญาตให้เข้าถึงโฟลเดอร์อีกครั้ง</string>
    <string name="regrant_folder_msg">แอปอ่าน %1$s ไม่ได้อีกต่อไป: Android จะยกเลิกสิทธิ์เข้าถึงโฟลเดอร์เมื่อติดตั้งแอปใหม่ เลือกโฟลเดอร์อีกครั้งในหน้าจอถัดไป</string>
    <string name="remind_msg">กรุณาพักสายตาและพักสักหน่อย</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">"PDF Reader" ที่สะดวกที่สุดในการอ่านเอกสารอิเล็กทรอนิกส์</string>
    <string name="books">หนังสือ</string>
    <string name="reading_out_loud">อ่านออกเสียง</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (ไม่มีโฆษณา) เครื่องอ่านหนังสือและ PDF ชั้นนำ</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (ไม่มีโฆษณา) เครื่องอ่านหนังสือและ PDF ชั้นนำ</string>
    <string name="custom_text">ข้อความที่กำหนดเอง</string>
    <string name="cd_search_books_in_the_library">ค้นหาหนังสือในห้องสมุด</string>
    <string name="cd_clear_search_reasult">ล้างการค้นหาเพิ่มเติม</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">ครอบตัดขอบสมมาตร</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">แสดงชื่อผู้แต่งและชื่อหนังสือ PDF จากเมตาแท็ก</string>
    <string name="meta_tags">แท็ก meta</string>
-   <string name="librera_pro"><b>OmniShelf</b>: แอปที่ไม่มีโฆษณา และลบโฆษณาในแอปนี้ด้วย</string>
+   <string name="librera_pro"><b>VeliRead</b>: แอปที่ไม่มีโฆษณา และลบโฆษณาในแอปนี้ด้วย</string>
    <string name="annotation">คำอธิบายประกอบ</string>
    <string name="book">หนังสือ</string>
    <string name="information">ข้อมูล</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud ไม่ได้เชื่อมต่อ</string>
    <string name="cloud_sync_folder">โฟลเดอร์ซิงค์ระบบคลาวด์</string>
    <string name="clouds">คลาวด์</string>
-   <string name="librera_cloud">OmniShelf cloud</string>
+   <string name="librera_cloud">VeliRead cloud</string>
    <string name="hide_search_bar">ซ่อนแถบค้นหา</string>
    <string name="show_search_bar">แสดงแถบค้นหา</string>
    <string name="never">ไม่เคย</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">แตะครั้งเดียว</string>
    <string name="long_tap">แตะยาว</string>
    <string name="select_mode">เลือกโหมด</string>
-   <string name="msg_migration">ย้ายไดเร็กทอรี [OmniShelf] ไปยังอุปกรณ์อื่นเพื่อย้ายข้อมูลของคุณ</string>
-   <string name="msg_sync">ซิงโครไนซ์โฟลเดอร์ [OmniShelf] กับอุปกรณ์อื่นๆ ผ่าน Google Drive หรือแอปพลิเคชันของบุคคลที่สาม</string>
+   <string name="msg_migration">ย้ายไดเร็กทอรี [VeliRead] ไปยังอุปกรณ์อื่นเพื่อย้ายข้อมูลของคุณ</string>
+   <string name="msg_sync">ซิงโครไนซ์โฟลเดอร์ [VeliRead] กับอุปกรณ์อื่นๆ ผ่าน Google Drive หรือแอปพลิเคชันของบุคคลที่สาม</string>
    <string name="display_alert_if_cropping_is_on">แสดงการแจ้งเตือนหากเปิดใช้งานการครอบตัด</string>
    <string name="scan_for_new_books_at_launch">สแกนหาหนังสือใหม่เมื่อเปิดตัว</string>
    <string name="show_contrast_and_brightness_button">แสดงปุ่มปรับความคมชัดและความสว่าง</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">โฟลเดอร์ห้องสมุด</string>
    <string name="folder_no_access">ไม่มีสิทธิ์เข้าถึง · แตะเพื่ออนุญาตอีกครั้ง</string>
    <string name="watch">ดู</string>
-   <string name="librerax_not_installed">ยังไม่ได้ติดตั้ง OmniShelf ดาวน์โหลดและติดตั้ง แล้วเปิดหนังสืออีกครั้ง</string>
+   <string name="librerax_not_installed">ยังไม่ได้ติดตั้ง VeliRead ดาวน์โหลดและติดตั้ง แล้วเปิดหนังสืออีกครั้ง</string>
    <string name="remove_library_folder">นำโฟลเดอร์นี้ออกจากห้องสมุดหรือไม่ ไฟล์ในโฟลเดอร์จะไม่ถูกลบ</string>
    <string name="epub_engine">เอนจิน EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView ไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">บิลด์นี้ไม่มีไลบรารี PDFium</string>
    <string name="book_open_failed">ไม่สามารถเปิดหนังสือเล่มนี้ได้</string>
    <string name="book_open_crashed">ครั้งล่าสุดแอปปิดไปโดยไม่คาดคิดขณะเปิดหนังสือเล่มนี้</string>
-   <string name="try_librerax">ลองเปิดใน OmniShelf</string>
-   <string name="get_librerax">OmniShelf อาจเปิดได้ ดาวน์โหลดได้ที่นี่:</string>
-   <string name="open_in_librerax">เปิดใน OmniShelf</string>
+   <string name="try_librerax">ลองเปิดใน VeliRead</string>
+   <string name="get_librerax">VeliRead อาจเปิดได้ ดาวน์โหลดได้ที่นี่:</string>
+   <string name="open_in_librerax">เปิดใน VeliRead</string>
    <string name="try_again">ลองอีกครั้ง</string>
-   <string name="export_to_librerax">ส่งออกไปยัง OmniShelf</string>
-   <string name="update_librerax">อัปเดต OmniShelf เป็นเวอร์ชันล่าสุดเพื่อนำเข้าจาก OmniShelf</string>
-   <string name="librerax_migrate">แอปนี้จะไม่ได้รับการสนับสนุนอีกต่อไปและจะถูกนำออกเร็ว ๆ นี้ โปรดย้ายไปใช้ OmniShelf โปรแกรมอ่านหนังสือสมัยใหม่ของเรา เมื่อติดตั้งแล้ว คุณสามารถส่งออกความคืบหน้าการอ่านและบันทึกไปยังแอปใหม่ได้</string>
-   <string name="librerax_migrate_installed">แอปนี้จะไม่ได้รับการสนับสนุนอีกต่อไปและจะถูกนำออกเร็ว ๆ นี้ โปรดย้ายความคืบหน้าการอ่าน รายการโปรด บุ๊กมาร์ก และแท็กไปยัง OmniShelf</string>
+   <string name="export_to_librerax">ส่งออกไปยัง VeliRead</string>
+   <string name="update_librerax">อัปเดต VeliRead เป็นเวอร์ชันล่าสุดเพื่อนำเข้าจาก VeliRead</string>
+   <string name="librerax_migrate">แอปนี้จะไม่ได้รับการสนับสนุนอีกต่อไปและจะถูกนำออกเร็ว ๆ นี้ โปรดย้ายไปใช้ VeliRead โปรแกรมอ่านหนังสือสมัยใหม่ของเรา เมื่อติดตั้งแล้ว คุณสามารถส่งออกความคืบหน้าการอ่านและบันทึกไปยังแอปใหม่ได้</string>
+   <string name="librerax_migrate_installed">แอปนี้จะไม่ได้รับการสนับสนุนอีกต่อไปและจะถูกนำออกเร็ว ๆ นี้ โปรดย้ายความคืบหน้าการอ่าน รายการโปรด บุ๊กมาร์ก และแท็กไปยัง VeliRead</string>
    <string name="reading_progress">ความคืบหน้าการอ่าน</string>
    <string name="add_to_home_screen">เพิ่มไปยังหน้าจอหลัก</string>
 </resources>

@@ -11,14 +11,14 @@
    <string name="empty_hint_books">Buku dalam Muat Turun, kad SD atau folder yang disegerakkan muncul di sini.</string>
    <string name="bookmarks_empty_hint">Belum ada penanda buku. Tekan lama perkataan semasa membaca untuk menandakan tempat.</string>
    <string name="share_quote_card">Kongsi kad petikan</string>
-   <string name="contact_source_title">Dari mana anda tahu tentang OmniShelf?</string>
+   <string name="contact_source_title">Dari mana anda tahu tentang VeliRead?</string>
    <string name="contact_source_friend">Kawan beritahu</string>
    <string name="contact_source_blog">Blog atau artikel</string>
    <string name="contact_source_other">Tempat lain</string>
    <string name="contact_source_thanks">Terima kasih. Hantar jawapan ini kepada pembangun? Tiada apa dihantar melainkan anda tekan Hantar.</string>
    <string name="contact_source_send">Hantar</string>
-   <string name="share_card_intro">OmniShelf: pembaca tanpa iklan. 34 format, bacaan luar talian, 55 bahasa.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Tiada iklan, log masuk atau bayaran. PDF/EPUB luar talian pantas, 34 format, suara 92 bahasa.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Imbas untuk membaca</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">Storan</string>
    <string name="add_all_books_with_permission">Sila benarkan apl mengimbas folder Muat Turun anda untuk menambah buku ke perpustakaan secara automatik.</string>
    <string name="allow_access_to_see_files">Benarkan akses kepada semua fail untuk melihat buku dalam folder ini. Tanpanya, hanya foldernya dipaparkan.</string>
-   <string name="save_settings_in_omnishelf_folder">Simpan tetapan dan kemajuan bacaan dalam folder OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Simpan tetapan dan kemajuan bacaan dalam folder VeliRead.</string>
    <string name="regrant_folder_title">Benarkan akses kepada folder sekali lagi</string>
    <string name="regrant_folder_msg">Apl tidak lagi dapat membaca %1$s: Android melupakan folder yang anda serahkan apabila apl dipasang semula. Pilih folder itu sekali lagi pada skrin seterusnya.</string>
    <string name="remind_msg">Masa untuk berehat!</string>
@@ -387,7 +387,7 @@
    <string name="on">Hidup</string>
    <string name="open_in_browser">Buka dalam pelayar</string>
    <string name="press_color_to_apply">Pilih warna</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf tanpa iklan</string>
+   <string name="pro_pdf_description_ads_free">VeliRead tanpa iklan</string>
    <string name="rotate">Putar</string>
    <string name="split_pages_in_two">Belah halaman</string>
    <string name="save_changes">Simpan perubahan?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">Pembaca paling selesa untuk dokumen PDF dan DjVu</string>
    <string name="books">Buku</string>
    <string name="reading_out_loud">Bacaan TTS</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (tanpa iklan): Pembaca ePUB dan PDF Terkemuka</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (tanpa iklan): Pembaca ePUB dan PDF Terkemuka</string>
    <string name="custom_text">Tajuk</string>
    <string name="cd_search_books_in_the_library">Cari buku dalam Perpustakaan</string>
    <string name="cd_clear_search_reasult">Kosongkan hasil carian</string>
@@ -458,7 +458,7 @@
    <string name="number">Halaman</string>
    <string name="percent">Peratus</string>
    <string name="awards">Anugerah</string>
-   <string name="close_book_and_application">Keluar OmniShelf</string>
+   <string name="close_book_and_application">Keluar VeliRead</string>
    <string name="percent_and_number">Kedua-duanya</string>
    <string name="current_page">Penunjuk kemajuan</string>
    <string name="backup_folder">Sandaran</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">Pangkasan bercermin</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Ekstrak nama pengarang dan tajuk buku daripada metadata (PDF)</string>
    <string name="meta_tags">Tag meta</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Apl tanpa iklan yang turut membuang iklan daripada apl ini</string>
+   <string name="librera_pro"><b>VeliRead</b>: Apl tanpa iklan yang turut membuang iklan daripada apl ini</string>
    <string name="annotation">Anotasi</string>
    <string name="book">Buku</string>
    <string name="information">Maklumat Fail</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">Awan tidak disambungkan</string>
    <string name="cloud_sync_folder">Folder penyegerakan awan</string>
    <string name="clouds">Awan</string>
-   <string name="librera_cloud">Awan OmniShelf</string>
+   <string name="librera_cloud">Awan VeliRead</string>
    <string name="hide_search_bar">Sembunyikan bar carian</string>
    <string name="show_search_bar">Paparkan bar carian</string>
    <string name="never">Tidak pernah</string>
@@ -716,13 +716,13 @@
    <string name="single_tap">Ketik sekali</string>
    <string name="long_tap">Ketik lama</string>
    <string name="select_mode">Mod pilih</string>
-   <string name="msg_migration">Pindahkan direktori [OmniShelf] ke peranti lain untuk memindahkan data anda.</string>
-   <string name="msg_sync">Segerakkan folder [OmniShelf] dengan peranti lain melalui Google Drive atau aplikasi pihak ketiga.</string>
+   <string name="msg_migration">Pindahkan direktori [VeliRead] ke peranti lain untuk memindahkan data anda.</string>
+   <string name="msg_sync">Segerakkan folder [VeliRead] dengan peranti lain melalui Google Drive atau aplikasi pihak ketiga.</string>
    <string name="display_alert_if_cropping_is_on">Paparkan amaran jika pangkasan dihidupkan</string>
    <string name="scan_for_new_books_at_launch">Imbas buku baharu semasa pelancaran</string>
    <string name="show_contrast_and_brightness_button">Paparkan butang Kontras dan Kecerahan</string>
    <string name="text_and_background_color">Warna Teks dan Latar Belakang</string>
-   <string name="librerax_not_installed">OmniShelf tidak dipasang. Muat turun dan pasangkannya, kemudian buka buku itu semula.</string>
+   <string name="librerax_not_installed">VeliRead tidak dipasang. Muat turun dan pasangkannya, kemudian buka buku itu semula.</string>
    <string name="remove_library_folder">Buang folder ini daripada perpustakaan? Fail di dalamnya tidak akan dipadam.</string>
    <string name="epub_engine">Enjin EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView tidak tersedia pada peranti ini.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Binaan ini tidak mengandungi pustaka PDFium.</string>
    <string name="book_open_failed">Buku ini tidak dapat dibuka.</string>
    <string name="book_open_crashed">Apl tertutup tanpa diduga semasa membuka buku ini pada kali terakhir.</string>
-   <string name="try_librerax">Cuba bukanya dalam OmniShelf.</string>
-   <string name="get_librerax">OmniShelf mungkin boleh membukanya. Muat turun di sini:</string>
-   <string name="open_in_librerax">Buka dalam OmniShelf</string>
+   <string name="try_librerax">Cuba bukanya dalam VeliRead.</string>
+   <string name="get_librerax">VeliRead mungkin boleh membukanya. Muat turun di sini:</string>
+   <string name="open_in_librerax">Buka dalam VeliRead</string>
    <string name="try_again">Cuba lagi</string>
-   <string name="export_to_librerax">Eksport ke OmniShelf</string>
-   <string name="update_librerax">Kemas kini OmniShelf ke versi terkini untuk mengimport daripada OmniShelf.</string>
-   <string name="librerax_migrate">Apl ini tidak akan disokong lagi dan akan dialih keluar tidak lama lagi. Sila beralih ke OmniShelf, pembaca buku moden kami. Selepas ia dipasang, anda boleh mengeksport kemajuan bacaan dan nota anda ke apl baharu itu.</string>
-   <string name="librerax_migrate_installed">Apl ini tidak akan disokong lagi dan akan dialih keluar tidak lama lagi. Pindahkan kemajuan buku, kegemaran, penanda buku dan tag anda ke OmniShelf.</string>
+   <string name="export_to_librerax">Eksport ke VeliRead</string>
+   <string name="update_librerax">Kemas kini VeliRead ke versi terkini untuk mengimport daripada VeliRead.</string>
+   <string name="librerax_migrate">Apl ini tidak akan disokong lagi dan akan dialih keluar tidak lama lagi. Sila beralih ke VeliRead, pembaca buku moden kami. Selepas ia dipasang, anda boleh mengeksport kemajuan bacaan dan nota anda ke apl baharu itu.</string>
+   <string name="librerax_migrate_installed">Apl ini tidak akan disokong lagi dan akan dialih keluar tidak lama lagi. Pindahkan kemajuan buku, kegemaran, penanda buku dan tag anda ke VeliRead.</string>
    <string name="reading_progress">Kemajuan buku</string>
    <string name="add_to_home_screen">Tambah ke skrin utama</string>
 </resources>

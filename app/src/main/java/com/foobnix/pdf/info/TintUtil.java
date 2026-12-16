@@ -3,6 +3,7 @@ package com.foobnix.pdf.info;
 import android.annotation.SuppressLint;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.PorterDuff.Mode;
@@ -107,6 +108,185 @@ public class TintUtil {
             return Color.BLACK;
         }
         return AppState.get().isDayNotInvert ? TintUtil.color : Color.LTGRAY;
+    }
+
+    // ------------------------------------------------------------------------------------
+    // Editorial chrome (VeliRead 2026-12 UI): warm paper bars, ink type, hairline rules.
+    // One place decides what the page headers and the tab bar are painted in, so the
+    // screens agree with each other and with the night theme.
+    // ------------------------------------------------------------------------------------
+
+    /** The surface the page headers and the tab bar are painted in. */
+    public static int chromeSurface() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.WHITE;
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#141413");
+            default:
+                return Color.parseColor("#FAF9F6");
+        }
+    }
+
+    /** The type and icon colour on the chrome. */
+    public static int chromeInk() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.BLACK;
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#F5F5F4");
+            default:
+                return Color.parseColor("#1C1917");
+        }
+    }
+
+    /** Secondary type on the chrome: counts, captions. */
+    public static int chromeInkSecondary() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.parseColor("#444444");
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#A8A29E");
+            default:
+                return Color.parseColor("#78716C");
+        }
+    }
+
+    /**
+     * The floating tab pill. The design draws it as glass over a blurred page; Android cannot
+     * blur what stands behind a plain view, and a half-clear bar over book covers turns to
+     * mud, so the pill is opaque paper with a hairline: crisp where the glass reads dirty.
+     */
+    public static int chromeFloating() {
+        return chromeSurface();
+    }
+
+    /** Tertiary type on the chrome: kickers, page numbers, file meta. */
+    public static int chromeInkTertiary() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.parseColor("#555555");
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#9A948B");
+            default:
+                return Color.parseColor("#8C857B");
+        }
+    }
+
+    /** The hairline between the chrome and the page. */
+    public static int chromeHairline() {
+        switch (AppState.get().appTheme) {
+            case AppState.THEME_INK:
+                return Color.parseColor("#D0D0D0");
+            case AppState.THEME_DARK:
+            case AppState.THEME_DARK_OLED:
+                return Color.parseColor("#392D28");
+            default:
+                return Color.parseColor("#E7E5E4");
+        }
+    }
+
+    /** The chrome surface plus a 1dp hairline along its bottom edge. */
+    public static Drawable chromeBarBackground() {
+        GradientDrawable fill = new GradientDrawable();
+        fill.setColor(chromeSurface());
+        GradientDrawable line = new GradientDrawable();
+        line.setColor(chromeHairline());
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{fill, line});
+        layers.setLayerHeight(1, Math.max(1, Dips.DP_1));
+        layers.setLayerGravity(1, Gravity.BOTTOM);
+        return layers;
+    }
+
+    /**
+     * Paints a page header as editorial chrome: paper surface, hairline, ink icons and type,
+     * serif on the title (the larger text). Safe to call again when the theme changes.
+     */
+    public static void applyChromeBar(View bar) {
+        if (bar == null) {
+            return;
+        }
+        bar.setBackground(chromeBarBackground());
+        bar.setElevation(0);
+        paintChromeChildren(bar);
+    }
+
+    private static void paintChromeChildren(View view) {
+        if (view instanceof ImageView) {
+            Drawable d = ((ImageView) view).getDrawable();
+            if (d != null) {
+                setDrawableTint(d, chromeInk());
+            }
+            return;
+        }
+        if (view instanceof TextView) {
+            TextView tv = (TextView) view;
+            float size = tv.getTextSize();
+            tv.setTextColor(chromeInk());
+            if (size >= Dips.dpToPx(16)) {
+                // An editorial title is set in serif and in sentence case; caps belong to the
+                // small labels under it.
+                tv.setTypeface(Typeface.SERIF, tv.getTypeface() == null ? Typeface.NORMAL : tv.getTypeface().getStyle());
+                if (tv.isAllCaps()) {
+                    tv.setAllCaps(false);
+                }
+            }
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                paintChromeChildren(group.getChildAt(i));
+            }
+        }
+    }
+
+    private static Typeface literataRegular;
+    private static Typeface literataBold;
+    private static Typeface literataItalic;
+
+    /** The book face of the design: Literata, shipped in the app's own fonts. */
+    public static Typeface literata(Context context, int style) {
+        try {
+            if (style == Typeface.BOLD) {
+                if (literataBold == null && context != null) {
+                    literataBold = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Bold.ttf");
+                }
+                return literataBold != null ? literataBold : Typeface.SERIF;
+            }
+            if (style == Typeface.ITALIC) {
+                if (literataItalic == null && context != null) {
+                    literataItalic = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Italic.ttf");
+                }
+                return literataItalic != null ? literataItalic : Typeface.SERIF;
+            }
+            if (literataRegular == null && context != null) {
+                literataRegular = Typeface.createFromAsset(context.getAssets(), "fonts/Literata-Regular.ttf");
+            }
+            return literataRegular != null ? literataRegular : Typeface.SERIF;
+        } catch (Throwable e) {
+            return Typeface.SERIF;
+        }
+    }
+
+    /** Serif display face for a title that the design sets in type, not in sans. */
+    public static void setSerif(View title, boolean bold) {
+        if (title instanceof TextView) {
+            TextView text = (TextView) title;
+            text.setTypeface(literata(text.getContext(), bold ? Typeface.BOLD : Typeface.NORMAL),
+                             bold ? Typeface.BOLD : Typeface.NORMAL);
+        }
+    }
+
+    /** The same face, set in italic, for a quoted line. */
+    public static void setSerifItalic(TextView text) {
+        if (text != null) {
+            text.setTypeface(literata(text.getContext(), Typeface.ITALIC), Typeface.ITALIC);
+        }
     }
 
     /**
@@ -219,10 +399,13 @@ public class TintUtil {
         }
     }
 
+    /** The rounds a cover can be cut to; the last step is the design's 10dp default. */
+    private static final int[] COVER_RADIUS_DP = {0, 3, 6, 8, 10};
+
     /** The round every book cover is cut to, from the cover radius the user picked. */
     public static int coverRadius() {
         int level = Math.max(0, Math.min(COVER_RADIUS_MAX, AppState.get().coverRadius));
-        return Dips.dpToPx(level * COVER_RADIUS_STEP_DP);
+        return Dips.dpToPx(COVER_RADIUS_DP[Math.min(level, COVER_RADIUS_DP.length - 1)]);
     }
 
     /** Cuts a book cover to the round the user picked for covers. */
@@ -403,6 +586,22 @@ public class TintUtil {
         shape.setCornerRadius(BADGE_RADIUS);
         shape.setColor(color);
         badge.setBackground(shape);
+    }
+
+    /**
+     * A settings section head on the editorial page: the warm paper surface, one hairline and
+     * ink words, instead of the tint band the old chrome drew.
+     */
+    public static void applySectionChrome(View section) {
+        if (section == null) {
+            return;
+        }
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(chromeSurface());
+        shape.setCornerRadius(Dips.dpToPx(14));
+        shape.setStroke(Math.max(1, Dips.DP_1), chromeHairline());
+        section.setBackground(shape);
+        paintChromeChildren(section);
     }
 
     /**

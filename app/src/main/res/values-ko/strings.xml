@@ -9,14 +9,14 @@
    <string name="empty_hint_books">다운로드, SD 카드 또는 동기화된 폴더의 책이 여기에 표시됩니다.</string>
    <string name="bookmarks_empty_hint">아직 책갈피가 없습니다. 읽는 동안 단어를 길게 눌러 위치를 표시하세요.</string>
    <string name="share_quote_card">인용 카드 공유</string>
-   <string name="contact_source_title">OmniShelf를 어디에서 알게 되셨나요?</string>
+   <string name="contact_source_title">VeliRead를 어디에서 알게 되셨나요?</string>
    <string name="contact_source_friend">친구가 알려 줌</string>
    <string name="contact_source_blog">블로그 또는 기사</string>
    <string name="contact_source_other">다른 곳</string>
    <string name="contact_source_thanks">감사합니다. 이 답변을 개발자에게 보낼까요? 보내기를 누르지 않으면 아무것도 전송되지 않습니다.</string>
    <string name="contact_source_send">보내기</string>
-   <string name="share_card_intro">OmniShelf: 광고 없는 리더. 34가지 형식, 오프라인 낭독, 55개 언어.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: 광고·로그인·결제 없음. PDF/EPUB 등 34개 포맷 오프라인 즉시 열기, 92개 언어 음성 낭독.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">스캔해서 읽기</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">저장소</string>
    <string name="add_all_books_with_permission">책을 라이브러리에 자동으로 추가할 수 있도록 앱이 다운로드 폴더를 검색하도록 허용해 주세요.</string>
    <string name="allow_access_to_see_files">이 폴더의 책을 보려면 모든 파일에 대한 액세스를 허용하세요. 허용하지 않으면 폴더만 표시됩니다.</string>
-   <string name="save_settings_in_omnishelf_folder">설정과 읽기 진행 상황을 OmniShelf 폴더에 저장합니다.</string>
+   <string name="save_settings_in_omnishelf_folder">설정과 읽기 진행 상황을 VeliRead 폴더에 저장합니다.</string>
    <string name="regrant_folder_title">폴더 접근 다시 허용</string>
    <string name="regrant_folder_msg">앱이 더 이상 %1$s을(를) 읽을 수 없습니다. 앱을 다시 설치하면 Android가 폴더 접근 권한을 제거합니다. 다음 화면에서 폴더를 다시 선택하세요.</string>
    <string name="remind_msg">휴식시간입니다.</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">전자 문서를 읽기위한 가장 편리한 "PDF 리더"</string>
    <string name="books">서적</string>
    <string name="reading_out_loud">소리내어 읽기</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (광고 없음) 최고의 ePUB, PDF 리더</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (광고 없음) 최고의 ePUB, PDF 리더</string>
    <string name="custom_text">사용자 정의 텍스트</string>
    <string name="cd_search_books_in_the_library">라이브러리에서 책 검색</string>
    <string name="cd_clear_search_reasult">검색결과 지우기</string>
@@ -456,7 +456,7 @@
    <string name="number">페이지</string>
    <string name="percent">퍼센트</string>
    <string name="awards">수상 내역</string>
-   <string name="close_book_and_application">OmniShelf 닫기</string>
+   <string name="close_book_and_application">VeliRead 닫기</string>
    <string name="percent_and_number">둘 다</string>
    <string name="current_page">현재 페이지</string>
    <string name="backup_folder">백업 폴더</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">대칭으로 테두리 자르기</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">메타 태그에서 저자 및 제목 추출하기</string>
    <string name="meta_tags">메타 태그</string>
-   <string name="librera_pro"><b>OmniShelf</b>：이 앱의 광고도 제거해 주는 광고 없는 앱</string>
+   <string name="librera_pro"><b>VeliRead</b>：이 앱의 광고도 제거해 주는 광고 없는 앱</string>
    <string name="annotation">주석</string>
    <string name="book">도서</string>
    <string name="information">정보</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">클라우드가 연결되지 않았습니다.</string>
    <string name="cloud_sync_folder">클라우드 동기화 폴더</string>
    <string name="clouds">클라우드</string>
-   <string name="librera_cloud">OmniShelf 클라우드</string>
+   <string name="librera_cloud">VeliRead 클라우드</string>
    <string name="hide_search_bar">검색 창 숨기기</string>
    <string name="show_search_bar">검색 창 표시</string>
    <string name="never">끄기</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">싱글 탭</string>
    <string name="long_tap">길게 탭하기</string>
    <string name="select_mode">선택 모드</string>
-   <string name="msg_migration">데이터를 마이그레이션하려면 [OmniShelf] 디렉토리를 다른 장치로 옮기세요.</string>
-   <string name="msg_sync">Google Drive 또는 타사 앱을 통해 [OmniShelf] 폴더를 다른 기기와 동기화하세요.</string>
+   <string name="msg_migration">데이터를 마이그레이션하려면 [VeliRead] 디렉토리를 다른 장치로 옮기세요.</string>
+   <string name="msg_sync">Google Drive 또는 타사 앱을 통해 [VeliRead] 폴더를 다른 기기와 동기화하세요.</string>
    <string name="display_alert_if_cropping_is_on">자르기 기능이 켜져 있으면 알림을 표시합니다.</string>
    <string name="scan_for_new_books_at_launch">신간 출시 시 스캔하여 새 책을 찾아보세요.</string>
    <string name="show_contrast_and_brightness_button">명암 및 밝기 표시 버튼</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">라이브러리 폴더</string>
    <string name="folder_no_access">액세스 없음 · 탭하여 다시 허용</string>
    <string name="watch">보기</string>
-   <string name="librerax_not_installed">OmniShelf가 설치되어 있지 않습니다. 다운로드하여 설치한 후 책을 다시 여세요.</string>
+   <string name="librerax_not_installed">VeliRead가 설치되어 있지 않습니다. 다운로드하여 설치한 후 책을 다시 여세요.</string>
    <string name="remove_library_folder">이 폴더를 라이브러리에서 제거할까요? 폴더 안의 파일은 삭제되지 않습니다.</string>
    <string name="epub_engine">EPUB 엔진</string>
    <string name="msg_epub_engine_unavailable">이 기기에서는 WebView를 사용할 수 없습니다.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">이 빌드에는 PDFium 라이브러리가 포함되어 있지 않습니다.</string>
    <string name="book_open_failed">이 책을 열 수 없습니다.</string>
    <string name="book_open_crashed">지난번 이 책을 여는 중에 앱이 예기치 않게 종료되었습니다.</string>
-   <string name="try_librerax">OmniShelf에서 열어 보세요.</string>
-   <string name="get_librerax">OmniShelf에서 열 수 있을지도 모릅니다. 여기에서 다운로드하세요:</string>
-   <string name="open_in_librerax">OmniShelf에서 열기</string>
+   <string name="try_librerax">VeliRead에서 열어 보세요.</string>
+   <string name="get_librerax">VeliRead에서 열 수 있을지도 모릅니다. 여기에서 다운로드하세요:</string>
+   <string name="open_in_librerax">VeliRead에서 열기</string>
    <string name="try_again">다시 시도</string>
-   <string name="export_to_librerax">OmniShelf로 내보내기</string>
-   <string name="update_librerax">OmniShelf에서 가져오려면 OmniShelf를 최신 버전으로 업데이트하세요.</string>
-   <string name="librerax_migrate">이 앱은 더 이상 지원되지 않으며 곧 삭제됩니다. 최신 도서 리더 OmniShelf로 옮겨 주세요. 설치 후 독서 진행률과 메모를 새 앱으로 내보낼 수 있습니다.</string>
-   <string name="librerax_migrate_installed">이 앱은 더 이상 지원되지 않으며 곧 삭제됩니다. 독서 진행률, 즐겨찾기, 북마크, 태그를 OmniShelf로 옮겨 주세요.</string>
+   <string name="export_to_librerax">VeliRead로 내보내기</string>
+   <string name="update_librerax">VeliRead에서 가져오려면 VeliRead를 최신 버전으로 업데이트하세요.</string>
+   <string name="librerax_migrate">이 앱은 더 이상 지원되지 않으며 곧 삭제됩니다. 최신 도서 리더 VeliRead로 옮겨 주세요. 설치 후 독서 진행률과 메모를 새 앱으로 내보낼 수 있습니다.</string>
+   <string name="librerax_migrate_installed">이 앱은 더 이상 지원되지 않으며 곧 삭제됩니다. 독서 진행률, 즐겨찾기, 북마크, 태그를 VeliRead로 옮겨 주세요.</string>
    <string name="reading_progress">읽기 진행률</string>
    <string name="add_to_home_screen">홈 화면에 추가</string>
 </resources>

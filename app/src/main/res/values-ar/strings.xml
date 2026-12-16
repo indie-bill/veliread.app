@@ -9,14 +9,14 @@
    <string name="empty_hint_books">تظهر هنا الكتب الموجودة في التنزيل أو على بطاقة SD أو في مجلد متزامن.</string>
    <string name="bookmarks_empty_hint">لا توجد علامات بعد. اضغط مطولًا على كلمة أثناء القراءة لوضع علامة.</string>
    <string name="share_quote_card">مشاركة بطاقة اقتباس</string>
-   <string name="contact_source_title">أين سمعت عن OmniShelf؟</string>
+   <string name="contact_source_title">أين سمعت عن VeliRead؟</string>
    <string name="contact_source_friend">أخبرني صديق</string>
    <string name="contact_source_blog">مدونة أو مقال</string>
    <string name="contact_source_other">مكان آخر</string>
    <string name="contact_source_thanks">شكرًا. هل ترسل هذه الإجابة إلى المطور؟ لا يُرسل شيء إلا إذا ضغطت «إرسال».</string>
    <string name="contact_source_send">إرسال</string>
-   <string name="share_card_intro">OmniShelf: قارئ بلا إعلانات. 34 صيغة، قراءة صوتية دون اتصال، 55 لغة.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: بلا إعلانات أو تسجيل أو اشتراكات. فتح فوري لـ PDF/EPUB دون إنترنت، 34 صيغة وقراءة صوتية بـ 92 لغة.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">امسح للقراءة</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">التخزين</string>
    <string name="add_all_books_with_permission">يُرجى السماح للتطبيق بفحص مجلد التنزيلات لإضافة الكتب إلى مكتبتك تلقائيًا.</string>
    <string name="allow_access_to_see_files">اسمح بالوصول إلى جميع الملفات لرؤية الكتب في هذا المجلد. بدونه تُعرض مجلداته فقط.</string>
-   <string name="save_settings_in_omnishelf_folder">احفظ الإعدادات وتقدّم القراءة في مجلد OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">احفظ الإعدادات وتقدّم القراءة في مجلد VeliRead.</string>
    <string name="regrant_folder_title">اسمح بالوصول إلى المجلد مرة أخرى</string>
    <string name="regrant_folder_msg">لم يعد بإمكان التطبيق قراءة %1$s: يزيل Android صلاحية الوصول إلى المجلدات عند إعادة تثبيت التطبيق. اختر المجلد مرة أخرى في الشاشة التالية.</string>
    <string name="remind_msg">يرجى أخذ قسط من الراحة لعينيك والراحة قليلا.</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">حدود المحاصيل متناظرة</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">عرض المؤلف وعنوان كتاب PDF من العلامات الوصفية</string>
    <string name="meta_tags">العلامات الفوقية</string>
-   <string name="librera_pro"><b>OmniShelf</b>: تطبيق بدون إعلانات يزيل أيضًا الإعلانات من هذا التطبيق</string>
+   <string name="librera_pro"><b>VeliRead</b>: تطبيق بدون إعلانات يزيل أيضًا الإعلانات من هذا التطبيق</string>
    <string name="annotation">حاشية</string>
    <string name="book">كتاب</string>
    <string name="information">معلومات</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">السحابة غير متصلة</string>
    <string name="cloud_sync_folder">مجلد مزامنة السحابة</string>
    <string name="clouds">سحاب</string>
-   <string name="librera_cloud">OmniShelf سحابة</string>
+   <string name="librera_cloud">VeliRead سحابة</string>
    <string name="hide_search_bar">إخفاء شريط البحث</string>
    <string name="show_search_bar">إظهار شريط البحث</string>
    <string name="never">أبدا</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">نقرة واحدة</string>
    <string name="long_tap">الضغط المطول</string>
    <string name="select_mode">حدد الوضع</string>
-   <string name="msg_migration">انقل دليل [OmniShelf] إلى جهاز آخر لترحيل بياناتك.</string>
-   <string name="msg_sync">قم بمزامنة مجلد [OmniShelf] مع الأجهزة الأخرى عبر جوجل درايف أو تطبيقات الطرف الثالث.</string>
+   <string name="msg_migration">انقل دليل [VeliRead] إلى جهاز آخر لترحيل بياناتك.</string>
+   <string name="msg_sync">قم بمزامنة مجلد [VeliRead] مع الأجهزة الأخرى عبر جوجل درايف أو تطبيقات الطرف الثالث.</string>
    <string name="display_alert_if_cropping_is_on">عرض تنبيه في حالة تفعيل خاصية القص</string>
    <string name="scan_for_new_books_at_launch">ابحث عن الكتب الجديدة عند الإطلاق</string>
    <string name="show_contrast_and_brightness_button">زر إظهار التباين والسطوع</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">مجلدات المكتبة</string>
    <string name="folder_no_access">لا يوجد وصول · انقر للسماح مجددًا</string>
    <string name="watch">مشاهدة</string>
-   <string name="librerax_not_installed">OmniShelf غير مثبّت. نزّله وثبّته، ثم افتح الكتاب مرة أخرى.</string>
+   <string name="librerax_not_installed">VeliRead غير مثبّت. نزّله وثبّته، ثم افتح الكتاب مرة أخرى.</string>
    <string name="remove_library_folder">إزالة هذا المجلد من المكتبة؟ لن تُحذف الملفات الموجودة فيه.</string>
    <string name="epub_engine">محرك EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView غير متوفر على هذا الجهاز.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">لا تتضمن هذه النسخة مكتبات PDFium.</string>
    <string name="book_open_failed">تعذّر فتح هذا الكتاب.</string>
    <string name="book_open_crashed">أُغلق التطبيق بشكل غير متوقع أثناء فتح هذا الكتاب في المرة السابقة.</string>
-   <string name="try_librerax">جرّب فتحه في OmniShelf.</string>
-   <string name="get_librerax">قد يتمكن OmniShelf من فتحه. نزّله من هنا:</string>
-   <string name="open_in_librerax">فتح في OmniShelf</string>
+   <string name="try_librerax">جرّب فتحه في VeliRead.</string>
+   <string name="get_librerax">قد يتمكن VeliRead من فتحه. نزّله من هنا:</string>
+   <string name="open_in_librerax">فتح في VeliRead</string>
    <string name="try_again">إعادة المحاولة</string>
-   <string name="export_to_librerax">تصدير إلى OmniShelf</string>
-   <string name="update_librerax">حدّث OmniShelf إلى أحدث إصدار للاستيراد من OmniShelf.</string>
-   <string name="librerax_migrate">لن يعود هذا التطبيق مدعومًا وستتم إزالته قريبًا. يُرجى الانتقال إلى OmniShelf، قارئ الكتب الحديث. بعد تثبيته، يمكنك تصدير تقدّم القراءة والملاحظات إلى التطبيق الجديد.</string>
-   <string name="librerax_migrate_installed">لن يعود هذا التطبيق مدعومًا وستتم إزالته قريبًا. انقل تقدّم القراءة والمفضلة والإشارات المرجعية والوسوم إلى OmniShelf.</string>
+   <string name="export_to_librerax">تصدير إلى VeliRead</string>
+   <string name="update_librerax">حدّث VeliRead إلى أحدث إصدار للاستيراد من VeliRead.</string>
+   <string name="librerax_migrate">لن يعود هذا التطبيق مدعومًا وستتم إزالته قريبًا. يُرجى الانتقال إلى VeliRead، قارئ الكتب الحديث. بعد تثبيته، يمكنك تصدير تقدّم القراءة والملاحظات إلى التطبيق الجديد.</string>
+   <string name="librerax_migrate_installed">لن يعود هذا التطبيق مدعومًا وستتم إزالته قريبًا. انقل تقدّم القراءة والمفضلة والإشارات المرجعية والوسوم إلى VeliRead.</string>
    <string name="reading_progress">تقدّم القراءة</string>
    <string name="add_to_home_screen">إضافة إلى الشاشة الرئيسية</string>
 </resources>

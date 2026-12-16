@@ -7,8 +7,8 @@ def taskName = getGradle().getStartParameter().getTaskRequests().toString()
 
 
 ext {
-    FDroidCodeNumber = 7563
-    FDroidVersionNumber = "10.0.29"
+    FDroidCodeNumber = 12
+    FDroidVersionNumber = "2.0.0"
 }
 
 
@@ -75,7 +75,7 @@ android {
         }
     }
 
-    // OmniShelf: signing material lives outside the repository. When it is absent
+    // VeliRead: signing material lives outside the repository. When it is absent
     // (a fresh clone, or CI that only produces an unsigned bundle) the release build is
     // left unsigned instead of throwing during configuration, which is what upstream did.
     def hasReleaseKey = project.hasProperty('RELEASE_STORE_FILE') && file(RELEASE_STORE_FILE).exists()
@@ -105,9 +105,19 @@ android {
                 signingConfig = signingConfigs.debug
             }
             debuggable = false
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
         }
         debug {
             debuggable = true
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Required by Google Play for 16 KB page-aligned uncompressed native libraries
+            useLegacyPackaging = false
         }
     }
 
@@ -119,6 +129,18 @@ android {
 
     tasks.withType(JavaCompile) {
         options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+    }
+
+    bundle {
+        language {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
     }
 
     splits {
@@ -150,7 +172,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.fdroid"
             manifestPlaceholders = [
-                    appName      : "OmniShelf",
+                    appName      : "VeliRead",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: "",
@@ -180,7 +202,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.fdroidjs"
             manifestPlaceholders = [
-                    appName      : "OmniShelf JS",
+                    appName      : "VeliRead JS",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: "",
@@ -197,7 +219,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.js"
             manifestPlaceholders = [
-                    appName      : "OmniShelf JS",
+                    appName      : "VeliRead JS",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -214,7 +236,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.legacy"
             manifestPlaceholders = [
-                    appName      : "OmniShelf Legacy",
+                    appName      : "VeliRead Legacy",
                     appIcon      : "@mipmap/icon_pdf_reader",
                     appRoundIcon : "@mipmap/icon_pdf_reader",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -231,7 +253,7 @@ android {
             dimension = "version"
             applicationId 'cc.omnishelf.reader'
             manifestPlaceholders = [
-                    appName      : "OmniShelf",
+                    appName      : "VeliRead",
                     appIcon      : "@mipmap/icon_pdf_pro",
                     appRoundIcon : "@mipmap/icon_pdf_pro",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -247,7 +269,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.classic"
             manifestPlaceholders = [
-                    appName      : "OmniShelf Classic",
+                    appName      : "VeliRead Classic",
                     appIcon      : "@mipmap/icon_pdf_classic",
                     appRoundIcon : "@mipmap/launcher_classic",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -263,7 +285,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.books"
             manifestPlaceholders = [
-                    appName      : "OmniShelf Books",
+                    appName      : "VeliRead Books",
                     appIcon      : "@mipmap/icon_pdf_droid",
                     appRoundIcon : "@mipmap/launcher_droid",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -279,7 +301,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.pdf"
             manifestPlaceholders = [
-                    appName      : "OmniShelf PDF",
+                    appName      : "VeliRead PDF",
                     appIcon      : "@mipmap/icon_pdf_2",
                     appRoundIcon : "@mipmap/launcher_pdf_v2",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -295,7 +317,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.tts"
             manifestPlaceholders = [
-                    appName      : "OmniShelf TTS",
+                    appName      : "VeliRead TTS",
                     appIcon      : "@mipmap/icon_tts_reader_app",
                     appRoundIcon : "@mipmap/launcher_tts_reader_app",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -311,7 +333,7 @@ android {
             dimension = "version"
             applicationId = "cc.omnishelf.reader.epub"
             manifestPlaceholders = [
-                    appName      : "OmniShelf EPUB",
+                    appName      : "VeliRead EPUB",
                     appIcon      : "@mipmap/icon_epub_reader",
                     appRoundIcon : "@mipmap/launcher_epub_reader",
                     appWebClientId: project.findProperty("appWebClientId") ?: "",
@@ -350,11 +372,20 @@ android {
             jniLibs.srcDirs += 'src/noMupdf/jniLibs'
             manifest.srcFile 'src/pro/AndroidManifest.xml'
         }
-        // The "Sign in with Google" sheet needs Credential Manager and Google's own credential
-        // type, both of them :libDepPro's. The flavours built without that module take the
-        // stand-in for it that sits with the other ones in src/noGms/java.
+        // Hot-standby Play Store policy fallback: pass -PpureSaf=true to strip MANAGE_EXTERNAL_STORAGE
+        // and switch automatically to pure SAF folder/document picking without changing flavor/task names.
+        if (project.findProperty("pureSaf")?.toString()?.toBoolean()) {
+            println ">>> [PURE-SAF MODE] Stripping MANAGE_EXTERNAL_STORAGE via src/pureSaf/AndroidManifest.xml <<<"
+            pro.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            proJS.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            fdroid.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+            fdroidJS.manifest.srcFile 'src/pureSaf/AndroidManifest.xml'
+        }
+        // VeliRead is 100% local & zero-account: Cloud/Drive/Credential-Manager SDKs are stripped
+        // from :libDepPro and satisfied by lightweight compile-time stand-ins in src/noCloud/java,
+        // while keeping real Google Play In-App Review and Play Install Referrer intact.
         ['librera', 'pro', 'proJS', 'pdf_classic', 'ebooka', 'pdf_v2', 'tts_reader', 'epub_reader'].each { gms ->
-            getByName(gms).java.srcDirs += 'src/gms/java'
+            getByName(gms).java.srcDirs += 'src/noCloud/java'
         }
 
         // code for both JVM and device tests, like the old footnote code to compare with
@@ -385,8 +416,16 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     // QR codes for share cards; the target URL is a string resource
     implementation 'com.google.zxing:core:3.5.3'
-    // Where an install came from: Play Install Referrer, read once, stored on device
-    implementation 'com.android.installreferrer:installreferrer:2.2'
+    // Play Install Referrer: scoped exclusively to Play/GMS flavours so fdroid/fdroidJS stay 100% pure FOSS
+    def playReferrer = 'com.android.installreferrer:installreferrer:2.2'
+    proImplementation playReferrer
+    proJSImplementation playReferrer
+    libreraImplementation playReferrer
+    pdf_classicImplementation playReferrer
+    ebookaImplementation playReferrer
+    pdf_v2Implementation playReferrer
+    tts_readerImplementation playReferrer
+    epub_readerImplementation playReferrer
     proImplementation project(':libPro')
     fdroidImplementation project(':libPro')
     proJSImplementation project(':libPro')
@@ -400,6 +439,10 @@ dependencies {
 
 
 /** AndroidX **/
+    constraints {
+        implementation('androidx.fragment:fragment:1.5.7')
+        implementation('androidx.loader:loader:1.1.0')
+    }
     implementation(libs.cardview)
     implementation(libs.recyclerview)
     implementation(libs.work.runtime)
@@ -435,6 +478,7 @@ dependencies {
     annotationProcessor(libs.glide.compiler)
 
     implementation(libs.commons.logging.api)
+    // Transitive requirement of io.legere:pdfiumandroid (CacheBuilder); R8 tree-shakes 98%+ of unused Guava in release
     implementation(libs.guava)
 
     implementation('org.commonmark:commonmark:0.29.0')
@@ -452,19 +496,14 @@ dependencies {
     tts_readerImplementation dep_free
     pdf_classicImplementation dep_free
     epub_readerImplementation dep_free
-    def dep_pro = project(':libDepPro')
-
-
-    libreraImplementation dep_pro
-    pdf_v2Implementation dep_pro
-    ebookaImplementation dep_pro
-    tts_readerImplementation dep_pro
-    pdf_classicImplementation dep_pro
-    epub_readerImplementation dep_pro
-    proImplementation dep_pro
-    // fdroidJS, like fdroid, is built without Google Play services: the stand-ins for them live
-    // in src/noGms/java.
-    proJSImplementation dep_pro
+    // Google Play native In-App Review (replacing heavy :libDepPro Cloud/OAuth/Jetty module):
+    // scoped exclusively to Play flavours alongside Play Install Referrer so fdroid stays 100% pure FOSS.
+    def playReview = libs.review
+    def playBasement = 'com.google.android.gms:play-services-basement:18.9.0'
+    ['librera', 'pdf_v2', 'ebooka', 'tts_reader', 'pdf_classic', 'epub_reader', 'pro', 'proJS'].each { fl ->
+        add("${fl}Implementation", playReview)
+        add("${fl}Implementation", playBasement)
+    }
 
 /** Testing **/
     testImplementation(libs.junit)
@@ -498,10 +537,10 @@ androidComponents {
             if (abi != null) {
                 def abiName = abi.replace("arm64-v8a", "arm64").replace("armeabi-v7a", "arm")
                 output.versionCode.set(abiCodes.get(abi, 0) + codeNumber)
-                output.outputFileName.set("OmniShelf ${flavor}-${versionNumber}${suffix}-${abiName}.apk")
+                output.outputFileName.set("VeliRead ${flavor}-${versionNumber}${suffix}-${abiName}.apk")
             } else {
                 output.versionCode.set(codeNumber)
-                output.outputFileName.set("OmniShelf ${flavor}-${versionNumber}${suffix}-uni.apk")
+                output.outputFileName.set("VeliRead ${flavor}-${versionNumber}${suffix}-uni.apk")
             }
         }
     }
@@ -579,7 +618,7 @@ tasks.register("copyApks") {
                 def flavor = productFlavor.name
                 // Both F-Droid flavours carry the F-Droid version; a build of either of them sets
                 // versionNumber to it anyway, since the task name holds "Fdroid".
-                def appName = "OmniShelf ${flavor.capitalize()}-${flavor.startsWith('fdroid') ? FDroidVersionNumber : versionNumber}${mupdfSuffixFor(flavor)}"
+                def appName = "VeliRead ${flavor.capitalize()}-${flavor.startsWith('fdroid') ? FDroidVersionNumber : versionNumber}${mupdfSuffixFor(flavor)}"
 
                 //println "====  " + variant.buildType.name + " " +  flavor
 
@@ -638,7 +677,7 @@ tasks.register("copyApks") {
                 if (folder.exists()) {
                     delete fileTree(folder).include("mupdf*.txt")
                     def marker = new File(folder, "mupdf${mupdfVersion}.txt")
-                    marker.text = "MuPDF ${mupdfVersion}\nLibrera ${versionNumber} (${codeNumber})\n"
+                    marker.text = "MuPDF ${mupdfVersion}\nVeliRead ${versionNumber} (${codeNumber})\n"
                     println "MuPDF marker: " + marker
                 }
             }

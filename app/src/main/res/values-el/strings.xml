@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Τα βιβλία στους Λήψεις, σε κάρτα SD ή σε συγχρονισμένο φάκελο εμφανίζονται εδώ.</string>
    <string name="bookmarks_empty_hint">Δεν υπάρχουν σελιδοδείκτες ακόμη. Πατήστε παρατεταμένα μια λέξη κατά την ανάγνωση για να σημειώσετε ένα σημείο.</string>
    <string name="share_quote_card">Κοινοποίηση κάρτας αποσπάσματος</string>
-   <string name="contact_source_title">Πού μάθατε για το OmniShelf;</string>
+   <string name="contact_source_title">Πού μάθατε για το VeliRead;</string>
    <string name="contact_source_friend">Μου το είπε φίλος</string>
    <string name="contact_source_blog">Ιστολόγιο ή άρθρο</string>
    <string name="contact_source_other">Κάπου αλλού</string>
    <string name="contact_source_thanks">Ευχαριστώ. Να σταλεί αυτή η απάντηση στον δημιουργό; Τίποτα δεν αποστέλλεται αν δεν πατήσετε Αποστολή.</string>
    <string name="contact_source_send">Αποστολή</string>
-   <string name="share_card_intro">OmniShelf: αναγνώστης χωρίς διαφημίσεις. 34 μορφές, φωνή εκτός σύνδεσης, 55 γλώσσες.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Χωρίς διαφημίσεις, σύνδεση ή χρεώσεις. Γρήγορο offline PDF/EPUB, 34 μορφές, φωνή σε 92 γλώσσες.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Σάρωση για ανάγνωση</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Αποθηκευτικός χώρος</string>
    <string name="add_all_books_with_permission">Επιτρέψτε στην εφαρμογή να σαρώνει τον φάκελο Λήψεις, ώστε να προσθέτει αυτόματα βιβλία στη βιβλιοθήκη σας.</string>
    <string name="allow_access_to_see_files">Επιτρέψτε την πρόσβαση σε όλα τα αρχεία για να δείτε τα βιβλία σε αυτόν τον φάκελο. Χωρίς αυτήν εμφανίζονται μόνο οι φάκελοί του.</string>
-   <string name="save_settings_in_omnishelf_folder">Αποθήκευση ρυθμίσεων και προόδου ανάγνωσης στον φάκελο OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Αποθήκευση ρυθμίσεων και προόδου ανάγνωσης στον φάκελο VeliRead.</string>
    <string name="regrant_folder_title">Επιτρέψτε ξανά την πρόσβαση στον φάκελο</string>
    <string name="regrant_folder_msg">Η εφαρμογή δεν μπορεί πλέον να διαβάσει το %1$s: το Android καταργεί την πρόσβαση στους φακέλους όταν η εφαρμογή εγκαθίσταται ξανά. Επιλέξτε ξανά τον φάκελο στην επόμενη οθόνη.</string>
    <string name="remind_msg">Ώρα για ένα διάλειμμα!</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Ο πιο άνετος αναγνώστης για έγγραφα pdf και djvu</string>
    <string name="books">Βιβλία</string>
    <string name="reading_out_loud">Ανάγνωση</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf pro (χωρίς διαφημίσεις): ένας κορυφαίος αναγνώστης epub και pdf</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead pro (χωρίς διαφημίσεις): ένας κορυφαίος αναγνώστης epub και pdf</string>
    <string name="custom_text">Τίτλος</string>
    <string name="cd_search_books_in_the_library">Αναζήτηση βιβλίων στη βιβλιοθήκη</string>
    <string name="cd_clear_search_reasult">Διαγραφή αποτελεσμάτων αναζήτησης</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Είδωλο καλλιέργειας</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Εξαγωγή ονομάτων συγγραφέων και τίτλων βιβλίων από μετα-δεδομένα (pdf)</string>
    <string name="meta_tags">Μετα-ετικέτες</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Μια εφαρμογή χωρίς διαφημίσεις που αφαιρεί και τις διαφημίσεις αυτής της εφαρμογής</string>
+   <string name="librera_pro"><b>VeliRead</b>: Μια εφαρμογή χωρίς διαφημίσεις που αφαιρεί και τις διαφημίσεις αυτής της εφαρμογής</string>
    <string name="annotation">Σχόλιο</string>
    <string name="book">Βιβλίο</string>
    <string name="information">Πληροφορίες αρχείου</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Το cloud δεν είναι συνδεδεμένο</string>
    <string name="cloud_sync_folder">Φάκελος συγχρονισμού cloud</string>
    <string name="clouds">Σύννεφα</string>
-   <string name="librera_cloud">Σύννεφο OmniShelf</string>
+   <string name="librera_cloud">Σύννεφο VeliRead</string>
    <string name="hide_search_bar">Απόκρυψη γραμμής αναζήτησης</string>
    <string name="show_search_bar">Εμφάνιση γραμμής αναζήτησης</string>
    <string name="never">Ποτέ</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Ένα μόνο άγγιγμα</string>
    <string name="long_tap">Μακρύ χτύπημα</string>
    <string name="select_mode">Επιλογή λειτουργίας</string>
-   <string name="msg_migration">Μεταφέρετε τον κατάλογο [OmniShelf] σε άλλη συσκευή για να μετεγκαταστήσετε τα δεδομένα σας.</string>
-   <string name="msg_sync">Συγχρονίστε τον φάκελο [OmniShelf] με άλλες συσκευές μέσω του Google Drive ή εφαρμογών τρίτων.</string>
+   <string name="msg_migration">Μεταφέρετε τον κατάλογο [VeliRead] σε άλλη συσκευή για να μετεγκαταστήσετε τα δεδομένα σας.</string>
+   <string name="msg_sync">Συγχρονίστε τον φάκελο [VeliRead] με άλλες συσκευές μέσω του Google Drive ή εφαρμογών τρίτων.</string>
    <string name="display_alert_if_cropping_is_on">Εμφάνιση ειδοποίησης εάν η περικοπή είναι ενεργοποιημένη</string>
    <string name="scan_for_new_books_at_launch">Σάρωση για νέα βιβλία κατά την κυκλοφορία</string>
    <string name="show_contrast_and_brightness_button">Κουμπί εμφάνισης αντίθεσης και φωτεινότητας</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Φάκελοι βιβλιοθήκης</string>
    <string name="folder_no_access">Χωρίς πρόσβαση · πατήστε για να επιτρέψετε ξανά</string>
    <string name="watch">Παρακολούθηση</string>
-   <string name="librerax_not_installed">Το OmniShelf δεν είναι εγκατεστημένο. Κατεβάστε και εγκαταστήστε το και, στη συνέχεια, ανοίξτε ξανά το βιβλίο.</string>
+   <string name="librerax_not_installed">Το VeliRead δεν είναι εγκατεστημένο. Κατεβάστε και εγκαταστήστε το και, στη συνέχεια, ανοίξτε ξανά το βιβλίο.</string>
    <string name="remove_library_folder">Αφαίρεση αυτού του φακέλου από τη βιβλιοθήκη; Τα αρχεία του δεν θα διαγραφούν.</string>
    <string name="epub_engine">Μηχανή EPUB</string>
    <string name="msg_epub_engine_unavailable">Το WebView δεν είναι διαθέσιμο σε αυτή τη συσκευή.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Αυτή η έκδοση δεν περιλαμβάνει τις βιβλιοθήκες PDFium.</string>
    <string name="book_open_failed">Δεν ήταν δυνατό το άνοιγμα αυτού του βιβλίου.</string>
    <string name="book_open_crashed">Την τελευταία φορά η εφαρμογή έκλεισε απροσδόκητα κατά το άνοιγμα αυτού του βιβλίου.</string>
-   <string name="try_librerax">Δοκιμάστε να το ανοίξετε στο OmniShelf.</string>
-   <string name="get_librerax">Το OmniShelf ίσως μπορεί να το ανοίξει. Κατεβάστε το εδώ:</string>
-   <string name="open_in_librerax">Άνοιγμα στο OmniShelf</string>
+   <string name="try_librerax">Δοκιμάστε να το ανοίξετε στο VeliRead.</string>
+   <string name="get_librerax">Το VeliRead ίσως μπορεί να το ανοίξει. Κατεβάστε το εδώ:</string>
+   <string name="open_in_librerax">Άνοιγμα στο VeliRead</string>
    <string name="try_again">Δοκιμάστε ξανά</string>
-   <string name="export_to_librerax">Εξαγωγή στο OmniShelf</string>
-   <string name="update_librerax">Ενημερώστε το OmniShelf στην τελευταία έκδοση για εισαγωγή από το OmniShelf.</string>
-   <string name="librerax_migrate">Αυτή η εφαρμογή δεν θα υποστηρίζεται πλέον και θα αφαιρεθεί σύντομα. Μεταβείτε στο OmniShelf, τον σύγχρονο αναγνώστη βιβλίων μας. Μετά την εγκατάσταση, μπορείτε να εξαγάγετε την πρόοδο ανάγνωσης και τις σημειώσεις σας στη νέα εφαρμογή.</string>
-   <string name="librerax_migrate_installed">Αυτή η εφαρμογή δεν θα υποστηρίζεται πλέον και θα αφαιρεθεί σύντομα. Μεταφέρετε την πρόοδο ανάγνωσης, τα αγαπημένα, τους σελιδοδείκτες και τις ετικέτες στο OmniShelf.</string>
+   <string name="export_to_librerax">Εξαγωγή στο VeliRead</string>
+   <string name="update_librerax">Ενημερώστε το VeliRead στην τελευταία έκδοση για εισαγωγή από το VeliRead.</string>
+   <string name="librerax_migrate">Αυτή η εφαρμογή δεν θα υποστηρίζεται πλέον και θα αφαιρεθεί σύντομα. Μεταβείτε στο VeliRead, τον σύγχρονο αναγνώστη βιβλίων μας. Μετά την εγκατάσταση, μπορείτε να εξαγάγετε την πρόοδο ανάγνωσης και τις σημειώσεις σας στη νέα εφαρμογή.</string>
+   <string name="librerax_migrate_installed">Αυτή η εφαρμογή δεν θα υποστηρίζεται πλέον και θα αφαιρεθεί σύντομα. Μεταφέρετε την πρόοδο ανάγνωσης, τα αγαπημένα, τους σελιδοδείκτες και τις ετικέτες στο VeliRead.</string>
    <string name="reading_progress">Πρόοδος ανάγνωσης</string>
    <string name="add_to_home_screen">Προσθήκη στην αρχική οθόνη</string>
 </resources>

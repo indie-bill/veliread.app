@@ -1,0 +1,1 @@
+Offline-läsare för EPUB, PDF, MOBI och CBZ med uppläsning, anteckningar & OPDS.

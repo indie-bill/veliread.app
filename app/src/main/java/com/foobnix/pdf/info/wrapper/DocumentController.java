@@ -498,23 +498,30 @@ public abstract class DocumentController {
      * @param barColor what the strip kept for the status bar is painted with, where one is
      * kept at all - the chrome below it is painted in the same colour.
      */
+    private static boolean isLightColor(final int color) {
+        final int r = (color >> 16) & 0xFF;
+        final int g = (color >> 8) & 0xFF;
+        final int b = color & 0xFF;
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 128;
+    }
+
     public static void applyEdgeToEdge(final Activity a, final boolean underStatusBar, final int barColor) {
         if (a instanceof ComponentActivity) {
             // Both bars take the app's own colour, with the light icons they always had: the
             // strip kept for the status bar is painted by the app, and the strip the buttons
             // at the foot stand on is painted here. The system's scrim would leave that strip
             // black under chrome that is not, which reads as a band cut off the screen.
+            // On paper-coloured chrome the system's icons have to go dark, or they vanish
+            // against the paper; the night chrome keeps the light icons it always had.
+            final boolean lightChrome = isLightColor(barColor);
             EdgeToEdge.enable((ComponentActivity) a,
-                              SystemBarStyle.dark(Color.TRANSPARENT),
-                              SystemBarStyle.dark(barColor));
+                              lightChrome ? SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                                          : SystemBarStyle.dark(Color.TRANSPARENT),
+                              lightChrome ? SystemBarStyle.light(barColor, barColor)
+                                          : SystemBarStyle.dark(barColor));
         }
-        // From Android 10 on, the style above leaves the bar clear and lets the system put its
-        // own scrim over whatever shows through. The colour is set here instead, and the scrim
-        // turned off, so the strip is the app's colour under buttons and under a gesture bar
-        // alike rather than a dark band on one and the page on the other.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            a.getWindow().setNavigationBarColor(barColor);
-        }
+        // EdgeToEdge.enable() configures status/navigation bar styling across all API levels
+        // without calling deprecated Window.setNavigationBarColor (flagged by Play Console on API 35+).
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             a.getWindow().setNavigationBarContrastEnforced(false);
         }
@@ -564,15 +571,9 @@ public abstract class DocumentController {
                     padUnderBars(top, over.left, over.top, over.right, 0);
                     padUnderBars(bottomPanel, over.left, 0, over.right, over.bottom);
 
-                    // Nothing over the buttons at the foot while the panel is under them, so
-                    // they stand on the panel's own colour; once the panel goes, the strip is
-                    // painted in the app's colour rather than left to the system's scrim.
-                    boolean overPanel = over.bottom > 0 || over.left > 0 || over.right > 0;
+                    // Let EdgeToEdge + insets handle transparent navigation bar without deprecated setNavigationBarColor.
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         a.getWindow().setNavigationBarContrastEnforced(false);
-                    }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        a.getWindow().setNavigationBarColor(overPanel ? Color.TRANSPARENT : barColor);
                     }
                 }
 
@@ -1155,10 +1156,17 @@ public abstract class DocumentController {
     }
 
     public void saveCurrentPage() {
+        int current1 = getCurentPageFirst1();
+        int totalPages = getPageCount();
+        com.foobnix.model.ReviewPrompt.onPageChanged(current1);
+        if (totalPages >= 8 && current1 >= totalPages && getActivity() != null && getCurrentBook() != null) {
+            com.foobnix.ui2.share.BookFinishedDialog.maybeShowOnLastPage(
+                    getActivity(), getCurrentBook().getPath(), getTitle(), "", totalPages);
+        }
         AppBook bs = SettingsManager.getBookSettings();
         if (bs != null) {
             bs.updateFromAppState();
-            bs.currentPageChanged(getCurentPageFirst1(), getPageCount());
+            bs.currentPageChanged(current1, getPageCount());
 
             handler2.removeCallbacks(saveCurrentPageRunnable);
             handler2.postDelayed(saveCurrentPageRunnable, 1000);

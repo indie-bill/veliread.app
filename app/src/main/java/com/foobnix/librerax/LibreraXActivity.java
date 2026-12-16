@@ -47,6 +47,7 @@ public class LibreraXActivity extends Activity {
             setTheme(R.style.LibreraXBlack);
         }
         super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
 
         final Uri uri = getIntent().getData();
         if (uri == null) {

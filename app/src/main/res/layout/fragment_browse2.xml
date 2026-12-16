@@ -10,27 +10,33 @@
     <LinearLayout
         android:id="@+id/pathContainer"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/wh_button"
+        android:layout_height="58dp"
         android:background="@drawable/bg_search_second"
         android:gravity="center_vertical"
         android:orientation="horizontal"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
         android:visibility="visible">
 
         <ImageView
             android:id="@+id/onBack"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginRight="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/back"
-            android:src="@drawable/glyphicons_223_chevron_left" />
+            android:padding="8dp"
+            android:rotation="90"
+            android:src="@drawable/ic_vr_chevron_down"
+            android:tint="@color/vr_ink" />
 
         <HorizontalScrollView
             android:id="@+id/scroller"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_marginLeft="2dip"
-            android:layout_marginRight="2dip"
+            android:layout_marginLeft="4dip"
+            android:layout_marginRight="4dip"
             android:layout_weight="1"
             android:scrollbars="none">
 
@@ -46,101 +52,114 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:text="@string/msg_loading"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/vr_ink" />
             </LinearLayout>
         </HorizontalScrollView>
 
         <com.foobnix.pdf.info.view.MyProgressBar
             android:id="@+id/MyProgressBarBrowse"
-            android:layout_width="@dimen/wh_button"
-
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:layout_weight="0"
             android:saveEnabled="false" />
 
         <ImageView
             android:id="@+id/pasteFrom"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/create_folder"
-            android:padding="6dip"
-            android:src="@drawable/glyphicons_basic_613_paste"
-            android:tint="@color/tint_white" />
-
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_page"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/createFolder"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/create_folder"
-            android:padding="6dip"
-            android:src="@drawable/glyphicons_371_plus"
-            android:tint="@color/tint_white" />
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_plus"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/starIcon"
-                android:contentDescription="@string/favorites"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
-            android:background="@drawable/bg_round_press"
-            android:padding="7dip"
-            android:src="@drawable/glyphicons_9_heart_empty"
-            android:tint="@color/tint_gray"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="@string/favorites"
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_heart"
+            android:tint="@color/vr_ink"
             android:visibility="gone" />
 
         <ImageView
             android:id="@+id/onSort"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/cd_sort_order"
-            android:src="@drawable/glyphicons_476_sort_attributes" />
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/sortOrder"
-            android:layout_width="@dimen/wh_button_small"
-            android:layout_height="@dimen/wh_button_small"
+            android:layout_width="26dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="2dp"
             android:layout_weight="0"
             android:background="@drawable/bg_round_press"
             android:clickable="true"
             android:contentDescription="@string/cd_sort_order"
-            android:padding="4dip"
-            android:src="@drawable/glyphicons_222_chevron_up"
-            android:tint="@color/white" />
+            android:padding="5dip"
+            android:src="@drawable/ic_vr_chevron_down"
+            android:tint="@color/vr_ink_secondary" />
 
         <ImageView
             android:id="@+id/onHome"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/favorites"
-            android:src="@drawable/glyphicons_336_folder" />
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_folder"
+            android:tint="@color/vr_ink" />
 
         <ImageView
             android:id="@+id/onListGrid"
-            style="@style/buttonTop"
-            android:layout_width="@dimen/wh_button"
-            android:layout_height="@dimen/wh_button"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
             android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
             android:contentDescription="@string/menu"
-            android:src="@drawable/my_glyphicons_114_paragraph_justify"
-            android:tint="@color/white" />
-            <ImageView
-                android:id="@+id/settingsGear"
-                style="@style/buttonTop"
-                android:layout_width="@dimen/wh_button"
-                android:layout_height="@dimen/wh_button"
-                android:contentDescription="@string/preferences"
-                android:src="@drawable/glyphicons_137_cogwheel"
-                android:tint="@color/white" />
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_sliders"
+            android:tint="@color/vr_ink" />
+
+        <ImageView
+            android:id="@+id/settingsGear"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
+            android:layout_weight="0"
+            android:background="@drawable/bg_vr_icon_btn"
+            android:contentDescription="@string/preferences"
+            android:padding="8dp"
+            android:src="@drawable/ic_vr_settings"
+            android:tint="@color/vr_ink" />
     </LinearLayout>
 
     <include layout="@layout/panel_on_grant" />
@@ -174,7 +193,7 @@
                 android:layout_margin="4dip"
                 android:layout_weight="0"
                 android:padding="4dip"
-                android:src="@drawable/glyphicons_589_book_open"
+                android:src="@drawable/ic_vr_book"
                 android:tintMode="@color/tint_blue" />
 
             <LinearLayout
@@ -208,8 +227,8 @@
                 android:layout_weight="0"
                 android:background="@drawable/bg_round_press"
                 android:padding="7dip"
-                android:src="@drawable/glyphicons_9_heart_empty"
-                android:tint="@color/tint_gray" />
+                android:src="@drawable/ic_vr_heart"
+                android:tint="@color/vr_ink" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

@@ -11,19 +11,23 @@
    <string name="empty_hint_books">Books in Download, on an SD card or in a synced folder appear here.</string>
    <string name="bookmarks_empty_hint">No bookmarks yet. Long-press a word while reading to mark a place.</string>
    <string name="share_quote_card">Share quote card</string>
-   <string name="contact_source_title">Where did you hear about OmniShelf?</string>
+   <string name="contact_source_title">Where did you hear about VeliRead?</string>
    <string name="contact_source_friend">A friend told me</string>
    <string name="contact_source_blog">Blog or article</string>
    <string name="contact_source_other">Somewhere else</string>
    <string name="contact_source_thanks">Thanks. Send this answer to the developer? Nothing is sent unless you press Send.</string>
    <string name="contact_source_send">Send</string>
-   <string name="share_card_intro">OmniShelf: a reader with no ads. 34 formats, offline text-to-speech, 55 languages.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: No ads, login, or paywalls. Fast offline PDF/EPUB, 34 formats, 92-language TTS.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com/share/</string>
    <string name="share_card_scan">Scan to read</string>
+   <string name="rate_card_body">Others charge subscriptions or flood you with ads—VeliRead just lets you read. A 5-second Google Play rating is the best tip you can give an indie dev.</string>
+   <string name="rate_card_cta">Rate on Play ›</string>
+   <string name="rate_card_dismiss">Already rated</string>
+   <string name="rate_card_toast">Thank you for your support!</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>
-   <string name="contact_source_social">Xiaohongshu / Zhihu</string>
+   <string name="contact_source_social">X / Mastodon / Social</string>
    <string name="contact_source_github">GitHub / F-Droid</string>
    <string name="archives">Archives</string>
    <string name="other">Other</string>
@@ -77,7 +81,7 @@
    <string name="automatic_export_backup">Auto-export current session on exit (back up)</string>
    <string name="product">Product</string>
    <string name="version">Version</string>
-   <string name="licence_gnu_gpl_v3_0">License: GNU GPL v3.0</string>
+   <string name="licence_gnu_gpl_v3_0">Open Source · GNU GPL v3.0</string>
    <string name="licenses_for_libraries">Libraries\' Licenses</string>
    <string name="autor_ivan_ivanenko">Developer: Ivan Ivanenko</string>
    <string name="support">Support</string>
@@ -267,7 +271,7 @@
    <string name="storage">Storage</string>
    <string name="add_all_books_with_permission">Please allow the app to scan your Downloads folder to automatically add books to your library.</string>
    <string name="allow_access_to_see_files">Allow access to all files to see the books in this folder. Without it, only its folders are shown.</string>
-   <string name="save_settings_in_omnishelf_folder">Keep settings and reading progress in the OmniShelf folder.</string>
+   <string name="save_settings_in_omnishelf_folder">Keep settings and reading progress in the VeliRead folder.</string>
    <string name="regrant_folder_title">Allow access to the folder again</string>
    <string name="regrant_folder_msg">The app can no longer read %1$s: Android forgets the folders you handed over when the app is reinstalled. Choose the folder again on the next screen.</string>
    <string name="remind_msg">Time to take a break!</string>
@@ -387,7 +391,7 @@
    <string name="on">On</string>
    <string name="open_in_browser">Open in browser</string>
    <string name="press_color_to_apply">Select color</string>
-   <string name="pro_pdf_description_ads_free">No-ads OmniShelf</string>
+   <string name="pro_pdf_description_ads_free">No-ads VeliRead</string>
    <string name="rotate">Rotate</string>
    <string name="split_pages_in_two">Split page</string>
    <string name="save_changes">Save changes?</string>
@@ -418,7 +422,7 @@
    <string name="banner_slogan_PDF_READER">The most comfortable reader for PDF and DjVu documents</string>
    <string name="books">Books</string>
    <string name="reading_out_loud">TTS Reading</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf: an ad-free ePUB and PDF reader</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead: an ad-free ePUB and PDF reader</string>
    <string name="custom_text">Title</string>
    <string name="cd_search_books_in_the_library">Search books in Library</string>
    <string name="cd_clear_search_reasult">Clear search results</string>
@@ -458,7 +462,7 @@
    <string name="number">Pages</string>
    <string name="percent">Percent</string>
    <string name="awards">Awards</string>
-   <string name="close_book_and_application">Exit OmniShelf</string>
+   <string name="close_book_and_application">Exit VeliRead</string>
    <string name="percent_and_number">Both</string>
    <string name="current_page">Progress indicator</string>
    <string name="backup_folder">Backup</string>
@@ -495,7 +499,7 @@
    <string name="crop_borders_symmetrically">Mirrored crop</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Extract authors\' names and book titles from meta-data (PDF)</string>
    <string name="meta_tags">Meta tags</string>
-   <string name="librera_pro"><b>OmniShelf</b>: An ad-free app that also removes the ads from this app</string>
+   <string name="librera_pro"><b>VeliRead</b>: An ad-free app that also removes the ads from this app</string>
    <string name="annotation">Annotation</string>
    <string name="book">Book</string>
    <string name="information">File Info</string>
@@ -508,7 +512,7 @@
    <string name="cloud_not_connected">Cloud is not connected</string>
    <string name="cloud_sync_folder">Cloud sync folder</string>
    <string name="clouds">Clouds</string>
-   <string name="librera_cloud">OmniShelf Cloud</string>
+   <string name="librera_cloud">VeliRead Cloud</string>
    <string name="hide_search_bar">Hide search bar</string>
    <string name="show_search_bar">Show search bar</string>
    <string name="never">Never</string>
@@ -716,13 +720,13 @@
    <string name="single_tap">Single tap</string>
    <string name="long_tap">Long tap</string>
    <string name="select_mode">Select mode</string>
-   <string name="msg_migration">Transfer the [OmniShelf] directory to another device to migrate your data.</string>
-   <string name="msg_sync">Synchronize the [OmniShelf] folder with other devices via Google Drive or third-party apps.</string>
+   <string name="msg_migration">Transfer the [VeliRead] directory to another device to migrate your data.</string>
+   <string name="msg_sync">Synchronize the [VeliRead] folder with other devices via Google Drive or third-party apps.</string>
    <string name="display_alert_if_cropping_is_on">Display alert if cropping is on</string>
    <string name="scan_for_new_books_at_launch">Scan for new books at launch</string>
    <string name="show_contrast_and_brightness_button">Show Contrast and Brightness button</string>
    <string name="text_and_background_color">Text and Background Color</string>
-   <string name="librerax_not_installed">OmniShelf is not installed. Download and install it, then open the book again.</string>
+   <string name="librerax_not_installed">VeliRead is not installed. Download and install it, then open the book again.</string>
    <string name="remove_library_folder">Remove this folder from the library? The files in it will not be deleted.</string>
    <string name="epub_engine">EPUB engine</string>
    <string name="msg_epub_engine_unavailable">A WebView is not available on this device.</string>
@@ -732,14 +736,14 @@
    <string name="msg_pdf_engine_unavailable">This build does not include the PDFium libraries.</string>
    <string name="book_open_failed">This book could not be opened.</string>
    <string name="book_open_crashed">The app closed unexpectedly while opening this book last time.</string>
-   <string name="try_librerax">Try opening it in OmniShelf.</string>
-   <string name="get_librerax">OmniShelf may be able to open it. Download it here:</string>
-   <string name="open_in_librerax">Open in OmniShelf</string>
+   <string name="try_librerax">Try opening it in VeliRead.</string>
+   <string name="get_librerax">VeliRead may be able to open it. Download it here:</string>
+   <string name="open_in_librerax">Open in VeliRead</string>
    <string name="try_again">Try again</string>
-   <string name="export_to_librerax">Export to OmniShelf</string>
-   <string name="update_librerax">Update OmniShelf to the latest version to import from OmniShelf.</string>
-   <string name="librerax_migrate">This app will no longer be supported and will be removed soon. Please move to OmniShelf, our modern book reader. Once it is installed, you can export your reading progress and notes to the new app.</string>
-   <string name="librerax_migrate_installed">This app will no longer be supported and will be removed soon. Move your book progress, favorites, bookmarks and tags to OmniShelf.</string>
+   <string name="export_to_librerax">Export to VeliRead</string>
+   <string name="update_librerax">Update VeliRead to the latest version to import from VeliRead.</string>
+   <string name="librerax_migrate">This app will no longer be supported and will be removed soon. Please move to VeliRead, our modern book reader. Once it is installed, you can export your reading progress and notes to the new app.</string>
+   <string name="librerax_migrate_installed">This app will no longer be supported and will be removed soon. Move your book progress, favorites, bookmarks and tags to VeliRead.</string>
    <string name="reading_progress">Book progress</string>
    <string name="add_to_home_screen">Add to home screen</string>
 </resources>

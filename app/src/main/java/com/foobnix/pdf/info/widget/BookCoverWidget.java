@@ -135,8 +135,8 @@ public class BookCoverWidget extends AppWidgetProvider {
                     RemoteViews views = new RemoteViews(c.getPackageName(), R.layout.widget_book_cover);
                     views.setImageViewBitmap(R.id.cover, rounded(cover));
 
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.fromFile(new File(path)));
-                    intent.setClassName(c, LibreraX.readerClass().getName());
+                    Intent intent = com.foobnix.android.utils.Apps.buildSafeBookViewIntent(
+                            c, new File(path), LibreraX.readerClass());
                     views.setOnClickPendingIntent(R.id.cover, PendingIntent.getActivity(c, id, intent,
                             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 

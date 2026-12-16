@@ -2,44 +2,46 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_vr_card"
     android:gravity="center_vertical"
+    android:minHeight="48dp"
     android:orientation="horizontal"
-    android:padding="5dip" >
+    android:paddingLeft="14dp"
+    android:paddingTop="9dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="9dp">
 
-    <!-- A profile's first letter on its theme colour, as the profile menu draws it; hidden in
-         the lists that are not of profiles. -->
     <TextView
         android:id="@+id/profileLetter"
         style="@style/textCircle"
-        android:layout_width="32dip"
-        android:layout_height="32dip"
-        android:layout_marginRight="8dip"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginRight="10dp"
         android:layout_weight="0"
         android:visibility="gone" />
 
     <TextView
         android:id="@+id/text1"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="4dip"
         android:layout_weight="1"
         android:ellipsize="end"
-        android:textSize="16sp"
         android:singleLine="true"
-        android:text="Sample 1" />
+        android:text="Sample 1"
+        android:textColor="@color/vr_ink"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
-    <!-- A cross, drawn by the adapter in the colour of the name beside it. -->
     <ImageView
         android:id="@+id/delete1"
-        android:layout_width="@dimen/wh_button_small"
-        android:layout_height="@dimen/wh_button_small"
-        android:layout_marginLeft="10dip"
-        android:layout_marginRight="8dip"
-        android:layout_weight="0"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginLeft="10dp"
+        android:background="@drawable/bg_vr_icon_btn"
         android:contentDescription="@string/remove"
-        android:background="@drawable/bg_round_press_grey"
-        android:padding="3dip"
+        android:padding="7dp"
         android:src="@drawable/glyphicons_599_menu_close"
+        android:tint="@color/vr_ink_tertiary"
         android:visibility="visible" />
 
 </LinearLayout>

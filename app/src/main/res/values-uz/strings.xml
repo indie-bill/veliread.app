@@ -11,14 +11,14 @@
    <string name="empty_hint_books">Yuklab olinganlar, SD karta yoki sinxronlangan papkadagi kitoblar shu yerda ko\'rinadi.</string>
    <string name="bookmarks_empty_hint">Hali xatcho\'plar yo\'q. O\'qiyotganda so\'zni uzoq bosib joyni belgilang.</string>
    <string name="share_quote_card">Iqtibos kartasini ulashish</string>
-   <string name="contact_source_title">OmniShelf haqida qayerdan eshitdingiz?</string>
+   <string name="contact_source_title">VeliRead haqida qayerdan eshitdingiz?</string>
    <string name="contact_source_friend">Do\'stim aytdi</string>
    <string name="contact_source_blog">Blog yoki maqola</string>
    <string name="contact_source_other">Boshqa joydan</string>
    <string name="contact_source_thanks">Rahmat. Bu javobni ishlab chiquvchiga yuborilsinmi? «Yuborish» bosilmaguncha hech narsa yuborilmaydi.</string>
    <string name="contact_source_send">Yuborish</string>
-   <string name="share_card_intro">OmniShelf: reklamasiz o\'quvchi. 34 format, oflayn ovozli o\'qish, 55 til.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Reklama, kirish va to‘lovlarsiz. Tezkor oflayn PDF/EPUB, 34 format, 92 tilda ovozli o‘qish.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Skanerlab o\'qing</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -267,7 +267,7 @@
    <string name="storage">Xotira</string>
    <string name="add_all_books_with_permission">Kitoblarni kutubxonaga avtomatik qo\'shish uchun ilovaga Yuklab olishlar papkasini skanerlashga ruxsat bering.</string>
    <string name="allow_access_to_see_files">Bu papkadagi kitoblarni ko\'rish uchun barcha fayllarga ruxsat bering. Aks holda faqat papkalar ko\'rsatiladi.</string>
-   <string name="save_settings_in_omnishelf_folder">Sozlamalar va o\'qish jarayonini OmniShelf papkasida saqlash.</string>
+   <string name="save_settings_in_omnishelf_folder">Sozlamalar va o\'qish jarayonini VeliRead papkasida saqlash.</string>
    <string name="regrant_folder_title">Papkaga qayta ruxsat berish</string>
    <string name="regrant_folder_msg">Ilova endi %1$s ni o\'qiy olmaydi: ilova qayta o\'rnatilganda Android siz bergan papkalarni unutadi. Keyingi ekranda papkani qayta tanlang.</string>
    <string name="remind_msg">Tanaffus vaqti keldi!</string>
@@ -387,7 +387,7 @@
    <string name="on">Yoniq</string>
    <string name="open_in_browser">Brauzerda ochish</string>
    <string name="press_color_to_apply">Rangni tanlang</string>
-   <string name="pro_pdf_description_ads_free">Reklamasiz OmniShelf</string>
+   <string name="pro_pdf_description_ads_free">Reklamasiz VeliRead</string>
    <string name="rotate">Aylantirish</string>
    <string name="split_pages_in_two">Sahifani ikkiga bo\'lish</string>
    <string name="save_changes">O\'zgarishlar saqlansinmi?</string>
@@ -418,7 +418,7 @@
    <string name="banner_slogan_PDF_READER">PDF va DJVU hujjatlari uchun eng qulay o\'quvchi</string>
    <string name="books">Kitoblar</string>
    <string name="reading_out_loud">TTS bilan o\'qish</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (reklamasiz): yetakchi EPUB va PDF o\'quvchi</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (reklamasiz): yetakchi EPUB va PDF o\'quvchi</string>
    <string name="custom_text">Sarlavha</string>
    <string name="cd_search_books_in_the_library">Kutubxonada kitob qidirish</string>
    <string name="cd_clear_search_reasult">Qidiruv natijalarini tozalash</string>
@@ -458,7 +458,7 @@
    <string name="number">Sahifalar</string>
    <string name="percent">Foiz</string>
    <string name="awards">Mukofotlar</string>
-   <string name="close_book_and_application">OmniShelfdan chiqish</string>
+   <string name="close_book_and_application">VeliReaddan chiqish</string>
    <string name="percent_and_number">Ikkalasi ham</string>
    <string name="current_page">Jarayon ko\'rsatkichi</string>
    <string name="backup_folder">Zaxira</string>
@@ -495,7 +495,7 @@
    <string name="crop_borders_symmetrically">Simmetrik kesish</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Muallif nomlari va kitob sarlavhalarini metama\'lumotlardan olish (PDF)</string>
    <string name="meta_tags">Meta teglar</string>
-   <string name="librera_pro"><b>OmniShelf</b>: reklamasiz ilova, shuningdek bu ilovadagi reklamalarni o\'chiradi</string>
+   <string name="librera_pro"><b>VeliRead</b>: reklamasiz ilova, shuningdek bu ilovadagi reklamalarni o\'chiradi</string>
    <string name="annotation">Izoh</string>
    <string name="book">Kitob</string>
    <string name="information">Fayl ma\'lumoti</string>
@@ -508,7 +508,7 @@
    <string name="cloud_not_connected">Bulut ulanmagan</string>
    <string name="cloud_sync_folder">Bulut sinxronlash papkasi</string>
    <string name="clouds">Bulutlar</string>
-   <string name="librera_cloud">OmniShelf buluti</string>
+   <string name="librera_cloud">VeliRead buluti</string>
    <string name="hide_search_bar">Qidiruv panelini yashirish</string>
    <string name="show_search_bar">Qidiruv panelini ko\'rsatish</string>
    <string name="never">Hech qachon</string>
@@ -716,13 +716,13 @@
    <string name="single_tap">Bir marta bosish</string>
    <string name="long_tap">Uzoq bosish</string>
    <string name="select_mode">Tanlash rejimi</string>
-   <string name="msg_migration">Ma\'lumotlaringizni ko\'chirish uchun [OmniShelf] papkasini boshqa qurilmaga o\'tkazing.</string>
-   <string name="msg_sync">[OmniShelf] papkasini Google Drive yoki boshqa ilovalar orqali boshqa qurilmalar bilan sinxronlang.</string>
+   <string name="msg_migration">Ma\'lumotlaringizni ko\'chirish uchun [VeliRead] papkasini boshqa qurilmaga o\'tkazing.</string>
+   <string name="msg_sync">[VeliRead] papkasini Google Drive yoki boshqa ilovalar orqali boshqa qurilmalar bilan sinxronlang.</string>
    <string name="display_alert_if_cropping_is_on">Kesish yoqilgan bo\'lsa ogohlantirish ko\'rsatish</string>
    <string name="scan_for_new_books_at_launch">Ishga tushganda yangi kitoblarni skanerlash</string>
    <string name="show_contrast_and_brightness_button">Kontrast va yorqinlik tugmasini ko\'rsatish</string>
    <string name="text_and_background_color">Matn va fon rangi</string>
-   <string name="librerax_not_installed">OmniShelf o\'rnatilmagan. Uni yuklab oling va o\'rnating, so\'ng kitobni qayta oching.</string>
+   <string name="librerax_not_installed">VeliRead o\'rnatilmagan. Uni yuklab oling va o\'rnating, so\'ng kitobni qayta oching.</string>
    <string name="remove_library_folder">Bu papka kutubxonadan olib tashlansinmi? Undagi fayllar o\'chirilmaydi.</string>
    <string name="epub_engine">EPUB dvigateli</string>
    <string name="msg_epub_engine_unavailable">Bu qurilmada WebView mavjud emas.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Bu versiya PDFium kutubxonalarini o\'z ichiga olmaydi.</string>
    <string name="book_open_failed">Bu kitobni ochib bo\'lmadi.</string>
    <string name="book_open_crashed">Oxirgi safar bu kitobni ochayotganda ilova kutilmaganda yopildi.</string>
-   <string name="try_librerax">Uni OmniShelfda ochib ko\'ring.</string>
-   <string name="get_librerax">OmniShelf uni ocha olishi mumkin. Shu yerdan yuklab oling:</string>
-   <string name="open_in_librerax">OmniShelfda ochish</string>
+   <string name="try_librerax">Uni VeliReadda ochib ko\'ring.</string>
+   <string name="get_librerax">VeliRead uni ocha olishi mumkin. Shu yerdan yuklab oling:</string>
+   <string name="open_in_librerax">VeliReadda ochish</string>
    <string name="try_again">Qayta urinish</string>
-   <string name="export_to_librerax">OmniShelfga eksport qilish</string>
-   <string name="update_librerax">OmniShelfdan import qilish uchun OmniShelfni eng so\'nggi versiyaga yangilang.</string>
-   <string name="librerax_migrate">Bu ilova endi qo\'llab-quvvatlanmaydi va tez orada olib tashlanadi. Iltimos, zamonaviy kitob o\'quvchimiz OmniShelfga o\'ting. U o\'rnatilgach, o\'qish jarayoni va eslatmalaringizni yangi ilovaga eksport qilishingiz mumkin.</string>
-   <string name="librerax_migrate_installed">Bu ilova endi qo\'llab-quvvatlanmaydi va tez orada olib tashlanadi. Kitob jarayonini, sevimlilarni, xatcho\'plarni va teglarni OmniShelfga o\'tkazing.</string>
+   <string name="export_to_librerax">VeliReadga eksport qilish</string>
+   <string name="update_librerax">VeliReaddan import qilish uchun VeliReadni eng so\'nggi versiyaga yangilang.</string>
+   <string name="librerax_migrate">Bu ilova endi qo\'llab-quvvatlanmaydi va tez orada olib tashlanadi. Iltimos, zamonaviy kitob o\'quvchimiz VeliReadga o\'ting. U o\'rnatilgach, o\'qish jarayoni va eslatmalaringizni yangi ilovaga eksport qilishingiz mumkin.</string>
+   <string name="librerax_migrate_installed">Bu ilova endi qo\'llab-quvvatlanmaydi va tez orada olib tashlanadi. Kitob jarayonini, sevimlilarni, xatcho\'plarni va teglarni VeliReadga o\'tkazing.</string>
    <string name="reading_progress">Kitob jarayoni</string>
    <string name="add_to_home_screen">Bosh ekranga qo\'shish</string>
 </resources>

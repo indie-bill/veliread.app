@@ -200,6 +200,8 @@ public class DragingDialogs {
     public final static int PREF_HEIGHT = 560;
     public static final String EDIT_COLORS_PANEL = "editColorsPanel";
     static String lastSearchText = "";
+    /** The selection text the panel was opened with: the quote card's fallback source. */
+    static String lastSelectedText = "";
 
     public static void sample(final FrameLayout anchor, final DocumentController controller) {
         if (controller == null) {
@@ -253,6 +255,20 @@ public class DragingDialogs {
                 wv.setWebViewClient(new WebViewClient() {
                     @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
                         view.loadUrl(url);
+                        return true;
+                    }
+
+                    @Override
+                    public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                        try {
+                            if (view != null) {
+                                if (view.getParent() instanceof ViewGroup) {
+                                    ((ViewGroup) view.getParent()).removeView(view);
+                                }
+                                view.destroy();
+                            }
+                        } catch (Throwable ignored) {
+                        }
                         return true;
                     }
                 });
@@ -1789,728 +1805,606 @@ public class DragingDialogs {
                                          boolean withAnnotation1,
                                          final Runnable reloadUI,
                                          final MessageEditMark edit) {
+        final Activity activity = controller.getActivity();
+        if (activity == null || activity.isFinishing()) {
+            return;
+        }
         final boolean withAnnotation = AppsConfig.isPDF_DRAW_ENABLE() && withAnnotation1;
-        new DragingPopup(R.string.text, anchor, 300, 400) {
-            @Override public View getContentView(LayoutInflater inflater) {
-                final View view = inflater.inflate(R.layout.dialog_selected_text, null, false);
-                final LinearLayout linearLayoutColor = view.findViewById(R.id.colorsLine);
-                linearLayoutColor.removeAllViews();
-                List<String> colors = AppState.ANNOTATION_COLORS;
-
-                final ImageView underLine = view.findViewById(R.id.onUnderline);
-                final ImageView strike = view.findViewById(R.id.onStrike);
-                final ImageView selection = view.findViewById(R.id.onSelection);
-                final ImageView onAddCustom = view.findViewById(R.id.onAddCustom);
-
-                final LinearLayout customsLayout = view.findViewById(R.id.customsLayout);
-
-                final Runnable updateConfigRunnable = new Runnable() {
-                    @Override public void run() {
-
-                        customsLayout.removeAllViews();
-                        for (final String line : AppState.get().customConfigColors.split(",")) {
-                            if (TxtUtils.isEmpty(line)) {
-                                continue;
-                            }
-                            final ImageView image = new ImageView(controller.getActivity());
-                            image.setTag(line);
-                            if (line.startsWith("H")) {
-                                image.setImageResource(R.drawable.glyphicons_695_text_background);
-                            } else if (line.startsWith("U")) {
-                                image.setImageResource(R.drawable.glyphicons_104_underline);
-                            } else if (line.startsWith("S")) {
-                                image.setImageResource(R.drawable.glyphicons_105_strikethrough);
-                            }
-                            String color = line.substring(1);
-                            final int colorInt = Color.parseColor(color);
-                            TintUtil.setTintImageWithAlpha(image, colorInt);
-
-                            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dips.dpToPx(35),
-                                                                                             Dips.dpToPx(35));
-                            int pd = Dips.dpToPx(5);
-                            params.leftMargin = pd;
-                            image.setPadding(pd, pd, pd, pd);
-                            customsLayout.addView(image, params);
-
-                            image.setOnClickListener(new OnClickListener() {
-                                @Override public void onClick(View v) {
-                                    if (line.startsWith("H")) {
-                                        controller.underlineText(colorInt, 2.0f, AnnotationType.HIGHLIGHT);
-                                    } else if (line.startsWith("U")) {
-                                        controller.underlineText(colorInt, 2.0f, AnnotationType.UNDERLINE);
-                                    } else if (line.startsWith("S")) {
-                                        controller.underlineText(colorInt, 2.0f, AnnotationType.STRIKEOUT);
-                                    }
-
-                                    closeDialog();
-                                    controller.saveAnnotationsToFile();
-                                }
-                            });
-                            image.setOnLongClickListener(new OnLongClickListener() {
-                                @Override public boolean onLongClick(View v) {
-                                    AppState.get().customConfigColors = AppState.get().customConfigColors.replace(line,
-                                                                                                                  "");
-                                    customsLayout.removeView(image);
-                                    return true;
-                                }
-                            });
-                        }
-                    }
-                };
-                updateConfigRunnable.run();
-
-                onAddCustom.setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        PopupMenu menu = new PopupMenu(v.getContext(), v);
-
-                        Drawable highlight = controller.getDrawable(R.drawable.glyphicons_695_text_background);
-                        highlight.setColorFilter(new PorterDuffColorFilter(Color.parseColor(AppState.get().annotationTextColor), Mode.SRC_ATOP));
-
-                        Drawable underline = controller.getDrawable(R.drawable.glyphicons_104_underline);
-                        underline.setColorFilter(new PorterDuffColorFilter(Color.parseColor(AppState.get().annotationTextColor), Mode.SRC_ATOP));
-
-                        Drawable strikeout = controller.getDrawable(R.drawable.glyphicons_105_strikethrough);
-                        strikeout.setColorFilter(new PorterDuffColorFilter(Color.parseColor(AppState.get().annotationTextColor), Mode.SRC_ATOP));
-
-                        menu.getMenu()
-                            .add(R.string.highlight_of_text)
-                            .setIcon(highlight)
-                            .setOnMenuItemClickListener(new OnMenuItemClickListener() {
-                                @Override public boolean onMenuItemClick(MenuItem item) {
-                                    AppState.get().customConfigColors += "H" + AppState.get().annotationTextColor + ",";
-                                    updateConfigRunnable.run();
-                                    return false;
-                                }
-                            });
-                        menu.getMenu()
-                            .add(R.string.underline_of_text)
-                            .setIcon(underline)
-                            .setOnMenuItemClickListener(new OnMenuItemClickListener() {
-                                @Override public boolean onMenuItemClick(MenuItem item) {
-                                    AppState.get().customConfigColors += "U" + AppState.get().annotationTextColor + ",";
-                                    updateConfigRunnable.run();
-                                    return false;
-                                }
-                            });
-                        menu.getMenu()
-                            .add(R.string.strikethrough_of_text)
-                            .setIcon(strikeout)
-                            .setOnMenuItemClickListener(new OnMenuItemClickListener() {
-                                @Override public boolean onMenuItemClick(MenuItem item) {
-                                    AppState.get().customConfigColors += "S" + AppState.get().annotationTextColor + ",";
-                                    updateConfigRunnable.run();
-                                    return false;
-                                }
-                            });
-                        menu.show();
-
-                        PopupHelper.initIcons(menu, Color.parseColor(AppState.get().annotationTextColor));
-                    }
-                });
-
-                underLine.setColorFilter(Color.parseColor(AppState.get().annotationTextColor));
-                strike.setColorFilter(Color.parseColor(AppState.get().annotationTextColor));
-                selection.setColorFilter(Color.parseColor(AppState.get().annotationTextColor));
-
-                for (final String colorName : colors) {
-                    final View inflate =
-                            LayoutInflater.from(linearLayoutColor.getContext()).inflate(R.layout.item_color,
-                                                                                        linearLayoutColor,
-                                                                                        false);
-                    inflate.setBackgroundResource(R.drawable.bg_border_2_lines);
-                    final View img = inflate.findViewById(R.id.itColor);
-                    final int colorId = Color.parseColor(colorName);
-                    img.setBackgroundColor(colorId);
-                    inflate.setTag(colorName);
-
-                    linearLayoutColor.addView(inflate);
-
-                    inflate.setOnClickListener(new OnClickListener() {
-                        @Override public void onClick(View v) {
-                            // Views.unselectChilds(linearLayoutColor);
-                            // v.setSelected(true);
-                            AppState.get().annotationTextColor = colorName;
-                            underLine.setColorFilter(Color.parseColor(colorName));
-                            strike.setColorFilter(Color.parseColor(colorName));
-                            selection.setColorFilter(Color.parseColor(colorName));
-                        }
-                    });
+        final Dialog sheet = new Dialog(activity, R.style.DialogRoundLight);
+        sheet.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        final View view = LayoutInflater.from(activity).inflate(R.layout.dialog_selected_text, null, false);
+        sheet.setContentView(view);
+        sheet.setCanceledOnTouchOutside(true);
+        if (sheet.getWindow() != null) {
+            sheet.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams wlp = sheet.getWindow().getAttributes();
+            wlp.width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.94f);
+            wlp.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            wlp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            wlp.y = Dips.dpToPx(16);
+            wlp.dimAmount = 0.28f;
+            sheet.getWindow().setAttributes(wlp);
+        }
+        final Runnable closeDialog = () -> {
+            try {
+                if (sheet.isShowing()) {
+                    sheet.dismiss();
                 }
-
-                final EditText editText = view.findViewById(R.id.editText);
-                final String selectedText = AppState.get().selectedText;
-                // AppState.get().selectedText = null;
-
-                editText.setText(selectedText);
-
-                view.findViewById(R.id.onTranslate).setOnClickListener(v -> {
-                    anchor.removeAllViews();
-                    final PopupMenu popupMenu = new PopupMenu(v.getContext(), view);
-                    final Map<String, String> providers = AppData.get().getWebDictionaries(editText.getText()
-                                                                                                   .toString()
-                                                                                                   .trim());
-                    for (final String name : providers.keySet()) {
-                        popupMenu.getMenu().add(name).setOnMenuItemClickListener(item -> {
-                            String url = providers.get(name).trim();
-                            //Urls.open(anchor.getContext(), url);
-                            closeDialog();
-
-                            //    Urls.open(anchor.getContext(), url);
-                                dialogWebView(anchor, url);
-
-
-                            return false;
-                        });
-                    }
-                    popupMenu.show();
-                });
-
-                view.findViewById(R.id.onGoogle).setOnClickListener(v -> {
-                    anchor.removeAllViews();
-                    final PopupMenu popupMenu = new PopupMenu(v.getContext(), view);
-                    final Map<String, String> providers = AppData.get().getWebSearch(editText.getText()
-                                                                                             .toString()
-                                                                                             .trim());
-                    for (final String name : providers.keySet()) {
-                        popupMenu.getMenu().add(name).setOnMenuItemClickListener(item -> {
-                            String url = providers.get(name).trim();
-
-                            closeDialog();
-
-                           //     Urls.open(anchor.getContext(), url);
-                                dialogWebView(anchor, url);
-                            return false;
-                        });
-                    }
-                    popupMenu.show();
-                });
-
-                view.findViewById(R.id.onAddToBookmark).setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        controller.clearSelectedText();
-                        closeDialog();
-                        ListBoxHelper.showAddDialog(controller,
-                                                    null,
-                                                    null,
-                                                    null,
-                                                    editText.getText().toString().trim(),
-                                                    null);
-                    }
-                });
-
-                view.findViewById(R.id.readTTS).setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        TTSEngine.get().stop();
-
-                        String text = editText.getText().toString().trim();
-                        text = TxtUtils.replaceHTMLforTTS(text);
-                        text = text.replace(TxtUtils.TTS_PAUSE, "");
-
-                        TTSEngine.get().speek(text);
-                        Toast.makeText(controller.getActivity(), text, Toast.LENGTH_SHORT).show();
-                    }
-                });
-                view.findViewById(R.id.readTTS).setOnLongClickListener(new OnLongClickListener() {
-                    @Override public boolean onLongClick(View v) {
-                        TTSEngine.get().stop();
-                        String text = editText.getText().toString().trim();
-                        TTSEngine.get().speek(text);
-                        Toast.makeText(controller.getActivity(), text, Toast.LENGTH_SHORT).show();
-                        return true;
-                    }
-                });
-
-                view.findViewById(R.id.readTTSNext).setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        TTSEngine.get().stop();
-                        AppSP.get().lastBookParagraph = 0;
-                        if (TTSService.isTTSGranted(controller.getActivity())) {
-                            final String anchor = editText.getText().toString().trim();
-                            final int[] place = controller.getSelectionPlace(anchor);
-                            TTSService.playBookPage(place != null ? place[0] : controller.getCurentPageFirst1() - 1,
-                                                    controller.getPageCount(),
-                                                    controller.getCurrentBook().getPath(),
-                                                    anchor,
-                                                    place != null ? place[1] : 0,
-                                                    controller.getBookWidth(),
-                                                    controller.getBookHeight(),
-                                                    BookCSS.get().fontSizeSp,
-                                                    controller.getTitle());
-                        }
-                    }
-                });
-
-                View onShare = view.findViewById(R.id.onShare);
-                onShare.setOnClickListener(new
-
-                                                   OnClickListener() {
-                                                       @Override public void onClick(View v) {
-
-                                                           final Intent intent = new Intent(Intent.ACTION_SEND);
-                                                           intent.setType("text/plain");
-                                                           String trimText = editText.getText().toString().trim();
-                                                           FileMeta meta = controller.getBookFileMeta();
-
-                                                           List<String> list = Arrays.asList("Format: Quote",
-                                                                                             "Format: \"Quote\"\n-- Author",
-                                                                                             "Format: \"Quote\"\n-- Author\nTitle");
-
-                                                           MyPopupMenu menu = new MyPopupMenu(v);
-                                                           for (String line : list) {
-                                                               menu.getMenu().add(line).setOnMenuItemClickListener(
-                                                                       menuItem -> {
-                                                                           String res = line.replace("Format: ", "");
-                                                                           res = res.replace("Author",
-                                                                                             meta.getAuthor());
-                                                                           res = res.replace("Title", meta.getTitle());
-                                                                           res = res.replace("Quote", trimText);
-                                                                           intent.putExtra(Intent.EXTRA_TEXT, res);
-
-                                                                           controller.getActivity()
-                                                                                     .startActivity(Intent.createChooser(
-                                                                                             intent,
-                                                                                             controller.getString(R.string.share)));
-                                                                           controller.clearSelectedText();
-                                                                           closeDialog();
-                                                                           return false;
-                                                                       });
-                                                           }
-                                                           menu.show();
-                                                       }
-                                                   });
-
-                view.findViewById(R.id.onCopy).
-
-                        setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        controller.clearSelectedText();
-                        Context c = anchor.getContext();
-                        String trim = editText.getText().toString().trim();
-                        ClipboardManager clipboard = (ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);
-                        ClipData clip = ClipData.newPlainText(c.getString(R.string.copied_text), trim);
-                        clipboard.setPrimaryClip(clip);
-                        Toast.makeText(c, c.getString(R.string.copied_text) + ": " + trim, Toast.LENGTH_SHORT).show();
-                        closeDialog();
-                    }
-                });
-
-                // A quote card: the selection rendered as one of five layouts, previewed and
-                // shared from a dialog. The entry sits in the top row, directly after "+", so
-                // it is one tap from the selection instead of two.
-                final OnClickListener openQuoteCard = new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        try {
-                            String quote = editText.getText().toString().trim();
-                            if (quote.length() == 0) {
-                                quote = AppState.get().selectedText;
-                            }
-                            FileMeta cardMeta = controller.getBookFileMeta();
-                            String cardTitle = cardMeta != null ? cardMeta.getTitle() : "";
-                            String cardAuthor = cardMeta != null ? cardMeta.getAuthor() : "";
-                            ShareCardDialog.show(controller.getActivity(), quote, cardTitle, cardAuthor,
-                                    cardMeta != null ? cardMeta.getPath() : "");
-                            closeDialog();
-                        } catch (Throwable e) {
-                            LOG.e(e);
-                            Toast.makeText(v.getContext(), R.string.fail, Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                };
-                View quickShareCard = view.findViewById(R.id.onShareCardQuick);
-                if (quickShareCard != null) {
-                    quickShareCard.setOnClickListener(openQuoteCard);
-                }
-
-                View onBookSearch = view.findViewById(R.id.onBookSearch);
-                // onBookSearch.setText(controller.getString(R.string.search_in_the_book)
-                // + " \"" + AppState.get().selectedText + "\"");
-                if (onBookSearch != null) {
-
-                    onBookSearch.setVisibility(
-                            selectedText != null && selectedText.contains(" ") ? View.GONE : View.VISIBLE);
-                    onBookSearch.setOnClickListener(new OnClickListener() {
-                        @Override public void onClick(View v) {
-                            controller.clearSelectedText();
-                            dialogSearchText(anchor, controller, selectedText);
-                        }
-                    });
-                }
-
-                LinearLayout dictLayout = view.findViewById(R.id.dictionaryLine);
-                dictLayout.removeAllViews();
-
-                final Intent intentProccessText = new Intent();
-                if (Build.VERSION.SDK_INT >= 23) {
-                    intentProccessText.setAction(Intent.ACTION_PROCESS_TEXT);
-                }
-                intentProccessText.setType("text/plain");
-
-                final Intent intentSearch = new Intent();
-                intentSearch.setAction(Intent.ACTION_SEARCH);
-
-                final Intent intentSend = new Intent();
-                intentSend.setAction(Intent.ACTION_SEND);
-                intentSend.setType("text/plain");
-
-                final Intent intentCustom = new Intent("colordict.intent.action.SEARCH");
-
-                PackageManager pm = anchor.getContext().getPackageManager();
-
-                final List<ResolveInfo> proccessTextList = DictsHelper.resolveInfosList(intentProccessText, pm);
-                final List<ResolveInfo> searchList = DictsHelper.resolveInfosList(intentSearch, pm);
-                final List<ResolveInfo> sendList = DictsHelper.resolveInfosList(intentSend, pm);
-                final List<ResolveInfo> customList = DictsHelper.resolveInfosList(intentCustom, pm);
-
-                final List<ResolveInfo> all = new ArrayList<ResolveInfo>();
-                all.addAll(customList);
-
-                if (Build.VERSION.SDK_INT >= 23) {
-                    all.addAll(proccessTextList);
-                }
-                all.addAll(searchList);
-                all.addAll(sendList);
-
-                final SharedPreferences sp = anchor.getContext().getSharedPreferences("lastDict", Context.MODE_PRIVATE);
-                final String lastID = sp.getString("last", "");
-
-                List<String> cache = new ArrayList<String>();
-                for (final ResolveInfo app : all) {
-                    for (final String pkgKey : AppState.appDictionariesKeys) {
-                        String pkg = app.activityInfo.packageName;
-
-                        if (pkg.toLowerCase(Locale.US).contains(pkgKey) ||
-                            DictsHelper.getHash(app.activityInfo) == AppState.get().rememberDictHash2) {
-
-                            if (cache.contains(app.activityInfo.name)) {
-                                continue;
-                            }
-                            cache.add(app.activityInfo.name);
-
-                            LOG.d("Add APP", app.activityInfo.name);
-                            try {
-                                ImageView image = new ImageView(anchor.getContext());
-                                image.setTag(controller.getString(R.string.no_tint));
-                                LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Dips.dpToPx(44),
-                                                                                                       Dips.dpToPx(44));
-                                layoutParams.rightMargin = Dips.dpToPx(8);
-                                image.setLayoutParams(layoutParams);
-                                Drawable icon = anchor.getContext()
-                                                      .getPackageManager()
-                                                      .getApplicationIcon(app.activityInfo.packageName);
-                                image.setImageDrawable(icon);
-                                image.setOnClickListener(new OnClickListener() {
-                                    @Override public void onClick(View v) {
-                                        String selecteText = editText.getText().toString().trim();
-                                        closeDialog();
-                                        final ActivityInfo activity = app.activityInfo;
-                                        final ComponentName name =
-                                                new ComponentName(activity.applicationInfo.packageName, activity.name);
-
-                                        if (customList.contains(app)) {
-                                            LOG.d("dict-intent", "customList");
-
-                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                intentCustom.addCategory(Intent.CATEGORY_LAUNCHER);
-                                            }
-                                            intentCustom.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                                                                  Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                                            intentCustom.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                            intentCustom.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                                            intentCustom.setComponent(name);
-
-                                            intentCustom.putExtra("EXTRA_QUERY", selecteText);
-                                            DictsHelper.updateExtraGoldenDict(intentCustom);
-
-                                            LOG.d("intentCustom", intentCustom, intentCustom.getExtras());
-
-                                            try {
-                                                controller.getActivity().startActivity(intentCustom);
-                                            } catch (Exception e) {
-                                                Toast.makeText(controller.getActivity(),
-                                                               R.string.msg_unexpected_error,
-                                                               Toast.LENGTH_SHORT).show();
-                                                LOG.e(e);
-                                            }
-
-                                            // controller.getActivity().overridePendingTransition(0, 0);
-
-                                        } else if (proccessTextList.contains(app)) {
-                                            LOG.d("dict-intent", "proccessTextList");
-
-                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                intentProccessText.addCategory(Intent.CATEGORY_LAUNCHER);
-                                            }
-
-                                            intentProccessText.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                                                                        Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                                            intentProccessText.setComponent(name);
-
-                                            intentProccessText.putExtra(Intent.EXTRA_TEXT, selecteText);
-                                            intentProccessText.putExtra(Intent.EXTRA_PROCESS_TEXT, selecteText);
-                                            intentProccessText.putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY,
-                                                                        selecteText);
-
-                                            try {
-                                                controller.getActivity().startActivity(intentProccessText);
-                                            } catch (Exception e) {
-                                                Toast.makeText(controller.getActivity(),
-                                                               R.string.msg_unexpected_error,
-                                                               Toast.LENGTH_SHORT).show();
-                                                LOG.e(e);
-                                            }
-                                            LOG.d("dict-intent", intentProccessText);
-                                        } else if (searchList.contains(app)) {
-                                            LOG.d("dict-intent", "searchList");
-                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                intentSearch.addCategory(Intent.CATEGORY_LAUNCHER);
-                                            }
-                                            intentSearch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                                                                  Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                                            intentSearch.setComponent(name);
-
-                                            intentSearch.putExtra(SearchManager.QUERY, selecteText);
-                                            intentSearch.putExtra(Intent.EXTRA_TEXT, selecteText);
-
-                                            try {
-                                                controller.getActivity().startActivity(intentSearch);
-                                            } catch (Exception e) {
-                                                Toast.makeText(controller.getActivity(),
-                                                               R.string.msg_unexpected_error,
-                                                               Toast.LENGTH_SHORT).show();
-                                                LOG.e(e);
-                                            }
-                                            LOG.d("dict-intent", intentSearch);
-                                        } else if (sendList.contains(app)) {
-                                            LOG.d("dict-intent", "sendList");
-                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                intentSend.addCategory(Intent.CATEGORY_LAUNCHER);
-                                            }
-                                            intentSend.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                                                                Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                                            intentSend.setComponent(name);
-
-                                            intentSend.putExtra(Intent.EXTRA_TEXT, selecteText);
-                                            try {
-                                                controller.getActivity().startActivity(intentSend);
-                                            } catch (Exception e) {
-                                                Toast.makeText(controller.getActivity(),
-                                                               R.string.msg_unexpected_error,
-                                                               Toast.LENGTH_SHORT).show();
-                                                LOG.e(e);
-                                            }
-                                            LOG.d("dict-intent", intentSend);
-                                        }
-                                        sp.edit().putString("last", app.activityInfo.name).commit();
-
-                                        controller.clearSelectedText();
-                                    }
-                                });
-                                if (app.activityInfo.name.equals(lastID) || lastID.equals(
-                                        "" + DictsHelper.getHash(app.activityInfo))) {
-                                    dictLayout.addView(image, 0);
-                                } else {
-                                    dictLayout.addView(image);
-                                }
-                            } catch (PackageManager.NameNotFoundException e) {
-                                LOG.d(e);
-                            }
-                        }
-                    }
-                }
-
-                ImageView image = new ImageView(anchor.getContext());
-                LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Dips.dpToPx(44),
-                                                                                       Dips.dpToPx(44));
-                image.setLayoutParams(layoutParams);
-                image.setImageResource(R.drawable.glyphicons_371_plus);
-                image.setBackgroundResource(R.drawable.bg_border_ltgray);
-
-                TintUtil.setTintImageWithAlpha(image, Color.LTGRAY);
-
-                image.setOnClickListener(new
-
-                                                 OnClickListener() {
-                                                     @Override public void onClick(View v) {
-                                                         DialogTranslateFromTo.show(controller.getActivity(),
-                                                                                    true,
-                                                                                    new Runnable() {
-                                                                                        @Override public void run() {
-                                                                                            sp.edit()
-                                                                                              .putString("last",
-                                                                                                         "" +
-                                                                                                         AppState.get().rememberDictHash2)
-                                                                                              .commit();
-                                                                                            dialogSelectText(anchor,
-                                                                                                             controller,
-                                                                                                             withAnnotation,
-                                                                                                             reloadUI);
-                                                                                        }
-                                                                                    },
-                                                                                    true);
-                                                     }
-                                                 });
-
-                FrameLayout fr = new FrameLayout(controller.getActivity());
-                image.setPadding(Dips.DP_10, Dips.DP_10, Dips.DP_10, Dips.DP_10);
-                fr.addView(image);
-
-                dictLayout.addView(fr);
-
-                view.findViewById(R.id.onUnderline).
-
-                        setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        controller.underlineText(Color.parseColor(AppState.get().annotationTextColor),
-                                                 2.0f,
-                                                 AnnotationType.UNDERLINE);
-                        closeDialog();
-                        controller.saveAnnotationsToFile();
-                    }
-                });
-                view.findViewById(R.id.onStrike).
-
-                        setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        controller.underlineText(Color.parseColor(AppState.get().annotationTextColor),
-                                                 2.0f,
-                                                 AnnotationType.STRIKEOUT);
-                        closeDialog();
-                        controller.saveAnnotationsToFile();
-                    }
-                });
-                view.findViewById(R.id.onSelection).
-
-                        setOnClickListener(new OnClickListener() {
-                    @Override public void onClick(View v) {
-                        controller.underlineText(Color.parseColor(AppState.get().annotationTextColor),
-                                                 2.0f,
-                                                 AnnotationType.HIGHLIGHT);
-                        closeDialog();
-                        controller.saveAnnotationsToFile();
-                    }
-                });
-
-                // Marking up used to be a PDF's privilege, because the annotation was written
-                // into the PDF and no other format has anywhere to put one. Librera keeps those
-                // itself now, so the only book that cannot be marked up is one with no text to
-                // mark - a comic, which is pictures.
-                // A text book - an epub, fb2, mobi - is marked up only when foliate-js lays it
-                // out: MuPDF draws it as pictures of pages that are laid out again at every font
-                // size, with nothing for a mark to stay on.
-                final String bookPath = controller.getCurrentBook().getPath();
-                final boolean textWithoutFoliate = ExtUtils.isTextFomat(bookPath)
-                        && !(controller.getCodecDocument() instanceof FoliateDocument);
-                if (edit != null) {
-                    final int markColor = Color.parseColor(edit.mark.color);
-                    underLine.setColorFilter(markColor);
-                    strike.setColorFilter(markColor);
-                    selection.setColorFilter(markColor);
-                    final AnnotationType[] styles = {AnnotationType.UNDERLINE, AnnotationType.STRIKEOUT,
-                            AnnotationType.HIGHLIGHT};
-                    final View[] buttons = {underLine, strike, selection};
-                    for (int i = 0; i < buttons.length; i++) {
-                        final AnnotationType style = styles[i];
-                        buttons[i].setOnClickListener(v -> {
-                            changeMark(edit, edit.mark.color, style);
-                            closeDialog();
-                        });
-                    }
-                    // A colour keeps the mark's style and the dialog open, to try another one
-                    for (int i = 0; i < linearLayoutColor.getChildCount(); i++) {
-                        final View tile = linearLayoutColor.getChildAt(i);
-                        final String color = (String) tile.getTag();
-                        tile.setOnClickListener(v -> {
-                            AppState.get().annotationTextColor = color;
-                            underLine.setColorFilter(Color.parseColor(color));
-                            strike.setColorFilter(Color.parseColor(color));
-                            selection.setColorFilter(Color.parseColor(color));
-                            changeMark(edit, color, edit.mark.getType());
-                        });
-                    }
-                    for (int i = 0; i < customsLayout.getChildCount(); i++) {
-                        final View custom = customsLayout.getChildAt(i);
-                        final String line = (String) custom.getTag();
-                        custom.setOnClickListener(v -> {
-                            changeMark(edit, line.substring(1), line.startsWith("H") ? AnnotationType.HIGHLIGHT
-                                    : line.startsWith("U") ? AnnotationType.UNDERLINE : AnnotationType.STRIKEOUT);
-                            closeDialog();
-                        });
-                    }
-                    final View onRemoveMark = view.findViewById(R.id.onRemoveMark);
-                    onRemoveMark.setVisibility(View.VISIBLE);
-                    onRemoveMark.setOnClickListener(v -> {
-                        controller.removeAnnotation(edit.mark);
-                        edit.removed.run();
-                        closeDialog();
-                    });
-                } else if (withAnnotation && !ExtUtils.isNoTextLayerForamt(bookPath) && textWithoutFoliate
-                        && FoliateContext.isWebViewSupported()) {
-                    // Still on offer, as it is one setting away: every button says which one
-                    final OnClickListener needsFoliate = v ->
-                            Toast.makeText(v.getContext(), R.string.msg_mark_needs_foliate, Toast.LENGTH_LONG).show();
-                    underLine.setOnClickListener(needsFoliate);
-                    strike.setOnClickListener(needsFoliate);
-                    selection.setOnClickListener(needsFoliate);
-                    onAddCustom.setOnClickListener(needsFoliate);
-                    for (LinearLayout line : Arrays.asList(linearLayoutColor, customsLayout)) {
-                        for (int i = 0; i < line.getChildCount(); i++) {
-                            line.getChildAt(i).setOnClickListener(needsFoliate);
-                            line.getChildAt(i).setOnLongClickListener(null);
-                        }
-                    }
-                } else if (!withAnnotation || ExtUtils.isNoTextLayerForamt(bookPath) || textWithoutFoliate) {
-                    linearLayoutColor.setVisibility(View.GONE);
-                    view.findViewById(R.id.onUnderline).setVisibility(View.GONE);
-                    view.findViewById(R.id.onStrike).setVisibility(View.GONE);
-                    view.findViewById(R.id.onSelection).setVisibility(View.GONE);
-                    onAddCustom.setVisibility(View.GONE);
-                    customsLayout.setVisibility(View.GONE);
-                }
-
-                // The everyday choices stay on the panel; the long tail folds behind the
-                // vertical-dots button instead of stacking to half a page.
-                final View[] foldable = {
-                        ((View) ((View) view.findViewById(R.id.readTTS)).getParent()),
-                        view.findViewById(R.id.onAddToBookmark),
-                        view.findViewById(R.id.onShare),
-                        view.findViewById(R.id.onGoogle),
-                        view.findViewById(R.id.onTranslate),
-                        ((View) ((View) view.findViewById(R.id.dictionaryLine)).getParent()),
-                };
-                final View moreToggle = view.findViewById(R.id.moreToggle);
-                if (moreToggle != null) {
-                    final boolean[] expanded = {false};
-                    for (View row : foldable) {
-                        if (row != null && row != moreToggle) {
-                            row.setVisibility(View.GONE);
-                        }
-                    }
-                    moreToggle.setOnClickListener(v -> {
-                        expanded[0] = !expanded[0];
-                        int vis = expanded[0] ? View.VISIBLE : View.GONE;
-                        for (View row : foldable) {
-                            if (row != null && row != moreToggle) {
-                                row.setVisibility(vis);
-                            }
-                        }
-                    });
-                }
-
-                // The platform still paints some of these rows with its own link colour
-                // (#008577 on this device), which no resource override reached. Setting the
-                // brand colour on the views themselves is the one place nothing can override.
-                applyBrandColourToRows(view, TintUtil.color);
-                return view;
+            } catch (Throwable ignored) {
             }
-        }.
+        };
+        sheet.setOnDismissListener(d -> AppState.get().selectedText = null);
 
-                 show("text", true).
+        final com.foobnix.ui2.share.ShareStudioL10n.Labels l10n =
+                com.foobnix.ui2.share.ShareStudioL10n.of(activity);
+        final TextView selectionEyebrow = view.findViewById(R.id.selectionEyebrow);
+        final TextView shareCardHeroSub = view.findViewById(R.id.shareCardHeroSub);
+        final TextView readTTSLabel = view.findViewById(R.id.readTTSLabel);
+        final TextView moreToggleLabel = view.findViewById(R.id.moreToggleLabel);
+        final View selectionClose = view.findViewById(R.id.selectionClose);
+        if (selectionEyebrow != null) {
+            selectionEyebrow.setText(l10n.excerptEyebrow);
+        }
+        if (shareCardHeroSub != null) {
+            shareCardHeroSub.setText(l10n.heroSub);
+        }
+        if (readTTSLabel != null) {
+            readTTSLabel.setText(l10n.readAloud);
+        }
+        if (moreToggleLabel != null) {
+            moreToggleLabel.setText(l10n.more);
+        }
+        if (selectionClose != null) {
+            selectionClose.setOnClickListener(v -> {
+                TTSEngine.get().stop();
+                controller.clearSelectedText();
+                closeDialog.run();
+            });
+        }
 
-                 setOnCloseListener(new Runnable() {
+        final LinearLayout linearLayoutColor = view.findViewById(R.id.colorsLine);
+        linearLayoutColor.removeAllViews();
+        final List<String> colors = Arrays.asList(
+                "#F3D37A", // Warm Ochre
+                "#A8CEB4", // Sage Leaf
+                "#9EC2E0", // Dusty Sky
+                "#E8A8A8", // Rose Clay
+                "#E6B28A", // Amber Clay
+                "#C8C4BC"  // Graphite Mist
+        );
+        if (AppState.get().annotationTextColor == null
+                || !colors.contains(AppState.get().annotationTextColor)) {
+            // Migrate legacy neon yellow default gracefully to museum Warm Ochre
+            if ("#FFFF00".equalsIgnoreCase(AppState.get().annotationTextColor)
+                    || TxtUtils.isEmpty(AppState.get().annotationTextColor)) {
+                AppState.get().annotationTextColor = colors.get(0);
+            }
+        }
+
+        final ImageView underLine = view.findViewById(R.id.onUnderline);
+        final ImageView strike = view.findViewById(R.id.onStrike);
+        final ImageView selection = view.findViewById(R.id.onSelection);
+        final ImageView onAddCustom = view.findViewById(R.id.onAddCustom);
+        final LinearLayout customsLayout = view.findViewById(R.id.customsLayout);
+        final View markupSection = view.findViewById(R.id.markupSection);
+
+        final int inkNeutral = ContextCompat.getColor(activity, R.color.vr_ink);
+        final int cinnabarRing = ContextCompat.getColor(activity, R.color.vr_cinnabar);
+        final int hairlineStroke = ContextCompat.getColor(activity, R.color.vr_hairline);
+
+        final Runnable updateConfigRunnable = new Runnable() {
             @Override public void run() {
-                AppState.get().selectedText = null;
+                customsLayout.removeAllViews();
+                for (final String line : AppState.get().customConfigColors.split(",")) {
+                    if (TxtUtils.isEmpty(line)) {
+                        continue;
+                    }
+                    final ImageView image = new ImageView(activity);
+                    image.setTag(line);
+                    if (line.startsWith("H")) {
+                        image.setImageResource(R.drawable.glyphicons_695_text_background);
+                    } else if (line.startsWith("U")) {
+                        image.setImageResource(R.drawable.glyphicons_104_underline);
+                    } else if (line.startsWith("S")) {
+                        image.setImageResource(R.drawable.glyphicons_105_strikethrough);
+                    }
+                    String color = line.substring(1);
+                    final int colorInt = Color.parseColor(color);
+                    image.setBackgroundResource(R.drawable.bg_vr_icon_btn);
+                    TintUtil.setTintImageNoAlpha(image, colorInt);
+
+                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dips.dpToPx(32),
+                            Dips.dpToPx(32));
+                    params.leftMargin = Dips.dpToPx(6);
+                    int pd = Dips.dpToPx(7);
+                    image.setPadding(pd, pd, pd, pd);
+                    customsLayout.addView(image, params);
+
+                    image.setOnClickListener(v -> {
+                        if (line.startsWith("H")) {
+                            controller.underlineText(colorInt, 2.0f, AnnotationType.HIGHLIGHT);
+                        } else if (line.startsWith("U")) {
+                            controller.underlineText(colorInt, 2.0f, AnnotationType.UNDERLINE);
+                        } else if (line.startsWith("S")) {
+                            controller.underlineText(colorInt, 2.0f, AnnotationType.STRIKEOUT);
+                        }
+                        closeDialog.run();
+                        controller.saveAnnotationsToFile();
+                    });
+                    image.setOnLongClickListener(v -> {
+                        AppState.get().customConfigColors = AppState.get().customConfigColors.replace(line, "");
+                        customsLayout.removeView(image);
+                        return true;
+                    });
+                }
+            }
+        };
+        updateConfigRunnable.run();
+
+        onAddCustom.setOnClickListener(v -> {
+            PopupMenu menu = new PopupMenu(v.getContext(), v);
+            int curColor = Color.parseColor(AppState.get().annotationTextColor);
+
+            Drawable highlight = controller.getDrawable(R.drawable.glyphicons_695_text_background);
+            highlight.setColorFilter(new PorterDuffColorFilter(curColor, Mode.SRC_ATOP));
+            Drawable underline = controller.getDrawable(R.drawable.glyphicons_104_underline);
+            underline.setColorFilter(new PorterDuffColorFilter(curColor, Mode.SRC_ATOP));
+            Drawable strikeout = controller.getDrawable(R.drawable.glyphicons_105_strikethrough);
+            strikeout.setColorFilter(new PorterDuffColorFilter(curColor, Mode.SRC_ATOP));
+
+            menu.getMenu().add(R.string.highlight_of_text).setIcon(highlight).setOnMenuItemClickListener(item -> {
+                AppState.get().customConfigColors += "H" + AppState.get().annotationTextColor + ",";
+                updateConfigRunnable.run();
+                return false;
+            });
+            menu.getMenu().add(R.string.underline_of_text).setIcon(underline).setOnMenuItemClickListener(item -> {
+                AppState.get().customConfigColors += "U" + AppState.get().annotationTextColor + ",";
+                updateConfigRunnable.run();
+                return false;
+            });
+            menu.getMenu().add(R.string.strikethrough_of_text).setIcon(strikeout).setOnMenuItemClickListener(item -> {
+                AppState.get().customConfigColors += "S" + AppState.get().annotationTextColor + ",";
+                updateConfigRunnable.run();
+                return false;
+            });
+            menu.show();
+            PopupHelper.initIcons(menu, curColor);
+        });
+
+        final Runnable refreshSwatches = () -> {
+            String activeHex = AppState.get().annotationTextColor;
+            for (int i = 0; i < linearLayoutColor.getChildCount(); i++) {
+                View dot = linearLayoutColor.getChildAt(i);
+                String hex = (String) dot.getTag();
+                boolean selected = hex != null && hex.equalsIgnoreCase(activeHex);
+                GradientDrawable circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setColor(Color.parseColor(hex));
+                circle.setStroke(Dips.dpToPx(selected ? 2 : 1), selected ? cinnabarRing : hairlineStroke);
+                dot.setBackground(circle);
+            }
+            underLine.setColorFilter(inkNeutral);
+            strike.setColorFilter(inkNeutral);
+            selection.setColorFilter(inkNeutral);
+        };
+
+        for (final String colorName : colors) {
+            final View dot = new View(activity);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Dips.dpToPx(28), Dips.dpToPx(28));
+            lp.rightMargin = Dips.dpToPx(10);
+            dot.setLayoutParams(lp);
+            dot.setTag(colorName);
+            linearLayoutColor.addView(dot);
+            dot.setOnClickListener(v -> {
+                AppState.get().annotationTextColor = colorName;
+                refreshSwatches.run();
+            });
+        }
+        refreshSwatches.run();
+
+        final EditText editText = view.findViewById(R.id.editText);
+        final String selectedText = AppState.get().selectedText;
+        lastSelectedText = selectedText;
+        editText.setText(selectedText);
+        TintUtil.setSerif(editText, false);
+
+        view.findViewById(R.id.onTranslateRow).setOnClickListener(v -> {
+            anchor.removeAllViews();
+            final PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
+            final Map<String, String> providers = AppData.get().getWebDictionaries(editText.getText().toString().trim());
+            for (final String name : providers.keySet()) {
+                popupMenu.getMenu().add(name).setOnMenuItemClickListener(item -> {
+                    String url = providers.get(name).trim();
+                    closeDialog.run();
+                    dialogWebView(anchor, url);
+                    return false;
+                });
+            }
+            popupMenu.show();
+        });
+
+        view.findViewById(R.id.onGoogle).setOnClickListener(v -> {
+            anchor.removeAllViews();
+            final PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
+            final Map<String, String> providers = AppData.get().getWebSearch(editText.getText().toString().trim());
+            for (final String name : providers.keySet()) {
+                popupMenu.getMenu().add(name).setOnMenuItemClickListener(item -> {
+                    String url = providers.get(name).trim();
+                    closeDialog.run();
+                    dialogWebView(anchor, url);
+                    return false;
+                });
+            }
+            popupMenu.show();
+        });
+
+        view.findViewById(R.id.onAddToBookmark).setOnClickListener(v -> {
+            controller.clearSelectedText();
+            closeDialog.run();
+            ListBoxHelper.showAddDialog(controller, null, null, null, editText.getText().toString().trim(), null);
+        });
+
+        final View readTtsBtn = view.findViewById(R.id.readTTS);
+        final boolean[] ttsSelectionActive = {false};
+        final Runnable resetTtsUi = () -> {
+            ttsSelectionActive[0] = false;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText(l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_ink));
+            }
+        };
+        readTtsBtn.setOnClickListener(v -> {
+            if (ttsSelectionActive[0] || TTSEngine.get().isPlaying()) {
+                TTSEngine.get().stop();
+                resetTtsUi.run();
+                return;
+            }
+            String text = editText.getText().toString().trim();
+            text = TxtUtils.replaceHTMLforTTS(text);
+            text = text.replace(TxtUtils.TTS_PAUSE, "");
+            if (TxtUtils.isEmpty(text)) {
+                return;
+            }
+            TTSEngine.get().speek(text);
+            ttsSelectionActive[0] = true;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText("\u25A0 " + l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_cinnabar));
             }
         });
+        readTtsBtn.setOnLongClickListener(v -> {
+            if (ttsSelectionActive[0] || TTSEngine.get().isPlaying()) {
+                TTSEngine.get().stop();
+                resetTtsUi.run();
+                return true;
+            }
+            String text = editText.getText().toString().trim();
+            if (TxtUtils.isEmpty(text)) {
+                return true;
+            }
+            TTSEngine.get().speek(text);
+            ttsSelectionActive[0] = true;
+            if (readTTSLabel != null) {
+                readTTSLabel.setText("\u25A0 " + l10n.readAloud);
+                readTTSLabel.setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.vr_cinnabar));
+            }
+            return true;
+        });
+
+        view.findViewById(R.id.readTTSNext).setOnClickListener(v -> {
+            TTSEngine.get().stop();
+            AppSP.get().lastBookParagraph = 0;
+            if (TTSService.isTTSGranted(activity)) {
+                final String anchorText = editText.getText().toString().trim();
+                final int[] place = controller.getSelectionPlace(anchorText);
+                TTSService.playBookPage(place != null ? place[0] : controller.getCurentPageFirst1() - 1,
+                        controller.getPageCount(),
+                        controller.getCurrentBook().getPath(),
+                        anchorText,
+                        place != null ? place[1] : 0,
+                        controller.getBookWidth(),
+                        controller.getBookHeight(),
+                        BookCSS.get().fontSizeSp,
+                        controller.getTitle());
+                closeDialog.run();
+            }
+        });
+
+        View onShare = view.findViewById(R.id.onShare);
+        onShare.setOnClickListener(v -> {
+            final Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            String trimText = editText.getText().toString().trim();
+            FileMeta meta = controller.getBookFileMeta();
+
+            List<String> list = Arrays.asList("Format: Quote",
+                    "Format: \"Quote\"\n-- Author",
+                    "Format: \"Quote\"\n-- Author\nTitle");
+
+            MyPopupMenu menu = new MyPopupMenu(v);
+            for (String line : list) {
+                menu.getMenu().add(line).setOnMenuItemClickListener(menuItem -> {
+                    String res = line.replace("Format: ", "");
+                    res = res.replace("Author", meta.getAuthor());
+                    res = res.replace("Title", meta.getTitle());
+                    res = res.replace("Quote", trimText);
+                    intent.putExtra(Intent.EXTRA_TEXT, res);
+
+                    activity.startActivity(Intent.createChooser(intent, controller.getString(R.string.share)));
+                    controller.clearSelectedText();
+                    closeDialog.run();
+                    return false;
+                });
+            }
+            menu.show();
+        });
+
+        view.findViewById(R.id.onCopy).setOnClickListener(v -> {
+            controller.clearSelectedText();
+            String trim = editText.getText().toString().trim();
+            ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText(activity.getString(R.string.copied_text), trim);
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(activity, activity.getString(R.string.copied_text) + ": " + trim, Toast.LENGTH_SHORT).show();
+            closeDialog.run();
+        });
+
+        final OnClickListener openQuoteCard = v -> {
+            try {
+                String quote = editText.getText() == null ? "" : editText.getText().toString().trim();
+                if (quote.length() == 0 && AppState.get().selectedText != null) {
+                    quote = AppState.get().selectedText.trim();
+                }
+                if (quote.length() == 0 && lastSelectedText != null) {
+                    quote = lastSelectedText.trim();
+                }
+                FileMeta cardMeta = controller.getBookFileMeta();
+                String cardTitle = cardMeta != null ? cardMeta.getTitle() : "";
+                String cardAuthor = cardMeta != null ? cardMeta.getAuthor() : "";
+                closeDialog.run();
+                ShareCardDialog.show(activity, quote, cardTitle, cardAuthor,
+                        cardMeta != null ? cardMeta.getPath() : "");
+            } catch (Throwable e) {
+                LOG.e(e);
+                Toast.makeText(v.getContext(), R.string.fail, Toast.LENGTH_SHORT).show();
+            }
+        };
+        View quoteCardRow = view.findViewById(R.id.onShareCardRow);
+        if (quoteCardRow != null) {
+            quoteCardRow.setOnClickListener(openQuoteCard);
+        }
+
+        View speedReadBtn = view.findViewById(R.id.onSpeedRead);
+        if (speedReadBtn != null) {
+            speedReadBtn.setOnClickListener(v -> {
+                String txt = editText.getText() == null ? "" : editText.getText().toString().trim();
+                closeDialog.run();
+                com.foobnix.ui2.share.SpeedReadDialog.show(activity, txt);
+            });
+        }
+
+        View onBookSearch = view.findViewById(R.id.onBookSearch);
+        if (onBookSearch != null) {
+            onBookSearch.setVisibility(
+                    selectedText != null && selectedText.contains(" ") ? View.GONE : View.VISIBLE);
+            onBookSearch.setOnClickListener(v -> {
+                controller.clearSelectedText();
+                closeDialog.run();
+                dialogSearchText(anchor, controller, selectedText);
+            });
+        }
+
+        LinearLayout dictLayout = view.findViewById(R.id.dictionaryLine);
+        dictLayout.removeAllViews();
+
+        final Intent intentProccessText = new Intent();
+        if (Build.VERSION.SDK_INT >= 23) {
+            intentProccessText.setAction(Intent.ACTION_PROCESS_TEXT);
+        }
+        intentProccessText.setType("text/plain");
+        final Intent intentSearch = new Intent(Intent.ACTION_SEARCH);
+        final Intent intentSend = new Intent(Intent.ACTION_SEND);
+        intentSend.setType("text/plain");
+        final Intent intentCustom = new Intent("colordict.intent.action.SEARCH");
+
+        PackageManager pm = activity.getPackageManager();
+        final List<ResolveInfo> proccessTextList = DictsHelper.resolveInfosList(intentProccessText, pm);
+        final List<ResolveInfo> searchList = DictsHelper.resolveInfosList(intentSearch, pm);
+        final List<ResolveInfo> sendList = DictsHelper.resolveInfosList(intentSend, pm);
+        final List<ResolveInfo> customList = DictsHelper.resolveInfosList(intentCustom, pm);
+
+        final List<ResolveInfo> all = new ArrayList<>();
+        all.addAll(customList);
+        if (Build.VERSION.SDK_INT >= 23) {
+            all.addAll(proccessTextList);
+        }
+        all.addAll(searchList);
+        all.addAll(sendList);
+
+        final SharedPreferences sp = activity.getSharedPreferences("lastDict", Context.MODE_PRIVATE);
+        final String lastID = sp.getString("last", "");
+
+        List<String> cache = new ArrayList<>();
+        for (final ResolveInfo app : all) {
+            for (final String pkgKey : AppState.appDictionariesKeys) {
+                String pkg = app.activityInfo.packageName;
+                if (pkg.toLowerCase(Locale.US).contains(pkgKey) ||
+                        DictsHelper.getHash(app.activityInfo) == AppState.get().rememberDictHash2) {
+                    if (cache.contains(app.activityInfo.name)) {
+                        continue;
+                    }
+                    cache.add(app.activityInfo.name);
+                    try {
+                        ImageView image = new ImageView(activity);
+                        image.setTag(controller.getString(R.string.no_tint));
+                        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Dips.dpToPx(38), Dips.dpToPx(38));
+                        layoutParams.rightMargin = Dips.dpToPx(8);
+                        image.setLayoutParams(layoutParams);
+                        Drawable icon = pm.getApplicationIcon(app.activityInfo.packageName);
+                        image.setImageDrawable(icon);
+                        image.setOnClickListener(v -> {
+                            String selecteText = editText.getText().toString().trim();
+                            closeDialog.run();
+                            final ActivityInfo info = app.activityInfo;
+                            final ComponentName name = new ComponentName(info.applicationInfo.packageName, info.name);
+                            try {
+                                if (customList.contains(app)) {
+                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                        intentCustom.addCategory(Intent.CATEGORY_LAUNCHER);
+                                    }
+                                    intentCustom.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                                    intentCustom.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                                    intentCustom.setComponent(name);
+                                    intentCustom.putExtra("EXTRA_QUERY", selecteText);
+                                    DictsHelper.updateExtraGoldenDict(intentCustom);
+                                    activity.startActivity(intentCustom);
+                                } else if (proccessTextList.contains(app)) {
+                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                        intentProccessText.addCategory(Intent.CATEGORY_LAUNCHER);
+                                    }
+                                    intentProccessText.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                                    intentProccessText.setComponent(name);
+                                    intentProccessText.putExtra(Intent.EXTRA_TEXT, selecteText);
+                                    intentProccessText.putExtra(Intent.EXTRA_PROCESS_TEXT, selecteText);
+                                    intentProccessText.putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, selecteText);
+                                    activity.startActivity(intentProccessText);
+                                } else if (searchList.contains(app)) {
+                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                        intentSearch.addCategory(Intent.CATEGORY_LAUNCHER);
+                                    }
+                                    intentSearch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                                    intentSearch.setComponent(name);
+                                    intentSearch.putExtra(SearchManager.QUERY, selecteText);
+                                    intentSearch.putExtra(Intent.EXTRA_TEXT, selecteText);
+                                    activity.startActivity(intentSearch);
+                                } else if (sendList.contains(app)) {
+                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                        intentSend.addCategory(Intent.CATEGORY_LAUNCHER);
+                                    }
+                                    intentSend.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                                    intentSend.setComponent(name);
+                                    intentSend.putExtra(Intent.EXTRA_TEXT, selecteText);
+                                    activity.startActivity(intentSend);
+                                }
+                            } catch (Exception e) {
+                                Toast.makeText(activity, R.string.msg_unexpected_error, Toast.LENGTH_SHORT).show();
+                                LOG.e(e);
+                            }
+                            sp.edit().putString("last", app.activityInfo.name).apply();
+                            controller.clearSelectedText();
+                        });
+                        if (app.activityInfo.name.equals(lastID) || lastID.equals("" + DictsHelper.getHash(app.activityInfo))) {
+                            dictLayout.addView(image, 0);
+                        } else {
+                            dictLayout.addView(image);
+                        }
+                    } catch (PackageManager.NameNotFoundException e) {
+                        LOG.d(e);
+                    }
+                }
+            }
+        }
+
+        ImageView addDict = new ImageView(activity);
+        LinearLayout.LayoutParams addDictLp = new LinearLayout.LayoutParams(Dips.dpToPx(36), Dips.dpToPx(36));
+        addDict.setLayoutParams(addDictLp);
+        addDict.setImageResource(R.drawable.glyphicons_371_plus);
+        addDict.setBackgroundResource(R.drawable.bg_vr_icon_btn);
+        addDict.setPadding(Dips.dpToPx(9), Dips.dpToPx(9), Dips.dpToPx(9), Dips.dpToPx(9));
+        TintUtil.setTintImageNoAlpha(addDict, ContextCompat.getColor(activity, R.color.vr_ink_secondary));
+        addDict.setOnClickListener(v -> DialogTranslateFromTo.show(activity, true, () -> {
+            sp.edit().putString("last", "" + AppState.get().rememberDictHash2).apply();
+            closeDialog.run();
+            dialogSelectText(anchor, controller, withAnnotation, reloadUI);
+        }, true));
+        dictLayout.addView(addDict);
+
+        underLine.setOnClickListener(v -> {
+            controller.underlineText(Color.parseColor(AppState.get().annotationTextColor), 2.0f, AnnotationType.UNDERLINE);
+            closeDialog.run();
+            controller.saveAnnotationsToFile();
+        });
+        strike.setOnClickListener(v -> {
+            controller.underlineText(Color.parseColor(AppState.get().annotationTextColor), 2.0f, AnnotationType.STRIKEOUT);
+            closeDialog.run();
+            controller.saveAnnotationsToFile();
+        });
+        selection.setOnClickListener(v -> {
+            controller.underlineText(Color.parseColor(AppState.get().annotationTextColor), 2.0f, AnnotationType.HIGHLIGHT);
+            closeDialog.run();
+            controller.saveAnnotationsToFile();
+        });
+
+        final String bookPath = controller.getCurrentBook().getPath();
+        final boolean textWithoutFoliate = ExtUtils.isTextFomat(bookPath)
+                && !(controller.getCodecDocument() instanceof FoliateDocument);
+        if (edit != null) {
+            AppState.get().annotationTextColor = edit.mark.color;
+            refreshSwatches.run();
+            final AnnotationType[] styles = {AnnotationType.UNDERLINE, AnnotationType.STRIKEOUT, AnnotationType.HIGHLIGHT};
+            final View[] buttons = {underLine, strike, selection};
+            for (int i = 0; i < buttons.length; i++) {
+                final AnnotationType style = styles[i];
+                buttons[i].setOnClickListener(v -> {
+                    changeMark(edit, edit.mark.color, style);
+                    closeDialog.run();
+                });
+            }
+            for (int i = 0; i < linearLayoutColor.getChildCount(); i++) {
+                final View tile = linearLayoutColor.getChildAt(i);
+                final String color = (String) tile.getTag();
+                tile.setOnClickListener(v -> {
+                    AppState.get().annotationTextColor = color;
+                    refreshSwatches.run();
+                    changeMark(edit, color, edit.mark.getType());
+                });
+            }
+            for (int i = 0; i < customsLayout.getChildCount(); i++) {
+                final View custom = customsLayout.getChildAt(i);
+                final String line = (String) custom.getTag();
+                custom.setOnClickListener(v -> {
+                    changeMark(edit, line.substring(1), line.startsWith("H") ? AnnotationType.HIGHLIGHT
+                            : line.startsWith("U") ? AnnotationType.UNDERLINE : AnnotationType.STRIKEOUT);
+                    closeDialog.run();
+                });
+            }
+            final View onRemoveMark = view.findViewById(R.id.onRemoveMark);
+            onRemoveMark.setVisibility(View.VISIBLE);
+            onRemoveMark.setOnClickListener(v -> {
+                controller.removeAnnotation(edit.mark);
+                edit.removed.run();
+                closeDialog.run();
+            });
+        } else if (withAnnotation && !ExtUtils.isNoTextLayerForamt(bookPath) && textWithoutFoliate
+                && FoliateContext.isWebViewSupported()) {
+            final OnClickListener needsFoliate = v ->
+                    Toast.makeText(v.getContext(), R.string.msg_mark_needs_foliate, Toast.LENGTH_LONG).show();
+            underLine.setOnClickListener(needsFoliate);
+            strike.setOnClickListener(needsFoliate);
+            selection.setOnClickListener(needsFoliate);
+            onAddCustom.setOnClickListener(needsFoliate);
+            for (LinearLayout line : Arrays.asList(linearLayoutColor, customsLayout)) {
+                for (int i = 0; i < line.getChildCount(); i++) {
+                    line.getChildAt(i).setOnClickListener(needsFoliate);
+                    line.getChildAt(i).setOnLongClickListener(null);
+                }
+            }
+        } else if (!withAnnotation || ExtUtils.isNoTextLayerForamt(bookPath) || textWithoutFoliate) {
+            if (markupSection != null) {
+                markupSection.setVisibility(View.GONE);
+            }
+        }
+
+        final View morePanel = view.findViewById(R.id.morePanel);
+        final View moreToggle = view.findViewById(R.id.moreToggle);
+        if (moreToggle != null && morePanel != null) {
+            moreToggle.setOnClickListener(v -> {
+                boolean show = morePanel.getVisibility() != View.VISIBLE;
+                morePanel.setVisibility(show ? View.VISIBLE : View.GONE);
+            });
+        }
+
+        sheet.show();
     }
 
     /**

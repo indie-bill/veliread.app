@@ -9,14 +9,14 @@
    <string name="empty_hint_books">Knihy zo priečinka Stiahnuté, z SD karty alebo zo synchronizovaného priečinka sa zobrazia tu.</string>
    <string name="bookmarks_empty_hint">Zatiaľ žiadne záložky. Podržaním slova počas čítania označíte miesto.</string>
    <string name="share_quote_card">Zdieľať kartu citátu</string>
-   <string name="contact_source_title">Kde ste sa o OmniShelf dozvedeli?</string>
+   <string name="contact_source_title">Kde ste sa o VeliRead dozvedeli?</string>
    <string name="contact_source_friend">Povedal mi priateľ</string>
    <string name="contact_source_blog">Blog alebo článok</string>
    <string name="contact_source_other">Niekde inde</string>
    <string name="contact_source_thanks">Ďakujem. Poslať túto odpoveď vývojárovi? Nič sa neodošle, kým nestlačíte Odoslať.</string>
    <string name="contact_source_send">Odoslať</string>
-   <string name="share_card_intro">OmniShelf: čítačka bez reklám. 34 formátov, offline predčítanie, 55 jazykov.</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead: Žiadne reklamy, prihlásenie ani poplatky. Rýchle offline PDF/EPUB, 34 formátov, čítanie v 92 jazykoch.</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">Naskenuj a čítaj</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">Úložisko</string>
    <string name="add_all_books_with_permission">Povoľte, prosím, aplikácii prehľadávať priečinok Stiahnuté súbory, aby mohla automaticky pridávať knihy do vašej knižnice.</string>
    <string name="allow_access_to_see_files">Povoľte prístup ku všetkým súborom, aby ste videli knihy v tomto priečinku. Bez neho sa zobrazujú iba jeho priečinky.</string>
-   <string name="save_settings_in_omnishelf_folder">Ukladať nastavenia a priebeh čítania do priečinka OmniShelf.</string>
+   <string name="save_settings_in_omnishelf_folder">Ukladať nastavenia a priebeh čítania do priečinka VeliRead.</string>
    <string name="regrant_folder_title">Znova povoliť prístup k priečinku</string>
    <string name="regrant_folder_msg">Aplikácia už nemôže čítať %1$s: Android pri preinštalovaní aplikácie odstráni prístup k priečinkom. Na ďalšej obrazovke priečinok vyberte znova.</string>
    <string name="remind_msg">Dajte si prestávku!</string>
@@ -385,7 +385,7 @@
    <string name="on">Zap.</string>
    <string name="open_in_browser">Otvoriť v prehliadači</string>
    <string name="press_color_to_apply">Vybrať farbu</string>
-   <string name="pro_pdf_description_ads_free">OmniShelf bez reklám</string>
+   <string name="pro_pdf_description_ads_free">VeliRead bez reklám</string>
    <string name="rotate">Otočiť</string>
    <string name="split_pages_in_two">Rozdeliť stranu</string>
    <string name="save_changes">Uložiť zmeny?</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">Najpohodlnejšia čítačka dokumentov PDF a DjVu</string>
    <string name="books">Knihy</string>
    <string name="reading_out_loud">Čítanie nahlas</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf (bez reklamy): Popredná čítačka ePUB a PDF</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead (bez reklamy): Popredná čítačka ePUB a PDF</string>
    <string name="custom_text">Nadpis</string>
    <string name="cd_search_books_in_the_library">Vyhľadať knihy v knižnici</string>
    <string name="cd_clear_search_reasult">Vymazať výsledky vyhľadávania</string>
@@ -456,7 +456,7 @@
    <string name="number">Strany</string>
    <string name="percent">Percentá</string>
    <string name="awards">Ocenenia</string>
-   <string name="close_book_and_application">Ukončiť OmniShelf</string>
+   <string name="close_book_and_application">Ukončiť VeliRead</string>
    <string name="percent_and_number">Obe</string>
    <string name="current_page">Priebeh postupu</string>
    <string name="backup_folder">Záloha</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">Zrkadlové orezanie</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">Získať mená autorov a názvy kníh z metaúdajov PDF</string>
    <string name="meta_tags">Metaznačky</string>
-   <string name="librera_pro"><b>OmniShelf</b>: Aplikácia bez reklám, ktorá odstráni reklamy aj z tejto aplikácie</string>
+   <string name="librera_pro"><b>VeliRead</b>: Aplikácia bez reklám, ktorá odstráni reklamy aj z tejto aplikácie</string>
    <string name="annotation">Anotácia</string>
    <string name="book">Kniha</string>
    <string name="information">Informácie o súbore</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">Cloud nie je pripojený</string>
    <string name="cloud_sync_folder">Priečinok na synchronizáciu s cloudom</string>
    <string name="clouds">Cloudy</string>
-   <string name="librera_cloud">OmniShelf Cloud</string>
+   <string name="librera_cloud">VeliRead Cloud</string>
    <string name="hide_search_bar">Skryť panel vyhľadávania</string>
    <string name="show_search_bar">Zobraziť panel vyhľadávania</string>
    <string name="never">Nikdy</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">Jedným klepnutím</string>
    <string name="long_tap">Dlhé podržanie</string>
    <string name="select_mode">Vybrať režim</string>
-   <string name="msg_migration">Pre migráciu údajov preneste adresár [OmniShelf] do iného zariadenia.</string>
-   <string name="msg_sync">Synchronizujte priečinok [OmniShelf] s inými zariadeniami prostredníctvom Disku Google alebo aplikácií tretích strán.</string>
+   <string name="msg_migration">Pre migráciu údajov preneste adresár [VeliRead] do iného zariadenia.</string>
+   <string name="msg_sync">Synchronizujte priečinok [VeliRead] s inými zariadeniami prostredníctvom Disku Google alebo aplikácií tretích strán.</string>
    <string name="display_alert_if_cropping_is_on">Zobraziť upozornenie, ak je zapnuté orezanie</string>
    <string name="scan_for_new_books_at_launch">Skenovať nové knihy pri vydaní</string>
    <string name="show_contrast_and_brightness_button">Zobraziť tlačidlo kontrastu a jasu</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">Priečinky knižnice</string>
    <string name="folder_no_access">Bez prístupu · ťuknutím povolíte znova</string>
    <string name="watch">Pozrieť</string>
-   <string name="librerax_not_installed">OmniShelf nie je nainštalovaný. Stiahnite a nainštalujte ho a potom knihu otvorte znova.</string>
+   <string name="librerax_not_installed">VeliRead nie je nainštalovaný. Stiahnite a nainštalujte ho a potom knihu otvorte znova.</string>
    <string name="remove_library_folder">Odstrániť tento priečinok z knižnice? Súbory v ňom nebudú vymazané.</string>
    <string name="epub_engine">Jadro EPUB</string>
    <string name="msg_epub_engine_unavailable">WebView nie je na tomto zariadení k dispozícii.</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">Toto zostavenie neobsahuje knižnice PDFium.</string>
    <string name="book_open_failed">Túto knihu sa nepodarilo otvoriť.</string>
    <string name="book_open_crashed">Aplikácia sa pri poslednom otváraní tejto knihy neočakávane ukončila.</string>
-   <string name="try_librerax">Skúste ju otvoriť v OmniShelf.</string>
-   <string name="get_librerax">OmniShelf ju možno dokáže otvoriť. Stiahnite si ju tu:</string>
-   <string name="open_in_librerax">Otvoriť v OmniShelf</string>
+   <string name="try_librerax">Skúste ju otvoriť v VeliRead.</string>
+   <string name="get_librerax">VeliRead ju možno dokáže otvoriť. Stiahnite si ju tu:</string>
+   <string name="open_in_librerax">Otvoriť v VeliRead</string>
    <string name="try_again">Skúsiť znova</string>
-   <string name="export_to_librerax">Exportovať do OmniShelf</string>
-   <string name="update_librerax">Aktualizujte OmniShelf na najnovšiu verziu, aby ste mohli importovať z OmniShelf.</string>
-   <string name="librerax_migrate">Táto aplikácia už nebude podporovaná a čoskoro bude odstránená. Prejdite na OmniShelf, našu modernú čítačku kníh. Po inštalácii môžete do novej aplikácie exportovať postup čítania a poznámky.</string>
-   <string name="librerax_migrate_installed">Táto aplikácia už nebude podporovaná a čoskoro bude odstránená. Preneste postup čítania, obľúbené, záložky a štítky do OmniShelf.</string>
+   <string name="export_to_librerax">Exportovať do VeliRead</string>
+   <string name="update_librerax">Aktualizujte VeliRead na najnovšiu verziu, aby ste mohli importovať z VeliRead.</string>
+   <string name="librerax_migrate">Táto aplikácia už nebude podporovaná a čoskoro bude odstránená. Prejdite na VeliRead, našu modernú čítačku kníh. Po inštalácii môžete do novej aplikácie exportovať postup čítania a poznámky.</string>
+   <string name="librerax_migrate_installed">Táto aplikácia už nebude podporovaná a čoskoro bude odstránená. Preneste postup čítania, obľúbené, záložky a štítky do VeliRead.</string>
    <string name="reading_progress">Postup čítania</string>
    <string name="add_to_home_screen">Pridať na plochu</string>
 </resources>

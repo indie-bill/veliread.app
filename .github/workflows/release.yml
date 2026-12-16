@@ -14,7 +14,7 @@ on:
       tag:
         description: 'release tag to publish to'
         required: true
-        default: '1.2.0'
+        default: '2.0.0'
 
 permissions:
   contents: write
@@ -64,7 +64,7 @@ jobs:
         run: |
           set -uo pipefail
           chmod +x gradlew
-          ./gradlew --no-daemon :app:bundleProRelease :app:assembleProRelease -x lint \
+          ./gradlew --no-daemon :app:bundleProRelease :app:assembleProRelease :app:assembleFdroidRelease -x lint \
             --no-configuration-cache \
             -PRELEASE_STORE_FILE="$RUNNER_TEMP/upload.jks" \
             -PRELEASE_STORE_PASSWORD="$S" \
@@ -75,7 +75,7 @@ jobs:
         run: |
           set -uo pipefail
           AAB=$(find app/build/outputs/bundle -name '*.aab' | head -1)
-          APK=$(find app/build/outputs/apk -name '*.apk' | head -1)
+          APK=$(find app/build/outputs/apk -name '*arm64*.apk' | head -1)
           echo "AAB=$AAB"; echo "APK=$APK"
           jarsigner -verify "$AAB" | grep -q "jar verified" || { echo "::error::AAB not signed"; exit 1; }
           COUNT=$(unzip -l "$AAB" | grep -cE 'META-INF/.*\.(RSA|SF)')
@@ -91,11 +91,16 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p out
-          cp "$(find app/build/outputs/bundle -name '*.aab' | head -1)" "out/OmniShelf-${TAG}.aab"
-          cp "$(find app/build/outputs/apk -name '*.apk' | head -1)" "out/OmniShelf-${TAG}-arm64.apk"
+          cp "$(find app/build/outputs/bundle/proRelease -name '*.aab' | head -1)" "out/VeliRead-${TAG}.aab"
+          cp "$(find app/build/outputs/apk/pro/release -name '*arm64*.apk' | head -1)" "out/VeliRead-${TAG}-arm64.apk"
+          FOSS_APK=$(find app/build/outputs/apk/fdroid/release -name '*arm64*.apk' | head -1)
+          if [ -n "${FOSS_APK:-}" ]; then
+            cp "$FOSS_APK" "out/VeliRead-${TAG}-foss-arm64.apk"
+          fi
+          (cd out && sha256sum * > CHECKSUMS.sha256)
           ls -lh out
           if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "OmniShelf $TAG" --notes "Signed release artifacts." || true
+            gh release create "$TAG" --title "VeliRead $TAG" --notes "Signed release artifacts." || true
           fi
           gh release upload "$TAG" out/* --clobber
           echo "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

@@ -9,15 +9,19 @@
    <string name="empty_hint_books">下載、SD 卡或已同步資料夾中的書籍會顯示在這裡。</string>
    <string name="bookmarks_empty_hint">還沒有書籤。閱讀時長按詞語即可標記位置。</string>
    <string name="share_quote_card">分享書摘卡</string>
-   <string name="contact_source_title">你從哪裡知道 OmniShelf 的?</string>
+   <string name="contact_source_title">你從哪裡知道 VeliRead 的?</string>
    <string name="contact_source_friend">朋友推薦</string>
    <string name="contact_source_blog">部落格或文章</string>
    <string name="contact_source_other">其他管道</string>
    <string name="contact_source_thanks">謝謝!要把這個答案發給開發者嗎?你不點「傳送」就不會送出任何東西。</string>
    <string name="contact_source_send">傳送</string>
-   <string name="share_card_intro">OmniShelf：一個不給你看廣告的閱讀器，34 種格式、離線朗讀、55 種語言。</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead：無廣告、免登入、無付費牆。PDF/EPUB 等 34 種格式離線秒開，92 種語言，離線朗讀。</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">掃碼 · 讀同款</string>
+   <string name="rate_card_body">別人用彈窗和年費賺錢，VeliRead 只想安靜陪你讀書。花 5 秒去 Google Play 留個評價，就是給獨立開發者最好的打賞。</string>
+   <string name="rate_card_cta">去評價 ›</string>
+   <string name="rate_card_dismiss">已評價</string>
+   <string name="rate_card_toast">感謝你的支持！</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
    <string name="contact_source_reddit">Reddit</string>
@@ -265,7 +269,7 @@
    <string name="storage">儲存空間</string>
    <string name="add_all_books_with_permission">請允許應用程式掃描「下載」資料夾，以便自動將書籍加入您的書庫。</string>
    <string name="allow_access_to_see_files">允許存取所有檔案即可查看此資料夾中的書籍。否則只會顯示其中的資料夾。</string>
-   <string name="save_settings_in_omnishelf_folder">將設定和閱讀進度儲存在 OmniShelf 資料夾中。</string>
+   <string name="save_settings_in_omnishelf_folder">將設定和閱讀進度儲存在 VeliRead 資料夾中。</string>
    <string name="regrant_folder_title">再次允許存取資料夾</string>
    <string name="regrant_folder_msg">應用程式無法再讀取 %1$s：重新安裝應用程式後，Android 會移除資料夾存取權限。請在下一個畫面中重新選擇該資料夾。</string>
    <string name="remind_msg">請注意休息以保護視力</string>
@@ -416,7 +420,7 @@
    <string name="banner_slogan_PDF_READER">方便閱讀PDF文檔</string>
    <string name="books">書籍</string>
    <string name="reading_out_loud">大聲朗讀</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf專業領先無廣告的電子書及PDF閱讀器</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead專業領先無廣告的電子書及PDF閱讀器</string>
    <string name="custom_text">自定義標題</string>
    <string name="cd_search_books_in_the_library">書架搜索</string>
    <string name="cd_clear_search_reasult">清除記錄</string>
@@ -493,7 +497,7 @@
    <string name="crop_borders_symmetrically">裁剪邊界對稱</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">從PDF元標籤顯示作者和書名</string>
    <string name="meta_tags">元標籤</string>
-   <string name="librera_pro"><b>OmniShelf</b>：無廣告應用程式，同時移除本應用程式中的廣告</string>
+   <string name="librera_pro"><b>VeliRead</b>：無廣告應用程式，同時移除本應用程式中的廣告</string>
    <string name="annotation">簡介</string>
    <string name="book">書名</string>
    <string name="information">資訊</string>
@@ -506,7 +510,7 @@
    <string name="cloud_not_connected">雲未連接</string>
    <string name="cloud_sync_folder">雲同步檔夾</string>
    <string name="clouds">雲盤</string>
-   <string name="librera_cloud">OmniShelf雲</string>
+   <string name="librera_cloud">VeliRead雲</string>
    <string name="hide_search_bar">隱藏搜索欄</string>
    <string name="show_search_bar">顯示搜索欄</string>
    <string name="never">從不</string>
@@ -713,8 +717,8 @@
    <string name="single_tap">點選</string>
    <string name="long_tap">長按</string>
    <string name="select_mode">選擇模式</string>
-   <string name="msg_migration">將 [OmniShelf] 目錄傳輸到另一台裝置以遷移您的資料。</string>
-   <string name="msg_sync">透過Google雲端硬碟或第三方應用程式將[OmniShelf]資料夾與其他裝置同步。</string>
+   <string name="msg_migration">將 [VeliRead] 目錄傳輸到另一台裝置以遷移您的資料。</string>
+   <string name="msg_sync">透過Google雲端硬碟或第三方應用程式將[VeliRead]資料夾與其他裝置同步。</string>
    <string name="display_alert_if_cropping_is_on">如果裁切功能已開啟，則顯示警告。</string>
    <string name="scan_for_new_books_at_launch">發表會上掃描即可查看新書。</string>
    <string name="show_contrast_and_brightness_button">顯示對比度和亮度按鈕</string>
@@ -722,7 +726,7 @@
    <string name="library_folders">書庫資料夾</string>
    <string name="folder_no_access">無存取權限 · 輕觸以重新允許</string>
    <string name="watch">觀看</string>
-   <string name="librerax_not_installed">尚未安裝 OmniShelf。請下載並安裝，然後重新開啟這本書。</string>
+   <string name="librerax_not_installed">尚未安裝 VeliRead。請下載並安裝，然後重新開啟這本書。</string>
    <string name="remove_library_folder">要從書庫中移除此資料夾嗎？其中的檔案不會被刪除。</string>
    <string name="epub_engine">EPUB 引擎</string>
    <string name="msg_epub_engine_unavailable">此裝置不支援 WebView。</string>
@@ -732,14 +736,14 @@
    <string name="msg_pdf_engine_unavailable">此版本不包含 PDFium 程式庫。</string>
    <string name="book_open_failed">無法開啟這本書。</string>
    <string name="book_open_crashed">上次開啟這本書時應用程式意外關閉。</string>
-   <string name="try_librerax">請嘗試用 OmniShelf 開啟。</string>
-   <string name="get_librerax">OmniShelf 或許能開啟它。在此下載：</string>
-   <string name="open_in_librerax">用 OmniShelf 開啟</string>
+   <string name="try_librerax">請嘗試用 VeliRead 開啟。</string>
+   <string name="get_librerax">VeliRead 或許能開啟它。在此下載：</string>
+   <string name="open_in_librerax">用 VeliRead 開啟</string>
    <string name="try_again">重試</string>
-   <string name="export_to_librerax">匯出到 OmniShelf</string>
-   <string name="update_librerax">請將 OmniShelf 更新至最新版本，以便從 OmniShelf 匯入。</string>
-   <string name="librerax_migrate">此應用程式將不再受支援，並即將移除。請轉移到我們的現代圖書閱讀器 OmniShelf。安裝後，您可以將閱讀進度和筆記匯出到新應用程式。</string>
-   <string name="librerax_migrate_installed">此應用程式將不再受支援，並即將移除。請將閱讀進度、最愛、書籤和標籤轉移到 OmniShelf。</string>
+   <string name="export_to_librerax">匯出到 VeliRead</string>
+   <string name="update_librerax">請將 VeliRead 更新至最新版本，以便從 VeliRead 匯入。</string>
+   <string name="librerax_migrate">此應用程式將不再受支援，並即將移除。請轉移到我們的現代圖書閱讀器 VeliRead。安裝後，您可以將閱讀進度和筆記匯出到新應用程式。</string>
+   <string name="librerax_migrate_installed">此應用程式將不再受支援，並即將移除。請將閱讀進度、最愛、書籤和標籤轉移到 VeliRead。</string>
    <string name="reading_progress">閱讀進度</string>
    <string name="add_to_home_screen">新增至主畫面</string>
 </resources>

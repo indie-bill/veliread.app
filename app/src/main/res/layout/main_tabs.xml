@@ -76,7 +76,7 @@
                                 android:contentDescription="@string/menu"
                                 android:gravity="center"
                                 android:padding="4dip"
-                                android:src="@drawable/glyphicons_600_menu"
+                                android:src="@drawable/ic_vr_list"
                                 android:tint="@color/white" />
 
                             <com.foobnix.pdf.SlidingTabLayout
@@ -91,14 +91,23 @@
 
                         </LinearLayout>
 
+                        <!-- The page fades into paper under the floating pill, so no book row
+                             ever pokes out below it. -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="116dp"
+                            android:layout_gravity="bottom"
+                            android:background="@drawable/bg_vr_bottom_scrim"
+                            android:importantForAccessibility="no" />
+
                         <com.foobnix.pdf.SlidingTabLayout
                             android:id="@+id/slidingTabs2"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:layout_marginLeft="10dip"
-                            android:layout_marginRight="10dip"
-                            android:layout_marginBottom="8dip"
+                            android:layout_marginLeft="@dimen/vr_tab_margin"
+                            android:layout_marginRight="@dimen/vr_tab_margin"
+                            android:layout_marginBottom="20dip"
                             android:visibility="gone" />
 
                         <!-- A running sync, placed over the tabs by MainTabs2. Drawn here, as the

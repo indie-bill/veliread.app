@@ -178,14 +178,17 @@ public class ComicPage extends AbstractCodecPage {
             return null;
         }
         final BitmapFactory.Options options = new BitmapFactory.Options();
-        options.inPreferredConfig = AppsConfig.CURRENT_BITMAP_ARGB;
+        final boolean lowRam = com.foobnix.sys.DeviceRamTier.isLowRamDevice(com.foobnix.LibreraApp.context);
+        options.inPreferredConfig = lowRam ? Bitmap.Config.RGB_565 : AppsConfig.CURRENT_BITMAP_ARGB;
         options.inSampleSize = sampleSize(info.width, info.height, pageW, pageH);
         try {
             return BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
         } catch (Throwable e) {
-            // A page too big to hold even sampled down: try again, smaller
+            // A page too big to hold even sampled down: purge transient caches and retry smaller in RGB_565
             LOG.e(e, fname, pageNumber);
-            options.inSampleSize = options.inSampleSize * 2;
+            com.foobnix.sys.DeviceRamTier.purgeTransientMemory();
+            options.inPreferredConfig = Bitmap.Config.RGB_565;
+            options.inSampleSize = Math.max(2, options.inSampleSize * 2);
             try {
                 return BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
             } catch (Throwable e2) {

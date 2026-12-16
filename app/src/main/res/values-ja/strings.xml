@@ -9,14 +9,14 @@
    <string name="empty_hint_books">ダウンロード、SDカード、同期フォルダの本がここに表示されます。</string>
    <string name="bookmarks_empty_hint">まだブックマークがありません。読書中に単語を長押しすると位置を記録できます。</string>
    <string name="share_quote_card">引用カードを共有</string>
-   <string name="contact_source_title">OmniShelf をどこで知りましたか?</string>
+   <string name="contact_source_title">VeliRead をどこで知りましたか?</string>
    <string name="contact_source_friend">友人に聞いた</string>
    <string name="contact_source_blog">ブログ・記事</string>
    <string name="contact_source_other">その他</string>
    <string name="contact_source_thanks">ありがとうございます。この回答を開発者に送りますか?「送信」を押さない限り何も送信されません。</string>
    <string name="contact_source_send">送信</string>
-   <string name="share_card_intro">OmniShelf：広告を表示しないリーダー。34 形式、オフライン読み上げ、55 言語対応。</string>
-   <string name="share_card_url" translatable="false">https://omnishelf.cc</string>
+   <string name="share_card_intro">VeliRead：広告・ログイン・課金なし。PDF/EPUBなど34形式をオフラインで高速表示、92言語音声読み上げ対応。</string>
+   <string name="share_card_url" translatable="false">https://veliread.com</string>
    <string name="share_card_scan">スキャンして読む</string>
    <string name="contact_source_play">Google Play</string>
    <string name="contact_source_youtube">YouTube</string>
@@ -265,7 +265,7 @@
    <string name="storage">ストレージ</string>
    <string name="add_all_books_with_permission">本を自動的にライブラリに追加するため、アプリにダウンロードフォルダのスキャンを許可してください。</string>
    <string name="allow_access_to_see_files">このフォルダの本を表示するには、すべてのファイルへのアクセスを許可してください。許可がないとフォルダのみが表示されます。</string>
-   <string name="save_settings_in_omnishelf_folder">設定と読書の進捗を OmniShelf フォルダに保存します。</string>
+   <string name="save_settings_in_omnishelf_folder">設定と読書の進捗を VeliRead フォルダに保存します。</string>
    <string name="regrant_folder_title">フォルダへのアクセスを再度許可</string>
    <string name="regrant_folder_msg">アプリは %1$s を読み取れなくなりました。アプリを再インストールすると、Android はフォルダへのアクセス権を削除します。次の画面でもう一度フォルダを選択してください。</string>
    <string name="remind_msg">休憩の時間です！</string>
@@ -416,7 +416,7 @@
    <string name="banner_slogan_PDF_READER">電子文書を読み取るための最も便利な「PDFリーダー」</string>
    <string name="books">書籍</string>
    <string name="reading_out_loud">TTSで読む</string>
-   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">OmniShelf（広告なし）：先進的なePub/PDFリーダー</string>
+   <string name="librera_pro_no_ads_leading_book_reader_and_pdf">VeliRead（広告なし）：先進的なePub/PDFリーダー</string>
    <string name="custom_text">カスタムテキスト</string>
    <string name="cd_search_books_in_the_library">ライブラリで書籍を検索する</string>
    <string name="cd_clear_search_reasult">検索結果をクリア</string>
@@ -493,7 +493,7 @@
    <string name="crop_borders_symmetrically">余白を左右対称に切り取る</string>
    <string name="displaying_the_author_and_title_of_the_pdf_book_from_the_meta_tags">メタタグから著者名とタイトル名を抽出する（PDF）</string>
    <string name="meta_tags">メタタグ</string>
-   <string name="librera_pro"><b>OmniShelf</b>：広告なしのアプリ。このアプリの広告も消えます</string>
+   <string name="librera_pro"><b>VeliRead</b>：広告なしのアプリ。このアプリの広告も消えます</string>
    <string name="annotation">注釈</string>
    <string name="book">本</string>
    <string name="information">情報</string>
@@ -506,7 +506,7 @@
    <string name="cloud_not_connected">クラウド未接続</string>
    <string name="cloud_sync_folder">クラウド同期フォルダ</string>
    <string name="clouds">クラウド</string>
-   <string name="librera_cloud">OmniShelfのクラウド</string>
+   <string name="librera_cloud">VeliReadのクラウド</string>
    <string name="hide_search_bar">検索バーを非表示にする</string>
    <string name="show_search_bar">検索バーを表示</string>
    <string name="never">しない</string>
@@ -713,8 +713,8 @@
    <string name="single_tap">シングルタップ</string>
    <string name="long_tap">長押し</string>
    <string name="select_mode">選択モード</string>
-   <string name="msg_migration">データを移行するには、[OmniShelf] ディレクトリを別のデバイスに転送します。</string>
-   <string name="msg_sync">Google ドライブまたはサードパーティ アプリを介して [OmniShelf] フォルダーを他のデバイスと同期します。</string>
+   <string name="msg_migration">データを移行するには、[VeliRead] ディレクトリを別のデバイスに転送します。</string>
+   <string name="msg_sync">Google ドライブまたはサードパーティ アプリを介して [VeliRead] フォルダーを他のデバイスと同期します。</string>
    <string name="display_alert_if_cropping_is_on">クロッピングがオンの場合に警告を表示する</string>
    <string name="scan_for_new_books_at_launch">発売時に新刊書籍をスキャンする</string>
    <string name="show_contrast_and_brightness_button">コントラストと明るさボタンを表示する</string>
@@ -722,7 +722,7 @@
    <string name="library_folders">ライブラリのフォルダ</string>
    <string name="folder_no_access">アクセスなし · タップして再度許可</string>
    <string name="watch">見る</string>
-   <string name="librerax_not_installed">OmniShelf がインストールされていません。ダウンロードしてインストールしてから、もう一度本を開いてください。</string>
+   <string name="librerax_not_installed">VeliRead がインストールされていません。ダウンロードしてインストールしてから、もう一度本を開いてください。</string>
    <string name="remove_library_folder">このフォルダをライブラリから外しますか？フォルダ内のファイルは削除されません。</string>
    <string name="epub_engine">EPUB エンジン</string>
    <string name="msg_epub_engine_unavailable">この端末では WebView を利用できません。</string>
@@ -732,14 +732,14 @@
    <string name="msg_pdf_engine_unavailable">このビルドには PDFium ライブラリが含まれていません。</string>
    <string name="book_open_failed">この本を開けませんでした。</string>
    <string name="book_open_crashed">前回この本を開いている途中でアプリが予期せず終了しました。</string>
-   <string name="try_librerax">OmniShelf で開いてみてください。</string>
-   <string name="get_librerax">OmniShelf なら開ける可能性があります。こちらからダウンロードしてください:</string>
-   <string name="open_in_librerax">OmniShelf で開く</string>
+   <string name="try_librerax">VeliRead で開いてみてください。</string>
+   <string name="get_librerax">VeliRead なら開ける可能性があります。こちらからダウンロードしてください:</string>
+   <string name="open_in_librerax">VeliRead で開く</string>
    <string name="try_again">再試行</string>
-   <string name="export_to_librerax">OmniShelf にエクスポート</string>
-   <string name="update_librerax">OmniShelf からインポートするには、OmniShelf を最新版に更新してください。</string>
-   <string name="librerax_migrate">このアプリのサポートは終了し、まもなく削除されます。最新の読書アプリ OmniShelf に移行してください。インストール後、読書の進捗とメモを新しいアプリにエクスポートできます。</string>
-   <string name="librerax_migrate_installed">このアプリのサポートは終了し、まもなく削除されます。読書の進捗、お気に入り、ブックマーク、タグを OmniShelf に移行してください。</string>
+   <string name="export_to_librerax">VeliRead にエクスポート</string>
+   <string name="update_librerax">VeliRead からインポートするには、VeliRead を最新版に更新してください。</string>
+   <string name="librerax_migrate">このアプリのサポートは終了し、まもなく削除されます。最新の読書アプリ VeliRead に移行してください。インストール後、読書の進捗とメモを新しいアプリにエクスポートできます。</string>
+   <string name="librerax_migrate_installed">このアプリのサポートは終了し、まもなく削除されます。読書の進捗、お気に入り、ブックマーク、タグを VeliRead に移行してください。</string>
    <string name="reading_progress">読書の進捗</string>
    <string name="add_to_home_screen">ホーム画面に追加</string>
 </resources>
