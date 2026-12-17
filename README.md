@@ -6,11 +6,17 @@
 [![Languages: 92](https://img.shields.io/badge/Languages-92-8E2B21.svg)](#languages)
 [![No ads · no login · no paywalls](https://img.shields.io/badge/Ads%20%C2%B7%20Login%20%C2%B7%20Paywalls-0-success.svg)](#privacy-by-design)
 
-**VeliRead 2.0** is a fast, private, open-source PDF and ebook reader for Android phones, tablets and E-Ink devices. **No ads, no login, and no paywalls** — just your books, opened offline.
+**VeliRead 2.1** is a fast, private, open-source PDF and ebook reader for Android phones, tablets and E-Ink devices. **No ads, no login, and no paywalls** — just your books, opened offline.
 
-- **Google Play**: [Install VeliRead](https://play.google.com/store/apps/details?id=cc.omnishelf.reader)
-- **Direct download**: [GitHub Releases](https://github.com/indie-bill/omnishelf/releases) (APK + AAB)
+- **Google Play**: [Install VeliRead](https://play.google.com/store/apps/details?id=cc.omnishelf.reader&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Dveliread_repo)
+- **Direct download**: [GitHub Releases](https://github.com/indie-bill/veliread.app/releases) (APK + AAB)
 - **Website**: [veliread.com](https://veliread.com) · **Privacy**: [veliread.com/privacy](https://veliread.com/privacy)
+
+## Watch the 25-second intro
+
+[![VeliRead promo](https://img.youtube.com/vi/vrgiYOVdW0I/hqdefault.jpg)](https://youtu.be/vrgiYOVdW0I)
+
+No ads, no login, no paywalls — 34 formats, 92 languages, offline TTS. [Get it on Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader&referrer=utm_source%3Dgithub%26utm_medium%3Dvideo_thumb%26utm_campaign%3Dveliread_repo).
 
 ## Highlights
 
