@@ -148,17 +148,21 @@ public final class BookFinishedDialog {
             });
             root.addView(shareBtn, btnLp);
 
-            TextView rateBtn = makePill(activity,
-                    isZh ? "去 Google Play 留一句评价支持零广告" : "Support VeliRead on Google Play",
-                    0xFFFAF8F3, 0xFF1C1917, true);
-            LinearLayout.LayoutParams rateLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, Dips.dpToPx(40));
-            rateLp.topMargin = Dips.dpToPx(8);
-            rateBtn.setOnClickListener(v -> {
-                openPlayStoreListing(activity);
-                d.dismiss();
-            });
-            root.addView(rateBtn, rateLp);
+            if (!com.foobnix.pdf.info.AppsConfig.IS_FDROID
+                    && !com.foobnix.model.ReviewPrompt.hasAnyReviewInteraction(activity)) {
+                TextView rateBtn = makePill(activity,
+                        isZh ? "去 Google Play 留一句评价支持零广告" : "Support VeliRead on Google Play",
+                        0xFFFAF8F3, 0xFF1C1917, true);
+                LinearLayout.LayoutParams rateLp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, Dips.dpToPx(40));
+                rateLp.topMargin = Dips.dpToPx(8);
+                rateBtn.setOnClickListener(v -> {
+                    com.foobnix.model.ReviewPrompt.markUserRated(activity);
+                    openPlayStoreListing(activity);
+                    d.dismiss();
+                });
+                root.addView(rateBtn, rateLp);
+            }
 
             TextView closeBtn = new TextView(activity);
             closeBtn.setText(R.string.close);

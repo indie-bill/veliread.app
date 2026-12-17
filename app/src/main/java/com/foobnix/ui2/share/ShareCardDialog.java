@@ -629,11 +629,11 @@ public class ShareCardDialog {
         try {
             AppState state = AppState.get();
             state.shareCardExportCount += 1;
-            boolean shouldPrompt = state.shareCardExportCount >= 2 && !state.reviewPromptShown;
+            boolean shouldPrompt = state.shareCardExportCount >= 2
+                    && !com.foobnix.model.ReviewPrompt.hasAnyReviewInteraction(activity);
             if (shouldPrompt) {
-                state.reviewPromptShown = true;
-            }
-            if (AppProfile.syncState != null) {
+                com.foobnix.model.ReviewPrompt.markAutoPromptCompleted(activity);
+            } else if (AppProfile.syncState != null) {
                 com.foobnix.android.utils.IO.writeObjSync(AppProfile.syncState, state);
             }
             if (shouldPrompt && activity != null && !activity.isFinishing()) {

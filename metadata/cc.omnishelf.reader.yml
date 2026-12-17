@@ -30,9 +30,9 @@ RepoType: git
 Repo: https://github.com/indie-bill/omnishelf.git
 
 Builds:
-  - versionName: 2.0.0
-    versionCode: 12
-    commit: 2.0.0
+  - versionName: 2.1.0
+    versionCode: 13
+    commit: 2.1.0
     subdir: app
     gradle:
       - fdroid
@@ -41,5 +41,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.0.0
-CurrentVersionCode: 12
+CurrentVersion: 2.1.0
+CurrentVersionCode: 13

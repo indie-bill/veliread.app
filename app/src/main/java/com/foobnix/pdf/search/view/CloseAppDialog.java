@@ -75,12 +75,16 @@ public class CloseAppDialog {
         onRateUs.setText(onRateUs.getText());
         onAsk.setText(onAsk.getText() + " ★★★★★");
 
-        topLayout.setVisibility(TxtUtils.visibleIf(AppState.get().isShowRateUsOnExit && TimeUnit.MILLISECONDS.toDays(delta) > 1));
+        topLayout.setVisibility(TxtUtils.visibleIf(
+                AppState.get().isShowRateUsOnExit
+                        && !com.foobnix.model.ReviewPrompt.hasAnyReviewInteraction(c)
+                        && TimeUnit.MILLISECONDS.toDays(delta) > 1));
         // topLayout.setVisibility(View.VISIBLE);
         onAsk.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View v) {
+                com.foobnix.model.ReviewPrompt.markUserRated(c);
                 Urls.rateIT(c);
             }
         });
@@ -89,6 +93,7 @@ public class CloseAppDialog {
 
             @Override
             public void onClick(View v) {
+                com.foobnix.model.ReviewPrompt.markUserRated(c);
                 Urls.rateIT(c);
             }
         });
@@ -99,7 +104,7 @@ public class CloseAppDialog {
             @Override
             public void onClick(View v) {
                 topLayout.setVisibility(View.GONE);
-                AppState.get().isShowRateUsOnExit = false;
+                com.foobnix.model.ReviewPrompt.markUserOptedOut(c);
             }
         });
 

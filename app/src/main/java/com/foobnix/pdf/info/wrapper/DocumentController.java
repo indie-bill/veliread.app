@@ -641,9 +641,11 @@ public abstract class DocumentController {
 
     public static void doRotation(final Activity a) {
         try {
-            // LOG.d("isSystemAutoRotation isSystemAutoRotation",
-            // Dips.isSystemAutoRotation(a));
-            // LOG.d("isSystemAutoRotation geUserRotation", Dips.geUserRotation(a));
+            // Android 16+ / large-screen adaptive apps guideline: do not lock orientation on
+            // tablets or unfolded foldables (smallestScreenWidthDp >= 600).
+            if (a.getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+                return;
+            }
             a.setRequestedOrientation(AppState.get().orientation);
         } catch (Exception e) {
             LOG.e(e);

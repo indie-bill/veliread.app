@@ -117,3 +117,15 @@
 # Play Install Referrer and Play In-App Review are thin AIDL clients; keep their surfaces intact.
 -keep class com.android.installreferrer.** { *; }
 -keep class com.google.android.play.core.review.** { *; }
+
+# Keep names of AndroidX EdgeToEdge & WindowCompat helpers so Google Play's static
+# analyzer recognizes official AndroidX backward-compatibility classes instead of
+# flagging R8-obfuscated names (s60/t60/v60/x60/qg2) as deprecated API calls.
+-keepnames class androidx.activity.EdgeToEdge* { *; }
+-keepnames class androidx.core.view.WindowCompat { *; }
+
+# Keep names of Glide's HTTP fetcher & bitmap decoder so Google Play's static
+# analyzer recognizes Glide 4.16.0 instead of flagging obfuscated names (fq0/e41)
+# as manual network bitmap decoding.
+-keepnames class com.bumptech.glide.load.data.HttpUrlFetcher* { *; }
+-keepnames class com.bumptech.glide.load.resource.bitmap.ImageReader** { *; }
