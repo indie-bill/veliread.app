@@ -39,7 +39,7 @@
 | Secret | 内容 |
 |---|---|
 | `KEYSTORE_BASE64` | 上传密钥库的 base64:`base64 -i omnishelf-upload.jks \| pbcopy` |
-| `KEYSTORE_PASSWORD` | 库口令(`KwsbVANaaeMsa5n9wNj37YFB`) |
+| `KEYSTORE_PASSWORD` | 库口令（见离线密钥备份，切勿写入仓库） |
 | `KEY_ALIAS` | `omnishelf` |
 | `KEY_PASSWORD` | 密钥口令(同上) |
 

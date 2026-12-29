@@ -150,7 +150,7 @@ public class TxtUtilsAbbreviationsTest {
     static List<String> bundledDictionary() throws Exception {
         List<String> rules = new ArrayList<>();
         for (String line : Files.readAllLines(
-                Paths.get("src/main/assets/dict/Librera_Сокращения.txt"), StandardCharsets.UTF_8)) {
+                Paths.get("src/main/assets/dict/ru_abbreviations.txt"), StandardCharsets.UTF_8)) {
             String r = line.trim();
             if (!r.isEmpty()) {
                 rules.add(r);

@@ -20,9 +20,15 @@ const { Content: Intro } = await render(intro);
 // Translated intro copies: `reading-craft.zh.md` next to `reading-craft.md`.
 const variants = await getPageVariants(intro);
 
-const items = (await getCollection(collection)).sort((a, b) =>
-  a.data.pubDate < b.data.pubDate ? 1 : -1,
-);
+const expectedCategory = {
+  readingCraft: 'Reading Craft',
+  whereToRead: 'Where to Read',
+  readingLife: 'Reading Life',
+}[collection];
+
+const items = (await getCollection(collection))
+  .filter((item) => item.data.category === expectedCategory)
+  .sort((a, b) => (a.data.pubDate < b.data.pubDate ? 1 : -1));
 ---
 
 <Base title={intro.data.title} description={intro.data.description}>

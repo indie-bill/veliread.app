@@ -786,7 +786,7 @@
   "zero4_note": "Ei analytiikkakirjastoa. Tämä sivusto ei lataa myöskään laskentaskriptiä.",
   "zero5_label": "valuutta",
   "zero5_note": "Ilmainen, ilman mitään pidätettyä ja ilman mitään, mihin päivittää.",
-  "zeros_meta": "Todennettavissa lupauksen sijaan: lisenssi on AGPL-3.0, manifesti ei ilmoita laskutus- eikä mainoslupaa, ja lähdekoodi on <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">GitHubissa</a>.",
+  "zeros_meta": "Todennettavissa lupauksen sijaan: lisenssi on AGPL-3.0, manifesti ei ilmoita laskutus- eikä mainoslupaa, ja lähdekoodi on <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">GitHubissa</a>.",
   "share_title": "Katkelma kortiksi muutettuna",
   "share_p1": "Valitse tekstiä lukemisen aikana, niin OmniShelf asettaa sen lainauskortiksi: viisi asettelua, päivämäärä, katkelma ja pieni merkintä kulmassa QR-koodilla. Vaalea, tumma tai typografinen — kortti seuraa teemaa, jossa luit.",
   "share_p2": "Kortti tehdään puhelimessa, tiedostosta joka on jo puhelimessa. Mitään ei ladata, tili ei ole mukana, ja voit tallentaa sen tai lähettää sen. Se on ominaisuus, jonka lukijat näyttävät toisilleen, joten se sai eniten työtä.",

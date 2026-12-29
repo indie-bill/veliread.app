@@ -19,7 +19,7 @@ cherchant dans le store — une piste fermée reste invisible à la recherche ta
 ouverte.
 
 Le code source est public et la licence est l’AGPLv3 :
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## Ce qui fonctionne aujourd’hui
 

@@ -72,7 +72,7 @@
   "zero4_note": "Nincs analitikai könyvtár. Ez az oldal sem tölt be számlálószkriptet.",
   "zero5_label": "pénznem",
   "zero5_note": "Ingyenes, semmit sem tartunk vissza, és nincs mire frissíteni.",
-  "zeros_meta": "Ellenőrizhető, nem ígért: a licenc AGPL-3.0, a manifest nem nyilatkozik számlázási vagy hirdetési engedélyről, és a forráskód <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">a GitHubon</a> van.",
+  "zeros_meta": "Ellenőrizhető, nem ígért: a licenc AGPL-3.0, a manifest nem nyilatkozik számlázási vagy hirdetési engedélyről, és a forráskód <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">a GitHubon</a> van.",
   "share_title": "Egy szövegrészletből kártya",
   "share_p1": "Jelölj ki szöveget olvasás közben, és az OmniShelf idézetkártyává teszi: öt elrendezés, a dátum, a részlet és egy kis kredit a sarokban QR-kóddal. Világos, sötét vagy tipográfiai — a kártya azt a témát követi, amelyben olvastál.",
   "share_p2": "A kártya a telefonon készül, egy már a telefonon lévő fájlból. Semmi sem töltődik fel, fiók nincs bevonva, és elmentheted vagy elküldheted. Ez az a funkció, amelyet az olvasók megmutatnak egymásnak, ezért kapott a legtöbb munkát.",

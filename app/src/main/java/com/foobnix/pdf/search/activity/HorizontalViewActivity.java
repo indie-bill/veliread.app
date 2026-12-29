@@ -1687,6 +1687,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
     protected void onResume() {
         super.onResume();
         com.foobnix.model.ReviewPrompt.onReaderStart();
+        com.foobnix.veliread.ui.VeliReadLabDialogs.applyLiveReaderFilters(this);
 
         DocumentController.chooseFullScreen(this, AppState.get().fullScreenMode);
         DocumentController.doRotation(this);
@@ -1701,6 +1702,16 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
 
         if (dc != null) {
             dc.goToPageByTTS();
+            if (handler != null) {
+                handler.postDelayed(() -> {
+                    if (!isFinishing() && dc != null) {
+                        dc.goToPageByTTS();
+                        if (ttsActive != null) {
+                            showTtsControls();
+                        }
+                    }
+                }, 250);
+            }
         }
 
         handler.removeCallbacks(closeRunnable);
@@ -2250,29 +2261,27 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
 
         final View overflow = findViewById(R.id.topOverflow);
         if (overflow != null) {
-            overflow.setOnClickListener(v -> Views.showActionMenu(HorizontalViewActivity.this, v,
-                    findViewById(R.id.textToSpeach),
-                    findViewById(R.id.onBookmarks),
-                    findViewById(R.id.onDocDontext),
-                    findViewById(R.id.editTop2),
-                    findViewById(R.id.onShowSearch),
-                    findViewById(R.id.bookMenu),
-                    findViewById(R.id.onModeChange),
-                    findViewById(R.id.autoScroll),
-                    findViewById(R.id.moveCenter),
-                    findViewById(R.id.onMove),
-                    findViewById(R.id.onBC),
-                    findViewById(R.id.onCrop),
-                    findViewById(R.id.onFullScreen),
-                    findViewById(R.id.onTextReplacement),
-                    findViewById(R.id.thumbnail),
-                    findViewById(R.id.linkHistory),
-                    findViewById(R.id.toPage),
-                    findViewById(R.id.fontSizeMinus),
-                    findViewById(R.id.fontSizePlus),
-                    findViewById(R.id.bookNight),
-                    findViewById(R.id.bookPref),
-                    findViewById(R.id.bookClose)));
+            overflow.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showReaderOverflowMenu(
+                    HorizontalViewActivity.this, v,
+                    () -> TTSService.playPause(HorizontalViewActivity.this, dc),
+                    () -> com.foobnix.veliread.ui.VeliReadLabDialogs.showVisualScienceDialog(HorizontalViewActivity.this),
+                    () -> {
+                        View tocBtn = findViewById(R.id.onDocDontext);
+                        if (tocBtn != null) tocBtn.performClick();
+                    },
+                    () -> {
+                        View bmBtn = findViewById(R.id.onBookmarks);
+                        if (bmBtn != null) bmBtn.performClick();
+                    },
+                    () -> com.foobnix.veliread.ui.VeliReadLabDialogs.showKnowledgeAndSm2Dialog(HorizontalViewActivity.this),
+                    () -> {
+                        View searchBtn = findViewById(R.id.onShowSearch);
+                        if (searchBtn != null) searchBtn.performClick();
+                    },
+                    () -> {
+                        View infoBtn = findViewById(R.id.bookMenu);
+                        if (infoBtn != null) infoBtn.performClick();
+                    }));
         }
     }
 
@@ -2668,6 +2677,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
         if (ttsActive == null) {
             return;
         }
+        ttsActive.setTintColor(AppState.get().isDayNotInvert ? 0xFF1F1C18 : 0xFFF3EFE6);
         ttsActive.setVisibility(TxtUtils.visibleIf(!TTSEngine.get().isShutdown() && AppState.get().isEditMode));
         showTtsPageControls();
     }

@@ -1,8 +1,11 @@
-name: deploy
+name: build-check
 
-# The custom domain is live (omnishelf.cc, certificate approved, HTTPS enforced),
-# so a push to master can safely publish the site. The github-pages environment
-# only permits deployments from master, which is why the branch is master here.
+# Cloudflare Pages builds and deploys this site on its own (project omnishelf-git,
+# root dir web, command `pnpm build`, output dist), triggered by the same push.
+# This workflow no longer publishes to GitHub Pages: keeping both would build the
+# site twice and leave a stale copy that bounces visitors to omnishelf.cc.
+# What it still does is catch a broken build before Cloudflare picks it up.
+
 on:
   push:
     branches: [master]
@@ -13,11 +16,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: build-check
   cancel-in-progress: true
 
 jobs:
@@ -60,18 +61,3 @@ jobs:
           pages=$(find dist -name index.html | wc -l)
           echo "pages: $pages"
           test "$pages" -ge 17
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

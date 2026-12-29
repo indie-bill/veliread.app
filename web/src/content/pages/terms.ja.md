@@ -16,7 +16,7 @@ omnishelf.cc を閲覧するか、OmniShelf アプリケーションを使用す
 
 OmniShelf Android アプリケーションは、GNU Affero General Public License バージョン 3（AGPLv3）のもとで配布されています。あなたがアプリケーションを使用、研究、改変、再配布する権利を定めるのは、このページではなくそのライセンスです。ソフトウェアについてこのページとライセンスが食い違う場合、ライセンスが優先します。
 
-実際に言えば、AGPLv3 に従う限り、アプリは仕事を含むどんな目的にも使え、再配布と改変もできます。完全なソースコードは [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf) で公開されています。
+実際に言えば、AGPLv3 に従う限り、アプリは仕事を含むどんな目的にも使え、再配布と改変もできます。完全なソースコードは [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf) で公開されています。
 
 ## 3. 無保証
 

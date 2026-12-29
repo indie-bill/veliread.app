@@ -50,7 +50,7 @@ GRADLE_USER_HOME=/tmp/gradle-home ANDROID_USER_HOME=/tmp/android-home \
 3. **封闭测试**:12 名测试员 × 连续 14 天;发链接,提醒"不要卸载"(卸载重置个人计时)
 4. **域名/证书**:omnishelf.cc 的 DNS(Cloudflare 先 DNS-only)→ 证书 → 再开代理
 5. **Play Console 填写**:按 `docs/PLAY-COMPLIANCE.md` 的答案逐项照抄
-6. **GitHub 仓库**:撤销用过的临时 token(`ghp_hXmq…` 已在会话中用于推送),换成
+6. **GitHub 仓库**:撤销用过的临时 token(`<已撤销的临时 token>` 已在会话中用于推送),换成
    fine-grained token 或 SSH
 
 ## 四、发布后

@@ -72,7 +72,7 @@
   "zero4_note": "Cap biblioteca d'analítica. Aquest lloc tampoc carrega cap script de recompte.",
   "zero5_label": "moneda",
   "zero5_note": "Gratuït, sense res retingut i sense res per actualitzar.",
-  "zeros_meta": "Verificable en lloc de promès: la llicència és AGPL-3.0, el manifest no declara cap permís de facturació ni publicitat, i el codi és <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">a GitHub</a>.",
+  "zeros_meta": "Verificable en lloc de promès: la llicència és AGPL-3.0, el manifest no declara cap permís de facturació ni publicitat, i el codi és <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">a GitHub</a>.",
   "share_title": "Un passatge, convertit en targeta",
   "share_p1": "Selecciona text mentre llegeixes i OmniShelf el definirà com a targeta de citació: cinc dissenys, la data, el passatge i un petit crèdit a la cantonada amb codi QR. Clar, fosc o tipogràfic — la targeta segueix el tema en què llegies.",
   "share_p2": "La targeta es fa al telèfon, a partir d'un fitxer que ja és al telèfon. No es puja res, no hi intervé cap compte, i la pots guardar o enviar. És la funció que els lectors es mostren entre ells, per això va rebre la feina més gran.",

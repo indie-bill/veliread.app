@@ -45,7 +45,7 @@ Berichtigungen werden veröffentlicht statt wegeditiert. Ist eine Notiz falsch, 
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — gelesen von der Redaktion, beantwortet binnen weniger
 Tage. Für Fehler in der Anwendung ist der öffentliche Issue-Tracker schneller:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 Die [Kontaktseite](/contact/) sagt, was beiliegen muss, damit ein Bericht tatsächlich bearbeitet werden kann.
 

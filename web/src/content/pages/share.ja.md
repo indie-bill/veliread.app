@@ -57,9 +57,9 @@ eyebrow: "共有カード"
 
 ## 入手
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — 通常のインストール。更新は Play が処理します
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — 通常のインストール。更新は Play が処理します
 - [リリースページの APK](/apk/) — 署名付き、公開された SHA-256 付き。Play のないスマートフォン向け
-- [ソースコード](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [ソースコード](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## 自分のカードを作る
 

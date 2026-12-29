@@ -38,7 +38,7 @@ import java.util.Random;
  *
  * Ten architecturally distinct timeless editions designed to remain enduring for 10+ years:
  *   0  Broadsheet  — Signature daily calendar-leaf & cotton rag editorial print (reference-inspired)
- *   1  Penguin     — Classic tri-band cloth hardcover (ivory / terracotta cloth / ivory imprint)
+ *   1  Classic Cloth — Classic tri-band cloth hardcover (ivory / terracotta cloth / ivory imprint)
  *   2  Margin      — Pure gallery white with scholarly left cinnabar marginalia bar
  *   3  Nocturne    — Warm obsidian letterpress with antique bronze hairline & champagne serif
  *   4  Cinnabar    — Full-bleed museum vermilion woodblock poster
@@ -51,7 +51,7 @@ import java.util.Random;
 public class ShareQuoteCard {
 
     public static final int T_BROADSHEET = 0;
-    public static final int T_PENGUIN = 1;
+    public static final int T_CLASSIC_CLOTH = 1;
     public static final int T_MARGIN = 2;
     public static final int T_NOCTURNE = 3;
     public static final int T_CINNABAR = 4;
@@ -63,7 +63,7 @@ public class ShareQuoteCard {
 
     // Backwards-compatible aliases
     public static final int T_DATE_PAPER = T_BROADSHEET;
-    public static final int T_VERTICAL_SPINE_NIGHT = T_PENGUIN;
+    public static final int T_VERTICAL_SPINE_NIGHT = T_CLASSIC_CLOTH;
     public static final int T_COVER_FULL_PAPER = T_MARGIN;
     public static final int T_CINNABAR_FRAME_PAPER = T_NOCTURNE;
     public static final int T_GALLERY_NIGHT = T_CINNABAR;
@@ -224,7 +224,7 @@ public class ShareQuoteCard {
      */
     private String buildTrackableQrUrl() {
         return String.format(Locale.US,
-                "%s&referrer=utm_source%%3Dcard%%26utm_campaign%%3De%02d",
+                "%s&referrer=utm_source%%3Dcard%%26utm_medium%%3Dqr%%26utm_campaign%%3De%02d",
                 PLAY_STORE_URL, template + 1);
     }
 
@@ -243,7 +243,7 @@ public class ShareQuoteCard {
 
     private Edition editionFor(int t) {
         switch (t) {
-            case T_PENGUIN:
+            case T_CLASSIC_CLOTH:
                 return new Edition(
                         0xFFF8F4EC, 0xFFC0492E, 0x101C1917, 0xFFD9CFBE, 0xFFB83B28,
                         0xFFFAF6EE, 0xFF6B6258, 0xFFDAD1C2, true);
@@ -305,8 +305,8 @@ public class ShareQuoteCard {
             case T_BROADSHEET:
                 renderDailyBroadsheet(c, ed, rawQuote, quoteIsCjk, serifRegular, serifBold, sansRegular, sansBold, mono);
                 break;
-            case T_PENGUIN:
-                renderPenguin(c, ed, rawQuote, quoteIsCjk, serifRegular, serifBold, sansRegular, mono);
+            case T_CLASSIC_CLOTH:
+                renderClassicCloth(c, ed, rawQuote, quoteIsCjk, serifRegular, serifBold, sansRegular, mono);
                 break;
             case T_SWISS:
                 renderSwissGrid(c, ed, rawQuote, quoteIsCjk, serifRegular, serifBold, sansRegular, mono);
@@ -338,7 +338,7 @@ public class ShareQuoteCard {
         }
 
         if (options.cottonGrain) {
-            boolean lightCanvas = (template == T_BROADSHEET || template == T_PENGUIN || template == T_MARGIN
+            boolean lightCanvas = (template == T_BROADSHEET || template == T_CLASSIC_CLOTH || template == T_MARGIN
                     || template == T_SWISS || template == T_CHAPBOOK || template == T_GALLERY);
             drawCottonGrain(c, lightCanvas);
         }
@@ -359,7 +359,7 @@ public class ShareQuoteCard {
 
         float padX = 88f;
         float topY = (options.ratio == RATIO_1_1) ? 72f : 92f;
-        float footerTop = height - 252f;
+        float footerTop = height - 274f;
         float quoteTop;
 
         if (options.showDate) {
@@ -423,7 +423,7 @@ public class ShareQuoteCard {
 
         // Dashed divider + VeliRead localized pitch + trackable download QR
         drawDashedRule(c, padX, width - padX, footerTop, ed.ruleColor);
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, padX, width - padX, footerTop + 34f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, padX, width - padX, footerTop, height, false);
     }
 
     /**
@@ -474,7 +474,7 @@ public class ShareQuoteCard {
             c.drawLine(contentLeft, headerY + 24f, contentLeft + 74f, headerY + 24f, accentLine);
         }
 
-        float footerRuleY = innerRect.bottom - 236f;
+        float footerRuleY = innerRect.bottom - 270f;
         float quoteTop = headerY + 62f;
         float quoteBottom = footerRuleY - 82f;
         float availH = Math.max(200f, quoteBottom - quoteTop);
@@ -499,20 +499,20 @@ public class ShareQuoteCard {
         drawBookCitation(c, ed, serifRegular, contentLeft + barOffset, blockStartY + block.height() + 30f, contentWidth - barOffset, false, 0f);
 
         drawDashedRule(c, contentLeft, contentRight, footerRuleY, ed.ruleColor);
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY + 30f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY, innerRect.bottom, true);
     }
 
     /**
-     * Edition 1: PENGUIN — Classic Tri-Band Hardcover (ivory header / cloth prose band / ivory VeliRead footer).
+     * Edition 1: CLASSIC CLOTH — Classic Tri-Band Hardcover (ivory header / cloth prose band / ivory VeliRead footer).
      */
-    private void renderPenguin(Canvas c, Edition ed, String rawQuote, boolean isCjk,
+    private void renderClassicCloth(Canvas c, Edition ed, String rawQuote, boolean isCjk,
                                Typeface serifRegular, Typeface serifBold, Typeface sansRegular, Typeface mono) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(ed.outerBg);
         c.drawRect(0, 0, width, height, p);
 
         float bandTop = height * 0.135f;
-        float bandBottom = height - 266f;
+        float bandBottom = height - 274f;
         float padX = 82f;
 
         TextPaint topMeta = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -556,7 +556,7 @@ public class ShareQuoteCard {
         Edition ivoryFoot = new Edition(
                 ed.outerBg, ed.outerBg, 0, ed.frameColor, ed.accentColor,
                 0xFF1B1917, 0xFF6B6258, 0xFFD9CFBE, true);
-        drawVeliReadFooter(c, ivoryFoot, serifRegular, serifBold, sansRegular, mono, padX, width - padX, bandBottom + 36f);
+        drawVeliReadFooter(c, ivoryFoot, serifRegular, serifBold, sansRegular, mono, padX, width - padX, bandBottom, height, false);
     }
 
     /**
@@ -600,7 +600,7 @@ public class ShareQuoteCard {
         giantQ.setColor(ed.accentColor);
         c.drawText("\u201C", padX - 8f, topRuleY + 196f, giantQ);
 
-        float footerRuleY = height - 252f;
+        float footerRuleY = height - 274f;
         float quoteTop = topRuleY + 192f;
         float quoteBottom = footerRuleY - 82f;
         float availH = Math.max(190f, quoteBottom - quoteTop);
@@ -611,7 +611,7 @@ public class ShareQuoteCard {
 
         p.setColor(ed.inkColor);
         c.drawRect(padX, footerRuleY, width - padX, footerRuleY + 4f, p);
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, padX, width - padX, footerRuleY + 32f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, padX, width - padX, footerRuleY, height, false);
     }
 
     /**
@@ -652,7 +652,7 @@ public class ShareQuoteCard {
         float headerY = inner.top + 76f;
         drawRunningHeader(c, ed, serifBold, mono, contentLeft, contentRight, headerY);
 
-        float footerRuleY = inner.bottom - 236f;
+        float footerRuleY = inner.bottom - 270f;
         float quoteTop = headerY + 62f;
         float quoteBottom = footerRuleY - 82f;
         float availH = Math.max(190f, quoteBottom - quoteTop);
@@ -663,7 +663,7 @@ public class ShareQuoteCard {
         drawBookCitation(c, ed, serifRegular, contentLeft, startY + block.height() + 30f, contentRight - contentLeft, false, 0f);
 
         drawDashedRule(c, contentLeft, contentRight, footerRuleY, ed.ruleColor);
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY + 30f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY, inner.bottom, true);
     }
 
     /**
@@ -701,7 +701,7 @@ public class ShareQuoteCard {
         float ornY = inner.top + 106f;
         c.drawText("\u2766", cx, ornY, orn);
 
-        float footerRuleY = inner.bottom - 236f;
+        float footerRuleY = inner.bottom - 270f;
         float quoteTop = ornY + 46f;
         float quoteBottom = footerRuleY - 92f;
         float availH = Math.max(190f, quoteBottom - quoteTop);
@@ -714,7 +714,7 @@ public class ShareQuoteCard {
         drawBookCitation(c, ed, serifItalic, contentLeft, startY + block.height() + 34f, maxW, true, cx);
 
         drawDashedRule(c, contentLeft, contentRight, footerRuleY, ed.ruleColor);
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY + 30f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, contentLeft, contentRight, footerRuleY, inner.bottom, true);
     }
 
     /**
@@ -728,7 +728,7 @@ public class ShareQuoteCard {
 
         float matX = width * 0.088f;
         float matTop = height * 0.075f;
-        float plaqueBottom = height - 266f;
+        float plaqueBottom = height - 274f;
         RectF plaque = new RectF(matX, matTop, width - matX, plaqueBottom);
 
         Paint shadow = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -757,7 +757,7 @@ public class ShareQuoteCard {
         drawQuoteLines(c, block, serifRegular, ed.inkColor, plaque.left + 60f, startY, true, width / 2f);
         drawBookCitation(c, ed, serifRegular, plaque.left + 60f, startY + block.height() + 30f, maxW, true, width / 2f);
 
-        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, matX, width - matX, plaqueBottom + 36f);
+        drawVeliReadFooter(c, ed, serifRegular, serifBold, sansRegular, mono, matX, width - matX, plaqueBottom, height, false);
     }
 
     private void drawRunningHeader(Canvas c, Edition ed, Typeface serifBold, Typeface mono,
@@ -786,9 +786,12 @@ public class ShareQuoteCard {
         String title = texts.title == null ? "" : texts.title.trim();
         String author = texts.author == null ? "" : texts.author.trim();
         if (title.isEmpty() && author.isEmpty()) return;
+        // Deduplicate author when title already contains author (prevents "VeliRead — ... · VeliRead")
+        boolean dupAuthor = !title.isEmpty() && !author.isEmpty()
+                && title.toLowerCase(Locale.US).contains(author.toLowerCase(Locale.US));
         StringBuilder sb = new StringBuilder("\u2014  ");
         if (!title.isEmpty()) sb.append(title);
-        if (!author.isEmpty()) {
+        if (!author.isEmpty() && !dupAuthor) {
             if (!title.isEmpty()) sb.append("  \u00B7  ");
             sb.append(author);
         }
@@ -814,23 +817,45 @@ public class ShareQuoteCard {
      */
     private void drawVeliReadFooter(Canvas c, Edition ed, Typeface serifRegular, Typeface serifBold,
                                     Typeface sansRegular, Typeface mono,
-                                    float left, float right, float topY) {
-        float qrSize = options.showQr ? 160f : 0f;
-        float qrColW = options.showQr ? (qrSize + 44f) : 0f;
-        float leftMaxW = (right - left) - qrColW - 20f;
+                                    float left, float right, float ruleY, float bottomBound, boolean isFramed) {
+        float zoneH = Math.max(240f, bottomBound - ruleY);
+        float qrSize = options.showQr ? (isFramed ? 156f : 164f) : 0f;
+        float qrColGap = 40f;
+        float qrColW = options.showQr ? (qrSize + qrColGap) : 0f;
+        float leftMaxW = (right - left) - qrColW;
+
+        // Pre-measure left copy block so left and right groups vertically center in [ruleY, bottomBound]
+        String pitch = stripBrandPrefix(safeString(R.string.vr_footer_copy,
+                "No ads, no sign-in, no paywall. Open 34 formats like PDF/EPUB offline, 92 languages, read aloud."));
+        boolean pitchCjk = containsCjk(pitch);
+        TextPaint pitchP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        pitchP.setTypeface(resolveSerif(pitchCjk, false));
+        pitchP.setTextSize(pitchCjk ? 22f : 21f);
+        pitchP.setColor(ed.inkColor);
+        pitchP.setAlpha(232);
+
+        android.text.StaticLayout pitchLayout = android.text.StaticLayout.Builder
+                .obtain(pitch, 0, pitch.length(), pitchP, (int) Math.max(120, leftMaxW))
+                .setLineSpacing(6f, 1.16f)
+                .setMaxLines(4)
+                .build();
+
+        float leftBrandHeaderH = 72f;
+        float leftGroupH = leftBrandHeaderH + pitchLayout.getHeight();
+        float leftTopY = ruleY + Math.max(28f, (zoneH - leftGroupH) / 2f);
 
         // Short cinnabar accent dash above "VeliRead"
         Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
         dash.setColor(ed.accentColor);
         dash.setStrokeWidth(3.5f);
-        c.drawLine(left, topY + 12f, left + 36f, topY + 12f, dash);
+        c.drawLine(left, leftTopY + 8f, left + 36f, leftTopY + 8f, dash);
 
         // Full brand name "VeliRead" + optional personalized Ex Libris cinnabar stamp
         TextPaint brandP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         brandP.setTypeface(serifBold);
         brandP.setTextSize(30f);
         brandP.setColor(ed.accentColor);
-        c.drawText("VeliRead", left, topY + 54f, brandP);
+        c.drawText("VeliRead", left, leftTopY + 48f, brandP);
 
         if (texts.exLibris != null && !texts.exLibris.trim().isEmpty()) {
             String rawSeal = texts.exLibris.trim();
@@ -851,47 +876,53 @@ public class ShareQuoteCard {
                 box.setStrokeWidth(2f);
                 box.setColor(ed.accentColor);
                 box.setAlpha(185);
-                RectF rf = new RectF(sx, topY + 27f, sx + tw + 18f, topY + 59f);
+                RectF rf = new RectF(sx, leftTopY + 21f, sx + tw + 18f, leftTopY + 53f);
                 c.drawRoundRect(rf, 5f, 5f, box);
-                c.drawText(fitted, sx + 9f, topY + 49f, sealP);
+                c.drawText(fitted, sx + 9f, leftTopY + 43f, sealP);
             }
         }
 
-        // Localized download pitch (auto-tracks 34 formats, offline TTS, 92 languages)
-        String pitch = resolvePitchText();
-        boolean pitchCjk = containsCjk(pitch);
-        TextPaint pitchP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        pitchP.setTypeface(resolveSerif(pitchCjk, false));
-        pitchP.setTextSize(pitchCjk ? 23f : 23.5f);
-        pitchP.setColor(ed.inkColor);
-        pitchP.setAlpha(222);
+        c.save();
+        c.translate(left, leftTopY + leftBrandHeaderH);
+        pitchLayout.draw(c);
+        c.restore();
 
-        List<String> pitchLines = wrapLines(pitch, pitchP, leftMaxW, pitchCjk);
-        float py = topY + 98f;
-        int maxLines = Math.min(3, pitchLines.size());
-        for (int i = 0; i < maxLines; i++) {
-            String line = (i == maxLines - 1 && pitchLines.size() > maxLines)
-                    ? ellipsize(pitchLines.get(i), pitchP, leftMaxW)
-                    : pitchLines.get(i);
-            c.drawText(line, left, py, pitchP);
-            py += pitchCjk ? 34f : 32f;
-        }
-
-        // Right column: Large 160px scannable QR code + clean "Google Play" caption centered below
+        // Right column: strictly vertically centered [QR + 19px gap + bold "Google Play"] inside [ruleY, bottomBound]
         if (options.showQr) {
+            float qrLabelGap = 19f;
+            float qrLabelH = 19f;
+            float rightGroupH = qrSize + qrLabelGap + qrLabelH;
+            float qrY = ruleY + (zoneH - rightGroupH) / 2f;
+            if (qrY < ruleY + 28f) qrY = ruleY + 28f;
+            float maxQrY = bottomBound - 36f - rightGroupH;
+            if (qrY > maxQrY) qrY = maxQrY;
+
             float qrX = right - qrSize;
             float qrCenterX = qrX + qrSize / 2f;
-            float qrY = topY + 8f;
             drawQrCode(c, qrX, qrY, (int) qrSize, ed.darkQr);
 
             TextPaint domP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-            domP.setTypeface(mono);
-            domP.setTextSize(17.5f);
-            domP.setLetterSpacing(0.06f);
-            domP.setColor(ed.mutedColor);
+            domP.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            domP.setTextSize(19f);
+            domP.setLetterSpacing(0.04f);
+            domP.setColor(ed.inkColor);
             domP.setTextAlign(Paint.Align.CENTER);
-            c.drawText("Google Play", qrCenterX, qrY + qrSize + 28f, domP);
+            Paint.FontMetrics fm = domP.getFontMetrics();
+            float gpBaseline = qrY + qrSize + qrLabelGap - fm.ascent;
+            c.drawText("Google Play", qrCenterX, gpBaseline, domP);
         }
+    }
+
+    private static String stripBrandPrefix(String s) {
+        if (s == null) return "";
+        String t = s.trim();
+        if (t.startsWith("VeliRead：") || t.startsWith("VeliRead:")) {
+            return t.substring("VeliRead:".length()).trim();
+        }
+        if (t.toLowerCase(Locale.US).startsWith("veliread ")) {
+            return t.substring(9).trim();
+        }
+        return t;
     }
 
     private String resolvePitchText() {
@@ -982,31 +1013,35 @@ public class ShareQuoteCard {
     private void drawQrCode(Canvas c, float x, float y, int size, boolean darkModules) {
         try {
             String url = buildTrackableQrUrl();
+            boolean onDarkCard = !darkModules;
             Map<EncodeHintType, Object> hints = new HashMap<EncodeHintType, Object>();
-            hints.put(EncodeHintType.MARGIN, 1);
+            // Light paper cards use transparent bg + MARGIN=0 (paper is the natural quiet zone).
+            // Dark cards use a soft cream rounded base (#F6F1E7) + pure black modules + MARGIN=2 (never inverted!).
+            hints.put(EncodeHintType.MARGIN, onDarkCard ? 2 : 0);
             hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M);
             com.google.zxing.common.BitMatrix matrix = new QRCodeWriter().encode(
                     url, BarcodeFormat.QR_CODE, size, size, hints);
 
-            // On dark editions, mount dark QR modules on a crisp ivory archival plaque so every
-            // phone camera (iOS, Android, WeChat, Google Lens) locks on instantaneously.
-            if (!darkModules) {
-                Paint qrBg = new Paint(Paint.ANTI_ALIAS_FLAG);
-                qrBg.setColor(0xFFFAF6EE);
-                c.drawRoundRect(new RectF(x - 7f, y - 7f, x + size + 7f, y + size + 7f), 10f, 10f, qrBg);
+            if (onDarkCard) {
+                Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+                bg.setColor(0xFFF6F1E7);
+                c.drawRoundRect(new RectF(x, y, x + size, y + size), 10f, 10f, bg);
             }
 
-            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-            p.setColor(0xFF1A1816);
+            Paint p = new Paint(0);
+            p.setColor(onDarkCard ? 0xFF000000 : 0xFF111111);
             int mw = matrix.getWidth();
             int mh = matrix.getHeight();
-            float cellW = size / (float) mw;
-            float cellH = size / (float) mh;
+            int ox = Math.round(x);
+            int oy = Math.round(y);
             for (int row = 0; row < mh; row++) {
+                int y0 = oy + (row * size) / mh;
+                int y1 = oy + ((row + 1) * size) / mh;
                 for (int col = 0; col < mw; col++) {
                     if (matrix.get(col, row)) {
-                        c.drawRect(x + col * cellW, y + row * cellH,
-                                x + (col + 1) * cellW, y + (row + 1) * cellH, p);
+                        int x0 = ox + (col * size) / mw;
+                        int x1 = ox + ((col + 1) * size) / mw;
+                        c.drawRect(x0, y0, x1, y1, p);
                     }
                 }
             }
@@ -1042,13 +1077,25 @@ public class ShareQuoteCard {
         }
         if (isCjk) {
             StringBuilder cur = new StringBuilder();
-            for (int i = 0; i < text.length(); i++) {
+            int i = 0;
+            while (i < text.length()) {
                 char ch = text.charAt(i);
-                if (cur.length() > 0 && tp.measureText(cur.toString() + ch) > maxW) {
+                // Keep contiguous ASCII/slash words (e.g. "PDF/EPUB", "VeliRead") intact on one line
+                String token;
+                if (isAsciiTokenChar(ch)) {
+                    int end = i + 1;
+                    while (end < text.length() && isAsciiTokenChar(text.charAt(end))) end++;
+                    token = text.substring(i, end);
+                    i = end;
+                } else {
+                    token = String.valueOf(ch);
+                    i++;
+                }
+                if (cur.length() > 0 && tp.measureText(cur.toString() + token) > maxW) {
                     lines.add(cur.toString());
                     cur.setLength(0);
                 }
-                cur.append(ch);
+                cur.append(token);
             }
             if (cur.length() > 0) lines.add(cur.toString());
             return lines;
@@ -1070,6 +1117,11 @@ public class ShareQuoteCard {
         }
         if (cur.length() > 0) lines.add(cur.toString());
         return lines;
+    }
+
+    private static boolean isAsciiTokenChar(char ch) {
+        return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')
+                || (ch >= '0' && ch <= '9') || ch == '/' || ch == '-' || ch == '.';
     }
 
     private String ellipsize(String s, TextPaint tp, float maxW) {
@@ -1158,7 +1210,7 @@ public class ShareQuoteCard {
                 {"There is something in the wild and mysterious that I cannot describe, and the sea has always been my friend.",
                         "Frankenstein", "Mary Shelley", "01-broadsheet"},
                 {"You have power over your mind — not outside events. Realize this, and you will find strength.",
-                        "Meditations", "Marcus Aurelius", "02-penguin"},
+                        "Meditations", "Marcus Aurelius", "02-classic-cloth"},
                 {"I declare after all there is no enjoyment like reading! How much sooner one tires of any thing than of a book.",
                         "Pride and Prejudice", "Jane Austen", "03-margin"},
                 {"We suffer more often in imagination than in reality. Spend your quiet hours well.",

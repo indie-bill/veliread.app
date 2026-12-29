@@ -44,4 +44,4 @@ estão erradas, em público, com a correção visível.
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — lido por mim, respondido em poucos dias.
 O issue tracker público do aplicativo é
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

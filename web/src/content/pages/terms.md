@@ -16,7 +16,7 @@ By reading omnishelf.cc or using the OmniShelf application you accept these term
 
 The OmniShelf Android application is distributed under the GNU Affero General Public License, version 3 (AGPLv3). That licence — not this page — governs your rights to use, study, modify and redistribute the application. Where this page and the licence disagree about the software, the licence wins.
 
-In practical terms: you may use the app for any purpose, including at work, and you may redistribute and modify it, provided you comply with the AGPLv3. The complete source code is published at [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+In practical terms: you may use the app for any purpose, including at work, and you may redistribute and modify it, provided you comply with the AGPLv3. The complete source code is published at [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## 3. No warranty
 

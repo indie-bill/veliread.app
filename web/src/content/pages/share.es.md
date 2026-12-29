@@ -65,11 +65,11 @@ Cada tarjeta lleva un código QR hacia esta página en la esquina, y así es com
 
 ## Consíguelo
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — la
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — la
   instalación normal, con las actualizaciones gestionadas por Play
 - [APK desde la página de versiones](/apk/) — firmado, con un SHA-256 publicado, para teléfonos
   sin Play
-- [Código fuente](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [Código fuente](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## Haz tu propia tarjeta
 

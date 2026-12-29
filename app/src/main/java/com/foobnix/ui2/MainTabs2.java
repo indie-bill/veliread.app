@@ -236,7 +236,7 @@ public class MainTabs2 extends AdsFragmentActivity {
                                         try {
                                             Intent mail = new Intent(Intent.ACTION_SENDTO,
                                                     android.net.Uri.parse("mailto:hello@omnishelf.cc"));
-                                            mail.putExtra(Intent.EXTRA_SUBJECT, "How I found OmniShelf");
+                                            mail.putExtra(Intent.EXTRA_SUBJECT, "How I found VeliRead");
                                             mail.putExtra(Intent.EXTRA_TEXT, "Channel: " + AppState.get().contactSource);
                                             startActivity(mail);
                                         } catch (Throwable ignored) {

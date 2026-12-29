@@ -16,7 +16,7 @@ Use it for anything: a bug, a correction to an article, a licensing question, a 
 
 ## Bug reports
 
-The public issue tracker is at [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). It is the fastest route for anything reproducible, because the report stays searchable for the next person who hits it.
+The public issue tracker is at [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). It is the fastest route for anything reproducible, because the report stays searchable for the next person who hits it.
 
 A report that can be acted on contains four things:
 

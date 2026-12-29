@@ -77,4 +77,4 @@ eyebrow: "سياسة الخصوصية · آخر تحديث 9 نوفمبر 2026"
 أسئلة عن هذه السياسة: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 الكود المصدري للتطبيق علني على
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

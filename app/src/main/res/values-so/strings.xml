@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">Abkan mar dambe lama taageeri doono oo dhawaan waa laga saari doonaa U wareeji horumarkaaga buugaagta, kuwa aad ugu jeceshahay, bookmarks iyo tagsyada VeliRead.</string>
     <string name="reading_progress">Horumarka buugaagta</string>
     <string name="add_to_home_screen">Ku dar shaashadda guriga</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

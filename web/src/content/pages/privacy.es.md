@@ -119,4 +119,4 @@ parte superior cambiará.
 Preguntas sobre esta política: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 El código fuente de la aplicación es público en
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

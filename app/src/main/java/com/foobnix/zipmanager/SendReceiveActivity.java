@@ -37,10 +37,10 @@ import okhttp3.Request;
 import okhttp3.Response;
 import androidx.core.content.IntentCompat;
 
-public class SendReceiveActivity extends Activity {
+public class SendReceiveActivity extends androidx.activity.ComponentActivity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
+        androidx.activity.EdgeToEdge.enable(this);
 
         // Fast-path: Global Android text selection (ACTION_PROCESS_TEXT from Chrome/Kindle/X/Reddit)
         // or short plain-text quote shared via ACTION_SEND -> launch 10-Edition Quote Card Studio directly!

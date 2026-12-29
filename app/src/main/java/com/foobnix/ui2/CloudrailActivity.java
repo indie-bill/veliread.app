@@ -17,7 +17,6 @@ public class CloudrailActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
         LOG.d("CloudrailActivity ", "onCreate", getIntent());
         checkIntent(getIntent());
     }

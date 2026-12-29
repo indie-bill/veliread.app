@@ -10,14 +10,15 @@ import { byWeight } from '../data/competitors';
 import { useCasesByWeight } from '../data/usecases';
 
 const columns = [
-  { collection: 'readingCraft' as const, path: '/reading-craft/' },
-  { collection: 'whereToRead' as const, path: '/where-to-read/' },
-  { collection: 'readingLife' as const, path: '/reading-life/' },
+  { collection: 'readingCraft' as const, path: '/reading-craft/', category: 'Reading Craft' },
+  { collection: 'whereToRead' as const, path: '/where-to-read/', category: 'Where to Read' },
+  { collection: 'readingLife' as const, path: '/reading-life/', category: 'Reading Life' },
 ];
 
 const cards = [];
 for (const column of columns) {
   for (const item of await getCollection(column.collection)) {
+    if (item.data.category !== column.category) continue;
     cards.push({
       href: `${column.path}${item.id}/`,
       title: item.data.title,

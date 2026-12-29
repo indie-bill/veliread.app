@@ -16,7 +16,7 @@ eyebrow: "الاتصال"
 
 ## تقارير العيوب
 
-متتبع المشاكل العلني على [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). وهو أسرع طريق لأي شيء قابل للتكرار، لأن التقرير يبقى قابلًا للبحث للشخص التالي الذي يصطدم به.
+متتبع المشاكل العلني على [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). وهو أسرع طريق لأي شيء قابل للتكرار، لأن التقرير يبقى قابلًا للبحث للشخص التالي الذي يصطدم به.
 
 التقرير القابل للتنفيذ يتضمن أربعة أشياء:
 

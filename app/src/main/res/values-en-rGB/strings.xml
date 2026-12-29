@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">This app will no longer be supported and will be removed soon. Move your book progress, favourites, bookmarks and tags to VeliRead.</string>
     <string name="reading_progress">Book progress</string>
     <string name="add_to_home_screen">Add to home screen</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

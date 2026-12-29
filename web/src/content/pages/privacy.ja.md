@@ -73,4 +73,4 @@ Google AdSense 以外にも、その他のサードパーティベンダーや�
 
 このポリシーについての質問：[hello@omnishelf.cc](mailto:hello@omnishelf.cc)。
 
-アプリケーションのソースコードは [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf) で公開されています。
+アプリケーションのソースコードは [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf) で公開されています。

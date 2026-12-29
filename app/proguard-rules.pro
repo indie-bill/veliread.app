@@ -117,3 +117,32 @@
 # Play Install Referrer and Play In-App Review are thin AIDL clients; keep their surfaces intact.
 -keep class com.android.installreferrer.** { *; }
 -keep class com.google.android.play.core.review.** { *; }
+
+# Lossless R8 bytecode size optimization (retains all kept classes & crash line tables)
+-optimizationpasses 5
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}
+
+
+# Sherpa-ONNX offline neural TTS JNI bridge & VeliRead TTS pipeline
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+-keepclasseswithmembernames,includedescriptorclasses class com.k2fsa.sherpa.onnx.** {
+    native <methods>;
+}
+-keep class com.foobnix.veliread.tts.** { *; }
+
+# Keep names of AndroidX EdgeToEdge & WindowCompat helpers so Google Play's static
+# analyzer recognizes official AndroidX backward-compatibility classes instead of
+# flagging R8-obfuscated names (s60/t60/v60/x60/qg2) as deprecated API calls.
+-keepnames class androidx.activity.EdgeToEdge* { *; }
+-keepnames class androidx.core.view.WindowCompat { *; }
+
+# Keep names of Glide's HTTP fetcher & bitmap decoder so Google Play's static
+# analyzer recognizes Glide 4.16.0 instead of flagging obfuscated names (fq0/e41)
+# as manual network bitmap decoding.
+-keepnames class com.bumptech.glide.load.data.HttpUrlFetcher* { *; }
+-keepnames class com.bumptech.glide.load.resource.bitmap.ImageReader** { *; }
+-keepnames class androidx.core.graphics.drawable.IconCompat** { *; }

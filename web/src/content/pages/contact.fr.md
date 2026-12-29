@@ -16,7 +16,7 @@ Servez-vous en pour tout : un bogue, une correction d’article, une question de
 
 ## Signalements de bogues
 
-Le gestionnaire de tickets public se trouve à [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). C’est la voie la plus rapide pour tout ce qui est reproductible, parce que le signalement reste consultable pour la personne suivante qui le rencontrera.
+Le gestionnaire de tickets public se trouve à [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). C’est la voie la plus rapide pour tout ce qui est reproductible, parce que le signalement reste consultable pour la personne suivante qui le rencontrera.
 
 Un signalement sur lequel on peut agir contient quatre choses :
 

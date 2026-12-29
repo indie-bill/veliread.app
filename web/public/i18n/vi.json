@@ -994,5 +994,5 @@
   "zero3_note": "Không có chỗ để đăng nhập. Việc đọc không bao giờ hỏi bạn là ai.",
   "zero4_note": "Không có thư viện phân tích. Trang này cũng không tải script đếm nào.",
   "zero5_note": "Miễn phí, không giữ lại gì và không có gì để nâng cấp.",
-  "zeros_meta": "Kiểm chứng được chứ không chỉ hứa: giấy phép là AGPL-3.0, manifest không khai báo quyền thanh toán hay quảng cáo, và mã nguồn ở <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">trên GitHub</a>."
+  "zeros_meta": "Kiểm chứng được chứ không chỉ hứa: giấy phép là AGPL-3.0, manifest không khai báo quyền thanh toán hay quảng cáo, và mã nguồn ở <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">trên GitHub</a>."
 }

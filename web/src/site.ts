@@ -8,7 +8,7 @@ export const SITE = {
   name: 'OmniShelf',
   origin: 'https://omnishelf.cc',
   email: 'hello@omnishelf.cc',
-  github: 'https://github.com/tt7247129-sys/omnishelf',
+  github: 'https://github.com/indie-bill/omnishelf',
   play: {
     packageId: 'cc.omnishelf.reader',
     /**

@@ -63,7 +63,7 @@ public final class ReadingStatsDialog {
     }
 
     public static void show(Activity activity) {
-        if (activity == null || activity.isFinishing()) return;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         try {
             boolean isZh = isChinese(activity);
             int streak = ReadingStats.getCurrentStreak(activity);
@@ -306,23 +306,25 @@ public final class ReadingStatsDialog {
         drawStatBlock(c, 430, 360, streak + (isZh ? " 天" : "d"), isZh ? "连续阅读打卡" : "ACTIVE STREAK");
         drawStatBlock(c, 760, 360, String.valueOf(totalPages), isZh ? "累计翻页" : "PAGES TURNED");
 
-        // 70-day heatmap grid
+        // 70-day heatmap grid (plenty of breathing room above enlarged 220px QR footer!)
         int cols = 10;
         int rows = 7;
-        float gap = 16f;
-        float cell = (w - 192f - gap * (cols - 1)) / cols;
-        float startY = 540f;
+        float gap = 12f;
+        float cell = Math.min((w - 192f - gap * (cols - 1)) / cols, 50f);
+        float gridW = cell * cols + gap * (cols - 1);
+        float startX = (w - gridW) / 2f;
+        float startY = 480f;
         Paint cp = new Paint(Paint.ANTI_ALIAS_FLAG);
         for (int i = 0; i < last70.length && i < cols * rows; i++) {
             int col = i / rows;
             int row = i % rows;
-            float x = 96f + col * (cell + gap);
+            float x = startX + col * (cell + gap);
             float y = startY + row * (cell + gap);
             cp.setColor(heatColorFor(last70[i]));
-            c.drawRoundRect(new RectF(x, y, x + cell, y + cell), 14f, 14f, cp);
+            c.drawRoundRect(new RectF(x, y, x + cell, y + cell), 12f, 12f, cp);
         }
 
-        drawPosterFooter(c, ctx, w, h, "wrapped");
+        drawPosterFooter(c, ctx, w, h, "report");
         return bmp;
     }
 
@@ -343,7 +345,7 @@ public final class ReadingStatsDialog {
         mono.setTextSize(26f);
         mono.setLetterSpacing(0.14f);
         mono.setColor(0xFFB33A2B);
-        c.drawText(isZh ? "我的在读书架 · MY SHELFIE" : "CURRENTLY ON MY SHELF", 96, 165, mono);
+        c.drawText(isZh ? "我的在读书架" : "CURRENTLY ON MY SHELF", 96, 165, mono);
 
         TextPaint serifBold = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         serifBold.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
@@ -458,38 +460,76 @@ public final class ReadingStatsDialog {
         c.drawText(label, x, y + 92f, lp);
     }
 
+    private static String stripBrandPrefix(String s) {
+        if (s == null) return "";
+        String t = s.trim();
+        if (t.startsWith("VeliRead：") || t.startsWith("VeliRead:")) {
+            return t.substring("VeliRead:".length()).trim();
+        }
+        if (t.toLowerCase(Locale.US).startsWith("veliread ")) {
+            return t.substring(9).trim();
+        }
+        return t;
+    }
+
     private static void drawPosterFooter(Canvas c, Context ctx, int w, int h, String utmSource) {
+        float ruleY = h - 288f;
+        float bottomBound = h - 44f;
+        float zoneH = bottomBound - ruleY; // 244px
+
         Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
         line.setColor(0xFFD8CEBE);
         line.setStrokeWidth(2f);
-        c.drawLine(96, h - 240, w - 96, h - 240, line);
+        c.drawLine(96, ruleY, w - 96, ruleY, line);
+
+        int qrSz = 164;
+        float qrColGap = 40f;
+        float leftMaxW = (w - 192f) - qrSz - qrColGap;
 
         TextPaint brandP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         brandP.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        brandP.setTextSize(38f);
+        brandP.setTextSize(40f);
         brandP.setColor(0xFFB33A2B);
-        c.drawText("VeliRead", 96, h - 165, brandP);
 
         TextPaint subP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         subP.setTypeface(Typeface.SERIF);
         subP.setTextSize(23f);
-        subP.setColor(0xFF57534E);
-        String pitch = ctx.getString(R.string.share_card_intro);
+        subP.setColor(0xFF1D1B18);
+        String pitch = stripBrandPrefix(ctx.getString(R.string.vr_footer_copy));
         android.text.StaticLayout pl = android.text.StaticLayout.Builder
-                .obtain(pitch, 0, pitch.length(), subP, w - 410)
-                .setMaxLines(2)
+                .obtain(pitch, 0, pitch.length(), subP, (int) Math.max(200, leftMaxW))
+                .setLineSpacing(6f, 1.18f)
+                .setMaxLines(4)
                 .build();
+
+        float leftBrandHeaderH = 54f;
+        float leftGroupH = leftBrandHeaderH + pl.getHeight();
+        float leftTopY = ruleY + (zoneH - leftGroupH) / 2f;
+        c.drawText("VeliRead", 96, leftTopY + 34f, brandP);
         c.save();
-        c.translate(96, h - 140);
+        c.translate(96, leftTopY + leftBrandHeaderH);
         pl.draw(c);
         c.restore();
 
         String url = ShareQuoteCard.PLAY_STORE_URL
-                + "&referrer=utm_source%3D" + utmSource;
-        Bitmap qr = BookFinishedDialog.makeQr(url, 144);
+                + "&referrer=utm_source%3D" + utmSource + "%26utm_medium%3Dqr";
+        Bitmap qr = BookFinishedDialog.makeQr(url, qrSz);
         if (qr != null) {
-            c.drawBitmap(qr, w - 96 - 144, h - 210, null);
+            float qrLabelGap = 18f;
+            float qrLabelH = 20f;
+            float rightGroupH = qrSz + qrLabelGap + qrLabelH;
+            float qrX = w - 96 - qrSz;
+            float qrY = ruleY + (zoneH - rightGroupH) / 2f;
+            c.drawBitmap(qr, qrX, qrY, null);
             qr.recycle();
+            TextPaint gp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            gp.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            gp.setTextSize(20f);
+            gp.setColor(0xFF1C1917);
+            gp.setTextAlign(Paint.Align.CENTER);
+            Paint.FontMetrics fm = gp.getFontMetrics();
+            float gpBaseline = qrY + qrSz + qrLabelGap - fm.ascent;
+            c.drawText("Google Play", qrX + qrSz / 2f, gpBaseline, gp);
         }
     }
 

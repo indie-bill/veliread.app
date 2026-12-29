@@ -39,4 +39,4 @@ eyebrow: "Authors"
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 내가 읽고 며칠 안에 답합니다.
 애플리케이션의 공개 이슈 트래커는
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)입니다.
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)입니다.

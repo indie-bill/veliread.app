@@ -44,4 +44,4 @@ cuando están mal, en público, con la corrección visible.
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — lo leo yo, se responde en unos pocos días.
 El tracker público de incidencias de la aplicación es
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

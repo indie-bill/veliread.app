@@ -1,5 +1,5 @@
-# Librerea commands {dot} {stop} {pause}
-# Librera Default TTS Rules
+# VeliRead TTS commands {dot} {stop} {pause}
+# VeliRead Default TTS Rules
 *" (\p{Alpha})\.(\p{Alpha})\.(\p{Alpha})\.(\p{Alpha})\." " $1{dot}$2{dot}$3{dot}$4{dot}"
 *" (\p{Alpha}{1,3})\.(\p{Alpha}{1,3})\.(\p{Alpha}{1,3})\." " $1{dot}$2{dot}$3{dot}"
 *" (\p{Alpha}{1,3})\.(\p{Alpha}{1,4})\." " $1{dot}$2{dot}"

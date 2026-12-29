@@ -107,5 +107,5 @@ Google AdSense 외에 다른 서드파티 제휴사와 광고 네트워크도 �
 이 방침에 관한 질문: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 애플리케이션의 소스 코드는
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)에서 공개되어
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)에서 공개되어
 있습니다.

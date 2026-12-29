@@ -90,6 +90,7 @@ import java.util.concurrent.Executors;
     public static final String EXTRA_ANCHOR = "EXTRA_ANCHOR";
     public static final String EXTRA_ANCHOR_OCCURRENCE = "EXTRA_ANCHOR_OCCURRENCE";
     public static final String EXTRA_INT = "INT";
+    public static final String EXTRA_AUTO_NEXT = "EXTRA_AUTO_NEXT";
     private static final String TAG = "TTSService";
     public static String ACTION_PLAY_CURRENT_PAGE = "ACTION_PLAY_CURRENT_PAGE";
     private final BroadcastReceiver blueToothReceiver = new BroadcastReceiver() {
@@ -308,7 +309,15 @@ import java.util.concurrent.Executors;
             }
             return false;
         }
-        if (TTSEngine.get()
+        boolean hasOfflineVoice = TTSEngine.get().getNeuralEngine().isModelLoaded();
+        if (!hasOfflineVoice) {
+            try {
+                String activeId = com.foobnix.veliread.tts.VoicePackManager.get(context).getActivePackId();
+                hasOfflineVoice = activeId != null && !activeId.isEmpty();
+            } catch (Throwable ignored) {
+            }
+        }
+        if (!hasOfflineVoice && TTSEngine.get()
                      .hasUnknownLanguage()) {
             openSettingsIntent(context);
             return false;
@@ -398,6 +407,11 @@ import java.util.concurrent.Executors;
         super.onCreate();
         serviceRef = this;
         LOG.d(TAG, "onCreate:TTS playBookPage1");
+        // Cold-start async pre-warm of persisted offline neural voice pack (never blocks main thread)
+        try {
+            TTSEngine.get().restoreActiveNeuralPackAsync(getApplicationContext());
+        } catch (Throwable ignored) {
+        }
         //startMyForeground();
         //
 
@@ -770,7 +784,9 @@ import java.util.concurrent.Executors;
             return START_NOT_STICKY;
         }
 
-        updateTimer();
+        if (!intent.getBooleanExtra(EXTRA_AUTO_NEXT, false)) {
+            updateTimer();
+        }
         MediaButtonReceiver.handleIntent(mMediaSessionCompat, intent);
 
         LOG.d(TAG, "onStartCommand", intent.getAction());
@@ -887,11 +903,14 @@ import java.util.concurrent.Executors;
             }
 
             int pageNumber = intent.getIntExtra(EXTRA_INT, -1);
-            AppSP.get().lastBookPath = intent.getStringExtra(EXTRA_PATH);
+            String incomingPath = intent.getStringExtra(EXTRA_PATH);
+            if (TxtUtils.isNotEmpty(incomingPath)) {
+                AppSP.get().lastBookPath = incomingPath;
+            }
             String anchor = intent.getStringExtra(EXTRA_ANCHOR);
             anchorOccurrence = intent.getIntExtra(EXTRA_ANCHOR_OCCURRENCE, 0);
 
-            if (pageNumber != -1) {
+            if (pageNumber != -1 && TxtUtils.isNotEmpty(AppSP.get().lastBookPath)) {
                 playPage("", pageNumber, anchor);
             }
         }
@@ -919,6 +938,11 @@ import java.util.concurrent.Executors;
             final FoliateDocument reader = FoliateDocument.current();
             if (reader != null) {
                 return reader;
+            }
+
+            if (TxtUtils.isEmpty(AppSP.get().lastBookPath)) {
+                LOG.d(TAG, "CodecDocument skipped: lastBookPath is empty");
+                return null;
             }
 
             // Whatever changes the pages: a sum of the sides would not see the screen turned
@@ -1341,13 +1365,21 @@ import java.util.concurrent.Executors;
 
         TTSNotification.showLast();
 
+        final String savePath = AppSP.get().lastBookPath;
+        final int savePageCount = AppSP.get().lastBookPageCount;
+        try {
+            AppSP.get().save();
+        } catch (Throwable ignored) {
+        }
         new Thread(() -> {
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
+            if (TxtUtils.isEmpty(savePath)) {
+                return;
             }
-            AppBook load = SharedBooks.load(AppSP.get().lastBookPath);
-            load.currentPageChanged(pageNumber + 1, AppSP.get().lastBookPageCount);
+            AppBook load = SharedBooks.load(savePath);
+            if (load == null) {
+                return;
+            }
+            load.currentPageChanged(pageNumber + 1, savePageCount);
 
             SharedBooks.saveNow(load);
             AppProfile.save(this);

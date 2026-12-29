@@ -16,7 +16,7 @@ Una sola dirección llega a las personas que escriben el código. No hay sistema
 
 ## Informes de errores
 
-El tracker público de incidencias está en [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). Es la vía más rápida para todo lo reproducible, porque el informe queda buscable para la siguiente persona que lo sufra.
+El tracker público de incidencias está en [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). Es la vía más rápida para todo lo reproducible, porque el informe queda buscable para la siguiente persona que lo sufra.
 
 Un informe sobre el que se puede actuar contiene cuatro cosas:
 

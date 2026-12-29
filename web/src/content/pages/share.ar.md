@@ -57,9 +57,9 @@ eyebrow: "بطاقة مشتركة"
 
 ## احصل عليه
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — التثبيت المعتاد، وتتولى Play التحديثات
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — التثبيت المعتاد، وتتولى Play التحديثات
 - [حزمة APK من صفحة الإصدارات](/apk/) — موقّعة، مع قيمة SHA-256 منشورة، للهواتف بلا Play
-- [الكود المصدري](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [الكود المصدري](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## اصنع بطاقتك
 

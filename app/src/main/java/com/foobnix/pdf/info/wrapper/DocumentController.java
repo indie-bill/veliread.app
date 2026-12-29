@@ -641,9 +641,11 @@ public abstract class DocumentController {
 
     public static void doRotation(final Activity a) {
         try {
-            // LOG.d("isSystemAutoRotation isSystemAutoRotation",
-            // Dips.isSystemAutoRotation(a));
-            // LOG.d("isSystemAutoRotation geUserRotation", Dips.geUserRotation(a));
+            // Android 16+ / large-screen adaptive apps guideline: do not lock orientation on
+            // tablets or unfolded foldables (smallestScreenWidthDp >= 600).
+            if (a.getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+                return;
+            }
             a.setRequestedOrientation(AppState.get().orientation);
         } catch (Exception e) {
             LOG.e(e);
@@ -1132,14 +1134,24 @@ public abstract class DocumentController {
 
     public void goToPageByTTS() {
         try {
-            if (TTSEngine.get().isPlaying()) {
-
-                AppBook bs = SettingsManager.refreshBookSettings(getCurrentBook().getPath());
-
-                if (getCurrentBook().getPath().equals(AppSP.get().lastBookPath)) {
-                    onGoToPage(bs.getCurrentPage(getPageCount()).viewIndex + 1);
-                    LOG.d("goToPageByTTS", AppSP.get().lastBookPage + 1);
-                }
+            if (getCurrentBook() == null || getCurrentBook().getPath() == null) {
+                return;
+            }
+            if (!getCurrentBook().getPath().equals(AppSP.get().lastBookPath)) {
+                return;
+            }
+            boolean ttsSessionActive = TTSEngine.get().isPlaying() || !TTSEngine.get().isShutdown();
+            if (!ttsSessionActive) {
+                return;
+            }
+            int pageCount = getPageCount();
+            int target1Based = AppSP.get().lastBookPage + 1;
+            if (pageCount > 0) {
+                target1Based = Math.max(1, Math.min(pageCount, target1Based));
+            }
+            if (target1Based >= 1 && target1Based != getCurentPageFirst1()) {
+                onGoToPage(target1Based);
+                LOG.d("goToPageByTTS synced", target1Based, "of", pageCount);
             }
         } catch (Exception e) {
             LOG.e(e);

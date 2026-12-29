@@ -44,7 +44,7 @@ eyebrow: "О сайте"
 ## Как с нами связаться
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — читает редактор, отвечает в течение нескольких дней. Об ошибках в приложении быстрее публичный трекер задач:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 На [странице контактов](/contact/) сказано, что включить в сообщение, чтобы его можно было реально обработать.
 

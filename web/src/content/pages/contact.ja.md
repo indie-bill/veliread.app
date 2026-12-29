@@ -16,7 +16,7 @@ eyebrow: "お問い合わせ"
 
 ## バグ報告
 
-公開の課題管理は [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues) にあります。再現できるものには、これが最速の経路です。報告は検索可能なまま残り、同じ問題に当たる次の人の助けになるからです。
+公開の課題管理は [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues) にあります。再現できるものには、これが最速の経路です。報告は検索可能なまま残り、同じ問題に当たる次の人の助けになるからです。
 
 動ける報告には4つのものが含まれます：
 

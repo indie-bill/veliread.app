@@ -44,4 +44,4 @@ elles sont fausses, en public, la correction visible.
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — lu par moi, réponse en quelques jours.
 Le gestionnaire de tickets public de l’application est
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

@@ -1641,30 +1641,27 @@ public class DocumentWrapperUI {
 
         final View overflow = a.findViewById(R.id.topOverflow);
         if (overflow != null) {
-            overflow.setOnClickListener(v -> Views.showActionMenu(a, v,
-                    a.findViewById(R.id.textToSpeach),
-                    a.findViewById(R.id.onBookmarks),
-                    a.findViewById(R.id.onDocDontext),
-                    a.findViewById(R.id.editTop2),
-                    a.findViewById(R.id.onShowSearch),
-                    a.findViewById(R.id.bookMenu),
-                    a.findViewById(R.id.onModeChange),
-                    a.findViewById(R.id.autoScroll),
-                    a.findViewById(R.id.moveLeft),
-                    a.findViewById(R.id.moveCenter),
-                    a.findViewById(R.id.moveRight),
-                    a.findViewById(R.id.onBC),
-                    a.findViewById(R.id.crop),
-                    a.findViewById(R.id.cut),
-                    a.findViewById(R.id.fullscreen),
-                    a.findViewById(R.id.onTextReplacement),
-                    a.findViewById(R.id.imageNextScreen),
-                    a.findViewById(R.id.thumbnail),
-                    a.findViewById(R.id.linkHistory),
-                    a.findViewById(R.id.toPage),
-                    a.findViewById(R.id.textToSpeachTop),
-                    a.findViewById(R.id.prefTop),
-                    a.findViewById(R.id.close)));
+            overflow.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showReaderOverflowMenu(
+                    a, v,
+                    () -> TTSService.playPause(a, dc),
+                    () -> com.foobnix.veliread.ui.VeliReadLabDialogs.showVisualScienceDialog(a),
+                    () -> {
+                        View tocBtn = a.findViewById(R.id.onDocDontext);
+                        if (tocBtn != null) tocBtn.performClick();
+                    },
+                    () -> {
+                        View bmBtn = a.findViewById(R.id.onBookmarks);
+                        if (bmBtn != null) bmBtn.performClick();
+                    },
+                    () -> com.foobnix.veliread.ui.VeliReadLabDialogs.showKnowledgeAndSm2Dialog(a),
+                    () -> {
+                        View searchBtn = a.findViewById(R.id.onShowSearch);
+                        if (searchBtn != null) searchBtn.performClick();
+                    },
+                    () -> {
+                        View infoBtn = a.findViewById(R.id.bookMenu);
+                        if (infoBtn != null) infoBtn.performClick();
+                    }));
         }
     }
 
@@ -2156,6 +2153,7 @@ public class DocumentWrapperUI {
         if (ttsActive == null) {
             return;
         }
+        ttsActive.setTintColor(AppState.get().isDayNotInvert ? 0xFF1F1C18 : 0xFFF3EFE6);
         ttsActive.setVisibility(TxtUtils.visibleIf(!TTSEngine.get().isShutdown() && AppState.get().isEditMode));
         showTtsPageControls();
     }

@@ -40,6 +40,7 @@ google-services.*
 *.jks
 *.keystore
 keystore.properties
+delivery/上传密钥口令.txt
 __pycache__/
 out/
 # MuPDF and its friends are large; keep the arm64 build, which is what phones use, and
@@ -60,3 +61,8 @@ delivery/*.idsig
 delivery/store-listing/screenshots/
 delivery/store-listing/raw/
 delivery/*.zip
+
+# release safety: never commit caches, build logs or local SDK paths
+.gradle-home/
+*.log
+Builder/local.properties

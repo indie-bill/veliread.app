@@ -40,7 +40,7 @@ eyebrow: "关于"
 
 ## 怎么联系我们
 
-[hello@omnishelf.cc](mailto:hello@omnishelf.cc)——编辑本人收信，几天内回复。应用有 bug，公开的 issue 跟踪器更快：[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+[hello@omnishelf.cc](mailto:hello@omnishelf.cc)——编辑本人收信，几天内回复。应用有 bug，公开的 issue 跟踪器更快：[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。
 
 [联系页](/contact/)说明了报告里该写什么，才能真的被处理。
 

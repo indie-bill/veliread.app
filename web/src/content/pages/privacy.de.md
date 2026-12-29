@@ -77,4 +77,4 @@ Wird auf dieser Website Werbung aktiviert, kommt ein zusätzliches Werbenetzwerk
 Fragen zu dieser Richtlinie: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 Der Quelltext der Anwendung ist öffentlich unter
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

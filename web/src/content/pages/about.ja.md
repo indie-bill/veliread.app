@@ -40,7 +40,7 @@ eyebrow: "このサイトについて"
 
 ## 連絡先
 
-[hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 編集者が読み、数日以内に返信します。アプリケーションのバグには、公開の課題管理のほうが速いです。[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+[hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 編集者が読み、数日以内に返信します。アプリケーションのバグには、公開の課題管理のほうが速いです。[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。
 
 [お問い合わせページ](/contact/)には、報告が実際に動けるものになるために、何を含めるべきかが書かれています。
 

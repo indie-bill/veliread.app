@@ -24,7 +24,7 @@ licencia.
 
 En términos prácticos: puedes usar la app para cualquier propósito, incluido el trabajo, y puedes
 redistribuirla y modificarla, siempre que cumplas la AGPLv3. El código fuente completo está publicado
-en [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+en [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## 3. Sin garantía
 

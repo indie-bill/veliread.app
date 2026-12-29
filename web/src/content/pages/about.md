@@ -68,7 +68,7 @@ and the change is mentioned; the archive is more useful when it shows its own mi
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — read by the editor, answered within a few
 days. For bugs in the application, the public issue tracker is faster:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 The [contact page](/contact/) says what to include so a report can actually be acted on.
 

@@ -994,5 +994,5 @@
   "zero3_note": "沒有地方可以登入。閱讀從不問你是誰。",
   "zero4_note": "沒有分析函式庫。這個網站也不載入任何計數腳本。",
   "zero5_note": "免費，沒有什麼扣著不給，也沒有什麼能升級。",
-  "zeros_meta": "可驗證，而非口頭保證：授權是 AGPL-3.0，manifest 未宣告帳單或廣告權限，原始碼在 <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">GitHub 上</a>。"
+  "zeros_meta": "可驗證，而非口頭保證：授權是 AGPL-3.0，manifest 未宣告帳單或廣告權限，原始碼在 <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">GitHub 上</a>。"
 }

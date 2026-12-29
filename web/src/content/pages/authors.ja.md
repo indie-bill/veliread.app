@@ -24,4 +24,4 @@ eyebrow: "著者"
 
 ## 連絡先
 
-[hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 私が読み、数日以内に返信します。アプリケーションの公開課題管理は [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf) です。
+[hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 私が読み、数日以内に返信します。アプリケーションの公開課題管理は [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf) です。

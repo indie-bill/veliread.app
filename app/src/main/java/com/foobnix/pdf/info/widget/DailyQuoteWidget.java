@@ -75,7 +75,7 @@ public class DailyQuoteWidget extends AppWidgetProvider {
             }
 
             int streak = ReadingStats.getCurrentStreak(context);
-            String badge = streak > 0 ? ("VELIREAD  \u00B7  " + streak + "D STREAK") : "VELIREAD  \u00B7  0 ADS · OFFLINE";
+            String badge = streak > 0 ? ("VELIREAD  \u00B7  " + streak + "D STREAK") : "VELIREAD  \u00B7  LOCAL LIBRARY · OFFLINE";
 
             views.setTextViewText(R.id.widgetQuoteEyebrow, badge);
             views.setTextViewText(R.id.widgetQuoteText, "\u201C" + quote + "\u201D");

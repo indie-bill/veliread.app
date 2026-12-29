@@ -89,3 +89,51 @@ First release. Independent fork of Librera Reader `master` (2026-11-07, `f043c00
 - Cloud sync is unavailable and not offered. Enabling it would require our own Google
   OAuth client and would change the privacy posture of the app.
 - `DOCX` requires Android 8.0 (API 26) or newer.
+
+---
+
+## 2.3.1 (build 16) — 2026-12-29
+
+Substantive modifications since upstream Librera Reader `f043c00` and since this fork's
+`1.0.0` release. Complete corresponding source:
+**https://github.com/indie-bill/veliread.app**
+
+### Branding & identity
+
+- Rebranded the application from **OmniShelf** to **VeliRead** (website `https://veliread.com`),
+  including launcher/adaptive icons, 92-language UI strings, documentation and store metadata.
+  `applicationId` remains `cc.omnishelf.reader`.
+- Source repository and GPLv3 §6(d) source offer moved to
+  `https://github.com/indie-bill/veliread.app`.
+
+### Offline reading & speech
+
+- **High-definition offline neural TTS** via `k2-fsa/sherpa-onnx` with on-demand voice packs
+  (`vits-piper-zh_CN-xiao_ya-medium`, MIT; `kokoro-int8-multi-lang-v1_1`, Apache-2.0);
+  no model weights are bundled in the APK/AAB.
+- **Zero-background-noise system TTS** mastering and sentence splitting, plus offline reading
+  aloud in **92 languages** using the device TTS engine.
+
+### Document rendering & eye care
+
+- **Scanned-PDF de-greying** and **two-column sequential reading order** for academic papers
+  while retaining canonical page-number citations.
+- **Three-tier paper-tone eye care** with circadian-calibrated warm/paper/sepia palettes and
+  E-Ink-safe highlight calibration.
+- Native MuPDF 1.28.5 rebuilt with **16 KB (0x4000) ELF page alignment** for Android 15+.
+
+### Knowledge, search & sharing
+
+- **Ten collector-grade quote card layouts** and **on-device 1080×1920 H.264 audio quote
+  video export** (`Canvas` / `MediaCodec` / `MediaMuxer` / `AudioTrack`).
+- **Full-library offline FTS5 search** with CJK bigram tokenization and charging-only indexing.
+- **SM-2 spaced repetition** with Obsidian-compatible Markdown and Anki UTF-8 TSV export.
+- **70-day reading heatmap** in reading statistics.
+
+### Stability & compliance
+
+- 16 KB page alignment hardening, native library and rendering stability fixes, TTS playback
+  queue and preferences layout fixes.
+- Open-source compliance documentation updated for **GNU AGPL-3.0** with GPLv3 §5(a)
+  modification statements and §6(d) source location; upstream Librera Reader notice preserved
+  verbatim in `LICENSE-LIBRERA-NOTICE.txt`.

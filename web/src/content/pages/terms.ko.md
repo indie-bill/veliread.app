@@ -23,7 +23,7 @@ OmniShelf Android 애플리케이션은 GNU Affero General Public License, versi
 
 실용적으로 말하면: AGPLv3를 준수하는 한, 어떤 목적으로든 — 직장에서 포함 — 앱을 사용할 수
 있고, 수정하고 재배포할 수 있습니다. 완전한 소스 코드는
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)에 공개되어
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)에 공개되어
 있습니다.
 
 ## 3. 보증 없음

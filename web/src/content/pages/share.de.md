@@ -58,11 +58,11 @@ Jede Karte trägt in der Ecke einen QR-Code zu dieser Seite — so sind Sie hier
 
 ## Laden
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — die
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — die
   normale Installation, Updates übernimmt Play
 - [APK von der Releases-Seite](/apk/) — signiert, mit veröffentlichter SHA-256, für Telefone
   ohne Play
-- [Quelltext](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [Quelltext](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## Eigene Karte erstellen
 

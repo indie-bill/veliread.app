@@ -118,4 +118,4 @@ primeiro e a data no topo mudará.
 Dúvidas sobre esta política: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 O código-fonte do aplicativo é público em
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

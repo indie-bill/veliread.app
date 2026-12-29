@@ -7,7 +7,11 @@ import { SITE } from '../../site';
 
 const books = (await getCollection('books'))
   .filter((book) => book.data.status !== 'paid-affiliate')
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => {
+    const aEn = a.data.language === 'en' ? 0 : 1;
+    const bEn = b.data.language === 'en' ? 0 : 1;
+    return aEn - bEn || a.data.order - b.data.order;
+  });
 
 const genres = [...new Set(books.map((book) => book.data.genres[0]))].sort();
 

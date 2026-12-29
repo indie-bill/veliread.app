@@ -20,12 +20,23 @@ const categoryPath = {
   readingLife: '/reading-life/',
 }[collection];
 
-const all = await getCollection(collection);
+const canonicalCategoryPath = {
+  'Reading Craft': '/reading-craft/',
+  'Where to Read': '/where-to-read/',
+  'Reading Life': '/reading-life/',
+}[entry.data.category as 'Reading Craft' | 'Where to Read' | 'Reading Life'] ?? categoryPath;
+
+const isDuplicateAlias = canonicalCategoryPath !== categoryPath;
+const canonicalUrl = new URL(`${canonicalCategoryPath}${entry.id}/`, Astro.site).href;
+
+const all = (await getCollection(collection)).filter((item) =>
+  collection === 'readingLife' ? item.data.category === 'Reading Life' : true,
+);
 const related = (entry.data.related ?? [])
   .map((slug: string) => all.find((item) => item.id === slug))
   .filter(Boolean);
 
-const url = new URL(categoryPath, Astro.site).href;
+const url = new URL(canonicalCategoryPath, Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -35,7 +46,7 @@ const jsonLd = {
   description: entry.data.description,
   datePublished: entry.data.pubDate,
   dateModified: entry.data.updatedDate ?? entry.data.pubDate,
-  mainEntityOfPage: `${url}${entry.id}/`,
+  mainEntityOfPage: canonicalUrl,
   author: { '@type': 'Organization', name: 'OmniShelf' },
   publisher: { '@type': 'Organization', name: 'OmniShelf' },
   articleSection: entry.data.category,
@@ -48,13 +59,13 @@ const jsonLd = {
           '@type': 'ListItem',
           position: 2,
           name: entry.data.category,
-          item: `https://omnishelf.cc${categoryPath}`,
+          item: `https://omnishelf.cc${canonicalCategoryPath}`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: entry.data.title,
-          item: `https://omnishelf.cc${categoryPath}${entry.id}/`,
+          item: canonicalUrl,
         },
       ],
     },
@@ -62,7 +73,8 @@ const jsonLd = {
 };
 ---
 
-<Base title={`${entry.data.title} — OmniShelf`} description={entry.data.description} jsonLd={jsonLd} ogType="article">
+<Base title={`${entry.data.title} — OmniShelf`} description={entry.data.description} canonical={canonicalUrl} jsonLd={jsonLd} ogType="article">
+  {isDuplicateAlias && <meta slot="head" name="robots" content="noindex, follow" />}
   <div class="shell">
     <Prose>
       <p class="meta">

@@ -66,11 +66,11 @@ Every card carries a QR code to this page in the corner, which is how you got he
 
 ## Get it
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — the
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — the
   normal install, with updates handled by Play
 - [APK from the releases page](/apk/) — signed, with a published SHA-256, for phones
   without Play
-- [Source code](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [Source code](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## Make your own card
 

@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">Ni fydd yr ap hwn yn cael ei gefnogi mwyach a bydd yn cael ei ddileu yn fuan. Symudwch eich cynnydd llyfr, ffefrynnau, nodau tudalen a thagiau i VeliRead.</string>
     <string name="reading_progress">Cynnydd llyfr</string>
     <string name="add_to_home_screen">Ychwanegu at y sgrin gartref</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

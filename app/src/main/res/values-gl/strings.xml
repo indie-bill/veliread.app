@@ -742,4 +742,9 @@
    <string name="librerax_migrate_installed">Esta aplicación deixará de ter soporte e eliminarase pronto. Transfire a VeliRead o progreso de lectura, os favoritos, os marcadores e as etiquetas.</string>
    <string name="reading_progress">Progreso de lectura</string>
    <string name="add_to_home_screen">Engadir á pantalla de inicio</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

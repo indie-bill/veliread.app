@@ -18,7 +18,7 @@ sent rather than searching the store — a closed track is invisible to search u
 opens.
 
 The source is public and the licence is the AGPLv3:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## What works today
 

@@ -27,4 +27,4 @@ Was ich habe, ist ein funktionsfähiger Reader vor mir, die Möglichkeit, Behaup
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — von mir gelesen, beantwortet binnen weniger Tage.
 Der öffentliche Issue-Tracker der Anwendung ist
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

@@ -57,9 +57,9 @@ eyebrow: "分享卡片"
 
 ## 获取
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader)——正常的安装方式，更新由 Play 负责
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card)——正常的安装方式，更新由 Play 负责
 - [从发布页获取 APK](/apk/)——已签名，公布 SHA-256，适合没有 Play 的手机
-- [源码](https://github.com/tt7247129-sys/omnishelf)——AGPL-3.0
+- [源码](https://github.com/indie-bill/omnishelf)——AGPL-3.0
 
 ## 做你自己的卡片
 

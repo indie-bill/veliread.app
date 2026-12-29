@@ -67,7 +67,7 @@ cambio se menciona; el archivo es más útil cuando enseña sus propios errores.
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — lo lee el editor, se responde en unos pocos
 días. Para errores en la aplicación, el tracker público de incidencias es más rápido:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 La [página de contacto](/contact/) dice qué incluir para que un informe se pueda actuar de verdad.
 

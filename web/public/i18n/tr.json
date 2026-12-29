@@ -994,5 +994,5 @@
   "zero3_note": "Giriş yapılacak bir yer yok. Okumak kim olduğunuzu hiç sormaz.",
   "zero4_note": "Analiz kütüphanesi yok. Bu site de sayım betiği yüklemiyor.",
   "zero5_note": "Ücretsiz, hiçbir şey geri tutulmadan ve yükseltilecek bir şey olmadan.",
-  "zeros_meta": "Söz değil, doğrulanabilir: lisans AGPL-3.0, manifest faturalama ya da reklam izni bildirmiyor ve kaynak kodu <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">GitHub'da</a>."
+  "zeros_meta": "Söz değil, doğrulanabilir: lisans AGPL-3.0, manifest faturalama ya da reklam izni bildirmiyor ve kaynak kodu <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">GitHub'da</a>."
 }

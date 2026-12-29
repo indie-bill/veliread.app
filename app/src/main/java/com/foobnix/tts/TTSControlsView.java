@@ -214,7 +214,15 @@ public class TTSControlsView extends FrameLayout {
                     return;
                 }
 
-                if (TTSEngine.get().getEngineCount() == 0) {
+                boolean hasOfflineVoice = TTSEngine.get().getNeuralEngine().isModelLoaded();
+                if (!hasOfflineVoice) {
+                    try {
+                        String activeId = com.foobnix.veliread.tts.VoicePackManager.get(context).getActivePackId();
+                        hasOfflineVoice = activeId != null && !activeId.isEmpty();
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (!hasOfflineVoice && TTSEngine.get().getEngineCount() == 0) {
                     Urls.openTTS(getContext());
                 } else {
                     TTSService.playPause(context, controller);

@@ -67,7 +67,7 @@ et le changement est mentionné ; l’archive est plus utile quand elle montre s
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — lu par l’éditeur, réponse en quelques
 jours. Pour les bogues de l’application, le gestionnaire de tickets public est plus rapide :
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 La [page contact](/contact/) dit quoi inclure pour qu’un signalement puisse réellement être traité.
 

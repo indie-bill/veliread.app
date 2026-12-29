@@ -57,14 +57,14 @@ public final class ShareStudioL10n {
                 return new Labels(
                         "第 %02d / %02d 款", "畫幅比例", "棉紙紋理", "日期", "下載碼",
                         "點擊卡片可微調文字", "10 款典藏排版 · 附下載二維碼", "朗讀", "更多", "選中摘錄",
-                        new String[]{"頭版日曆", "企鵝布面", "邊註手稿", "暗夜活字", "朱砂版畫",
+                        new String[]{"頭版日曆", "典藏布面", "邊註手稿", "暗夜活字", "朱砂版畫",
                                 "瑞士網格", "牛津藏書", "林間手札", "巴黎詩集", "美術館展簽"}
                 );
             }
             return new Labels(
                     "第 %02d / %02d 款", "画幅比例", "棉纸纹理", "日期", "下载码",
                     "点击卡片可微调文字", "10 款典藏排版 · 附下载二维码", "朗读", "更多", "选中摘录",
-                    new String[]{"头版日历", "企鹅布面", "边注手稿", "暗夜活字", "朱砂版画",
+                    new String[]{"头版日历", "典藏布面", "边注手稿", "暗夜活字", "朱砂版画",
                             "瑞士网格", "牛津藏书", "林间手札", "巴黎诗集", "美术馆展签"}
             );
         }
@@ -72,7 +72,7 @@ public final class ShareStudioL10n {
             return new Labels(
                     "第 %02d / %02d 版", "比率", "紙の質感", "日付", "QRコード",
                     "カードをタップして編集", "10種の装丁デザイン · QR付き", "朗読", "その他", "抜粋",
-                    new String[]{"日めくり", "ペンギン布装", "余白ノート", "夜想活版", "朱印ポスター",
+                    new String[]{"日めくり", "クラシック布装", "余白ノート", "夜想活版", "朱印ポスター",
                             "スイス格子", "オックスフォード", "森林装丁", "詩集ヴェラム", "美術館マット"}
             );
         }
@@ -80,7 +80,7 @@ public final class ShareStudioL10n {
             return new Labels(
                     "에디션 %02d / %02d", "비율", "종이 질감", "날짜", "QR 코드",
                     "카드를 탭해 문구 수정", "10가지 클래식 카드 · 다운로드 QR", "읽기", "더보기", "발췌",
-                    new String[]{"일간지", "펭귄 양장", "여백 노트", "녹턴 활판", "주홍 판화",
+                    new String[]{"일간지", "클래식 양장", "여백 노트", "녹턴 활판", "주홍 판화",
                             "스위스 그리드", "옥스퍼드", "보태니컬", "시집 양피지", "갤러리 매트"}
             );
         }
@@ -329,12 +329,12 @@ public final class ShareStudioL10n {
         return new Labels(
                 "EDITION %02d / %02d", "RATIO", "Paper Grain", "Date", "QR Code",
                 "Tap card to edit passage", "10 timeless editions · Download QR", "Read", "More", "EXCERPT",
-                new String[]{"Broadsheet", "Penguin", "Margin", "Nocturne", "Cinnabar",
+                new String[]{"Broadsheet", "Classic Cloth", "Margin", "Nocturne", "Cinnabar",
                         "Swiss Grid", "Oxford", "Botanical", "Chapbook", "Gallery"}
         );
     }
 
-    /** Localized label for Quote Card Studio's 1-tap "Copy Caption + Download Link" action. */
+    /** Localized compact label for Quote Card Studio's 1-tap Copy Caption button (never truncates on 360dp). */
     public static String copyCaptionLabel(Context context) {
         Locale loc = ShareQuoteCard.activeLocale(context);
         String lang = loc == null ? "en" : loc.getLanguage().toLowerCase(Locale.US);
@@ -343,27 +343,27 @@ public final class ShareStudioL10n {
         if ("zh".equals(lang)) {
             boolean trad = "TW".equals(country) || "HK".equals(country) || "MO".equals(country)
                     || "Hant".equalsIgnoreCase(script);
-            return trad ? "複製書摘配文 + 下載連結" : "复制书摘配文 + 下载链接";
+            return trad ? "複製配文" : "复制配文";
         }
         switch (lang) {
-            case "ja": return "引用文とダウンロードURLをコピー";
-            case "ko": return "문구 + 다운로드 링크 복사";
-            case "es": return "Copiar cita + enlace";
-            case "fr": return "Copier citation + lien";
-            case "de": return "Zitat + Link kopieren";
-            case "ru": return "Копировать цитату + ссылку";
-            case "pt": return "Copiar citação + link";
-            case "it": return "Copia citazione + link";
-            case "ar": return "نسخ الاقتباس + رابط التنزيل";
-            case "tr": return "Alıntıyı + Bağlantıyı Kopyala";
-            case "vi": return "Sao chép trích dẫn + link tải";
-            case "id": return "Salin kutipan + tautan";
-            case "pl": return "Kopiuj cytat + link";
-            case "uk": return "Копіювати цитату + посилання";
-            case "hi": return "उद्धरण + डाउनलोड लिंक कॉपी करें";
-            case "th": return "คัดลอกคำคม + ลิงก์ดาวน์โหลด";
-            case "nl": return "Citaat + link kopiëren";
-            default:   return "Copy Caption + Link";
+            case "ja": return "文面コピー";
+            case "ko": return "문구 복사";
+            case "es": return "Copiar texto";
+            case "fr": return "Copier texte";
+            case "de": return "Text kopieren";
+            case "ru": return "Копировать";
+            case "pt": return "Copiar texto";
+            case "it": return "Copia testo";
+            case "ar": return "نسخ النص";
+            case "tr": return "Metni kopyala";
+            case "vi": return "Sao chép";
+            case "id": return "Salin teks";
+            case "pl": return "Kopiuj tekst";
+            case "uk": return "Копіювати";
+            case "hi": return "कॉपी करें";
+            case "th": return "คัดลอก";
+            case "nl": return "Kopieer tekst";
+            default:   return "Copy Caption";
         }
     }
 

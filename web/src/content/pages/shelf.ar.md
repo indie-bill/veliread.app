@@ -13,7 +13,7 @@ eyebrow: "الرف"
 OmniShelf لنظام Android، الإصدار 1.0.0، في اختبار مغلق على Google Play. وعند انتهاء فترة الاختبار سيُنشر علنًا، مجانًا، بلا إعلانات وبلا مشتريات. وإذا كنت أحد المختبِرين، فثبّت عبر رابط الدعوة الذي وصلك بدل البحث في المتجر — المسار المغلق غير مرئي للبحث حتى يُفتح.
 
 المصدر علني والرخصة هي AGPLv3:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## ما يعمل اليوم
 

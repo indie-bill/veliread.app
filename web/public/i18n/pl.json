@@ -994,5 +994,5 @@
   "zero3_note": "Nie ma gdzie się zalogować. Czytanie nigdy nie pyta, kim jesteś.",
   "zero4_note": "Brak biblioteki analitycznej. Ta strona też nie ładuje skryptu zliczającego.",
   "zero5_note": "Darmowo, bez niczego zatrzymanego i bez niczego do wykupienia.",
-  "zeros_meta": "Do sprawdzenia, nie do wiary: licencja to AGPL-3.0, manifest nie deklaruje uprawnień do rozliczeń ani reklam, a kod źródłowy jest <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">na GitHubie</a>."
+  "zeros_meta": "Do sprawdzenia, nie do wiary: licencja to AGPL-3.0, manifest nie deklaruje uprawnień do rozliczeń ani reklam, a kod źródłowy jest <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">na GitHubie</a>."
 }

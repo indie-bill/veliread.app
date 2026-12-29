@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, playLink } from '../site';
 
 const title = 'OmniShelf — closed testing complete';
 const description =
@@ -18,7 +18,7 @@ const description =
         open the public store listing and install the latest version (1.3.3) directly.
       </p>
       <p>
-        <a class="cta cta--primary" href={SITE.play.storeUrl} rel="nofollow" data-i18n="beta_cta">Get it on Google Play →</a>
+        <a class="cta cta--primary" href={playLink('beta-hero')} rel="nofollow" data-i18n="beta_cta">Get it on Google Play →</a>
       </p>
     </section>
 
@@ -35,7 +35,7 @@ const description =
         </li>
       </ol>
       <p>
-        <a class="cta cta--primary" href={SITE.play.storeUrl} rel="nofollow" data-track="download_click" data-src="beta-primary" data-i18n="beta_open">
+        <a class="cta cta--primary" href={playLink('beta-primary')} rel="nofollow" data-track="download_click" data-src="beta-primary" data-i18n="beta_open">
           Open the Google Play listing →
         </a>
       </p>

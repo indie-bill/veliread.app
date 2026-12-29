@@ -75,6 +75,7 @@ public class TTSEngine {
     volatile MediaPlayer mp;
     Timer mTimer;
     Object helpObject = new Object();
+    private volatile String lastAppliedScriptTag = "";
     HashMap<String, String> map = new HashMap<String, String>();
     HashMap<String, String> mapTemp = new HashMap<String, String>();
 
@@ -113,6 +114,76 @@ public class TTSEngine {
         }
     };
     private String text = "";
+    private volatile int currentSentenceIndex = 0;
+    private volatile List<com.foobnix.veliread.tts.TtsSentenceSplitter.Segment> activeSegments =
+            new ArrayList<com.foobnix.veliread.tts.TtsSentenceSplitter.Segment>();
+    private volatile String prefetchedNextPageText = null;
+    private volatile int prefetchedPageNumber = -1;
+    private volatile float sleepFadeGain = 1.0f;
+    private volatile Timer fadeTimer;
+    private final com.foobnix.veliread.tts.NeuralTtsEngine neuralEngine =
+            new com.foobnix.veliread.tts.NeuralTtsEngine();
+    private final com.foobnix.veliread.tts.SystemTtsSpeedPlayer systemSpeedPlayer =
+            new com.foobnix.veliread.tts.SystemTtsSpeedPlayer();
+    private volatile boolean neuralRestoreAttempted = false;
+
+    public com.foobnix.veliread.tts.NeuralTtsEngine getNeuralEngine() {
+        return neuralEngine;
+    }
+
+    public com.foobnix.veliread.tts.SystemTtsSpeedPlayer getSystemSpeedPlayer() {
+        return systemSpeedPlayer;
+    }
+
+    private volatile java.util.concurrent.CountDownLatch neuralRestoreLatch;
+    private final java.util.concurrent.atomic.AtomicInteger pendingRestoreSpeakGen =
+            new java.util.concurrent.atomic.AtomicInteger(0);
+
+    /** Silently restores the user's persisted offline neural voice pack on a background thread. */
+    public void restoreActiveNeuralPackAsync(final Context context) {
+        if (context == null || neuralEngine.isModelLoaded() || neuralRestoreAttempted) return;
+        final com.foobnix.veliread.tts.VoicePackManager vpm =
+                com.foobnix.veliread.tts.VoicePackManager.get(context);
+        final String activeId = vpm.getActivePackId();
+        if (activeId == null || activeId.isEmpty()) {
+            neuralRestoreAttempted = true;
+            return;
+        }
+        final com.foobnix.veliread.tts.VoicePack vp =
+                com.foobnix.veliread.tts.NeuralTtsCatalog.findById(activeId);
+        if (vp == null) {
+            neuralRestoreAttempted = true;
+            return;
+        }
+        final File modelDir = vpm.findModelDir(vp);
+        if (modelDir == null) {
+            neuralRestoreAttempted = true;
+            return;
+        }
+        neuralRestoreAttempted = true;
+        final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+        neuralRestoreLatch = latch;
+        new Thread(() -> {
+            try {
+                neuralEngine.loadVitsModel(modelDir);
+            } catch (Throwable ignored) {
+            } finally {
+                latch.countDown();
+            }
+        }, "VeliRead-NeuralRestore").start();
+    }
+
+    /** Waits up to {@code timeoutMs} for an in-flight persisted neural pack restore to finish. */
+    public void awaitNeuralRestoreIfInProgress(long timeoutMs) {
+        java.util.concurrent.CountDownLatch latch = neuralRestoreLatch;
+        if (latch != null && latch.getCount() > 0L) {
+            try {
+                latch.await(Math.max(0L, timeoutMs), java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
 
     {
         map.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, UTTERANCE_ID_DONE);
@@ -348,6 +419,14 @@ public class TTSEngine {
         }
 
         LOG.d(TAG, "stop");
+        pendingRestoreSpeakGen.incrementAndGet();
+        neuralEngine.stop();
+        systemSpeedPlayer.stop();
+        try {
+            com.foobnix.veliread.tts.AmbientSoundSynthesizer.get().setMode(
+                    com.foobnix.veliread.tts.AmbientSoundSynthesizer.Mode.OFF);
+        } catch (Throwable ignored) {
+        }
         synchronized (helpObject) {
             pendingText = null;
 
@@ -395,6 +474,75 @@ public class TTSEngine {
         if (TxtUtils.isEmpty(text)) {
             return;
         }
+        if (AppState.get().ttsSpeed == 0.0f) {
+            AppState.get().ttsSpeed = 1.0f;
+        }
+
+        // Modern computational-linguistics front-end: clean PDF/EPUB noise + natural prosody split
+        String cleanedForDetect = com.foobnix.veliread.tts.TtsTextCleaner.cleanForSpeech(
+                text.replace(TxtUtils.TTS_PAUSE, "\n\n").replace(TxtUtils.TTS_SKIP, "")
+                        .replace(TxtUtils.TTS_STOP, "").replace(TxtUtils.TTS_NEXT, ""));
+
+        // OFFLINE-FIRST: Check persisted/loaded neural voice BEFORE any system TTS null/!initialized guard
+        // so offline-only users are never blocked when system TTS is unavailable or slow to initialize.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            List<com.foobnix.veliread.tts.TtsSentenceSplitter.Segment> earlySegments =
+                    com.foobnix.veliread.tts.TtsSentenceSplitter.split(cleanedForDetect);
+            if (!earlySegments.isEmpty()) {
+                if (!neuralEngine.isModelLoaded() && LibreraApp.context != null) {
+                    restoreActiveNeuralPackAsync(LibreraApp.context);
+                    final java.util.concurrent.CountDownLatch latch = neuralRestoreLatch;
+                    if (latch != null && latch.getCount() > 0L) {
+                        final int mySpeakGen = pendingRestoreSpeakGen.incrementAndGet();
+                        final String retryText = text;
+                        new Thread(() -> {
+                            try {
+                                latch.await(5000L, java.util.concurrent.TimeUnit.MILLISECONDS);
+                            } catch (InterruptedException ie) {
+                                Thread.currentThread().interrupt();
+                                return;
+                            }
+                            if (pendingRestoreSpeakGen.get() == mySpeakGen) {
+                                synchronized (helpObject) {
+                                    if (pendingRestoreSpeakGen.get() == mySpeakGen) {
+                                        speekLocked(retryText);
+                                        try {
+                                            TTSNotification.showLast();
+                                        } catch (Throwable ignored) {
+                                        }
+                                        EventBus.getDefault().post(new TtsStatus());
+                                    }
+                                }
+                            }
+                        }, "VeliRead-WaitRestoreSpeak").start();
+                        return;
+                    }
+                }
+                if (neuralEngine.isModelLoaded() && neuralEngine.isTextCompatibleWithLoadedModel(cleanedForDetect)) {
+                    activeSegments = earlySegments;
+                    int startIdx = Math.max(0, Math.min(AppSP.get().lastBookParagraph, earlySegments.size() - 1));
+                    currentSentenceIndex = startIdx;
+                    pendingText = null;
+                    neuralEngine.setSpeed(AppState.get().ttsSpeed);
+                    neuralEngine.startQueue(earlySegments, startIdx, 0,
+                            new com.foobnix.veliread.tts.NeuralTtsEngine.SentenceListener() {
+                                @Override
+                                public void onSentenceStarted(int index, String segText) {
+                                    currentSentenceIndex = index;
+                                    AppSP.get().lastBookParagraph = index;
+                                    EventBus.getDefault().post(new TtsStatus());
+                                }
+
+                                @Override
+                                public void onFinished() {
+                                    advanceToNextPageSafely();
+                                }
+                            });
+                    return;
+                }
+            }
+        }
+
         if (ttsEngine == null) {
             LOG.d("getTTS-status was null");
         } else {
@@ -415,55 +563,66 @@ public class TTSEngine {
         pendingText = null;
 
         ttsEngine.setPitch(AppState.get().ttsPitch);
-        if (AppState.get().ttsSpeed == 0.0f) {
-            AppState.get().ttsSpeed = 0.01f;
-        }
-        ttsEngine.setSpeechRate(AppState.get().ttsSpeed);
-        LOG.d(TAG, "Speek s", AppState.get().ttsSpeed);
+        final float calibratedSysRate = com.foobnix.veliread.tts.SystemTtsSpeedPlayer.calibrateSpeed(AppState.get().ttsSpeed);
+        ttsEngine.setSpeechRate(calibratedSysRate);
+        LOG.d(TAG, "Speek s", AppState.get().ttsSpeed, "calibratedSysRate", calibratedSysRate);
         LOG.d(TAG, "Speek AppSP.get().lastBookParagraph", AppSP.get().lastBookParagraph);
 
-        if (AppState.get().ttsPauseDuration > 0 && text.contains(TxtUtils.TTS_PAUSE)) {
-            String[] parts = text.split(TxtUtils.TTS_PAUSE);
-            ttsEngine.playSilence(0l, TextToSpeech.QUEUE_FLUSH, mapTemp);
-            for (int i = AppSP.get().lastBookParagraph; i < parts.length; i++) {
-
-                String big = parts[i];
-                big = big.trim();
-
-                if (TxtUtils.isNotEmpty(big)) {
-                    if (big.length() == 1 && !Character.isLetterOrDigit(big.charAt(0))) {
-                        LOG.d("Skip: " + big);
-                        continue;
-
-                    }
-                    if (big.contains(TxtUtils.TTS_SKIP)) {
-                        continue;
-                    }
-
-                    if (big.contains(TxtUtils.TTS_STOP)) {
-                        HashMap<String, String> mapStop = new HashMap<String, String>();
-                        mapStop.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, STOP_SIGNAL);
-                        ttsEngine.playSilence(AppState.get().ttsPauseDuration, TextToSpeech.QUEUE_ADD, mapStop);
-                        LOG.d("Add stop signal");
-                    }
-                    if (big.contains(TxtUtils.TTS_NEXT)) {
-                        ttsEngine.playSilence(0L, TextToSpeech.QUEUE_ADD, map);
-                        LOG.d("next-page signal");
-                        break;
-                    }
-
-                    HashMap<String, String> mapTemp1 = new HashMap<String, String>();
-                    mapTemp1.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, FINISHED_SIGNAL + i);
-
-                    ttsEngine.speak(big, TextToSpeech.QUEUE_ADD, mapTemp1);
-                    ttsEngine.playSilence(AppState.get().ttsPauseDuration, TextToSpeech.QUEUE_ADD, mapTemp);
-                    LOG.d("pageHTML-parts", i, big);
-                }
+        // Respect the user's chosen system TTS voice: only call setLanguage() when primary script changes.
+        boolean hasCjk = false;
+        for (int k = 0; k < cleanedForDetect.length(); k++) {
+            char ch = cleanedForDetect.charAt(k);
+            if (ch >= 0x4E00 && ch <= 0x9FFF) {
+                hasCjk = true;
+                break;
             }
-            ttsEngine.playSilence(0L, TextToSpeech.QUEUE_ADD, map);
+        }
+        String scriptTag = hasCjk ? "zh" : "lat";
+        if (!scriptTag.equals(lastAppliedScriptTag)) {
+            lastAppliedScriptTag = scriptTag;
+            try {
+                Locale targetLoc = hasCjk ? Locale.SIMPLIFIED_CHINESE : Locale.getDefault();
+                ttsEngine.setLanguage(targetLoc);
+            } catch (Throwable ignored) {
+            }
+        }
+
+        android.os.Bundle baseParams = new android.os.Bundle();
+        baseParams.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, sleepFadeGain);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            List<com.foobnix.veliread.tts.TtsSentenceSplitter.Segment> segments =
+                    com.foobnix.veliread.tts.TtsSentenceSplitter.split(cleanedForDetect);
+            if (!segments.isEmpty()) {
+                activeSegments = segments;
+                int startIdx = Math.max(0, Math.min(AppSP.get().lastBookParagraph, segments.size() - 1));
+                currentSentenceIndex = startIdx;
+                // System TTS: pure native QUEUE_FLUSH / QUEUE_ADD directly into TextToSpeech.
+                // ZERO playSilentUtterance() calls (prevents audio session teardown clicks/stutter).
+                // Punctuation naturally provides cadence; single-point calibrated rate keeps parity with preview.
+                ttsEngine.setSpeechRate(calibratedSysRate);
+                int lastIdx = segments.size() - 1;
+                boolean queuedFirst = false;
+                for (int i = startIdx; i <= lastIdx; i++) {
+                    com.foobnix.veliread.tts.TtsSentenceSplitter.Segment seg = segments.get(i);
+                    if (seg == null || seg.text == null || seg.text.trim().isEmpty()) continue;
+                    int mode = queuedFirst ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH;
+                    String uttId = (i == lastIdx) ? UTTERANCE_ID_DONE : (FINISHED_SIGNAL + i);
+                    ttsEngine.speak(seg.text, mode, baseParams, uttId);
+                    queuedFirst = true;
+                }
+                if (!queuedFirst) {
+                    advanceToNextPageSafely();
+                }
+                return;
+            }
+        }
+
+        String textToPlay = cleanedForDetect.isEmpty() ? text.replace(TxtUtils.TTS_PAUSE, "") : cleanedForDetect;
+        LOG.d("pageHTML-parts-single", textToPlay);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            ttsEngine.speak(textToPlay, TextToSpeech.QUEUE_FLUSH, baseParams, UTTERANCE_ID_DONE);
         } else {
-            String textToPlay = text.replace(TxtUtils.TTS_PAUSE, "");
-            LOG.d("pageHTML-parts-single", text);
             ttsEngine.speak(textToPlay, TextToSpeech.QUEUE_FLUSH, map);
         }
 
@@ -593,6 +752,9 @@ public class TTSEngine {
         if (isMp3()) {
             return mp != null && mp.isPlaying();
         }
+        if (neuralEngine.isPlaying() || systemSpeedPlayer.isPlaying()) {
+            return true;
+        }
 
         synchronized (helpObject) {
             if (ttsEngine == null) {
@@ -662,6 +824,201 @@ public class TTSEngine {
             LOG.e(e);
         }
         return UNKNOWN;
+    }
+
+    /**
+     * Immediately applies the new speech rate (0.5x - 3.0x). If currently reading aloud,
+     * flushes the queue and resumes seamlessly from the current sentence index (< 200ms).
+     */
+    public void applySpeed(float speed) {
+        if (speed < 0.5f) {
+            speed = 0.5f;
+        } else if (speed > 3.0f) {
+            speed = 3.0f;
+        }
+        AppState.get().ttsSpeed = speed;
+        neuralEngine.setSpeed(speed);
+        synchronized (helpObject) {
+            try {
+                boolean wasSpeaking = neuralEngine.isPlaying() || systemSpeedPlayer.isPlaying();
+                if (ttsEngine != null) {
+                    try {
+                        wasSpeaking = wasSpeaking || ttsEngine.isSpeaking();
+                    } catch (Throwable ignored) {
+                    }
+                    try {
+                        ttsEngine.setSpeechRate(com.foobnix.veliread.tts.SystemTtsSpeedPlayer.calibrateSpeed(speed));
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (neuralEngine.isModelLoaded() && TxtUtils.isNotEmpty(text)) {
+                    AppSP.get().lastBookParagraph = Math.max(0, currentSentenceIndex);
+                    if (wasSpeaking) {
+                        speekLocked(text);
+                    }
+                    return;
+                }
+                if (wasSpeaking && (initialized || ttsEngine != null) && TxtUtils.isNotEmpty(text)) {
+                    AppSP.get().lastBookParagraph = Math.max(0, currentSentenceIndex);
+                    speekLocked(text);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private void advanceToNextPageSafely() {
+        if (TempHolder.get().timerFinishTime > 0 && System.currentTimeMillis() >= TempHolder.get().timerFinishTime) {
+            LOG.d(TAG, "Update-timer-Stop (neural)");
+            TempHolder.get().timerFinishTime = 0;
+            stop();
+            if (LibreraApp.context != null) {
+                try {
+                    LibreraApp.context.stopService(new Intent(LibreraApp.context, TTSService.class));
+                } catch (Throwable ignored) {
+                }
+            }
+            EventBus.getDefault().post(new TtsStatus());
+            return;
+        }
+        final String bookPath = AppSP.get().lastBookPath;
+        if (TxtUtils.isEmpty(bookPath)) {
+            EventBus.getDefault().post(new TtsStatus());
+            return;
+        }
+        final int pageCount = AppSP.get().lastBookPageCount;
+        final int nextPage = AppSP.get().lastBookPage + 1;
+        if (pageCount > 0 && nextPage >= pageCount) {
+            EventBus.getDefault().post(new TtsStatus());
+            return;
+        }
+        AppSP.get().lastBookParagraph = 0;
+        currentSentenceIndex = 0;
+        AppSP.get().lastBookPage = nextPage;
+        try {
+            AppSP.get().save();
+        } catch (Throwable ignored) {
+        }
+        try {
+            com.foobnix.model.AppBook load = org.ebookdroid.common.settings.books.SharedBooks.load(bookPath);
+            if (load != null) {
+                load.currentPageChanged(nextPage + 1, pageCount > 0 ? pageCount : Math.max(1, nextPage + 1));
+                org.ebookdroid.common.settings.books.SharedBooks.saveNow(load);
+            }
+        } catch (Throwable ignored) {
+        }
+        EventBus.getDefault().post(new MessagePageNumber(nextPage));
+        EventBus.getDefault().post(new TtsStatus());
+        if (LibreraApp.context != null) {
+            try {
+                Intent nextIntent = new Intent(LibreraApp.context, TTSService.class);
+                nextIntent.setAction(TTSService.ACTION_PLAY_CURRENT_PAGE);
+                nextIntent.putExtra(TTSService.EXTRA_INT, nextPage);
+                nextIntent.putExtra(TTSService.EXTRA_PATH, bookPath);
+                nextIntent.putExtra(TTSService.EXTRA_ANCHOR, "");
+                nextIntent.putExtra(TTSService.EXTRA_AUTO_NEXT, true);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    androidx.core.content.ContextCompat.startForegroundService(LibreraApp.context, nextIntent);
+                } else {
+                    LibreraApp.context.startService(nextIntent);
+                }
+            } catch (Throwable ignored) {
+                try {
+                    Intent nextIntent = new Intent(LibreraApp.context, TTSService.class);
+                    nextIntent.setAction(TTSService.ACTION_PLAY_CURRENT_PAGE);
+                    nextIntent.putExtra(TTSService.EXTRA_INT, nextPage);
+                    nextIntent.putExtra(TTSService.EXTRA_PATH, bookPath);
+                    nextIntent.putExtra(TTSService.EXTRA_ANCHOR, "");
+                    LibreraApp.context.startService(nextIntent);
+                } catch (Throwable ignored2) {
+                }
+            }
+        }
+    }
+
+    public int getCurrentSentenceIndex() {
+        return currentSentenceIndex;
+    }
+
+    public void setCurrentSentenceIndex(int index) {
+        currentSentenceIndex = Math.max(0, index);
+        AppSP.get().lastBookParagraph = currentSentenceIndex;
+    }
+
+    public void skipPreviousSentence() {
+        synchronized (helpObject) {
+            int nextIdx = Math.max(0, currentSentenceIndex - 1);
+            currentSentenceIndex = nextIdx;
+            AppSP.get().lastBookParagraph = nextIdx;
+            if ((neuralEngine.isModelLoaded() || initialized) && TxtUtils.isNotEmpty(text)) {
+                speekLocked(text);
+            }
+        }
+    }
+
+    public void skipNextSentence() {
+        synchronized (helpObject) {
+            int maxIdx = Math.max(0, activeSegments.size() - 1);
+            int nextIdx = Math.min(maxIdx, currentSentenceIndex + 1);
+            currentSentenceIndex = nextIdx;
+            AppSP.get().lastBookParagraph = nextIdx;
+            if ((neuralEngine.isModelLoaded() || initialized) && TxtUtils.isNotEmpty(text)) {
+                speekLocked(text);
+            }
+        }
+    }
+
+    public void prefetchNextPageText(final DocumentController dc, final int nextPageIndex) {
+        if (dc == null || nextPageIndex < 0 || nextPageIndex >= dc.getPageCount()) return;
+        if (prefetchedPageNumber == nextPageIndex && prefetchedNextPageText != null) return;
+        new Thread(() -> {
+            try {
+                String raw = dc.getTextForPage(nextPageIndex);
+                if (raw != null && !raw.trim().isEmpty()) {
+                    prefetchedNextPageText = com.foobnix.veliread.tts.TtsTextCleaner.cleanForSpeech(raw);
+                    prefetchedPageNumber = nextPageIndex;
+                }
+            } catch (Throwable ignored) {
+            }
+        }, "VeliRead-TtsPrefetch").start();
+    }
+
+    /**
+     * Smooth 5-second logarithmic sleep fade-out before stopping speech & ambient bed.
+     */
+    public void startSleepFadeOut(final Runnable onComplete) {
+        if (fadeTimer != null) {
+            fadeTimer.cancel();
+            fadeTimer = null;
+        }
+        final int steps = 20;
+        final long intervalMs = 250L; // 20 * 250ms = 5s smooth fade
+        final Timer timer = new Timer("VeliRead-SleepFade");
+        fadeTimer = timer;
+        timer.scheduleAtFixedRate(new TimerTask() {
+            int step = 0;
+
+            @Override
+            public void run() {
+                step++;
+                float t = Math.min(1f, step / (float) steps);
+                // Logarithmic perceptual fade curve
+                float gain = (float) Math.pow(1.0 - t, 2.2);
+                sleepFadeGain = gain;
+                com.foobnix.veliread.tts.AmbientSoundSynthesizer.get().setVolumeGain(gain);
+                if (step >= steps) {
+                    timer.cancel();
+                    fadeTimer = null;
+                    com.foobnix.veliread.tts.AmbientSoundSynthesizer.get().stop();
+                    stop();
+                    sleepFadeGain = 1.0f;
+                    com.foobnix.veliread.tts.AmbientSoundSynthesizer.get().setVolumeGain(1.0f);
+                    if (onComplete != null) {
+                        onComplete.run();
+                    }
+                }
+            }
+        }, 0L, intervalMs);
     }
 
     public void loadMP3(String ttsPlayMp3Path) {

@@ -27,4 +27,4 @@ eyebrow: "Авторы"
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — читаю сам, отвечаю в течение нескольких дней.
 Публичный трекер задач приложения:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

@@ -24,4 +24,4 @@ eyebrow: "作者"
 
 ## 联系
 
-[hello@omnishelf.cc](mailto:hello@omnishelf.cc)——我本人收信，几天内回复。应用的公开 issue 跟踪器在 [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+[hello@omnishelf.cc](mailto:hello@omnishelf.cc)——我本人收信，几天内回复。应用的公开 issue 跟踪器在 [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。

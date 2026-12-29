@@ -10,7 +10,7 @@
 - Text-to-speech: offline, using the device voice
 - Privacy: no account, no analytics SDK, no advertising ID, no servers; books, notes and reading progress stay in local storage
 - Price: free, no subscription, no in-app purchases
-- License: AGPLv3 — https://github.com/tt7247129-sys/omnishelf
+- License: AGPLv3 — https://github.com/indie-bill/omnishelf
 - Current version: 1.3.3
 - Store listing: https://play.google.com/store/apps/details?id=cc.omnishelf.reader
 

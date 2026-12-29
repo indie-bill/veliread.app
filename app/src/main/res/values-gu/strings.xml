@@ -742,4 +742,9 @@
    <string name="librerax_migrate_installed">આ એપ હવેથી સપોર્ટેડ રહેશે નહીં અને ટૂંક સમયમાં દૂર કરવામાં આવશે. તમારી પુસ્તક પ્રગતિ, મનપસંદ, બુકમાર્ક્સ અને ટૅગ્સ VeliRead પર ખસેડો.</string>
    <string name="reading_progress">પુસ્તક પ્રગતિ</string>
    <string name="add_to_home_screen">હોમ સ્ક્રીન પર ઉમેરો</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

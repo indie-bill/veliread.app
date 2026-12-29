@@ -16,7 +16,7 @@ eyebrow: "联系"
 
 ## Bug 报告
 
-公开的 issue 跟踪器在 [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues)。凡是可复现的问题，这是最快的渠道，因为报告会留下来，被下一个撞上同一问题的人搜到。
+公开的 issue 跟踪器在 [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues)。凡是可复现的问题，这是最快的渠道，因为报告会留下来，被下一个撞上同一问题的人搜到。
 
 一份能被处理的报告包含四件事：
 

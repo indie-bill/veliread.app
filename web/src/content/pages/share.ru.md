@@ -57,11 +57,11 @@ eyebrow: "Отправленная карточка"
 
 ## Где взять
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) —
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) —
   обычная установка, обновления берёт на себя Play
 - [APK со страницы релизов](/apk/) — подписанный, с опубликованным SHA-256, для телефонов
   без Play
-- [Исходный код](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [Исходный код](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## Сделайте свою карточку
 

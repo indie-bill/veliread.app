@@ -119,4 +119,4 @@ first and the date at the top will change.
 Questions about this policy: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 The source code of the application is public at
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

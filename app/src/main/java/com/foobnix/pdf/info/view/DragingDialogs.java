@@ -848,12 +848,30 @@ public class DragingDialogs {
     public static void dialogTextToSpeech(final FrameLayout anchor,
                                           final DocumentController controller,
                                           final String textToRead) {
-        if (controller == null) {
+        if (controller == null || controller.getActivity() == null) {
             return;
         }
-
+        final Activity activity = controller.getActivity();
         if (TTSEngine.get().hasNoEngines()) {
-            Urls.openTTS(controller.getActivity());
+            Urls.openTTS(activity);
+            return;
+        }
+        // Selection "Read aloud": immediately speak selected text without popping legacy dialog.
+        if (TxtUtils.isNotEmpty(textToRead)) {
+            TTSEngine.get().speek(textToRead);
+            return;
+        }
+        // Permanently retired legacy "Text-to-Speech" popup; route ALL callers to the unified VeliRead panel.
+        com.foobnix.veliread.ui.VeliReadLabDialogs.showVoiceStatusDialog(
+                activity,
+                () -> TTSService.playPause(activity, controller));
+    }
+
+    @SuppressWarnings("unused")
+    private static void legacyDialogTextToSpeechUnused(final FrameLayout anchor,
+                                                       final DocumentController controller,
+                                                       final String textToRead) {
+        if (controller == null) {
             return;
         }
 

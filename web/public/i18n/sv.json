@@ -72,7 +72,7 @@
   "zero4_note": "Inget analysbibliotek. Denna webbplats laddar inte heller något räkningsskript.",
   "zero5_label": "valuta",
   "zero5_note": "Gratis, utan något som hålls tillbaka och utan något att uppgradera till.",
-  "zeros_meta": "Verifierbart snarare än utlovat: licensen är AGPL-3.0, manifestet deklarerar ingen fakturerings- eller annonsbehörighet, och källkoden finns <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">på GitHub</a>.",
+  "zeros_meta": "Verifierbart snarare än utlovat: licensen är AGPL-3.0, manifestet deklarerar ingen fakturerings- eller annonsbehörighet, och källkoden finns <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">på GitHub</a>.",
   "share_title": "Ett stycke, förvandlat till ett kort",
   "share_p1": "Markera text medan du läser och OmniShelf gör det till ett citatkort: fem layouter, datumet, stycket och en liten kredit i hörnet med QR-kod. Ljust, mörkt eller typografiskt — kortet följer temat du läste i.",
   "share_p2": "Kortet skapas på telefonen, från en fil som redan finns på telefonen. Inget laddas upp, inget konto är inblandat, och du kan spara det eller skicka det. Det är funktionen läsare visar varandra, så den fick mest arbete.",

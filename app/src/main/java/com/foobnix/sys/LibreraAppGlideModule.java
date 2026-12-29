@@ -108,9 +108,36 @@ public class LibreraAppGlideModule extends AppGlideModule {
 
                             cache = bitmap;
                             path = s;
+                        } else if (stream == null) {
+                            callback.onDataReady(ImageExtractor.messageFileBitmap("#error null", ""));
                         } else {
-                            callback.onDataReady(BitmapFactory.decodeStream(stream));
-                            stream.close();
+                            try {
+                                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                                byte[] buf = new byte[16 * 1024];
+                                int n;
+                                while ((n = stream.read(buf)) != -1) {
+                                    baos.write(buf, 0, n);
+                                }
+                                byte[] data = baos.toByteArray();
+                                BitmapFactory.Options opts = new BitmapFactory.Options();
+                                opts.inJustDecodeBounds = true;
+                                BitmapFactory.decodeByteArray(data, 0, data.length, opts);
+                                int targetW = width > 0 ? width : 1080;
+                                int targetH = height > 0 ? height : 1920;
+                                int sample = 1;
+                                while ((opts.outWidth / sample) > targetW * 2 && (opts.outHeight / sample) > targetH * 2) {
+                                    sample *= 2;
+                                }
+                                opts.inSampleSize = sample;
+                                opts.inJustDecodeBounds = false;
+                                opts.inPreferredConfig = CURRENT_BITMAP_ARGB;
+                                Bitmap decoded = BitmapFactory.decodeByteArray(data, 0, data.length, opts);
+                                callback.onDataReady(decoded != null ? decoded : ImageExtractor.messageFileBitmap("#error", ""));
+                            } finally {
+                                if (stream != null) {
+                                    stream.close();
+                                }
+                            }
                         }
                         LOG.d("LibreraAppGlideModule onDataReady", stream);
 

@@ -73,4 +73,4 @@ Google 对广告 cookie 的使用，使其及其合作伙伴能够依据用户�
 
 关于本政策的问题：[hello@omnishelf.cc](mailto:hello@omnishelf.cc)。
 
-应用源码公开于 [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+应用源码公开于 [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。

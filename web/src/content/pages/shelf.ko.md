@@ -16,7 +16,7 @@ Android용 OmniShelf 버전 1.0.0이 Google Play에서 비공개 테스트 중�
 받은 초대 링크로 설치하세요. 비공개 트랙은 열리기 전까지 검색에 보이지 않습니다.
 
 소스는 공개되어 있고 라이선스는 AGPLv3입니다:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## 오늘 작동하는 것
 

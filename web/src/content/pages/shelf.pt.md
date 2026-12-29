@@ -17,7 +17,7 @@ compras. Se você é um dos testadores, instale pelo link de convite que você r
 buscar na loja — uma faixa fechada é invisível para a busca até que ela abra.
 
 O código-fonte é público e a licença é a AGPLv3:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## O que funciona hoje
 

@@ -63,7 +63,7 @@ public final class BookFinishedDialog {
 
     public static void maybeShowOnLastPage(Activity activity, String bookPath, String title,
                                            String author, int pageCount) {
-        if (activity == null || activity.isFinishing() || TxtUtils.isEmpty(bookPath) || pageCount < 8) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed() || TxtUtils.isEmpty(bookPath) || pageCount < 8) {
             return;
         }
         if (bookPath.endsWith("VeliRead - Reader's Guide.epub")
@@ -92,7 +92,7 @@ public final class BookFinishedDialog {
     }
 
     public static void show(Activity activity, String title, String author, int pages) {
-        if (activity == null || activity.isFinishing()) return;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         try {
             boolean isZh = isChinese(activity);
             Dialog d = new Dialog(activity, R.style.DialogRoundLight);
@@ -148,17 +148,21 @@ public final class BookFinishedDialog {
             });
             root.addView(shareBtn, btnLp);
 
-            TextView rateBtn = makePill(activity,
-                    isZh ? "去 Google Play 留一句评价支持零广告" : "Support VeliRead on Google Play",
-                    0xFFFAF8F3, 0xFF1C1917, true);
-            LinearLayout.LayoutParams rateLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, Dips.dpToPx(40));
-            rateLp.topMargin = Dips.dpToPx(8);
-            rateBtn.setOnClickListener(v -> {
-                openPlayStoreListing(activity);
-                d.dismiss();
-            });
-            root.addView(rateBtn, rateLp);
+            if (!com.foobnix.pdf.info.AppsConfig.IS_FDROID
+                    && !com.foobnix.model.ReviewPrompt.hasAnyReviewInteraction(activity)) {
+                TextView rateBtn = makePill(activity,
+                        isZh ? "去 Google Play 留一句评价支持零广告" : "Support VeliRead on Google Play",
+                        0xFFFAF8F3, 0xFF1C1917, true);
+                LinearLayout.LayoutParams rateLp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, Dips.dpToPx(40));
+                rateLp.topMargin = Dips.dpToPx(8);
+                rateBtn.setOnClickListener(v -> {
+                    com.foobnix.model.ReviewPrompt.markUserRated(activity);
+                    openPlayStoreListing(activity);
+                    d.dismiss();
+                });
+                root.addView(rateBtn, rateLp);
+            }
 
             TextView closeBtn = new TextView(activity);
             closeBtn.setText(R.string.close);
@@ -336,12 +340,13 @@ public final class BookFinishedDialog {
     public static Bitmap makeQr(String content, int size) {
         try {
             Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
-            hints.put(EncodeHintType.MARGIN, 1);
+            hints.put(EncodeHintType.MARGIN, 0);
+            hints.put(EncodeHintType.ERROR_CORRECTION, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M);
             BitMatrix matrix = new QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size, hints);
             Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             for (int y = 0; y < size; y++) {
                 for (int x = 0; x < size; x++) {
-                    bmp.setPixel(x, y, matrix.get(x, y) ? 0xFF1C1917 : 0x00000000);
+                    bmp.setPixel(x, y, matrix.get(x, y) ? 0xFF111111 : 0x00000000);
                 }
             }
             return bmp;

@@ -804,7 +804,7 @@ public class TxtUtils {
             }
 
             final InputStream open = LibreraApp.context.getAssets()
-                                                       .open("dict/Librera_Сокращения.txt");
+                                                       .open("dict/ru_abbreviations.txt");
             BufferedReader input = new BufferedReader(new InputStreamReader(open));
             String line;
             while ((line = input.readLine()) != null) {

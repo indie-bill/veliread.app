@@ -16,7 +16,7 @@ eyebrow: "服务条款 · 最后更新于 {updated}"
 
 OmniShelf Android 应用以 GNU Affero 通用公共许可证第 3 版（AGPLv3）分发。管你使用、研究、修改和再分发应用的权利的，是那份许可证——不是本页。本页与许可证就软件发生分歧时，以许可证为准。
 
-具体地说：你可以出于任何目的使用本应用，包括工作用途；只要遵守 AGPLv3，你也可以再分发和修改它。完整源码公布于 [github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+具体地说：你可以出于任何目的使用本应用，包括工作用途；只要遵守 AGPLv3，你也可以再分发和修改它。完整源码公布于 [github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。
 
 ## 3. 不提供担保
 

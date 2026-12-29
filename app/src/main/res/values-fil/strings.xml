@@ -742,4 +742,9 @@
    <string name="librerax_migrate_installed">Hindi na susuportahan ang app na ito at tatanggalin na ito sa lalong madaling panahon. Ilipat ang iyong book progress, mga paborito, bookmark, at tag sa VeliRead.</string>
    <string name="reading_progress">Progress ng aklat</string>
    <string name="add_to_home_screen">Idagdag sa home screen</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

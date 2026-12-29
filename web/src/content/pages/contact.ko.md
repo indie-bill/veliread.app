@@ -19,7 +19,7 @@ eyebrow: "Contact"
 ## Bug reports
 
 공개 이슈 트래커는
-[github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues)에
+[github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues)에
 있습니다. 재현 가능한 것이라면 가장 빠른 경로입니다. 보고서가 같은 문제를 만나는 다음 사람을
 위해 검색 가능한 상태로 남기 때문입니다.
 

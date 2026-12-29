@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">Din l-app mhux se tibqa\' appoġġjata u se titneħħa dalwaqt. Mexxi l-progress tal-ktieb tiegħek, il-favoriti, il-bookmarks u t-tags għal VeliRead.</string>
     <string name="reading_progress">Il-progress tal-ktieb</string>
     <string name="add_to_home_screen">Żid mal-iskrin tad-dar</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

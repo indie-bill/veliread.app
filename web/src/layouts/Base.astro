@@ -298,20 +298,26 @@ const i18nVars = {
         }
 
         // ----------------------------------------------------------------- boot
-        apply('en'); // never flash a half-empty page: English is the markup itself
-        var chosen = explicit();
-        if (chosen) {
-          setLang(chosen);
+        var staticLocale = document.documentElement.getAttribute('data-static-locale') || '';
+        if (staticLocale) {
+          current = staticLocale;
+          if (select) select.value = staticLocale;
         } else {
-          fromIP(function (code, lookupOk) {
-            if (code && code !== 'en') { setLang(code); return; }
-            // The country was resolved but is not one the site speaks: English, by design.
-            if (lookupOk) return;
-            // No answer at all (offline, blocked): the browser's own preference is better
-            // than a guess.
-            var browser = fromBrowser();
-            if (browser && browser !== 'en') setLang(browser);
-          });
+          apply('en'); // never flash a half-empty page: English is the markup itself
+          var chosen = explicit();
+          if (chosen) {
+            setLang(chosen);
+          } else {
+            fromIP(function (code, lookupOk) {
+              if (code && code !== 'en') { setLang(code); return; }
+              // The country was resolved but is not one the site speaks: English, by design.
+              if (lookupOk) return;
+              // No answer at all (offline, blocked): the browser's own preference is better
+              // than a guess.
+              var browser = fromBrowser();
+              if (browser && browser !== 'en') setLang(browser);
+            });
+          }
         }
 
         if (select) {
@@ -319,6 +325,28 @@ const i18nVars = {
             var code = select.value;
             if (LOCALES.indexOf(code) < 0) return;
             try { localStorage.setItem('omnishelf-lang', code); } catch (error) {}
+            var key = FULL[code] || code;
+            var alt = document.querySelector('link[rel="alternate"][hreflang="' + (code === 'en' ? 'en' : key) + '"]');
+            if (alt && alt.getAttribute('href')) {
+              try {
+                var dest = new URL(alt.getAttribute('href'), window.location.origin);
+                if (dest.pathname !== window.location.pathname) {
+                  window.location.href = dest.pathname;
+                  return;
+                }
+              } catch (error) {}
+            }
+            if (staticLocale) {
+              var enAlt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+              if (enAlt && enAlt.getAttribute('href')) {
+                try {
+                  var enDest = new URL(enAlt.getAttribute('href'), window.location.origin);
+                  enDest.searchParams.set('lang', code);
+                  window.location.href = enDest.pathname + enDest.search;
+                  return;
+                } catch (error) {}
+              }
+            }
             var url = new URL(window.location.href);
             url.searchParams.set('lang', code);
             history.replaceState(null, '', url.toString());

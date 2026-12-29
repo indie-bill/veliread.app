@@ -72,7 +72,7 @@
   "zero4_note": "Ingen analysebibliotek. Dette nettstedet laster heller ikke noe telleskript.",
   "zero5_label": "valuta",
   "zero5_note": "Gratis, uten noe holdt tilbake og uten noe å oppgradere til.",
-  "zeros_meta": "Verifiserbart snarere enn lovet: lisensen er AGPL-3.0, manifestet erklærer ingen fakturerings- eller annonserettighet, og kildekoden er <a href=\"https://github.com/tt7247129-sys/omnishelf\" rel=\"nofollow\">på GitHub</a>.",
+  "zeros_meta": "Verifiserbart snarere enn lovet: lisensen er AGPL-3.0, manifestet erklærer ingen fakturerings- eller annonserettighet, og kildekoden er <a href=\"https://github.com/indie-bill/omnishelf\" rel=\"nofollow\">på GitHub</a>.",
   "share_title": "En passasje, gjort om til et kort",
   "share_p1": "Merk tekst mens du leser, og OmniShelf setter den som et sitatkort: fem layouter, datoen, passasjen og en liten kreditering i hjørnet med QR-kode. Lyst, mørkt eller typografisk — kortet følger temaet du leste i.",
   "share_p2": "Kortet lages på telefonen, fra en fil som allerede ligger på telefonen. Ingenting lastes opp, ingen konto er involvert, og du kan lagre det eller sende det. Det er funksjonen lesere viser hverandre, så den fikk mest arbeid.",

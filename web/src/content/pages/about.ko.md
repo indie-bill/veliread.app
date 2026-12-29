@@ -61,7 +61,7 @@ eyebrow: "About"
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — 편집자가 읽고 며칠 안에 답합니다.
 애플리케이션의 버그는 공개 이슈 트래커가 더 빠릅니다:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 [contact 페이지](/contact/)에 실제로 처리될 수 있는 보고서를 만들기 위해 무엇을 담아야 하는지
 적혀 있습니다.

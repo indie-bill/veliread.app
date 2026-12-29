@@ -262,7 +262,77 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         styleChrome();
         styleCards();
 
+        TextView labVisual = view.findViewById(R.id.vrLabVisual);
+        TextView labKnowledge = view.findViewById(R.id.vrLabKnowledge);
+        TextView labSearch = view.findViewById(R.id.vrLabSearch);
+        TextView labVoices = view.findViewById(R.id.vrLabVoices);
+        if (labVisual != null) {
+            labVisual.setText(R.string.vr_lab_visual);
+            labVisual.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showVisualScienceDialog(getActivity()));
+        }
+        if (labKnowledge != null) {
+            labKnowledge.setText(R.string.vr_lab_review);
+            labKnowledge.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showKnowledgeAndSm2Dialog(getActivity()));
+        }
+        if (labSearch != null) {
+            labSearch.setText(R.string.vr_lab_search);
+            labSearch.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showFtsSearchDialog(getActivity()));
+        }
+        if (labVoices != null) {
+            labVoices.setText(R.string.vr_lab_tts);
+            labVoices.setOnClickListener(v -> com.foobnix.veliread.ui.VeliReadLabDialogs.showVoiceStatusDialog(getActivity()));
+        }
+
+        com.foobnix.veliread.ui.PeakEndReviewPrompt.recordAppOpen(getActivity());
+        updateMicroReviewCard(view);
+
         return view;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (getView() != null) {
+            updateMicroReviewCard(getView());
+        }
+    }
+
+    private void updateMicroReviewCard(View root) {
+        if (root == null || getActivity() == null) return;
+        View card = root.findViewById(R.id.vrMicroReviewCard);
+        TextView quoteTv = root.findViewById(R.id.vrMicroReviewQuote);
+        TextView btn = root.findViewById(R.id.vrMicroReviewBtn);
+        if (card == null || quoteTv == null) return;
+        try {
+            java.util.List<com.foobnix.model.AppBookmark> all = com.foobnix.pdf.info.BookmarksData.get().getAll();
+            String excerpt = null;
+            if (all != null) {
+                for (com.foobnix.model.AppBookmark bm : all) {
+                    if (bm != null && bm.getText() != null && !bm.getText().trim().isEmpty()) {
+                        excerpt = bm.getText().trim().replace('\n', ' ');
+                        break;
+                    }
+                }
+            }
+            String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+            String lastDay = getActivity().getSharedPreferences("veliread_230_lab", android.content.Context.MODE_PRIVATE)
+                    .getString("sm2_last_review_day", "");
+            if (excerpt == null || today.equals(lastDay)) {
+                card.setVisibility(View.GONE);
+                return;
+            }
+            quoteTv.setText("“" + excerpt + "”");
+            View.OnClickListener openReview = v -> {
+                if (getActivity() != null) {
+                    com.foobnix.veliread.ui.VeliReadLabDialogs.showKnowledgeAndSm2Dialog(getActivity());
+                }
+            };
+            card.setOnClickListener(openReview);
+            if (btn != null) btn.setOnClickListener(openReview);
+            card.setVisibility(View.VISIBLE);
+        } catch (Throwable ignored) {
+            card.setVisibility(View.GONE);
+        }
     }
 
     @Override
@@ -493,6 +563,15 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             android.content.SharedPreferences sp = ctx.getApplicationContext()
                     .getSharedPreferences("veliread_onboarding", Context.MODE_PRIVATE);
             if (sp.getBoolean("scan_banner_dismissed", false)) {
+                return false;
+            }
+            // Never show first-launch onboarding to existing users who already have reading history
+            AppState appState = AppState.get();
+            if (com.foobnix.model.ReadingStats.getTotalMinutes(ctx) > 0
+                    || com.foobnix.model.ReadingStats.getTotalPages(ctx) > 0
+                    || (appState != null && (appState.reviewReadingSessions > 0
+                    || appState.reviewPagesTurned > 0
+                    || appState.shareCardExportCount > 0))) {
                 return false;
             }
             if (allRecent != null) {
@@ -772,7 +851,7 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         if (heroTimeLeft != null) {
             int pages = heroBook.getPages() == null ? 0 : heroBook.getPages();
             int rem = Math.max(1, (int) Math.round(pages * (1f - heroPercent / 100f) * 1.5f));
-            heroTimeLeft.setText(pages > 0 ? (rem + " MIN LEFT") : "OFFLINE · LOCAL");
+            heroTimeLeft.setText(pages > 0 ? getString(R.string.vr_min_left, rem) : getString(R.string.vr_offline_local));
         }
         heroProgress.setProgress(heroPercent);
         heroProgress.setVisibility(heroPercent > 0 ? View.VISIBLE : View.GONE);
@@ -922,7 +1001,18 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
         Long lastKey = null;
         for (FileMeta meta : items) {
             Long t = meta == null ? null : meta.getIsRecentTime();
-            long millis = t == null ? System.currentTimeMillis() : t;
+            long millis = resolveSafeDisplayTime(t, meta == null ? null : meta.getPath());
+            if (millis <= 0L) {
+                if (lastKey == null || lastKey != -1L) {
+                    FileMeta header = new FileMeta();
+                    header.setCusType(FileMetaAdapter.DISPALY_TYPE_LAYOUT_TITLE_DIVIDER);
+                    header.setTitle(getString(R.string.vr_recently_added));
+                    grouped.add(header);
+                    lastKey = -1L;
+                }
+                grouped.add(meta);
+                continue;
+            }
             Calendar c = Calendar.getInstance();
             c.setTimeInMillis(millis);
             int day = c.get(Calendar.DAY_OF_YEAR);
@@ -940,6 +1030,23 @@ public class RecentFragment2 extends UIFragment<FileMeta> {
             grouped.add(meta);
         }
         return grouped;
+    }
+
+    /** Never lets epoch 0 render as 1970-01-01. Falls back to file mtime or 0 (Recently Added). */
+    public static long resolveSafeDisplayTime(Long recentTime, String path) {
+        if (recentTime != null && recentTime > 946684800000L) { // after 2000-01-01
+            return recentTime;
+        }
+        if (path != null && !path.isEmpty()) {
+            try {
+                File f = new File(path);
+                if (f.exists() && f.lastModified() > 946684800000L) {
+                    return f.lastModified();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return 0L;
     }
 
     /**

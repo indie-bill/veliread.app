@@ -452,7 +452,7 @@ import java.util.Map;
 
                 if (new File(BookCSS.get().downlodsPath).isDirectory()) {
                     menu.getMenu()
-                        .add("OmniShelf/" + getString(R.string.downloads))
+                        .add("VeliRead/" + getString(R.string.downloads))
                         .setOnMenuItemClickListener(new OnMenuItemClickListener() {
 
                             @Override public boolean onMenuItemClick(MenuItem item) {
@@ -464,7 +464,7 @@ import java.util.Map;
                 }
                 if (AppSP.get().isEnableSync) {
                     menu.getMenu()
-                        .add("OmniShelf" + "/" + "Sync")
+                        .add("VeliRead" + "/" + "Sync")
                         .setOnMenuItemClickListener(new OnMenuItemClickListener() {
 
                             @Override public boolean onMenuItemClick(MenuItem item) {

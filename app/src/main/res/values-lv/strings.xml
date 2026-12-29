@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">Šī lietotne vairs netiks atbalstīta un drīzumā tiks noņemta. Pārvietojiet savu grāmatu progresu, izlasi, grāmatzīmes un atzīmes uz VeliRead.</string>
     <string name="reading_progress">Grāmatas virzība</string>
     <string name="add_to_home_screen">Pievienot sākuma ekrānam</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

@@ -12,9 +12,9 @@ export const GET: APIRoute = async ({ site }) => {
   const base = site?.href.replace(/\/$/, '') ?? 'https://omnishelf.cc';
 
   const columns = [
-    { collection: 'readingCraft' as const, path: '/reading-craft/' },
-    { collection: 'whereToRead' as const, path: '/where-to-read/' },
-    { collection: 'readingLife' as const, path: '/reading-life/' },
+    { collection: 'readingCraft' as const, path: '/reading-craft/', category: 'Reading Craft' },
+    { collection: 'whereToRead' as const, path: '/where-to-read/', category: 'Where to Read' },
+    { collection: 'readingLife' as const, path: '/reading-life/', category: 'Reading Life' },
   ];
 
   const items: { title: string; description: string; url: string; date: string }[] = [];
@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
   for (const column of columns) {
     const entries = await getCollection(column.collection);
     for (const entry of entries) {
+      if (entry.data.category !== column.category) continue;
       items.push({
         title: entry.data.title,
         description: entry.data.description,

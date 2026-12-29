@@ -12,7 +12,7 @@ eyebrow: "本棚"
 
 OmniShelf for Android、バージョン 1.0.0 は Google Play でクローズドテスト中です。テスト期間が終われば一般公開されます。無料で、広告も課金もなし。テスターの方は、ストアで検索するのではなく、お送りした招待リンクからインストールしてください。クローズドのトラックは開くまで検索には現れません。
 
-ソースは公開され、ライセンスは AGPLv3 です。[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+ソースは公開され、ライセンスは AGPLv3 です。[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。
 
 ## 今日動くもの
 

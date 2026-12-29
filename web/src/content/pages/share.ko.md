@@ -65,10 +65,10 @@ SDK가 없고 광고 ID를 읽지 않습니다. 당신의 책, 하이라이트, 
 
 ## 받는 곳
 
-- [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) — 평범한
+- [Google Play](/go/play/?src=share-card&utm_campaign=quote_card) — 평범한
   설치, 업데이트는 Play가 처리
 - [릴리스 페이지의 APK](/apk/) — 서명되었고, 공개된 SHA-256을 갖추어, Play가 없는 휴대전화용
-- [Source code](https://github.com/tt7247129-sys/omnishelf) — AGPL-3.0
+- [Source code](https://github.com/indie-bill/omnishelf) — AGPL-3.0
 
 ## 직접 카드 만들기
 

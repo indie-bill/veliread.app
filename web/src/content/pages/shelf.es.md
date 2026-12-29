@@ -17,7 +17,7 @@ testers, instala a través del enlace de invitación que te enviaron en lugar de
 un canal cerrado es invisible para la búsqueda hasta que se abre.
 
 El código es público y la licencia es la AGPLv3:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## Lo que funciona hoy
 

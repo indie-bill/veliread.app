@@ -227,6 +227,7 @@ public class LibreraApp extends Application {
                 com.foobnix.sys.DeviceRamTier.isLowRamDevice(context);
                 WorkManager.getInstance(context).cancelUniqueWork(SEARCH_FRAGMENT_WORKER_NAME);
                 WorkManager.getInstance(context).pruneWork();
+                com.foobnix.tts.TTSEngine.get().restoreActiveNeuralPackAsync(context);
             } catch (Throwable e) {
                 LOG.e(e);
             }

@@ -13,7 +13,7 @@ Eine App, im geschlossenen Test. Diese Seite ist ihr ehrlicher Zustand — was f
 OmniShelf für Android, Version 1.0.0, ist im geschlossenen Test auf Google Play. Endet die Testphase, wird sie öffentlich veröffentlicht — gratis, ohne Werbung und ohne Käufe. Gehören Sie zu den Testern, installieren Sie über den Einladungslink, den Sie erhalten haben, statt den Store zu durchsuchen — ein geschlossener Track ist für die Suche unsichtbar, bis er sich öffnet.
 
 Der Quelltext ist öffentlich, und die Lizenz ist die AGPLv3:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 ## Was heute funktioniert
 

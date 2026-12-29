@@ -12,7 +12,7 @@ eyebrow: "书架"
 
 OmniShelf for Android，版本 1.0.0，正在 Google Play 上封闭测试。测试期结束后将公开发布，免费，没有广告，也没有购买。如果你是测试者之一，请通过发给你的邀请链接安装，而不要在商店里搜索——封闭轨道在开放之前对搜索不可见。
 
-源码公开，许可证为 AGPLv3：[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf)。
+源码公开，许可证为 AGPLv3：[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf)。
 
 ## 今天已经能用的
 

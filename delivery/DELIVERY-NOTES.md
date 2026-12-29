@@ -20,7 +20,7 @@
 |---|---|
 | 密钥库 | **omnishelf-upload.jks**(已注册到 Play 的上传密钥) |
 | 别名 alias | omnishelf |
-| 密钥库口令 | **KwsbVANaaeMsa5n9wNj37YFB** |
+| 密钥库口令 | <REDACTED — 见离线密码管理器备份，切勿写入仓库> |
 | 密钥口令 | 同库口令 |
 | 证书 DN | CN=OmniShelf, OU=Release, O=OmniShelf Project, C=CN |
 | 证书 SHA-256 |  |

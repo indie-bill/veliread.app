@@ -242,7 +242,7 @@ public class LibreraSafSync {
 
     /** The profile the Librera folder is read with when the app has the permission. */
     public static String sharedProfile() {
-        return AppsConfig.IS_LOG ? "BETA" : "OmniShelf";
+        return "Default";
     }
 
     /** The files a device's profile folder holds. */

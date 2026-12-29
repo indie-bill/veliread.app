@@ -217,6 +217,17 @@ public class PrefFragment2 extends UIFragment {
     @Override public void resetFragment() {
     }
 
+    private String displayProfileLabel(String raw) {
+        if (raw == null || raw.trim().isEmpty()
+                || "BETA".equalsIgnoreCase(raw)
+                || "Demo".equalsIgnoreCase(raw)
+                || "Default".equalsIgnoreCase(raw)
+                || "OmniShelf".equalsIgnoreCase(raw)) {
+            return getString(R.string.vr_default_shelf);
+        }
+        return raw;
+    }
+
     @Override public void onTintChanged() {
         if (panelRecent != null) {
             paintDrawerHeader();
@@ -226,7 +237,7 @@ public class PrefFragment2 extends UIFragment {
         }
 
         if (profileLetter != null && getActivity() != null) {
-            final String p = AppProfile.getCurrent();
+            final String p = displayProfileLabel(AppProfile.getCurrent());
             profileLetter.setText(TxtUtils.getFirstLetter(p));
             profileLetter.setBackground(AppProfile.getProfileColorDrawable(getActivity(), TintUtil.color));
             profileLetter.setContentDescription(p + " " + getString(R.string.profile));
@@ -405,6 +416,10 @@ public class PrefFragment2 extends UIFragment {
         inflate.findViewById(R.id.syncStatus)
                .setOnClickListener(v -> Dialogs.showSyncLOGDialog(getActivity()));
         syncHeader = inflate.findViewById(R.id.syncHeader);
+        if (syncHeader != null && syncHeader.getParent() instanceof View && ((View) syncHeader.getParent()).getParent() instanceof View) {
+            // Pure-local VeliRead: hide conflicting Google Drive cloud sign-in card
+            ((View) syncHeader.getParent()).setVisibility(View.GONE);
+        }
         asButton(syncInfo2);
         syncNow = inflate.findViewById(R.id.syncNow);
         asButton(syncNow);
@@ -2644,15 +2659,8 @@ public class PrefFragment2 extends UIFragment {
         }
 
         if (rateCard != null) {
-            final android.content.SharedPreferences rateSp = requireContext()
-                    .getSharedPreferences("veliread_rate_card", android.content.Context.MODE_PRIVATE);
-            boolean dismissed = rateSp.getBoolean("rate_card_dismissed", false);
-            int clickCount = rateSp.getInt("rate_click_count", 0);
-            long lastClickTs = rateSp.getLong("last_rate_click_ts", 0L);
-            long cooldownMs = 14L * 24 * 60 * 60 * 1000;
-            boolean inCooldown = lastClickTs > 0 && (System.currentTimeMillis() - lastClickTs) < cooldownMs;
-
-            if (AppsConfig.IS_FDROID || dismissed || clickCount >= 2 || inCooldown) {
+            if (AppsConfig.IS_FDROID
+                    || com.foobnix.model.ReviewPrompt.hasAnyReviewInteraction(requireContext())) {
                 rateCard.setVisibility(View.GONE);
             } else {
                 rateCard.setVisibility(View.VISIBLE);
@@ -2661,11 +2669,7 @@ public class PrefFragment2 extends UIFragment {
             View rateIt = inflate.findViewById(R.id.onRateIt);
             if (rateIt != null) {
                 rateIt.setOnClickListener(v -> {
-                    int nextCount = rateSp.getInt("rate_click_count", 0) + 1;
-                    rateSp.edit()
-                          .putInt("rate_click_count", nextCount)
-                          .putLong("last_rate_click_ts", System.currentTimeMillis())
-                          .apply();
+                    com.foobnix.model.ReviewPrompt.markUserRated(v.getContext());
                     rateCard.setVisibility(View.GONE);
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW,
@@ -2680,7 +2684,7 @@ public class PrefFragment2 extends UIFragment {
             View rateDismiss = inflate.findViewById(R.id.rateCardDismiss);
             if (rateDismiss != null) {
                 rateDismiss.setOnClickListener(v -> {
-                    rateSp.edit().putBoolean("rate_card_dismissed", true).apply();
+                    com.foobnix.model.ReviewPrompt.markUserOptedOut(v.getContext());
                     rateCard.setVisibility(View.GONE);
                     android.widget.Toast.makeText(v.getContext(), R.string.rate_card_toast,
                             android.widget.Toast.LENGTH_SHORT).show();
@@ -2922,16 +2926,17 @@ public class PrefFragment2 extends UIFragment {
         profileLetter = inflate.findViewById(R.id.profileLetter);
 
         final String p = AppProfile.getCurrent();
+        final String displayP = displayProfileLabel(p);
 
-        profileLetter.setText(TxtUtils.getFirstLetter(p));
+        profileLetter.setText(TxtUtils.getFirstLetter(displayP));
         profileLetter.setBackground(AppProfile.getProfileColorDrawable(
 
                 getActivity(), p));
 
-        onProfile.setText(p);
+        onProfile.setText(displayP);
 
-        profileLetter.setContentDescription(p + " " + getString(R.string.profile));
-        onProfile.setContentDescription(p + " " + getString(R.string.profile));
+        profileLetter.setContentDescription(displayP + " " + getString(R.string.profile));
+        onProfile.setContentDescription(displayP + " " + getString(R.string.profile));
 
         asButton(onProfile);
         onProfile.setOnClickListener(v ->
@@ -2954,11 +2959,12 @@ public class PrefFragment2 extends UIFragment {
 
             List<String> all = AppProfile.getAllProfiles();
             for (String profile : all) {
+                final String itemLabel = displayProfileLabel(profile);
 
                 popup.getMenu()
-                     .setDrawable(TxtUtils.getFirstLetter(profile),
+                     .setDrawable(TxtUtils.getFirstLetter(itemLabel),
                              AppProfile.getProfileColorDrawable(getActivity(), profile))
-                     .add(profile)
+                     .add(itemLabel)
                      .setOnMenuItemClickListener(menu -> {
                          {
                              if (!profile.equals(AppProfile.getCurrent())) {

@@ -79,4 +79,4 @@ Cookies можно блокировать или удалять в настро�
 Вопросы по этой политике: [hello@omnishelf.cc](mailto:hello@omnishelf.cc).
 
 Исходный код приложения открыт на
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).

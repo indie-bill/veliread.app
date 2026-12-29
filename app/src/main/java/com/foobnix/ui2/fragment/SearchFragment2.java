@@ -415,7 +415,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
             return;
         }
         filterChips.removeAllViews();
-        addFilterChip(FORMAT_ALL, null);
+        addFilterChip(getString(R.string.vr_filter_all), null);
         for (String format : FORMAT_FILTERS) {
             addFilterChip(format, format);
         }
@@ -550,7 +550,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
 
     /**
      * The shelf's one data line: how many books are on it. The rest of the design's line -
-     * "100% LOCAL · 0 ADS" - has no existing string behind it, so it is left out rather than
+     * "LOCAL LIBRARY · OFFLINE" - has no existing string behind it, so it is left out rather than
      * written in English into a translated page.
      */
     private void showLibraryStatus(int count) {
@@ -564,7 +564,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         }
         // The claim is the design's own English colophon line; the count is localised.
         libraryStatus.setText(count + " " + getString(R.string.number_of_books)
-                                       + "  \u00B7  100% LOCAL  \u00B7  0 ADS");
+                                       + "  " + getString(R.string.vr_local_library_offline));
         libraryStatus.setVisibility(View.VISIBLE);
         if (getView() != null) {
             getView().requestLayout();

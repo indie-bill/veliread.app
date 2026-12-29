@@ -742,4 +742,9 @@
    <string name="librerax_migrate_installed">Táto aplikácia už nebude podporovaná a čoskoro bude odstránená. Preneste postup čítania, obľúbené, záložky a štítky do VeliRead.</string>
    <string name="reading_progress">Postup čítania</string>
    <string name="add_to_home_screen">Pridať na plochu</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

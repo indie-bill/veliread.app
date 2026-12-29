@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">ଏହି ଆପ୍ ଆଉ ସମର୍ଥିତ ହେବ ନାହିଁ ଏବଂ ଶୀଘ୍ର ଅପସାରିତ ହେବ | ତୁମର ପୁସ୍ତକ ପ୍ରଗତି, ପ୍ରିୟ, ବୁକମାର୍କ ଏବଂ ଟ୍ୟାଗଗୁଡ଼ିକୁ VeliRead କୁ ଘୁଞ୍ଚାନ୍ତୁ |</string>
     <string name="reading_progress">ବୁକ୍ ଅଗ୍ରଗତି |</string>
     <string name="add_to_home_screen">ହୋମ ସ୍କ୍ରିନରେ ଯୋଡନ୍ତୁ |</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

@@ -63,6 +63,16 @@ public abstract class BaseExtractor {
         Bitmap bitmap = Bitmap.createBitmap(w, h, AppsConfig.CURRENT_BITMAP_ARGB);
         Canvas c = new Canvas(bitmap);
         c.save();
+        if (title != null && title.startsWith("#error")) {
+            // Calm VeliRead warm parchment placeholder (no harsh red error text, no upstream L logo)
+            c.drawColor(0xFFFAF8F3);
+            pNormal.setColor(0xFF9A9186);
+            pNormal.setTextSize(h / 10f);
+            StaticLayout dots = staticLayout("···", pNormal, c.getWidth() - Dips.dpToPx(20));
+            c.translate(Dips.dpToPx(10), (h - dots.getHeight()) / 2f);
+            dots.draw(c);
+            return bitmap;
+        }
         c.drawColor(TintUtil.randomColor((title + author).hashCode()));
 
         int margin = Dips.dpToPx(10);
@@ -108,11 +118,8 @@ public abstract class BaseExtractor {
 
     public static Bitmap getBookCoverWithTitle(String title, String author, boolean withLogo) {
         try {
-            Bitmap bookCoverWithTitleBitmap = getBookCoverWithTitleBitmap(title, author);
-            if (withLogo) {
-                MagicHelper.applyBookEffectWithLogo(bookCoverWithTitleBitmap);
-            }
-            return bookCoverWithTitleBitmap;
+            // Upstream grey "L" book watermark permanently removed for VeliRead editorial cleanliness.
+            return getBookCoverWithTitleBitmap(title, author);
         } catch (OutOfMemoryError e) {
             LOG.e(e);
             return null;

@@ -203,12 +203,25 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     protected void onResume() {
         super.onResume();
         com.foobnix.model.ReviewPrompt.onReaderStart();
+        com.foobnix.veliread.ui.VeliReadLabDialogs.applyLiveReaderFilters(this);
         DocumentController.doRotation(this);
 
         if (AppState.get().fullScreenMode == AppState.FULL_SCREEN_FULLSCREEN) {
             Keyboards.hideNavigation(this);
         }
         getController().onResume();
+        if (getController() != null && getController().getDocumentController() != null
+                && (com.foobnix.tts.TTSEngine.get().isPlaying() || !com.foobnix.tts.TTSEngine.get().isShutdown())) {
+            try {
+                com.foobnix.model.AppSP sp = com.foobnix.model.AppSP.get();
+                if (sp != null && sp.lastBookPath != null && getIntent() != null
+                        && sp.lastBookPath.equals(getIntent().getData() != null ? getIntent().getData().getPath() : null)) {
+                    int target = Math.max(0, sp.lastBookPage);
+                    getController().getDocumentController().goToPage(target);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
         if (handler != null) {
             handler.removeCallbacks(closeRunnable);
         }

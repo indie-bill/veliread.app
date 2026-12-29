@@ -126,7 +126,7 @@ public class Urls {
     public static void openPdfPro(Context a) {
         // OmniShelf: this used to open a paid app by the upstream author. There is no paid
         // tier here, so the entry point is kept only so callers still compile.
-        LOG.d("openPdfPro ignored: no paid tier in OmniShelf");
+        LOG.d("openPdfPro ignored: no paid tier in VeliRead");
     }
 
     public static void openWhatIsNew(Context a) {
@@ -151,7 +151,7 @@ public class Urls {
     public static void rateIT(Context a) {
         try {
             if (AppsConfig.IS_FDROID) {
-                Urls.open(a, "https://github.com/tt7247129-sys/omnishelf");
+                Urls.open(a, "https://github.com/indie-bill/omnishelf");
             } else {
                 Urls.open(a, "market://details?id=" + a.getPackageName());
             }

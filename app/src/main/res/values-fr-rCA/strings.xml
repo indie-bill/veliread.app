@@ -743,4 +743,9 @@
     <string name="librerax_migrate_installed">Cette application ne sera plus prise en charge et sera bientôt retirée. Transférez votre progression de lecture, vos favoris, signets et étiquettes vers VeliRead.</string>
     <string name="reading_progress">Progression de lecture</string>
     <string name="add_to_home_screen">Ajouter à l\'écran d\'accueil</string>
+    <string name="vr_tts_enable_pack">Enable</string>
+    <string name="vr_tts_system_active">Active: System Voice</string>
+    <string name="vr_tts_pack_kokoro">Studio Multilingual Voice</string>
+    <string name="vr_tts_pack_kokoro_sub">24kHz HD ZH/EN · 140 MB</string>
+    <string name="vr_tts_loading">Loading…</string>
 </resources>

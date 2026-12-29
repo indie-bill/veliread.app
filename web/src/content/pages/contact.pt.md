@@ -16,7 +16,7 @@ Use para qualquer coisa: um bug, uma correção a um artigo, uma dúvida de lice
 
 ## Relatórios de bugs
 
-O issue tracker público está em [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). É o caminho mais rápido para qualquer coisa reproduzível, porque o relatório permanece pesquisável para a próxima pessoa que sofrer o mesmo problema.
+O issue tracker público está em [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). É o caminho mais rápido para qualquer coisa reproduzível, porque o relatório permanece pesquisável para a próxima pessoa que sofrer o mesmo problema.
 
 Um relatório que pode ser tratado contém quatro coisas:
 

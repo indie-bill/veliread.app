@@ -47,7 +47,7 @@ public final class SpeedReadDialog {
     }
 
     public static void show(Activity activity, String text) {
-        if (activity == null || activity.isFinishing()) return;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         try {
             final String source = TxtUtils.isNotEmpty(text) ? text.trim() : DEFAULT_DEMO_TEXT;
             final List<String> tokens = tokenize(source);

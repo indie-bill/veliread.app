@@ -162,14 +162,6 @@ public class FavoritesFragment2 extends UIFragment<FileMeta> {
                              }
                          });
 
-                p.getMenu()
-                 .addCheckbox("Testing books", AppState.get().isShowTestBooks,
-                         new CompoundButton.OnCheckedChangeListener() {
-                             @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                                 AppState.get().isShowTestBooks = isChecked;
-                                 populate();
-                             }
-                         });
                 p.show();
             });
 

@@ -28,7 +28,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 
-public class LibreraXActivity extends Activity {
+public class LibreraXActivity extends androidx.activity.ComponentActivity {
 
     private static final int REQUEST_READ = 1;
     private static final String STATE_STARTED = "started";
@@ -47,7 +47,7 @@ public class LibreraXActivity extends Activity {
             setTheme(R.style.LibreraXBlack);
         }
         super.onCreate(savedInstanceState);
-        androidx.core.view.WindowCompat.enableEdgeToEdge(getWindow());
+        androidx.activity.EdgeToEdge.enable(this);
 
         final Uri uri = getIntent().getData();
         if (uri == null) {

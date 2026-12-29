@@ -102,8 +102,11 @@ const jsonLd = {
         </p>
 
         <p class="book-page__actions">
+          {!isPaid && (
+            <a class="cta cta--primary" href={playLink(`book-${book.id}`, 'library')} data-track="download_click" data-src={`book-${book.id}`} data-i18n="book_read">Read it in OmniShelf →</a>
+          )}
           <a
-            class="cta cta--primary"
+            class={`cta ${isPaid ? 'cta--primary' : 'cta--secondary'}`}
             href={data.download.url}
             rel="nofollow noopener"
             data-track="book_download"
@@ -114,10 +117,12 @@ const jsonLd = {
             {isPaid
               ? 'Search a licensed store →'
               : isHosted
-                ? 'Download the EPUB →'
-                : `Get the EPUB at ${data.source.name} →`}
+                ? 'Download raw EPUB'
+                : `Raw EPUB (${data.source.name})`}
           </a>
-          <a class="cta cta--secondary" href={playLink(`book-${book.id}`, 'library')} data-i18n="book_read">Read it in OmniShelf</a>
+          {isPaid && (
+            <a class="cta cta--secondary" href={playLink(`book-${book.id}`, 'library')} data-i18n="book_read">Read it in OmniShelf</a>
+          )}
         </p>
 
         <p class="meta">

@@ -16,7 +16,7 @@ Nutzen Sie sie für alles: einen Fehler, eine Berichtigung zu einem Artikel, ein
 
 ## Fehlerberichte
 
-Der öffentliche Issue-Tracker liegt unter [github.com/tt7247129-sys/omnishelf/issues](https://github.com/tt7247129-sys/omnishelf/issues). Er ist der schnellste Weg für alles Reproduzierbare, denn der Bericht bleibt durchsuchbar für die nächste Person, die darauf stößt.
+Der öffentliche Issue-Tracker liegt unter [github.com/indie-bill/omnishelf/issues](https://github.com/indie-bill/omnishelf/issues). Er ist der schnellste Weg für alles Reproduzierbare, denn der Bericht bleibt durchsuchbar für die nächste Person, die darauf stößt.
 
 Ein bearbeitbarer Bericht enthält vier Dinge:
 

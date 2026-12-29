@@ -43,7 +43,7 @@ eyebrow: "عن الموقع"
 ## كيف تصل إلينا
 
 [hello@omnishelf.cc](mailto:hello@omnishelf.cc) — يقرأها المحرر ويجيب خلال أيام قليلة. لعيوب التطبيق، متتبع المشاكل العلني أسرع:
-[github.com/tt7247129-sys/omnishelf](https://github.com/tt7247129-sys/omnishelf).
+[github.com/indie-bill/omnishelf](https://github.com/indie-bill/omnishelf).
 
 تقول [صفحة الاتصال](/contact/) ماذا تُضمّن حتى يكون التقرير قابلًا للتنفيذ فعلًا.
 

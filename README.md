@@ -1,145 +1,75 @@
-# OmniShelf
+# VeliRead — Open-Source Offline EPUB, PDF, DJVU & CBZ Reader for Android
 
-**A free, open-source ebook reader for Android. No ads. No tracking. Everything unlocked.**
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-8E2B21.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-2E4A3E.svg)](https://play.google.com/store/apps/details?id=cc.omnishelf.reader)
+[![Formats: 34](https://img.shields.io/badge/Formats-34-1B2A4A.svg)](https://veliread.com)
+[![Zero Tracking](https://img.shields.io/badge/Ads%20%7C%20IAP%20%7C%20Trackers-0-success.svg)](https://veliread.com)
 
-[![License: AGPL v3](https://img.shields.io/badge/license-AGPL--v3-8E2B21.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3DDC84.svg)](#requirements)
-[![Languages](https://img.shields.io/badge/languages-54-2E7D5B.svg)](#languages)
-[![No ads](https://img.shields.io/badge/ads-none-8E2B21.svg)](#what-it-does-not-do)
+**VeliRead** (2.3.1, versionCode 16) is a free, offline-first ebook and document reader for Android phones, tablets, and E-Ink devices. It opens **34 file formats** in one unified library — with offline reading aloud in **92 languages**, high-definition offline neural voices, scanned-PDF de-greying, two-column sequential reading order, three-tier paper-tone eye care, and print-inspired quote cards.
 
-<img src="docs/store/hero-library.png" width="240" alt="Library"> <img src="docs/store/hero-panel.png" width="240" alt="Reading with the panel open"> <img src="docs/store/hero-night.png" width="240" alt="Night theme">
+There are **0 ads**, **0 in-app purchases**, **0 accounts**, and **0 analytics or tracking SDKs**. We run no servers: your library and reading progress never leave your device.
 
-**Download:** [Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader) · [APK from Releases](https://github.com/tt7247129-sys/omnishelf/releases) · [Website](https://omnishelf.cc)
-
----
-
-
-## What it reads
-
-34 file types: PDF, XPS, EPUB, MOBI, AZW/AZW3/AZW4, FB2, PDB, PRC, DJVU,
-CBZ, CBR, DOCX (Android 8+), DOC, ODT, RTF, Markdown, TXT, HTML, XHTML, MHT,
-JSON, ZIP.
-
-## What it does
-
-- Day, night, sepia and custom themes
-- Fine control over font, margins, line spacing, alignment
-- Single page, two page and scrolling modes
-- Text-to-speech using the device's built-in voice — works offline
-- Highlights, notes and bookmarks
-- OPDS catalogs
-- Library shelves, tags and search
-
-## Languages
-
-The interface is translated into **54 languages** and follows the system language,
-including complete Simplified and Traditional Chinese translations.
-
-## What it does not do
-
-- No advertising SDK, no analytics, no crash reporting
-- No account, no sign-in, no cloud sync, no telemetry
-- No data leaves the device except for network requests you initiate
-  (opening an OPDS catalog, downloading a book) — those go directly from
-  your device to that server
-
-See [PRIVACY.md](PRIVACY.md).
+- **Website**: [veliread.com](https://veliread.com)
+- **Google Play**: [Install VeliRead on Google Play](https://play.google.com/store/apps/details?id=cc.omnishelf.reader&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Drepo)
+- **Source code & Releases**: [github.com/indie-bill/veliread.app](https://github.com/indie-bill/veliread.app) · [GitHub Releases](https://github.com/indie-bill/veliread.app/releases) · [SHA-256 Checksums](https://veliread.com/apk/)
 
 ---
 
-## Building
+## Why VeliRead Exists
 
-The build is non-trivial: PDF rendering is MuPDF, compiled from source for four ABIs.
-There are no prebuilt `.so` files in this repository.
+1. **Unified Shelf Across 34 Formats**
+   - **Reflowable ebooks**: `EPUB`, `MOBI`, `AZW3`, `AZW4`, `FB2`, `PDB`, `PRC`
+   - **Fixed-layout & academic papers**: `PDF`, `DJVU`, `XPS` (scanned-PDF de-greying, two-column sequential reading order, canonical citation page numbers)
+   - **Comics & manga**: `CBZ`, `CBR`, `CBT`
+   - **Office & plain text**: `DOCX` (Android 8+), `DOC`, `ODT`, `RTF`, `Markdown`, `TXT`, `HTML`, `XHTML`, `MHT`, `ZIP`
+2. **Three-Tier Paper-Tone Eye Care**
+   - Warm paper/sepia and circadian-calibrated eye-care tones, true-black OLED night theme, and greyscale-calibrated highlights so they never turn muddy or vanish on E-Ink displays. Volume-key page turns and ergonomic one-handed tap zones.
+3. **Offline Reading Aloud in 92 Languages + High-Definition Offline Voices**
+   - Uses your device's built-in TTS engine with zero-background-noise audio mastering in **92 languages**, completely offline and with the screen off or via Bluetooth media controls.
+   - Optional broadcast-grade offline neural voices (`vits-piper-zh_CN-xiao_ya-medium`, MIT; `kokoro-int8-multi-lang-v1_1`, Apache-2.0) are downloaded on demand from official `k2-fsa/sherpa-onnx` releases — **no model weights are bundled** in the APK/AAB.
+4. **Ten Collector-Grade Quote Cards & Audio Quote Videos (100% On-Device)**
+   - Long-press any passage and export a `1080×1440` typography-grade quote card across **10 layouts**, or render a **1080×1920 H.264 audio quote video** with narration — nothing is uploaded to any server.
+5. **Full-Library Offline Search & Knowledge Workflow**
+   - SQLite FTS5 full-text search across the entire library with CJK bigram tokenization; **SM-2 spaced repetition** with Obsidian-compatible **Markdown** and **Anki TSV** export; **70-day reading heatmap** for your reading history.
+6. **Self-Hosted OPDS & Local Folders**
+   - First-class OPDS client for **Calibre-Web**, **Kavita**, **Komga**, **Nextcloud**, **Standard Ebooks**, and **Project Gutenberg**, alongside direct local folder & SD card scanning.
 
-### Requirements
+---
 
-| | |
-|---|---|
-| JDK | 21 |
-| Gradle | 9.7.1 (use the bundled wrapper) |
-| Android Gradle Plugin | 9.4.1 |
-| compileSdk / targetSdk / minSdk | 37 / 36 / 24 |
-| NDK | required for the native libraries |
-| Disk | ~8–10 GB for the MuPDF tree and four ABI builds |
+## Verifiable Privacy ("Five Zeros")
 
-### 1. Signing properties
+| Promise | How to Verify |
+| :--- | :--- |
+| **0 Ads** | No AdMob or ad-network SDKs; no `com.google.android.gms.permission.AD_ID` in `AndroidManifest.xml`. |
+| **0 In-App Purchases** | No `com.android.vending.BILLING` permission; nothing locked behind a Pro tier. |
+| **0 Accounts** | No sign-in screen, no user database, no cloud lock-in. |
+| **0 Trackers** | Zero analytics, telemetry, or crash-reporting SDKs. Pure-FOSS `fdroid` flavor (`VeliRead-*-foss-arm64.apk`) compiles against `src/noGms/java` with zero proprietary libraries. |
+| **0 Cost** | Licensed under **GNU AGPL-3.0** — free for personal, academic, library, and commercial use. |
 
-`app/build.gradle` reads four bare Gradle properties at **configuration** time,
-so they must exist even if you only want to run `./gradlew tasks`:
+---
 
-```properties
-# ~/.gradle/gradle.properties
-RELEASE_STORE_FILE=/absolute/path/to/upload.jks
-RELEASE_STORE_PASSWORD=...
-RELEASE_KEY_ALIAS=...
-RELEASE_KEY_PASSWORD=...
-```
+## Tracking Updates with Obtainium (De-Googled Android)
 
-Create a keystore if you do not have one:
+Add `https://github.com/indie-bill/veliread.app` in [Obtainium](https://github.com/ImranR98/Obtainium) with APK filter regex `VeliRead-.*-foss-arm64\.apk$` to receive pure-FOSS signed updates directly from GitHub Releases.
+
+---
+
+## Building from Source
 
 ```bash
-keytool -genkeypair -v -keystore ~/.android/omnishelf-upload.jks \
-  -alias omnishelf -keyalg RSA -keysize 4096 -validity 10000 -storetype PKCS12
+# Pure-FOSS build (zero GMS / Play libraries):
+./gradlew :app:assembleFdroidRelease
+
+# Google Play store bundle:
+./gradlew :app:bundleProRelease
 ```
 
-Never commit a keystore. `.gitignore` already excludes `*.jks` and `*.keystore`.
-
-### 2. Native libraries (MuPDF and friends)
-
-```bash
-bash Builder/link_to_mupdf_1.28.5.sh
-```
-
-This clones Artifex MuPDF 1.28.5, runs `make generate` / `make release`,
-builds `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64` with `ndk-build`,
-and symlinks the results into `app/src/main/jniLibs`.
-
-### 3. Build
-
-```bash
-./gradlew :app:assembleProRelease     # APK
-./gradlew :app:bundleProRelease       # AAB for Google Play
-```
-
-Only the `pro` product flavour is published. The other flavours in
-`app/build.gradle` are inherited from upstream; some of them bundle AdMob.
+The build uses JDK 21 and MuPDF 1.28.5 (16 KB page-aligned native libraries). See [docs/CI-BUILD.md](docs/CI-BUILD.md) and [NOTICE.md](NOTICE.md) for native build details and third-party disclosures.
 
 ---
 
-## License
+## Attribution & License
 
-OmniShelf is free software under the **GNU AGPLv3**, because it links MuPDF,
-which Artifex licenses under the AGPLv3 or a commercial license. The complete
-corresponding source for every release is this repository.
+VeliRead is an independent fork of the open-source [Librera Reader](https://github.com/foobnix/LibreraReader) project by **Ivan Ivanenko (foobnix) and contributors**, originally licensed under the GNU General Public License v3.0 or later. VeliRead is not affiliated with, endorsed by, sponsored by, or approved by the upstream author. The original upstream notice is preserved verbatim in [`LICENSE-LIBRERA-NOTICE.txt`](LICENSE-LIBRERA-NOTICE.txt).
 
-- [LICENSE](LICENSE) — AGPLv3
-- [LICENSE-GPL-3.0.txt](LICENSE-GPL-3.0.txt) — GPLv3
-- [NOTICE.md](NOTICE.md) — attribution and statement of changes
-
-### A note on "free"
-
-"Free" here means free of charge *and* free as in freedom. It does **not** mean
-restricted: you may use OmniShelf at work, in a business, in a school or in a
-library. The AGPL guarantees that. This is a community project, not a business.
-
----
-
-## Attribution
-
-OmniShelf is an independent fork of the open-source
-[Librera Reader](https://github.com/foobnix/LibreraReader) project by Ivan Ivanenko
-and contributors. It is **not** the official Librera app and is not affiliated with,
-endorsed by, or sponsored by its author. The license they chose is what makes a
-project like this possible.
-
-Upstream's original notice is preserved verbatim in
-[LICENSE-LIBRERA-NOTICE.txt](LICENSE-LIBRERA-NOTICE.txt).
-
----
-
-## Links
-
-- Website: https://omnishelf.cc
-- Privacy policy: https://omnishelf.cc/privacy
-- Issues: https://github.com/tt7247129-sys/omnishelf/issues
+VeliRead is published under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. Because MuPDF is used under the AGPLv3, the complete corresponding source of every published build is available at [github.com/indie-bill/veliread.app](https://github.com/indie-bill/veliread.app), in accordance with GPLv3 §6(d). See [`LICENSE`](LICENSE), [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt), [`NOTICE.md`](NOTICE.md) and [`CHANGES.md`](CHANGES.md) for full license texts, modification statements and warranty disclaimer.

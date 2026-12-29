@@ -17,7 +17,7 @@
         android:fontFamily="monospace"
         android:letterSpacing="0.12"
         android:singleLine="true"
-        android:text="VELIREAD · 0 ADS · OFFLINE"
+        android:text="VELIREAD · LOCAL LIBRARY · OFFLINE"
         android:textAllCaps="true"
         android:textColor="@color/vr_cinnabar"
         android:textSize="9.5sp"

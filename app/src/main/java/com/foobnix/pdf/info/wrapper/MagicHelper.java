@@ -66,9 +66,22 @@ public class MagicHelper {
     }
 
     public static ByteArrayInputStream scaleCenterCrop(byte[] source, int w, int h) {
-        Bitmap decodeStream = BitmapFactory.decodeStream(new ByteArrayInputStream(source));
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inJustDecodeBounds = true;
+        BitmapFactory.decodeByteArray(source, 0, source.length, opts);
+        int reqW = w > 0 ? w : 1080;
+        int reqH = h > 0 ? h : 1920;
+        opts.inSampleSize = calculateDimensionSampleSize(opts.outWidth, opts.outHeight, reqW, reqH);
+        opts.inJustDecodeBounds = false;
+        Bitmap decodeStream = BitmapFactory.decodeByteArray(source, 0, source.length, opts);
+        if (decodeStream == null) {
+            return new ByteArrayInputStream(source);
+        }
 
         Bitmap scaleCenterCrop = scaleCenterCrop(decodeStream, h, w, true);
+        if (decodeStream != scaleCenterCrop) {
+            decodeStream.recycle();
+        }
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         scaleCenterCrop.compress(CompressFormat.PNG, 95, out);
@@ -223,8 +236,24 @@ public class MagicHelper {
 
     public static Bitmap getBitmapFromAsset(Context context, String filePath) {
         try {
-            return BitmapFactory.decodeStream(context.getAssets()
-                                                     .open(filePath));
+            int maxDim = 2048;
+            if (context != null) {
+                android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
+                maxDim = Math.max(dm.widthPixels, dm.heightPixels);
+                if (maxDim <= 0) {
+                    maxDim = 2048;
+                }
+            }
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inJustDecodeBounds = true;
+            try (InputStream boundsStream = context.getAssets().open(filePath)) {
+                BitmapFactory.decodeStream(boundsStream, null, opts);
+            }
+            opts.inSampleSize = calculateDimensionSampleSize(opts.outWidth, opts.outHeight, maxDim, maxDim);
+            opts.inJustDecodeBounds = false;
+            try (InputStream dataStream = context.getAssets().open(filePath)) {
+                return BitmapFactory.decodeStream(dataStream, null, opts);
+            }
         } catch (IOException e) {
             LOG.e(e);
         }
@@ -276,57 +305,82 @@ public class MagicHelper {
         try {
 
             if (name.startsWith("/")) {
-                //BitmapFactory.Options opt = new BitmapFactory.Options();
-                //opt.inPreferredConfig = AppsConfig.CURRENT_BITMAP_ARGB;
-                return decodeScaledBitmap(name);
+                Bitmap scaled = decodeScaledBitmap(name);
+                if (scaled != null) {
+                    return scaled;
+                }
+                return loadBitmap(MagicHelper.IMAGE_BG_1);
             }
 
-            InputStream oldBook = LibreraApp.context.getAssets()
-                                                    .open(name);
-            Bitmap decodeStream = BitmapFactory.decodeStream(oldBook);
+            int maxDim = 2048;
+            if (LibreraApp.context != null) {
+                android.util.DisplayMetrics dm = LibreraApp.context.getResources().getDisplayMetrics();
+                maxDim = Math.max(dm.widthPixels, dm.heightPixels);
+                if (maxDim <= 0) {
+                    maxDim = 2048;
+                }
+            }
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream boundsStream = LibreraApp.context.getAssets().open(name)) {
+                BitmapFactory.decodeStream(boundsStream, null, bounds);
+            }
+            BitmapFactory.Options opt = new BitmapFactory.Options();
+            opt.inSampleSize = calculateDimensionSampleSize(bounds.outWidth, bounds.outHeight, maxDim, maxDim);
+            opt.inPreferredConfig = AppsConfig.CURRENT_BITMAP_ARGB;
+            Bitmap decodeStream;
+            try (InputStream dataStream = LibreraApp.context.getAssets().open(name)) {
+                decodeStream = BitmapFactory.decodeStream(dataStream, null, opt);
+            }
+            if (decodeStream == null) {
+                if (!MagicHelper.IMAGE_BG_1.equals(name)) {
+                    return loadBitmap(MagicHelper.IMAGE_BG_1);
+                }
+                return Bitmap.createBitmap(1, 1, AppsConfig.CURRENT_BITMAP_ARGB);
+            }
+            if (decodeStream.getConfig() == AppsConfig.CURRENT_BITMAP_ARGB) {
+                return decodeStream;
+            }
             Bitmap res = decodeStream.copy(AppsConfig.CURRENT_BITMAP_ARGB, false);
             decodeStream.recycle();
             return res;
         } catch (Exception e) {
             LOG.e(e);
-            return loadBitmap(MagicHelper.IMAGE_BG_1);
+            if (!MagicHelper.IMAGE_BG_1.equals(name)) {
+                return loadBitmap(MagicHelper.IMAGE_BG_1);
+            }
+            return Bitmap.createBitmap(1, 1, AppsConfig.CURRENT_BITMAP_ARGB);
         }
     }
 
     public static Bitmap decodeScaledBitmap(String name) {
-        File file = new File(name);
-        long fileSizeInBytes = file.length();
-        long limitInBytes = 1024 * 1024; // 1 MB
-
-        BitmapFactory.Options opt = new BitmapFactory.Options();
-
-        if (fileSizeInBytes > limitInBytes) {
-            // 1. First, decode with inJustDecodeBounds = true to check dimensions
-            opt.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(name, opt);
-
-            // 2. Calculate inSampleSize (must be a power of 2, e.g., 2, 4, 8)
-            // We calculate how much larger the file is than the limit
-            opt.inSampleSize = calculateInSampleSize(fileSizeInBytes, limitInBytes);
-
-            // 3. Decode again with inJustDecodeBounds = false
-            opt.inJustDecodeBounds = false;
+        int maxDim = 2048;
+        if (LibreraApp.context != null) {
+            android.util.DisplayMetrics dm = LibreraApp.context.getResources().getDisplayMetrics();
+            maxDim = Math.max(dm.widthPixels, dm.heightPixels);
+            if (maxDim <= 0) {
+                maxDim = 2048;
+            }
         }
-
+        BitmapFactory.Options opt = new BitmapFactory.Options();
+        opt.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(name, opt);
+        opt.inSampleSize = calculateDimensionSampleSize(opt.outWidth, opt.outHeight, maxDim, maxDim);
+        opt.inJustDecodeBounds = false;
         opt.inPreferredConfig = AppsConfig.CURRENT_BITMAP_ARGB;
         return BitmapFactory.decodeFile(name, opt);
     }
 
-    private static int calculateInSampleSize(long fileSize, long limit) {
+    private static int calculateDimensionSampleSize(int outWidth, int outHeight, int reqWidth, int reqHeight) {
         int inSampleSize = 1;
-        if (fileSize > limit) {
-            // We estimate scaling. Since area scales quadratically,
-            // a sample size of 2 reduces memory by 4x.
-            float ratio = (float) fileSize / limit;
-            inSampleSize = (int) Math.ceil(Math.sqrt(ratio));
+        if (outWidth > reqWidth || outHeight > reqHeight) {
+            final int halfWidth = outWidth / 2;
+            final int halfHeight = outHeight / 2;
+            while ((halfWidth / inSampleSize) >= reqWidth && (halfHeight / inSampleSize) >= reqHeight) {
+                inSampleSize *= 2;
+            }
         }
-        // Standard practice: ensure it's a power of 2 for better performance
-        return Integer.highestOneBit(inSampleSize);
+        return Math.max(1, inSampleSize);
     }
 
     public static Bitmap updateWithBackground(Bitmap bitmap) {
